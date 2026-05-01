@@ -1,0 +1,27 @@
+{
+  "subtitle": "Ponerse en contacto",
+  "title": "Demos forma al futuro",
+  "description": "Ya sea que tenga preguntas sobre nuestra tecnología o necesite una consulta personalizada, nuestro equipo está listo para ayudarlo.",
+  "info": {
+    "email_label": "Envíenos un correo",
+    "security_label": "Privacidad Prioritaria",
+    "security_text": "Su comunicación es encriptada y confidencial."
+  },
+  "form": {
+    "name": "Su Nombre",
+    "email": "Dirección de Correo",
+    "message": "Mensaje",
+    "placeholder_name": "Juan Pérez",
+    "placeholder_message": "¿Cómo podemos ayudarle?",
+    "sending": "Enviando...",
+    "submit": "Enviar Mensaje"
+  },
+  "toast": {
+    "error_title": "Información Faltante",
+    "error_desc": "Por favor complete todos los campos para enviar su mensaje.",
+    "success_title": "Mensaje Enviado",
+    "success_desc": "Gracias. Nuestro equipo responderá en breve.",
+    "fail_title": "Error de Envío",
+    "fail_desc": "Inténtelo de nuevo más tarde o envíenos un correo directo."
+  }
+}

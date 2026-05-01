@@ -1,0 +1,519 @@
+{
+  "pid": 47,
+  "name": "CompanyAnalysis-Full (With Conditional Search)",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "short_description": "Trigger with companyName and optional company_text",
+              "url": "comp-analysis-full-PLACEHOLDER",
+              "response_url": "comp-analysis-full-PLACEHOLDER/response"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-play-circle\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger with companyName and optional company_text</div></div>",
+            "pos_x": 50,
+            "pos_y": 400,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "2": {
+            "id": 2,
+            "name": "Condition",
+            "class": "Condition",
+            "data": {
+              "field": "data.body.company_text",
+              "operator": "exist",
+              "short_description": "Use manual text if provided?",
+              "value": ""
+            },
+            "html": "<div class=\"Condition\"><div class=\"title-box\"><i class=\"fas fa-question-circle\"></i> Check for Provided Text <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Use manual text if provided?</div></div>",
+            "pos_x": 250,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "output_2": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "3": {
+            "id": 3,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.Google Search_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {
+                  "query": "#{data.body.companyName} company overview"
+                },
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "short_description": "Call Google Search Pipeline"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fab fa-google\"></i> A.1 Google Search <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Call Google Search Pipeline</div></div>",
+            "pos_x": 500,
+            "pos_y": 250,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_2"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "4": {
+            "id": 4,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.3.response.choices.0.text}",
+              "short_description": "Parse Google search results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> A.2 Parse Search <span class=\"span_id\">ID:4</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse Google search results</div></div>",
+            "pos_x": 750,
+            "pos_y": 250,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "5",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "5": {
+            "id": 5,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.SCRAPE_SUMMARIZE_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {
+                  "url": "#{data.4.results.items.0.link}"
+                },
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "short_description": "Scrape Top URL"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-file-alt\"></i> A.3 Scrape & Summarize <span class=\"span_id\">ID:5</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Scrape Top URL</div></div>",
+            "pos_x": 1000,
+            "pos_y": 250,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "6",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "6": {
+            "id": 6,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.5.response.choices.0.text}",
+              "short_description": "Parse scraped summary"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> A.4 Parse Summary <span class=\"span_id\">ID:6</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse scraped summary</div></div>",
+            "pos_x": 1250,
+            "pos_y": 250,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "5",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "7": {
+            "id": 7,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.COMPANY_WHO_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {
+                  "company_text": "#{data.6.results.sanitized_text || data.body.company_text}"
+                },
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "short_description": "Analyze WHO with available text"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-share-square\"></i> B. Call WHO <span class=\"span_id\">ID:7</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Analyze WHO with available text</div></div>",
+            "pos_x": 750,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  },
+                  {
+                    "node": "6",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "8",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "8": {
+            "id": 8,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.7.response.choices.0.text}",
+              "short_description": "Parse WHO results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse WHO <span class=\"span_id\">ID:8</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse WHO results</div></div>",
+            "pos_x": 950,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "9",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "9": {
+            "id": 9,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.COMPANY_WHAT_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {
+                  "company_text": "#{data.6.results.sanitized_text || data.body.company_text}",
+                  "who_data": "#{data.8.results}"
+                },
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "short_description": "Analyze WHAT with available text"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-share-square\"></i> C. Call WHAT <span class=\"span_id\">ID:9</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Analyze WHAT with available text</div></div>",
+            "pos_x": 750,
+            "pos_y": 500,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "8",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "10",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "10": {
+            "id": 10,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.9.response.choices.0.text}",
+              "short_description": "Parse WHAT results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse WHAT <span class=\"span_id\">ID:10</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse WHAT results</div></div>",
+            "pos_x": 950,
+            "pos_y": 500,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "9",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "11",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "11": {
+            "id": 11,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.LLM_LARGE_3_ENDPOINT}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.LLM_LARGE_3_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {
+                  "prompt": "System: You are a senior business strategist. Synthesize the complete company profile data into a final, actionable strategic summary.\n\nFull Company Persona Data:\n- WHO (Personnel): #{data.8.results}\n- WHAT (Offerings): #{data.10.results}\n- Scraped Context: #{data.6.results.summary || 'N/A'}\n- Original Input: #{data.body.company_text || 'N/A'}\n\nTask: Return a JSON object with keys: 'executive_summary', 'swot_analysis', and 'potential_engagement_angles'."
+                },
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "short_description": "Generate final strategic profile."
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-brain\"></i> Generate Final Profile <span class=\"span_id\">ID:11</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Generate final strategic profile.</div></div>",
+            "pos_x": 1200,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "10",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "12",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "12": {
+            "id": 12,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.11.response.choices.0.text}",
+              "short_description": "Extract final company profile JSON."
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Final Output <span class=\"span_id\">ID:12</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Extract final company profile JSON.</div></div>",
+            "pos_x": 1450,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "11",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 0.8,
+    "createdAt": "2025-06-14T03:30:00.000Z",
+    "updatedAt": "2025-06-14T03:30:00.000Z",
+    "testData": {
+      "json": {
+        "companyName": "Innovatech Solutions",
+        "company_text": ""
+      },
+      "active": "json"
+    }
+  }
+}

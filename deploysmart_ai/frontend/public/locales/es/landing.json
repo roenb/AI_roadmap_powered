@@ -1,0 +1,48 @@
+{
+    "hero": {
+  "subtitle": "INICIALIZACIÓN DEL SISTEMA // RECONOCIENDO EL PATRÓN",
+  "title": "No puedes dirigir lo que no puedes ver.",
+  "description": "¿Recuerdas a los cajeros de banco? ¿Y a los de los supermercados? Hemos visto cómo los puestos desaparecían en apps y cajas automáticas mientras el mundo guardaba silencio. Ahora la curva es vertical. Conoce el marco diseñado para ayudarte a mantener tu lugar en un mundo en constante cambio.",
+  "red_pill_title": "El Casco de Seguridad",
+  "red_pill_desc": "Activa los protocolos de contención deploysmart_ai. Audita la mecánica soberana diseñada para mantener la inteligencia humana al mando de las infraestructuras críticas.",
+  "inventoryButton": "Auditar la Mecánica",
+  "blue_pill_title": "El Mercado Fantasma",
+  "blue_pill_desc": "Entra en la historia. Pronostica la trayectoria de un mundo sin un marco de referencia, donde lo 'invisible' desaparece de la historia y la curva toma el control.",
+  "forecastButton": "Pronosticar el Cambio",
+  "choice_footer": "Elige tu camino. Elige tu futuro."
+},
+    "who_we_are": {
+      "section_label": "NUESTRA MISIÓN",
+      "section_sublabel": "CONTENCIÓN MECÁNICA",
+      "main_title": "Arquitectos del Piso de Entropía.",
+      "description": "deploysmart_ai no es solo un marco de trabajo; es un mecanismo de defensa para la capa humana. Construimos las restricciones matemáticas y mecánicas necesarias para asegurar que los Agentes Autónomos permanezcan compatibles con la supervivencia económica humana.",
+      "feature_1": {
+        "title": "Invariantes del Sistema",
+        "desc": "Límites codificados que la IA no puede cruzar, independientemente de la optimización."
+      },
+      "feature_2": {
+        "title": "Anulación Humana",
+        "desc": "Asegurando que el \"circuito\" de toma de decisiones siempre requiera una llave biológica."
+      },
+      "cta_button": "Leer el Manifiesto",
+      "visual_overlay": {
+        "label": "TELEMETRÍA EN VIVO",
+        "title": "Sincronización Global de Nodos",
+        "status": "ACTIVO",
+        "latency": "Latencia: 12ms"
+      },
+      "founders": {
+        "ceo_quote": "¿Tenemos una estrategia a prueba de fallos para los flujos de trabajo de IA de misión crítica?",
+        "roen": {
+          "name": "Roen",
+          "title": "CEO y Arquitecto de Estrategia de IA",
+          "bio": "Roen lidera la visión estratégica, integrando más de una década de investigación en aprendizaje profundo con experiencia en SaaS empresarial. Se centra en la implementación ética de IA de alto RCI que mantiene a los humanos en el centro de la cadena de valor."
+        },
+        "le": {
+          "name": "Le",
+          "title": "CTO y Líder de Ingeniería Central",
+          "bio": "Le es el arquitecto jefe del motor Cortex. Su experiencia en fiabilidad de sistemas a gran escala e infraestructura de baja latencia asegura que nuestras previsiones sean tan precisas como rápidas."
+        }
+      }
+    }
+  }

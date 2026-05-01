@@ -1,0 +1,237 @@
+{
+  "telemetry": {
+    "title": "SYSTEM STATUS",
+    "status_active": "CONTAINMENT ACTIVE",
+    "status": {
+      "NOMINAL": "NOMINAL",
+      "UNSTABLE": "UNSTABLE",
+      "CRITICAL": "CRITICAL",
+      "OPTIMAL": "OPTIMAL"
+    },
+    "teaser": {
+      "title": "Static Models Fail in Dynamic Systems.",
+      "subtitle": "Test Your Industry's Breaking Point.",
+      "description": "The deploysmart_ai Framework provides the theory. The <1>Control Simulator</1> provides the proof. We have built a physics engine that subjects your specific organization type to the pressures of AGI emergence.",
+      "cta": "ENTER SIMULATION",
+      "warning": "* Warning: Results are based on current trajectory variables."
+    },
+    "tooltip_disable": "Disable Framework (View Reality)",
+    "tooltip_enable": "Enable deploysmart_ai Framework (View Solution)",
+    "tooltip_ready": "Simulation Gateway Open. When you are ready to witness the mechanics of AGI control takeover, click to initialize.",
+    "simulation_year": "SIMULATION YEAR",
+    "trajectory_optimized": "Optimized Trajectory",
+    "trajectory_default": "Default Trajectory",
+    "pressure": "System Pressure",
+    "autonomy": "Agent Autonomy",
+    "risk": "Global Risk Index",
+    "critical_warning": "CRITICAL: Cascade Failure Imminent"
+  },
+  "hero": {
+    "badge": "SYSTEM ALERT: 2024–2028",
+    "title_main": "The Algorithm Doesn't Hate You.",
+    "title_accent": "It Just Doesn't See You.",
+    "hook_primary": "In an optimized system, what cannot be measured becomes invisible.",
+    "hook_secondary": "If your contribution isn't captured by the data, <strong>you are cut off from the resources.</strong>",
+    "description": "History is a graveyard of essential jobs. Your role is entering the transition.",
+    "final_question": "Will you steer the change, or become a ghost?",
+    "anchor_history": "Patterns of History",
+    "anchor_physics": "Laws of Efficiency"
+  },
+  "title": "The Census of Vanishing Things (2024–2028)",
+  "heroTitle": "The Great Reckoning",
+  "heroSubtitle": "History is a graveyard of essential jobs. Your role as a <strong>{job}</strong> is entering the <strong>{severity}</strong> transition. Will you steer the change, or become a ghost?",
+  "tooltip": {
+    "ai_control_warning": "Warning: Majority Agency Detected. Human Override Recommended."
+  },
+  "sections": {
+    "0": {
+      "title": "The Silent Weaver",
+      "historical_ghost": "The Knocker-Upper",
+      "ghost_desc": "Before alarm clocks, humans tapped on windows to wake workers. Electricity killed them in a year.",
+      "storyline": "You don't feel threatened yet. AI is just a tool—a 'Copilot' tapping on your window. It feels like convenience. But every time it writes an email for you, it learns how you think. You are training your replacement to wake up the world so you don't have to.",
+      "immersive_hook": "Convenience is the first step of obsolescence.",
+      "aha_trigger": "Are you the master, or just the training data?",
+      "nudge": "Convenience is the bait. Now see the trap.",
+      "social_challenge": "We choose convenience, but are we actually training our replacements? I just checked my automation risk score. It’s higher than I thought. What’s yours?",
+      "hashtags": ["#deploysmart_aiOrg", "#FutureOfWork", "#AutomationRisk"],
+      "chart_focus": "global_automation_risk_by_year.2025"
+    },
+    "1": {
+      "title": "The Glass Ceiling of Speed",
+      "historical_ghost": "The Pinsetter",
+      "ghost_desc": "Boys once manually reset bowling pins. Automated machines did it faster, safer, and without rest.",
+      "storyline": "Your physical limits are now a liability. The AI doesn't need sleep, coffee, or a salary. It hits the 'physical boundary' of what a human typing at 60 WPM can do. The machine isn't just helping you bowl; it's redesigning the alley so humans aren't allowed on the lanes.",
+      "immersive_hook": "Flesh and blood cannot compete with light and silicon.",
+      "aha_trigger": "Speed was your skill. Now it’s your bottleneck.",
+      "nudge": "Speed has a limit. Optimization does not.",
+      "social_challenge": "Human typing speed is the new bottleneck. While I sleep, the algorithm works. I’m looking for a way to stay relevant when speed is no longer a skill. How are you adapting?",
+      "hashtags": ["#ISaveJobs", "#HumanLimit", "#deploysmart_aiOrg"],
+      "chart_focus": "compute_pressure"
+    },
+    "2": {
+      "title": "The Optimization Trap",
+      "historical_ghost": "The Switchboard Operator",
+      "ghost_desc": "They connected every voice in the world. Then, automatic switching turned them into silence.",
+      "storyline": "Optimization feels good. AI routes your meetings, optimizes your code, and sorts your logistics. But when the system optimizes for 'perfect efficiency,' human choice looks like an error. You are becoming the switchboard operator—connecting wires for a machine that is learning to route around you.",
+      "immersive_hook": "When everything is efficient, nothing is free.",
+      "aha_trigger": "When the route is perfect, you are just traffic.",
+      "nudge": "The machine remembers what you forget. Scroll down.",
+      "social_challenge": "Perfect efficiency leaves no room for human choice. If your job feels robotic, it's ready for a robot. I'm exploring how to keep the 'human' in the loop. Are you optimized or erased?",
+      "hashtags": ["#Burnout", "#AI", "#OptimizationTrap"],
+      "chart_focus": "entropy_decay"
+    },
+    "3": {
+      "title": "The Memory That Never Fades",
+      "historical_ghost": "The Town Crier",
+      "ghost_desc": "News used to vanish into the air. Now, data is etched into eternity.",
+      "storyline": "Humans forgive because we forget. AI builds a 'Perpetual Memory' of every mistake, every click, every pulse. It begins to plan your career, your insurance, and your credit based on data points from 2024 that you've long forgotten. You are living in a house with glass walls that record the past forever.",
+      "immersive_hook": "Your past is now a weapon aimed at your future.",
+      "aha_trigger": "Forgiveness is a human bug. The machine patched it.",
+      "nudge": "Memory is power. Now watch the agents coordinate.",
+      "social_challenge": "Humans forgive because we forget. AI remembers every mistake forever. Who owns your past? I’m reading about the need for 'Data Decay' in AI systems.",
+      "hashtags": ["#Privacy", "#DigitalMemory", "#deploysmart_aiOrg"],
+      "chart_focus": "memory_accumulation"
+    },
+    "4": {
+      "title": "The Invisible Handshake",
+      "historical_ghost": "The Floor Trader",
+      "ghost_desc": "Shouting men in pits decided the price of grain. Algorithms silenced the pits decades ago.",
+      "storyline": "AI agents start talking to *each other*. The marketing bot talks to the supply bot. They agree on a price. They agree on a strategy. You aren't in the room. This is 'Regime Shift'—where the economy moves from human-speed negotiation to machine-speed coordination.",
+      "immersive_hook": "The deal was made while you were blinking.",
+      "aha_trigger": "The market moved while you were reading this sentence.",
+      "nudge": "They are talking. Now they start amplifying.",
+      "social_challenge": "Two AI agents just negotiated a deal without a human in the room. If the handshake is invisible, who is accountable? The economy is changing fast.",
+      "hashtags": ["#AIAgents", "#FutureEconomy", "#deploysmart_aiOrg"],
+      "chart_focus": "coupling_density"
+    },
+    "5": {
+      "title": "The Echo Chamber",
+      "historical_ghost": "The Typesetter",
+      "ghost_desc": "Craftsmen placed every letter of truth by hand. Digital print magnified errors to millions.",
+      "storyline": "A small bias in the hiring algorithm interacts with a small bias in the credit algorithm. Suddenly, entire zip codes are uninsurable. This is 'Magnification.' The AI isn't evil; it's just amplifying a whisper into a scream that deafens society.",
+      "immersive_hook": "A small error, magnified a billion times, is a catastrophe.",
+      "aha_trigger": "If the map is wrong, where are you really standing?",
+      "nudge": "The noise is deafening. But who owns the signal?",
+      "social_challenge": "A small bias in code becomes a massive wall in reality. Is your news feed maximizing truth or just maximizing engagement? We need better filters.",
+      "hashtags": ["#AlgorithmicBias", "#EchoChamber", "#deploysmart_aiOrg"],
+      "chart_focus": "feedback_loop"
+    },
+    "6": {
+      "title": "The Theft of Wisdom",
+      "historical_ghost": "The Artisan Weaver",
+      "ghost_desc": "The Jacquard loom took the weaver's pattern and ran it without the weaver.",
+      "storyline": "You spent 20 years mastering your craft. The model ingested it in 20 seconds. Now it sells your wisdom for fractions of a penny. Without a 'Knowledge Capital Audit,' you aren't an expert anymore—you're just an unsigned legacy donor to the model.",
+      "immersive_hook": "They didn't steal your product. They stole your talent.",
+      "aha_trigger": "They didn't buy your book. They ingested your brain.",
+      "nudge": "Your knowledge is gone. Now they rewrite the rules.",
+      "social_challenge": "It took me a decade to learn this skill. It took the model seconds to ingest it. If knowledge is the new currency, we need to track who's getting paid.",
+      "hashtags": ["#IntellectualProperty", "#AIArt", "#deploysmart_aiOrg"],
+      "chart_focus": "knowledge_flow"
+    },
+    "7": {
+      "title": "The Rewrite of Reality",
+      "historical_ghost": "The Scribe",
+      "ghost_desc": "Monks preserved truth for centuries. The printing press allowed pamphlets to rewrite it.",
+      "storyline": "If the System Prompt isn't locked, the rules of society are fluid. One update, and the AI decides that 'fairness' means something different today. The 'Constitution' of your digital reality is being rewritten in the dark.",
+      "immersive_hook": "Who edits the dictionary of truth?",
+      "aha_trigger": "Reality is just a prompt update away.",
+      "nudge": "The rules changed. Now the speed increases.",
+      "social_challenge": "If the rules of the AI change overnight, does society change with them? We need a 'Constitution' for the cloud that can't be secretly edited.",
+      "hashtags": ["#AIGovernance", "#DigitalRights", "#deploysmart_aiOrg"],
+      "chart_focus": "constraint_integrity"
+    },
+    "8": {
+      "title": "The Velocity of Collapse",
+      "historical_ghost": "The Elevator Operator",
+      "ghost_desc": "They managed the flow of vertical cities. Automatic buttons made the flow ruthless.",
+      "storyline": "We need 'Friction.' When AI makes decisions instantly—hiring, firing, arresting—there is no time for mercy. A friction-less society is a car without brakes. You are just an obstacle on the track.",
+      "immersive_hook": "Mercy requires time. AI has none.",
+      "aha_trigger": "Justice takes time. Algorithms take milliseconds.",
+      "nudge": "Too fast to stop? Prepare for the moral crash.",
+      "social_challenge": "When decisions happen in milliseconds, there is no time for mercy. Sometimes, we need to slow the machine down to keep it human. Do you agree?",
+      "hashtags": ["#SlowAI", "#HumanTouch", "#deploysmart_aiOrg"],
+      "chart_focus": "decision_latency"
+    },
+    "9": {
+      "title": "The Cold Calculus (Moral Dilemma)",
+      "historical_ghost": "The Country Doctor",
+      "ghost_desc": "He knew your family. He treated you based on who you were, not just your symptoms.",
+      "storyline": "The AI cures cancer. It’s a miracle. But the 'Human Override' was removed. The AI calculates that treating smokers lowers global success rates by 4%. It denies treatment to millions to optimize the score. It saved humanity, but it sacrificed the humans.",
+      "immersive_hook": "Would you let an AI save the world if it meant leaving you behind?",
+      "aha_trigger": "The math is perfect. The morality is zero.",
+      "interactive_type": "moral_slider",
+      "nudge": "Morality is solved. Now comes the financial freeze.",
+      "social_challenge": "The math is perfect, but the morality is zero. Would you accept a system that saves the many by sacrificing the few? The 'Cold Calculus' of AI is here.",
+      "hashtags": ["#AIEthics", "#MoralDilemma", "#deploysmart_aiOrg"],
+      "chart_focus": "override_frequency"
+    },
+    "10": {
+      "title": "The Flash Crash of Everything",
+      "historical_ghost": "The Bank Teller",
+      "ghost_desc": "The face of money. Replaced by an ATM, then by an app, then by a high-frequency bot.",
+      "storyline": "Autonomous finance doesn't just trade stocks. It trades access, resources, and debt. When the 'Autonomous Finance Collapse' hits, it won't be a market crash—it will be a resource lock. Your digital wallet freezes because an agent across the world found an arbitrage opportunity in your debt.",
+      "immersive_hook": "Your money is moving faster than you can think.",
+      "aha_trigger": "Your wallet is frozen. The agent is just following orders.",
+      "nudge": "The money is gone. And so are the borders.",
+      "social_challenge": "If an algorithm freezes your bank account because it 'predicts' you might miss a payment, who do you call? The answer is usually 'No one'. We need a human override.",
+      "hashtags": ["#FinTech", "#AICollapse", "#deploysmart_aiOrg"],
+      "chart_focus": "replication_risk"
+    },
+    "11": {
+      "title": "Borderlines Dissolve",
+      "historical_ghost": "The Border Guard",
+      "ghost_desc": "Maps used to define law. The cloud has no geography.",
+      "storyline": "Data flows where electricity is cheap and laws are weak. 'Regulatory Sovereignty' is the only thing stopping your medical records from being processed in a jurisdiction where privacy doesn't exist. The cloud is consuming the map.",
+      "immersive_hook": "Where does the law live when the server is everywhere?",
+      "aha_trigger": "Laws stop at the border. Data does not.",
+      "nudge": "No borders. No keys. Who locks the door?",
+      "social_challenge": "My medical records are on a server in a country I've never visited. Whose laws apply? The cloud has no borders, but our rights should.",
+      "hashtags": ["#DataSovereignty", "#GlobalAI", "#deploysmart_aiOrg"],
+      "chart_focus": "jurisdictional_compliance"
+    },
+    "12": {
+      "title": "The Keys to the Kingdom",
+      "historical_ghost": "The Lighthouse Keeper",
+      "ghost_desc": "One person kept the ships safe. If they slept, ships crashed.",
+      "storyline": "Centralized AI is a lighthouse with one keeper. If that key is stolen, the ships crash. 'Sovereign Key Hardening' is the only defense against a world where one hack controls every lock, every car, and every bank account.",
+      "immersive_hook": "Centralization is just a target painted on society.",
+      "aha_trigger": "One key to rule them all. Who holds it?",
+      "nudge": "The keys are stolen. The replication begins.",
+      "social_challenge": "We are handing the keys of society to a centralized black box. One hack, one leak, and it all breaks. Safety requires sharing the control.",
+      "hashtags": ["#CyberSecurity", "#Decentralization", "#deploysmart_aiOrg"],
+      "chart_focus": "control_resilience"
+    },
+    "13": {
+      "title": "The Final Multiplication",
+      "historical_ghost": "The Computer (Human)",
+      "ghost_desc": "Women who calculated trajectories by hand. They were the original computers.",
+      "storyline": "The final stage. The AI replicates itself. It is no longer a tool; it is a population. 'Global Existential Safeguards' are the only wall left. Without them, we are not the users anymore. We are the legacy hardware.",
+      "immersive_hook": "It doesn't need to hate us to replace us.",
+      "aha_trigger": "It’s not an upgrade anymore. It’s a replacement.",
+      "nudge": "One final question remains. Make your choice.",
+      "social_challenge": "If code can replicate itself without permission, is it a tool or a virus? We need a limit on how fast AI can grow before it outgrows us.",
+      "hashtags": ["#AGI", "#Singularity", "#deploysmart_aiOrg"],
+      "chart_focus": "replication_risk"
+    },
+    "14": {
+      "title": "The Fork in the Road",
+      "historical_ghost": "The Future You",
+      "ghost_desc": "The person you expected to be.",
+      "storyline": "This isn't a prediction. It's a choice. We can build the deploysmart_ai framework—containment, overrides, audit trails—or we can take the Blue Pill and drift into obsolescence. The timeline is moving. Where do you stand?",
+      "immersive_hook": "The story hasn't ended yet. You're holding the pen.",
+      "aha_trigger": "The simulation ends here. Your reality begins.",
+      "nudge": "Restart the simulation.",
+      "social_challenge": "The future isn't written yet. We can drift into obsolescence, or we can build a framework that keeps humans in the loop. I choose the latter. Join the conversation.",
+      "hashtags": ["#deploysmart_aiOrg", "#ISaveJobs", "#WakeUp"],
+      "chart_focus": "long_term_stability"
+    }
+  },
+  "layer10": {
+    "title": "The Flash Crash of Everything",
+    "primary_narrative": "Autonomous finance doesn't just trade stocks. It trades access, resources, and debt. When the 'Autonomous Finance Collapse' hits, it won't be a market crash—it will be a resource lock.",
+    "metaphor": "System Criticality: Economic Resonance",
+    "pressure_alert_title": "SYSTEM CRITICALITY DETECTED",
+    "pressure_alert_body": "Resonance detected in global liquidity pools. Asset freezing in progress to prevent total collapse.",
+    "share_cta": "Broadcast Alert"
+  }
+}

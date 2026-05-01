@@ -1,0 +1,19 @@
+export default {
+  title: "Bienvenue chez SmartTasks AI",
+  subtitle: "Votre parcours vers la préparation à l'IA commence ici.",
+  cloudLogin: "Se connecter avec Cloud SSO",
+  deLogin: "Se connecter avec DE SSO",
+  register: "S'inscrire / Connexion locale",
+  registerPrompt:
+    "Sélectionnez votre domaine pour continuer l'inscription ou connectez-vous localement.",
+  cloud: "Domaine Cloud",
+  onprem: "Domaine sur Site (On-Premise)",
+  registerButton: "Créer un compte / Connexion locale",
+  forgotPassword: "Mot de passe oublié ?",
+  loginButton: "Se connecter",
+  username: "Nom d'utilisateur",
+  password: "Mot de passe",
+  usernamePlaceholder: "Entrez votre nom d'utilisateur",
+  passwordPlaceholder: "Entrez votre mot de passe",
+  footerTagline: "Propulsé par SmartTasks AI",
+};

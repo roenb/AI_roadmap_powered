@@ -1,0 +1,8 @@
+export const tooltip = {
+  timelineEvent: "Projected milestone based on research data",
+  wagePremiumSection: "Expected wage uplift for AI-augmented roles",
+  employmentChangeSection: "Projected employment impact over time",
+  jobPostings:
+    "Live Job Postings observed in the dataset window. The market is accelerating.",
+  medianSalary: "Median salary estimate for this occupation.",
+};

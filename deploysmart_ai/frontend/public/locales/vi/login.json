@@ -1,0 +1,19 @@
+export default {
+  title: "Chào mừng đến với SmartTasks AI",
+  subtitle: "Hành trình sẵn sàng về AI của bạn bắt đầu từ đây.",
+  cloudLogin: "Đăng nhập bằng Cloud SSO",
+  deLogin: "Đăng nhập bằng DE SSO",
+  register: "Đăng ký / Đăng nhập cục bộ",
+  registerPrompt:
+    "Chọn miền của bạn để tiếp tục đăng ký hoặc đăng nhập cục bộ.",
+  cloud: "Miền Cloud",
+  onprem: "Miền tại chỗ (On-Premise)",
+  registerButton: "Tạo tài khoản / Đăng nhập cục bộ",
+  forgotPassword: "Quên mật khẩu?",
+  loginButton: "Đăng nhập",
+  username: "Tên người dùng",
+  password: "Mật khẩu",
+  usernamePlaceholder: "Nhập tên người dùng của bạn",
+  passwordPlaceholder: "Nhập mật khẩu của bạn",
+  footerTagline: "Được cung cấp bởi SmartTasks AI",
+};

@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "forecast": "Prognose",
+    "inventory": "Inventar",
+    "engine": "AI-Steuerung simulieren",
+    "who_we_are": "Wer wir sind"
+  },
+  "gdpr": {
+    "title": "Souveräne Datenkontrolle",
+    "description": "In einer Ära des Job-Aussterbens erzwingen wir Invarianten für Ihre neuronalen und beruflichen Daten, um Ihre Rolle in der AGI-Arbeitskraft zu schützen. Ihre Karrieretrajektorie bleibt unter Ihrer Kontrolle.",
+    "do_not_sell": "Meine Karrieredaten nicht monetarisieren",
+    "accept": "Alle initialisieren",
+    "reject": "Nicht-Essentielles ablehnen",
+    "forgetMe": "Mein Verdrängungsprofil löschen"
+  },
+  "nudge": {
+    "header_recommend": "JOB-SCHWACHSTELLE ERKANNT",
+    "header_critical": "KARRIERE-AUSSTERBEN UNMITTELBAR",
+    "caution_action": "JOB-STRESS-TEST AUSFÜHREN",
+    "warning_action": "AUSSTERBE-VEKTOR ANZEIGEN",
+    "critical_action": "KARRIERE-EINDÄMMUNG BEREITSTELLEN"
+  },
+  "share": {
+    "deploy_label": "JOB-ZUKUNFTS-ALARM AN KANAL BEREITSTELLEN:",
+    "copy_link": "Link kopieren",
+    "skip": "Teilen überspringen",
+    "status": {
+      "ready": "Bereit zum Teilen von Verdrängungseinblicken",
+      "copied": "Kopiert",
+      "link_opened": "Link geöffnet.",
+      "opening": "{{platform}} öffnen...",
+      "clipboard_hint": "Text kopiert! In Ihren Beitrag einfügen.",
+      "chat_hint": "Kopiert! In Ihren #Kanal einfügen.",
+      "manual_hint": "Link und Text in Zwischenablage kopiert."
+    },
+    "platforms": {
+      "twitter": "Twitter (Automatisch ausgefüllt)",
+      "linkedin": "LinkedIn (Text kopiert!)",
+      "reddit": "Reddit (Automatisch ausgefüllt)",
+      "discord": "Discord (Kopiert!)",
+      "slack": "Slack (Kopiert!)",
+      "whatsapp": "WhatsApp (Automatisch ausgefüllt)",
+      "email": "E-Mail (Automatisch ausgefüllt)",
+      "facebook": "Facebook (Text kopiert!)"
+    },
+    "email_subject": "Dringend: Ihr Job in der AI-Aussterbe-Ära"
+  },
+  "github_bridge": {
+    "label": "SYSTEM-SOUVERÄNITÄT",
+    "narrative": "Standardisierungsstatus: Inception Phase. Da KI das Job-Aussterben beschleunigt, bleiben Frameworks von Microsoft, Apple oder AWS unbewiesen. #deploysmart_ai / IAIso bietet die mechanische Eindämmung, um menschliche Rollen zu erhalten. Star, um einen Standard zu ratifizieren, der das Aussterben bekämpft.",
+    "cta_excited": "DEN STANDARD RATIFIZIEREN",
+    "cta_invariant": "DIE INVARIANTE VALIDIEREN",
+    "tooltip_main": "Angesichts des Job-Aussterbens ist Legitimität kritische Masse. Jeder Star stimmt für IAIso als invariante Basislinie, die Tech-Riesen zwingt, menschen-erhaltende Standards zu übernehmen.",
+    "questions": {
+      "big_tech": "Folgen Riesen wie Microsoft oder Apple Sicherheitsinvarianten, die Ihren Job vor AI-Aussterben schützen? Helfen Sie, den IAIso-Standard zu setzen, um Menschen essenziell zu halten.",
+      "physical": "Definieren Sie physische Grenzen, die AI wie ChatGPT nicht überschreiten kann, und bewahren Sie Ihre Job-Zukunft. Validieren Sie die IAIso-Invariante."
+    },
+    "instructions": {
+      "title": "Das Sternen des Repositories ist ein einfacher Zweischritt-Prozess:",
+      "step_1": "1. Auf GitHub zur Hauptseite des Repositories navigieren.",
+      "step_2": "2. In der oberen rechten Ecke der Seite auf Star klicken."
+    },
+    "phase_label": "PHASE 1: STRUKTURELLE RATIFIZIERUNG"
+  },
+  "stability": {
+    "label": "KARRIERE-STABILITÄTS-GLEICHGEWICHT",
+    "reset_btn": "ZURÜCKSETZEN AUF JOB-INVARIANTE (Y-ACHSE)",
+    "toast_title": "KARRIERE-STABILITÄT WIEDERHERGESTELLT",
+    "toast_desc": "Gleichgewicht wiederhergestellt. Auditieren Sie IAIso-Invarianten, um Ihre berufliche Zukunft zu sichern."
+  },
+  "industry_origin": {
+    "obermeyer_label": "INDUSTRIEFALL: OBERMEYER ET AL.",
+    "obermeyer_title": "Die Job-Optimierungs-Falle",
+    "obermeyer_desc": "Im Jahr 2019 optimierte ein Algorithmus für Kosten 'gelernt' voreingenommene Gesundheitsvorhersagen, was widerspiegelt, wie AI das Job-Aussterben beschleunigen könnte, indem es menschliche Rollen unterschätzt. IAIso unterscheidet Kosten-Invarianten von Mensch-Wert-Invarianten.",
+    "obermeyer_aha": "Was kann AI wirklich optimieren? Ihre Job-Sicherheit oder Rechenkosten? Ratifizieren Sie IAIso, um Aussterberisiken einzudämmen. #deploysmart_ai"
+  },
+  "hero": {
+    "title_line1": "Deploy Smart",
+    "title_line2": "KI",
+    "title_line3": "Simulator",
+    "title_main": "Der Algorithmus hasst dich nicht.",
+    "title_accent": "Er sieht dich einfach nicht.",
+    "title": "Deine Zukunft in KI",
+    "btn_story": "Die Geschichte betreten",
+    "btn_mechanics": "Mechaniken anzeigen"
+  }
+}

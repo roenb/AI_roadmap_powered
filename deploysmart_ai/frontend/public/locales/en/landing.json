@@ -1,0 +1,49 @@
+{
+    "hero": {
+    "subtitle": "SYSTEM INITIALIZATION // RECOGNIZING THE PATTERN",
+    "title": "You Cannot Steer What You Cannot See.",
+    "description": "Remember bank tellers? What about supermarket cashiers? We’ve watched roles vanish into apps and automatic checkouts while the world went quiet. Now the curve is vertical. Meet the framework designed to help you keep your place in a changing world.",
+    "red_pill_title": "The Security Hull",
+    "red_pill_desc": "Engage the deploysmart_ai containment protocols. Audit the sovereign mechanics designed to keep human intelligence in command of critical infrastructure.",
+    "inventoryButton": "Audit the Mechanics",
+    "blue_pill_title": "The Ghost Market",
+    "blue_pill_desc": "Step into the story. Forecast the trajectory of a world without a framework—where the 'unseen' vanish from history and the curve takes control.",
+    "forecastButton": "Forecast the Shift",
+    "choice_footer": "Choose your path. Choose your future."
+  },
+    
+    "who_we_are": {
+      "section_label": "OUR MISSION",
+      "section_sublabel": "MECHANICAL CONTAINMENT",
+      "main_title": "Architects of the Entropy Floor.",
+      "description": "deploysmart_ai is not just a framework; it is a defense mechanism for the human layer. We build the mathematical and mechanical constraints required to ensure Autonomous Agents remain compatible with human economic survival.",
+      "feature_1": {
+        "title": "System Invariants",
+        "desc": "Hard-coded boundaries that AI cannot cross, regardless of optimization."
+      },
+      "feature_2": {
+        "title": "Human Override",
+        "desc": "Ensuring the \"circuit\" of decision-making always requires a biological key."
+      },
+      "cta_button": "Read the Manifesto",
+      "visual_overlay": {
+        "label": "LIVE TELEMETRY",
+        "title": "Global Node Synchronization",
+        "status": "ACTIVE",
+        "latency": "Latency: 12ms"
+      },
+      "founders": {
+        "ceo_quote": "Do we have a fail-safe strategy for mission-critical AI workflows?",
+        "roen": {
+          "name": "Roen",
+          "title": "CEO & AI Strategy Architect",
+          "bio": "Roen leads strategic vision, integrating over a decade of deep learning research with enterprise SaaS experience. He focuses on ethical, high-RCI AI implementation that keeps humans at the center of the value chain."
+        },
+        "le": {
+          "name": "Le",
+          "title": "CTO & Core Engineering Lead",
+          "bio": "Le is the chief architect of the Cortex engine. His expertise in large-scale system reliability and low-latency infrastructure ensures our forecasts are as accurate as they are fast."
+        }
+      }
+    }
+  }

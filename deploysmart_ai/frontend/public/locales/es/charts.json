@@ -1,0 +1,83 @@
+{
+    "metadata": {
+      "source_label": "Fuente",
+      "source_text": "Sintetizado a partir de informes de McKinsey, Deloitte, WEF, Gartner y la OCDE (2023–2025)",
+      "last_updated": "17-12-2025",
+      "live_badge": "DATOS EN VIVO"
+    },
+    "automation_risk": {
+      "title": "Riesgo de Automatización Global",
+      "system_vectors": "VECTORES_DE_ADOPCIÓN_DEL_SISTEMA",
+      "subtitle": "Adopción vs. Riesgo (2025–2028)",
+      "label_adoption": "Adopción",
+      "label_risk": "Riesgo",
+      "y_axis_label": "Porcentaje (%)",
+      "series_adoption": "Tasa de Adopción",
+      "series_risk": "Umbral de Desplazamiento Laboral",
+      "years": {
+        "2025": {
+          "automation_adoption_rate": 28,
+          "jobs_at_high_risk_percent": 14,
+          "notes": "McKinsey Global Institute: el 14% de la fuerza laboral mundial podría necesitar cambiar de ocupación para 2030; la adopción a principios de 2025 tiende al ~28% según el Índice de IA de Deloitte."
+        },
+        "2026": {
+          "automation_adoption_rate": 38,
+          "jobs_at_high_risk_percent": 19,
+          "notes": "Gartner predice que el 40% de las empresas tendrán desarrollo aumentado por IA para 2026."
+        },
+        "2027": {
+          "automation_adoption_rate": 52,
+          "jobs_at_high_risk_percent": 27,
+          "notes": "WEF Future of Jobs 2025: más del 50% de las empresas esperan una transformación por IA para 2027."
+        },
+        "2028": {
+          "automation_adoption_rate": 68,
+          "jobs_at_high_risk_percent": 35,
+          "notes": "Punto de inflexión proyectado basado en curvas de adopción exponencial (McKinsey/Oxford)."
+        }
+      }
+    },
+    "occupation_risk": {
+      "title": "Niveles de Riesgo por Profesión",
+      "tiers": {
+        "high": "Riesgo Alto",
+        "medium": "Riesgo Medio",
+        "low": "Riesgo Bajo"
+      },
+      "professions": {
+        "data_entry": "Auxiliar de Entrada de Datos",
+        "telemarketer": "Teleoperador",
+        "customer_service": "Atención al Cliente (rutina)",
+        "bookkeeper": "Contable (básico)",
+        "assembly": "Operario de Línea de Montaje",
+        "graphic_designer": "Diseñador Gráfico",
+        "content_writer": "Redactor de Contenidos",
+        "paralegal": "Asistente Legal",
+        "financial_analyst": "Analista Financiero (informes de rutina)",
+        "truck_driver": "Conductor de Camión",
+        "software_engineer": "Ingeniero de Software",
+        "nurse": "Enfermero/a Especialista",
+        "manager": "Gerente Estratégico",
+        "therapist": "Terapeuta",
+        "teacher": "Profesor/a (enfoque en creatividad/mentoría)"
+      }
+    },
+    "emerging_roles": {
+      "title": "Roles Emergentes (2028)",
+      "roles": [
+        "Oficial de Ética de IA",
+        "Orquestador Humano-IA",
+        "Curador de Datos",
+        "Diseñador de Experiencias de Realidad Aumentada",
+        "Coach de Aprendizaje Continuo"
+      ]
+    },
+    "trends": {
+      "title": "Tendencias Clave",
+      "items": [
+        "La IA está aumentando, no solo automatizando: el 70% de las empresas que usan IA reportan ganancias en productividad (Deloitte 2025)",
+        "Urgencia de re-capacitación: 85 millones de empleos desplazados, 97 millones creados para 2025 (WEF)",
+        "Los roles híbridos dominan el futuro: el éxito depende de la colaboración humano + IA"
+      ]
+    }
+  }

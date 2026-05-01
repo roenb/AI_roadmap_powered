@@ -1,0 +1,144 @@
+{
+  "pid": 59,
+  "name": "ScheduleTaskRule",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "schedule-task-PLACEHOLDER",
+              "response_url": "schedule-task-PLACEHOLDER/response",
+              "required_token": "disable",
+              "short_description": "Trigger to schedule a new task"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-calendar-check\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger to schedule a new task</div></div>",
+            "typenode": false,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 50,
+            "pos_y": 150
+          },
+          "2": {
+            "id": 2,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "short_description": "Create a new CRM Task",
+              "progressMessage": "Scheduling new task in CRM...",
+              "method": "post",
+              "url": "#{project.global.CRM_API_ENDPOINT}/module",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.CRM_ACCESS_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "data": {
+                    "type": "Tasks",
+                    "attributes": {
+                      "name": "#{data.body.taskType}",
+                      "date_due": "#{data.body.dueDate}",
+                      "parent_type": "Contacts",
+                      "parent_id": "#{data.body.contactId}",
+                      "source_pipeline_c": "#{data.body.sourcePipelineName}"
+                    }
+                  }
+                },
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "params": []
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-server\"></i> Create Task in SuiteCRM <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Create a new CRM Task</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 300,
+            "pos_y": 150
+          },
+          "3": {
+            "id": 3,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.2.response}",
+              "short_description": "Parse the new task data from CRM"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse CRM Response <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse the new task data from CRM</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            },
+            "pos_x": 550,
+            "pos_y": 150
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-13T17:00:00.000Z",
+    "updatedAt": "2025-06-13T17:00:00.000Z",
+    "testData": {
+      "json": {
+        "contactId": "contact-crm-id-123",
+        "taskType": "Follow-up Call",
+        "dueDate": "2025-06-17",
+        "sourcePipelineName": "GeneratePersonaRule"
+      },
+      "active": "json"
+    }
+  }
+}

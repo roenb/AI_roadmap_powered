@@ -1,0 +1,117 @@
+{
+  "pid": 65,
+  "name": "GoogleSearchAndGetResults",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "google-search-PLACEHOLDER",
+              "response_url": "google-search-PLACEHOLDER/response",
+              "short_description": "Trigger a Google Search",
+              "required_token": "disable"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fab fa-google\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger a Google Search</div></div>",
+            "pos_x": 50,
+            "pos_y": 200,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "typenode": false
+          },
+          "2": {
+            "id": 2,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "short_description": "Get search results from Google API",
+              "progressMessage": "Searching Google...",
+              "method": "get",
+              "url": "https://www.googleapis.com/customsearch/v1?cx=#{project.global.GOOGLE_AGENT_CX}&key=#{project.global.GOOGLE_AGENT_KEY}&q=#{data.body.query}",
+              "headers": [],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {},
+                "form_data": [],
+                "urlen_coded": []
+              }
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-search\"></i> Perform Google Search <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Get search results from Google API</div></div>",
+            "pos_x": 300,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "typenode": false
+          },
+          "3": {
+            "id": 3,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.2.response}",
+              "short_description": "Parse the JSON response from Google"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> FncJson <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse the JSON response from Google</div></div>",
+            "pos_x": 550,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            },
+            "typenode": false
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-15T10:40:38.000Z",
+    "updatedAt": "2025-06-15T10:40:38.000Z",
+    "testData": {
+      "json": {},
+      "active": "json"
+    }
+  }
+}

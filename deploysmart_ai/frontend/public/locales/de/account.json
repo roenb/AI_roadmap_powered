@@ -1,0 +1,11 @@
+{
+  "title": "Konto-Kalibrierung",
+  "tier_status": "Status der Ebene",
+  "persona": "LinkedIn-Persona",
+  "sync_status": "Globale Matrix-Synchronisierung",
+  "email_label": "System-E-Mail",
+  "role_label": "System-Rolle",
+  "upgrade_btn": "Auf Pro upgraden ($4.99)",
+  "delete_btn": "Konto löschen",
+  "persona_desc": "Persona abgeleitet aus Ad Targeting & Positionsmatrix."
+}

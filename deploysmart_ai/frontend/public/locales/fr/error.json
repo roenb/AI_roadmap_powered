@@ -1,0 +1,14 @@
+export const error = {
+  notAuthenticated: "Non authentifié. Veuillez vous connecter.",
+  genericApi: "Une erreur API est survenue. Veuillez réessayer.",
+  "session.expired": "Votre session a expiré. Veuillez vous reconnecter.",
+  "session.aboutToExpire":
+    "Votre session est sur le point d'expirer. Vous serez bientôt déconnecté.",
+  "404.title": "Oups ! Page non trouvée",
+  "404.message":
+    "Il semble que vous ayez atterri dans la mauvaise partie du 'data fabric'. Même Hulk ne trouve pas cette page !",
+  "404.redirecting":
+    "Redirection vers la page d'accueil dans {{count}} secondes...",
+    "Redirection vers la page de connexion dans {{count}} secondes...",
+  "sessionExpired.button": "Se connecter maintenant",
+};

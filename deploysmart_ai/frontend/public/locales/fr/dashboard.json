@@ -1,0 +1,43 @@
+export const dashboard = {
+  welcomeMessage: "Bienvenue sur la plateforme du système de base !",
+  getStarted:
+    "Ceci est un tableau de bord fondamental.\nVouz pouvez commencer à construire vos fonctionnalités spécifiques à l'outil à partir d'ici.",
+  summary: "Vue récapitulative du système de base.",
+  activeLeads: "Éléments actifs",
+  companiesOnboarded: "Modules actifs",
+  engagementRate: "Santé du système",
+  pipelineOverview: "Aperçu du système",
+  pipelinePlaceholder:
+    "Les métriques clés et l'état du système seront affichés ici.",
+  "enterpriseSales.title":
+    "Débloquez tout le potentiel avec les solutions d'entreprise",
+  "enterpriseSales.message":
+    "Intéressé par une installation sur site de notre puissant 'data fabric', des intégrations personnalisées ou des tarifs de niveau entreprise pour une utilisation avancée et un support dédié ?",
+  "enterpriseSales.button": "Contacter les ventes",
+  "availableFeatures.title": "Vos fonctionnalités disponibles",
+  "availableFeatures.yourPlanTab": "Fonctionnalités de votre plan",
+  "availableFeatures.comparePlansTab": "Comparer les plans",
+  planNameSuffix: "Plan",
+  "toolUsageStats.title": "Statistiques d'utilisation de l'outil :",
+  "toolUsageStats.selectPlaceholder":
+    "Sélectionnez un outil pour les statistiques",
+  "toolUsageStats.currentPlan": "Plan actuel :",
+  "toolUsageStats.globalPrefix": "Global",
+  "toolUsageStats.usageNA": "Utilisation: N/A - nécessite des données backend",
+  "toolUsageStats.selectPrompt":
+    "Sélectionnez un outil pour voir ses statistiques et ses avantages.",
+  "featureDetails.benefitsTitle": "Avantages pour",
+  "featureDetails.forYourPlan": "votre plan :",
+  "featureDetails.minCredits": "Crédits minimum requis :",
+  "featureDetails.coreCapabilities": "Capacités principales :",
+  "featureDetails.techRequirements": "Exigences techniques :",
+  "featureDetails.requiresHigherPlan": "Nécessite un plan supérieur",
+  yourPlan: "Votre plan",
+  planTier: "Votre niveau d'abonnement actuel",
+  apiRateLimit: "Limite de débit API",
+  requestsPerPeriod: "requêtes/période",
+  apiCallsRemaining: "Appels API restants",
+  inCurrentPeriod: "en période actuelle",
+  apiUsage: "Utilisation de l'API",
+  ofTotalLimit: "de votre limite totale",
+};

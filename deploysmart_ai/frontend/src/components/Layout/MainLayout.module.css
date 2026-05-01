@@ -1,0 +1,30 @@
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* 🔑 FIX: Remove #f0f2f5 and use transparent */
+  background-color: transparent !important; 
+}
+
+.main-header {
+  /* 🔑 FIX: Change from solid #001529 to semi-transparent glass */
+  background: rgba(0, 21, 41, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 0 24px;
+  color: white;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  background: transparent !important;
+}
+
+.main-footer {
+  /* 🔑 FIX: Glass effect */
+  background: rgba(0, 21, 41, 0.7);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  color: white;
+  padding: 16px 0;
+}

@@ -1,0 +1,48 @@
+{
+    "hero": {
+  "subtitle": "SYSTEMINITIALISIERUNG // MUSTER ERKENNEN",
+  "title": "Man kann nicht steuern, was man nicht sieht.",
+  "description": "Erinnern Sie sich an Bankkaufleute? Was ist mit Supermarktkassen? Wir haben beobachtet, wie Rollen in Apps und SB-Kassen verschwanden, während die Welt leiser wurde. Jetzt verläuft die Kurve vertikal. Lernen Sie das Framework kennen, das Ihnen hilft, Ihren Platz in einer sich verändernden Welt zu behaupten.",
+  "red_pill_title": "Die Sicherheitshülle",
+  "red_pill_desc": "Nutzen Sie die deploysmart_ai-Eindämmungsprotokolle. Prüfen Sie die souveräne Mechanik, die darauf ausgelegt ist, die menschliche Intelligenz über kritische Infrastrukturen Herr der Lage zu halten.",
+  "inventoryButton": "Mechanik prüfen",
+  "blue_pill_title": "Der Geistermarkt",
+  "blue_pill_desc": "Tauchen Sie in die Geschichte ein. Prognostizieren Sie den Verlauf einer Welt ohne Framework – in der das 'Unsichtbare' aus der Geschichte verschwindet und die Kurve die Kontrolle übernimmt.",
+  "forecastButton": "Wandel prognostizieren",
+  "choice_footer": "Wählen Sie Ihren Pfad. Wählen Sie Ihre Zukunft."
+},
+    "who_we_are": {
+      "section_label": "UNSERE MISSION",
+      "section_sublabel": "MECHANISCHE EINDÄMMUNG",
+      "main_title": "Architekten des Entropie-Bodens.",
+      "description": "deploysmart_ai ist nicht nur ein Framework; es ist ein Verteidigungsmechanismus für die menschliche Ebene. Wir bauen die mathematischen und mechanischen Einschränkungen, die erforderlich sind, um sicherzustellen, dass autonome Agenten mit dem wirtschaftlichen Überleben des Menschen kompatibel bleiben.",
+      "feature_1": {
+        "title": "Systeminvarianten",
+        "desc": "Fest codierte Grenzen, die eine KI ungeachtet der Optimierung nicht überschreiten kann."
+      },
+      "feature_2": {
+        "title": "Menschliche Übersteuerung",
+        "desc": "Sicherstellen, dass der \"Schaltkreis\" der Entscheidungsfindung immer einen biologischen Schlüssel erfordert."
+      },
+      "cta_button": "Das Manifest lesen",
+      "visual_overlay": {
+        "label": "LIVE-TELEMETRIE",
+        "title": "Globale Knotensynchronisation",
+        "status": "AKTIV",
+        "latency": "Latenz: 12ms"
+      },
+      "founders": {
+        "ceo_quote": "Haben wir eine ausfallsichere Strategie für geschäftskritische KI-Workflows?",
+        "roen": {
+          "name": "Roen",
+          "title": "CEO & Strategiearchitekt für KI",
+          "bio": "Roen leitet die strategische Vision und integriert über ein Jahrzehnt Deep-Learning-Forschung mit Erfahrung im Enterprise-SaaS. Er konzentriert sich auf ethische High-RCI-KI-Implementierungen, die den Menschen im Mittelpunkt der Wertschöpfungskette halten."
+        },
+        "le": {
+          "name": "Le",
+          "title": "CTO & Leiter Core Engineering",
+          "bio": "Le ist der Chefarchitekt der Cortex-Engine. Seine Expertise in der Zuverlässigkeit groß angelegter Systeme und Infrastruktur mit geringer Latenz stellt sicher, dass unsere Prognosen so genau wie schnell sind."
+        }
+      }
+    }
+  }

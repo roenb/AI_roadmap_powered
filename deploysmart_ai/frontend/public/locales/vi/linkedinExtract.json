@@ -1,0 +1,21 @@
+export const linkedinExtract = {
+  "linkedinExtract.pageTitle": "Trình trích xuất hồ sơ LinkedIn",
+  "linkedinExtract.formTitle": "Dán hồ sơ LinkedIn & Trích xuất",
+  "linkedinExtract.pasteLabel": "Dán toàn bộ văn bản hồ sơ LinkedIn bên dưới:",
+  "linkedinExtract.pastePlaceholder":
+    "Dán toàn bộ \\nnội dung văn bản của hồ sơ LinkedIn vào đây...",
+  "linkedinExtract.error.pasteText": "Vui lòng dán văn bản hồ sơ LinkedIn.",
+  "linkedinExtract.info.extracting": "Đang trích xuất...",
+  "linkedinExtract.error.endpointConfig":
+    "Điểm cuối trích xuất liên hệ LLM chưa được cấu hình.",
+  "linkedinExtract.error.llmFailed": "Trích xuất LLM thất bại.",
+  "linkedinExtract.success.extracted": "Đã trích xuất dữ liệu liên hệ!",
+  "linkedinExtract.error.extractionFailed": "Trích xuất thất bại",
+  "linkedinExtract.info.submittingCrm": "Đang gửi đến CRM...",
+  "linkedinExtract.error.crmEndpointConfig":
+    "Điểm cuối gửi liên hệ CRM chưa được cấu hình.",
+  "linkedinExtract.error.crmFailed": "Gửi CRM thất bại.",
+  "linkedinExtract.success.crmSubmitted": "Đã gửi liên hệ thành công đến CRM.",
+  "linkedinExtract.error.crmSubmitFailed": "Gửi CRM thất bại",
+  "linkedinExtract.extractedDetails": "Chi tiết liên hệ đã trích xuất",
+};

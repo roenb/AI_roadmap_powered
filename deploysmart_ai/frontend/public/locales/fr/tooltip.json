@@ -1,0 +1,10 @@
+export const tooltip = {
+  jobPostings:
+    "Total des offres d'emploi aux États-Unis pour cette profession.",
+  medianSalary: "Salaire annuel médian aux États-Unis pour cette profession.",
+  timelineEvent:
+    "Événement clé influençant la chronologie de préparation à l'IA.",
+  wagePremiumSection: "Explique le changement de salaire projeté pour ce rôle.",
+  employmentChangeSection:
+    "Explique le changement d'emploi total projeté pour ce rôle.",
+};

@@ -1,0 +1,30 @@
+export const feedback = {
+  title: "Provide Feedback",
+  description:
+    "We value your input! Please let us know if you have feature requests, found a bug, or have any other suggestions.",
+  "label.subject": "Subject",
+  "placeholder.subject": "e.g., Feature Request: Dark Mode, Bug: Login issue",
+  "label.yourFeedback": "Your Feedback",
+  "placeholder.feedback":
+    "Describe your request, bug, or suggestion in detail...",
+  "label.includeUserInfo":
+    "Share my user information (email, username) with this feedback.",
+  "tooltip.includeUserInfo": `If checked, your email and username will be sent with your feedback to help us understand the context.\nOtherwise, feedback will be anonymous.`,
+  "label.requestResponse": "I would like a response to my feedback.",
+  "tooltip.requestResponse": `We will only be able to respond if you choose to share your user information.\nIf checked, we may contact you regarding your feedback.`,
+  "warning.cannotRespond":
+    "Cannot request a response if user information is not shared.",
+  "button.sendFeedback": "Send Feedback",
+  "button.sending": "Sending...",
+  "error.missingFields": "Missing Fields",
+  "error.allFieldsRequired":
+    "Please fill in both the subject and your feedback.",
+  "error.configError": "Configuration Error",
+  "error.authServerUnknown":
+    "Cannot determine the appropriate feedback endpoint.\nPlease log in.",
+  "success.sent": "Feedback Sent!",
+  "success.thanks": "Thank you for your valuable feedback.",
+  "error.sendFailed": "Failed to Send Feedback",
+  "footer.poweredBy": "Powered by SmartTasks Cortex",
+  "footer.backToDashboard": "Back to Dashboard",
+};

@@ -1,0 +1,43 @@
+{
+    # Global options
+    auto_https off
+    admin off
+    
+    # FIX: Corrected syntax for global server settings
+    servers {
+        protocols h1 h2 h2c
+    }
+}
+
+:80 {
+    # Structured JSON logging for tracing anonymous IDs/Lottery hits
+    log {
+        output stdout
+        format json
+    }
+
+    # Optimization: Handle static assets first to prevent hydration crashes
+    @static {
+        path /_next/* /static/* /favicon.ico /assets/*
+    }
+    reverse_proxy @static frontend:3045
+
+    # ---------- Gateway API (FastAPI Gateway) ----------
+    @gateway {
+        # Restored original paths + analytics prefixes
+        path /api/* /session/* /magic/* /share* /pdf/* /healthz /auth/* /admin/* /admin_auth/*
+    }
+    reverse_proxy @gateway gateway:8002 {
+        # Pass headers to ensure 'shadow_id' reaches the backend
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Anonymous-ID {>X-Anonymous-ID}
+    }
+
+    # ---------- Frontend (Next.js Fallback) ----------
+    @frontend {
+        not path /api/* /session/* /magic/* /share* /pdf/* /healthz /auth/* /admin/* /admin_auth/*
+    }
+    reverse_proxy @frontend frontend:3045
+}

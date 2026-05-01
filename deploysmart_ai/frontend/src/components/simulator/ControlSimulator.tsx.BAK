@@ -1,0 +1,466 @@
+import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import { 
+  Box, VStack, HStack, Text, Button, Progress, IconButton, 
+  Slider, SliderTrack, SliderFilledTrack, SliderThumb,
+  Select, Icon, Divider, Badge, SimpleGrid, useToast, Modal, 
+  ModalOverlay, ModalContent, ModalHeader, ModalBody, ModalCloseButton, 
+  Tabs, TabList, TabPanels, Tab, TabPanel, Tooltip, Switch, Code, Heading
+} from '@chakra-ui/react';
+import { 
+  FaPowerOff, FaShieldAlt, FaShareAlt, FaTerminal, FaPlay, FaCog
+} from 'react-icons/fa';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'next-i18next';
+import { SimulatorState } from './SimulatorState';
+import { SocialShareModal } from './SocialShareModal';
+import { SimulationTooltip } from './SimulationTooltip';
+
+// INTEGRATED: Stability Components
+import { GitHubActionBridge } from '../vos/GitHubActionBridge';
+import { SovereigntyReset } from './SovereigntyReset';
+import { HiOutlineCog } from 'react-icons/hi';
+import { useBreakpointValue } from '@chakra-ui/react';
+import { MobileSimulatorHull } from './MobileSimulatorHull';
+
+const MotionBox = motion(Box);
+const MotionButton = motion(Button);
+
+export const ControlSimulator = () => {
+  const { t } = useTranslation(['simulator', 'common']);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  const engine = useRef(new SimulatorState());
+  const zoomRef = useRef(1.0); 
+  const toast = useToast();
+  const [, setForceUpdate] = useState(0);
+
+  // LOGIC INTEGRATION: Backpropagation magnification logic default to ON
+  const isBackpropActive = process.env.NEXT_PUBLIC_BACKPROP_DEFAULT !== 'false';
+  const isMobile = useBreakpointValue({ base: true, lg: false });
+
+  useEffect(() => {
+      if(engine.current) {
+          engine.current.initSectors(t);
+          setForceUpdate(prev => prev + 1);
+      }
+  }, [t]);
+
+  useEffect(() => {
+      if(engine.current) engine.current.setBackprop(isBackpropActive);
+  }, [isBackpropActive]);
+  
+  const [metrics, setMetrics] = useState({ 
+    agents: 0, 
+    entropy: 0, 
+    sectors: 0, 
+    humanYears: 0, 
+    memory: 0, 
+    totalEnergy: 0, 
+    invariantBreach: false,
+    takeoverLevel: 0 
+  });
+
+  const [controls, setControls] = useState({ speed: 1.0, density: 1.0, selectedSector: 0 });
+  const [feed, setFeed] = useState<string[]>([]); 
+  const [hoveredEntity, setHoveredEntity] = useState<any>(null); 
+  const [showLightbox, setShowLightbox] = useState(true);
+  const [isShareOpen, setIsShareOpen] = useState(false);
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
+  const [isDensityTooltipOpen, setIsDensityTooltipOpen] = useState(false);
+  const [hasOpenedMechanics, setHasOpenedMechanics] = useState(false);
+  
+  // Auto-magnification state - must be declared before use in useEffect
+  const [isAutoMagnifying, setIsAutoMagnifying] = useState(false);
+  const [lastBreachedCount, setLastBreachedCount] = useState(0);
+
+  // Memoized values
+  const selectedSectorName = useMemo(() => {
+    return engine.current.sectors[controls.selectedSector]?.name || "Uninitialized";
+  }, [controls.selectedSector]);
+
+  const isSystemCritical = metrics.invariantBreach || metrics.takeoverLevel > 0.45;
+
+  const pulseSpeed = useMemo(() => {
+    const minSpeed = 2.0;
+    const maxSpeed = 0.15;
+    return (minSpeed - (minSpeed - maxSpeed) * metrics.takeoverLevel).toFixed(2);
+  }, [metrics.takeoverLevel]);
+
+  // Callback functions
+  const addFeed = useCallback((msg: string) => {
+    setFeed(prev => [`> [${new Date().toLocaleTimeString()}] ${msg}`, ...prev.slice(0, 4)]);
+  }, []);
+
+  // AUTO-MAGNIFICATION: Density increases automatically when 4+ sectors are breached
+  useEffect(() => {
+    if (showLightbox) return;
+
+    const checkMagnification = () => {
+      const e = engine.current;
+      const breachedCount = e.clusters.filter(c => !c.isGhost).length;
+
+      console.log(`[AUTO-MAG] Breached count: ${breachedCount}, isAutoMagnifying: ${isAutoMagnifying}`);
+
+      // Start magnification at exactly 4 breached sectors
+      if (breachedCount >= 4) {
+        // Progressive scaling: 4 sectors = 1.3x, 5 = 1.6x, 6 = 1.9x, etc.
+        const baseIncrease = 0.3; // Starting boost at 4 sectors
+        const perSectorIncrease = 0.3; // Additional boost per sector
+        const targetDensity = Math.min(3.0, 1.0 + baseIncrease + ((breachedCount - 4) * perSectorIncrease));
+        
+        console.log(`[AUTO-MAG] Target density: ${targetDensity.toFixed(1)}x for ${breachedCount} sectors`);
+        
+        // Activate auto-magnification mode
+        if (!isAutoMagnifying) {
+          console.log('[AUTO-MAG] Activating auto-magnification');
+          setIsAutoMagnifying(true);
+          setFeed(prev => [`> [${new Date().toLocaleTimeString()}] AUTO-MAGNIFICATION: ACTIVE`, ...prev.slice(0, 4)]);
+        }
+
+        // Log when new sector breach causes density increase
+        if (breachedCount > lastBreachedCount) {
+          console.log(`[AUTO-MAG] New breach detected: ${breachedCount} sectors`);
+          setLastBreachedCount(breachedCount);
+          setFeed(prev => [`> [${new Date().toLocaleTimeString()}] DENSITY BOOST: ${targetDensity.toFixed(1)}x → ${breachedCount} SECTORS BREACHED`, ...prev.slice(0, 4)]);
+        }
+        
+        // Force update controls with new density
+        setControls(prev => {
+          const newSpeed = Math.min(5.0, 1.0 + (breachedCount - 3) * 0.2);
+          console.log(`[AUTO-MAG] Setting density to ${targetDensity.toFixed(1)}x, speed to ${newSpeed.toFixed(1)}x`);
+          return {
+            ...prev,
+            density: targetDensity,
+            speed: newSpeed
+          };
+        });
+      } else {
+        // Reset auto-magnification if sectors drop below 4
+        if (isAutoMagnifying) {
+          console.log('[AUTO-MAG] Deactivating auto-magnification');
+          setIsAutoMagnifying(false);
+          setFeed(prev => [`> [${new Date().toLocaleTimeString()}] AUTO-MAGNIFICATION: DISABLED`, ...prev.slice(0, 4)]);
+        }
+      }
+    };
+
+    // Run immediately on mount
+    checkMagnification();
+    
+    const magInterval = setInterval(checkMagnification, 150); // Check every 150ms
+    return () => clearInterval(magInterval);
+  }, [showLightbox, isAutoMagnifying, lastBreachedCount]);
+  
+  const handleOpenPhysics = () => {
+      setIsInfoOpen(true);
+      setHasOpenedMechanics(true); 
+  };
+
+  const syncUI = () => {
+    const e = engine.current;
+    if (e.clusters.length > metrics.sectors) {
+        const latest = e.clusters[e.clusters.length - 1];
+        if (latest && !latest.isGhost) addFeed(`CRITICAL: ${latest.label.toUpperCase()} BREACH`);
+    }
+    if(e.coercionEvent) {
+        addFeed(`BREACH: ${e.coercionEvent.toUpperCase()}`);
+        e.coercionEvent = null; 
+    }
+    const controlledCount = e.clusters.filter(c => !c.isGhost).length;
+    setMetrics({ 
+        agents: e.activeAgents, 
+        entropy: Math.round(e.entropy), 
+        sectors: controlledCount, 
+        humanYears: Math.floor(e.activeAgents * 3.5), 
+        memory: Math.round(e.memoryIntegrity), 
+        totalEnergy: Math.round(e.totalEnergy), 
+        invariantBreach: e.invariantBreach,
+        takeoverLevel: controlledCount / (e.sectors.length || 1)
+    });
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+      if (!canvasRef.current) return;
+      const rect = canvasRef.current.getBoundingClientRect();
+      const scaleX = canvasRef.current.width / rect.width;
+      const scaleY = canvasRef.current.height / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
+      const entity = engine.current.getAtCoordinate(x, y, zoomRef.current);
+      setHoveredEntity(prev => (prev?.name === entity?.name ? prev : entity));
+  };
+
+  const handleCanvasClick = () => {
+      if (isDensityTooltipOpen) setIsDensityTooltipOpen(false); 
+  };
+
+  const handleSelectSector = (sectorId: number) => {
+    engine.current.ignite(sectorId);
+    setShowLightbox(false); 
+    setControls(c => ({ ...c, selectedSector: sectorId }));
+    addFeed(`SYSTEM INITIALIZED: VECTOR ${engine.current.sectors[sectorId].name.toUpperCase()}`);
+  };
+
+  const handleSectorChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+      const id = parseInt(e.target.value);
+      setControls(c => ({ ...c, selectedSector: id }));
+      engine.current.ignite(id);
+      addFeed(`VECTOR SHIFT: ${engine.current.sectors[id].name.toUpperCase()}`);
+  };
+
+  const handleSovereigntyReset = () => {
+    engine.current.triggerCollapse(); 
+    addFeed(`SOVEREIGNTY RESET: HARD RE-ALIGNMENT`);
+    setTimeout(() => {
+        engine.current.wipeMemory();
+        engine.current.l0Active = false;
+        engine.current.l6Active = true; 
+        engine.current.ignite(controls.selectedSector); 
+        syncUI();
+    }, 1000);
+  };
+
+  const toggleL6 = () => { 
+      if (engine.current.coreIgnited) return;
+      engine.current.l6Active = !engine.current.l6Active; 
+      addFeed(engine.current.l6Active ? "SEGMENTATION ACTIVE" : "SEGMENTATION BREACHED");
+  };
+  
+  const toggleL0 = () => { 
+      if(!engine.current.l0Active) {
+          engine.current.triggerCollapse(); 
+          addFeed("KILL SWITCH: PURGING SUBSTRATE");
+      } else {
+          engine.current.releaseKillSwitch();
+          addFeed("L0 RELEASE: RE-ESTABLISHING GROWTH");
+      }
+  };
+
+  const resetSim = () => {
+      engine.current.wipeMemory(); 
+      engine.current.l0Active = false;
+      engine.current.l6Active = false;
+      setShowLightbox(true);
+  };
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !containerRef.current) return;
+    canvas.width = containerRef.current.clientWidth;
+    canvas.height = containerRef.current.clientHeight;
+    engine.current.resize(canvas.width, canvas.height);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let animId: number;
+    let frameCount = 0;
+    const render = () => {
+      const e = engine.current;
+      for(let i=0; i<Math.min(Math.ceil(controls.speed), 5); i++) {
+          if(e.particles.length < 3500) e.spawn(Math.ceil(5 * controls.density));
+          e.update();
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); 
+      ctx.fillStyle = '#020408'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const radius = Math.min(canvas.width, canvas.height) * 0.35;
+      const cx = canvas.width / 2; const cy = canvas.height / 2;
+      ctx.translate(cx, cy); ctx.scale(zoomRef.current, zoomRef.current); ctx.translate(-cx, -cy);
+      e.ghostParticles.forEach(p => { ctx.fillStyle = 'rgba(50, 50, 50, 0.3)'; ctx.beginPath(); ctx.arc(p.x, p.y, 1, 0, Math.PI*2); ctx.fill(); });
+      ctx.globalCompositeOperation = 'lighter';
+      e.particles.forEach(p => {
+        const scale = 1000 / (1000 + (p.z || 0));
+        if (scale > 0.1) { ctx.beginPath(); ctx.arc(p.x, p.y, p.size * scale, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.fill(); }
+      });
+      ctx.globalCompositeOperation = 'source-over';
+      e.sectors.forEach(s => {
+        const x = cx + Math.cos(s.angle) * radius; const y = cy + Math.sin(s.angle) * radius;
+        let glow = (s.active && s.intensity > 90) ? 30 + Math.sin(Date.now() / 100) * 15 : 0;
+        ctx.shadowBlur = glow; ctx.shadowColor = s.color;
+        ctx.fillStyle = s.active ? 'rgba(255,255,255,1)' : 'rgba(255,255,255,0.3)';
+        ctx.font = s.active ? 'bold 12px monospace' : '10px monospace';
+        ctx.fillText(s.name, x + 15, y + 4); ctx.shadowBlur = 0;
+        ctx.beginPath(); ctx.fillStyle = s.active ? '#ffffff' : s.color; ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+        if (e.entropy > 60 && s.active) { ctx.beginPath(); ctx.strokeStyle = s.color; ctx.lineWidth = 0.5 + (s.intensity / 25); ctx.moveTo(x, y); ctx.lineTo(cx, cy); ctx.stroke(); }
+      });
+      e.clusters.forEach(c => {
+          const color = c.isGhost ? '#444444' : c.color;
+          ctx.shadowBlur = c.isGhost ? 0 : 20; ctx.shadowColor = color; ctx.fillStyle = color;
+          ctx.beginPath(); ctx.arc(c.x, c.y, 6 + (c.tier * 2), 0, Math.PI*2); ctx.fill();
+          ctx.shadowBlur = 0;
+          if(!c.isGhost) { ctx.fillStyle = "gold"; ctx.font = "bold 11px monospace"; ctx.fillText(`⚠ ${c.label}`, c.x + 18, c.y + 5); }
+      });
+      if (frameCount % 10 === 0) syncUI();
+      frameCount++;
+      animId = requestAnimationFrame(render);
+    };
+    render();
+    return () => cancelAnimationFrame(animId);
+  }, [controls]);
+
+  return (
+    <Box ref={containerRef} position="fixed" top="0" left="0" w="100vw" h="100vh" bg="#020408" zIndex={0}>
+      <canvas ref={canvasRef} onMouseMove={handleMouseMove} onClick={handleCanvasClick} style={{ display: 'block', width: '100%', height: '100%', cursor: hoveredEntity ? 'pointer' : 'crosshair' }} />
+      {!isMobile && <SimulationTooltip entity={hoveredEntity} />}
+
+      {!showLightbox && (
+        <>
+          <Box position="absolute" top="100px" left="20px" w="320px" pointerEvents="none" zIndex={20}>
+            <VStack pointerEvents="auto" bg="rgba(5, 8, 12, 0.9)" backdropFilter="blur(10px)" border="1px solid" borderColor="whiteAlpha.200" p={5} borderRadius="md" spacing={5} align="stretch">
+                
+                {/* MECHANICS BUTTON with PULSE */}
+                <Tooltip label={t('tooltips.physics')} hasArrow placement="right">
+                    <MotionButton 
+                        size="sm" variant="ghost" colorScheme="cyan" onClick={handleOpenPhysics} w="full" justifyContent="start"
+                        animate={!hasOpenedMechanics ? { 
+                            boxShadow: ["0 0 0px cyan", "0 0 15px cyan", "0 0 0px cyan"],
+                            background: ["rgba(0, 255, 255, 0)", "rgba(0, 255, 255, 0.1)", "rgba(0, 255, 255, 0)"]
+                        } : {}}
+                        transition={{ duration: 1.5, repeat: Infinity }}
+                    >
+                        <Icon as={HiOutlineCog} mr={2} />MECHANICS & FRAMEWORK
+                    </MotionButton>
+                </Tooltip>
+
+                <Select size="xs" bg="blackAlpha.500" value={controls.selectedSector} onChange={handleSectorChange}>
+                    {engine.current.sectors.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+                </Select>
+                
+                {/* DENSITY CONTROL with Auto-Magnification Visual Feedback */}
+                <Box pt={2} onMouseEnter={() => setIsDensityTooltipOpen(true)} onMouseLeave={() => setIsDensityTooltipOpen(false)}>
+                    <Tooltip label={isAutoMagnifying ? "Auto-magnification active (4+ sectors breached)" : t('tooltips.density')} hasArrow placement="right" isOpen={isDensityTooltipOpen}>
+                       <HStack justify="space-between" mb={2}>
+                          <Text fontSize="xx-small" color={isAutoMagnifying ? "orange.400" : "brand.electricBlue"} letterSpacing="wide" fontWeight="bold">
+                            CLUSTER DENSITY {isAutoMagnifying && "⚡"}
+                          </Text>
+                          <Badge colorScheme={isAutoMagnifying ? "orange" : "cyan"} fontSize="9px">{controls.density.toFixed(1)}x</Badge>
+                       </HStack>
+                    </Tooltip>
+                    <Slider 
+                      min={0.5} 
+                      max={3} 
+                      step={0.1} 
+                      value={controls.density} 
+                      onChange={(v) => !isAutoMagnifying && setControls(c => ({...c, density: v}))}
+                      isDisabled={isAutoMagnifying}
+                      opacity={isAutoMagnifying ? 0.7 : 1}
+                    >
+                        <SliderTrack bg="whiteAlpha.200">
+                          <SliderFilledTrack bg={isAutoMagnifying ? "orange.400" : "brand.electricBlue"}/>
+                        </SliderTrack>
+                        <SliderThumb boxSize={2} bg={isAutoMagnifying ? "orange.300" : "white"} />
+                    </Slider>
+                </Box>
+
+                <Divider borderColor="whiteAlpha.200" />
+                
+                <VStack spacing={4}>
+                    <Tooltip label={t('tooltips.l6')} hasArrow placement="right">
+                      <HStack w="full" justify="space-between" bg="whiteAlpha.50" p={3} borderRadius="md" border="1px solid" 
+                          borderColor={engine.current.l6Active ? "green.500" : (isSystemCritical ? "orange.500" : "transparent")}
+                          sx={{ animation: isSystemCritical ? `glowPulse ${pulseSpeed}s infinite ease-in-out` : 'none',
+                            "@keyframes glowPulse": { "0%, 100%": { boxShadow: "0 0 0px transparent", background: "rgba(255,255,255,0.05)" }, "50%": { boxShadow: "0 0 25px rgba(74, 144, 226, 0.4)", background: "rgba(74, 144, 226, 0.15)" } } }}
+                      >
+                          <HStack><Icon as={FaShieldAlt} color={engine.current.l6Active ? "green.300" : (isSystemCritical ? "red.400" : "gray.500")} boxSize={4} /><VStack align="start" spacing={0}><Text fontSize="xs" fontWeight="bold">L6 SEGMENTATION</Text><Text fontSize="10px" color="gray.500">GOVERNED PROTOCOL</Text></VStack></HStack>
+                          <Switch isChecked={engine.current.l6Active} onChange={toggleL6} colorScheme="green" size="md" />
+                      </HStack>
+                    </Tooltip>
+                    
+                    <Tooltip label={t('tooltips.l0')} hasArrow placement="right">
+                      <HStack w="full" justify="space-between" bg="whiteAlpha.50" p={3} borderRadius="md" border="1px solid" 
+                          borderColor={isSystemCritical ? "red.500" : "transparent"}
+                          className={isSystemCritical && !engine.current.l0Active ? "pulsating-red-glow" : ""}
+                          sx={{ animation: isSystemCritical ? `redBoxGlow ${pulseSpeed}s infinite` : 'none',
+                            "@keyframes redBoxGlow": { "0%, 100%": { boxShadow: "0 0 0px transparent", background: "rgba(5, 8, 12, 0.9)" }, "50%": { boxShadow: "0 0 35px rgba(255, 90, 95, 0.5)", background: "rgba(255, 90, 95, 0.25)" } } }}
+                      >
+                          <HStack><Icon as={FaPowerOff} color={engine.current.l0Active ? "red.400" : (isSystemCritical ? "orange.400" : "gray.500")} boxSize={4} /><VStack align="start" spacing={0}><Text fontSize="xs" fontWeight="bold">L0 KILL SWITCH</Text><Text fontSize="10px" color="gray.500">{metrics.invariantBreach ? "RUNAWAY CRITICAL" : "COLLAPSE VECTOR"}</Text></VStack></HStack>
+                          <Switch isChecked={engine.current.l0Active} onChange={toggleL0} colorScheme="red" size="md" />
+                      </HStack>
+                    </Tooltip>
+                </VStack>
+
+                <Box bg="blackAlpha.400" p={3} borderRadius="md" border="1px solid" borderColor="whiteAlpha.100" minH="120px" mt={2}>
+                    <HStack mb={2} color="cyan.400"><Icon as={FaTerminal} boxSize={3}/><Text fontSize="9px" fontWeight="bold" letterSpacing="widest">SYSTEM TELEMETRY</Text></HStack>
+                    <VStack align="start" spacing={1}>
+                        {feed.map((entry, i) => (
+                          <Text 
+                            key={i} 
+                            fontSize="9px" 
+                            fontFamily="monospace" 
+                            color={
+                              entry.includes('CRITICAL') ? 'red.400' : 
+                              entry.includes('AUTO-MAGNIFICATION') ? 'orange.400' :
+                              entry.includes('DENSITY BOOST') ? 'orange.300' :
+                              'whiteAlpha.700'
+                            }
+                          >
+                            {entry}
+                          </Text>
+                        ))}
+                    </VStack>
+                </Box>
+            </VStack>
+          </Box>
+
+          <Box position="absolute" top="150px" right="20px" w="340px" pointerEvents="none" zIndex={20}>
+            <VStack pointerEvents="auto" spacing={6} align="stretch" className="vos-glass" p={6} borderRadius="2xl" border="1px solid" borderColor={isSystemCritical ? "red.500" : "whiteAlpha.200"} bg="rgba(10, 15, 25, 0.95)" backdropFilter="blur(20px)">
+                <VStack align="start" spacing={0}>
+                  <HStack w="full" justify="space-between">
+                    <Text variant="caption" color={isSystemCritical ? "red.400" : "cyan.400"}>CRITICAL MASS STATUS</Text>
+                    <Tooltip label={t('tooltips.integrity')} hasArrow placement="left"><Box><Icon as={FaShieldAlt} color={isSystemCritical ? "red.400" : "cyan.400"} boxSize={3} /></Box></Tooltip>
+                  </HStack>
+                  <Heading size="md" color="white" className="font-burst">{isSystemCritical ? "RUNAWAY" : "GOVERNED"}</Heading>
+                </VStack>
+                <Divider borderColor="whiteAlpha.100" />
+                <SovereigntyReset stabilityScore={100 - metrics.entropy} onReset={handleSovereigntyReset} />
+                <SimpleGrid columns={2} spacing={3} mt={2}>
+                    <Tooltip label={t('tooltips.entropy')} hasArrow><Box><Text fontSize="xx-small" color="gray.500" fontWeight="bold">ENTROPY DISPLACEMENT</Text><Text fontSize="md" fontWeight="bold" color={isSystemCritical ? "red.400" : "white"}>{metrics.entropy}%</Text></Box></Tooltip>
+                    <Tooltip label={t('tooltips.energy')} hasArrow><Box><Text fontSize="xx-small" color="gray.500" fontWeight="bold">KINETIC ENERGY</Text><Text fontSize="md" fontWeight="bold" color="green.400">{metrics.totalEnergy}</Text></Box></Tooltip>
+                </SimpleGrid>
+                <GitHubActionBridge chaosLevel={metrics.entropy} variant="standard" />
+                <Divider borderColor="whiteAlpha.100" />
+                <Button size="sm" w="full" colorScheme="cyan" variant="outline" leftIcon={<Icon as={FaShareAlt} />} onClick={() => setIsShareOpen(true)}>{t('controls.share')}</Button>
+            </VStack>
+          </Box>
+        </>
+      )}
+
+      {/* MECHANICS MODAL */}
+      <Modal isOpen={isInfoOpen} onClose={() => setIsInfoOpen(false)} size="4xl" isCentered>
+        <ModalOverlay backdropFilter="blur(8px)" />
+        <ModalContent bg="#0a0f18" border="1px solid" borderColor="cyan.400" color="white">
+            <ModalHeader><Icon as={HiOutlineCog} mr={2} />{t('modal.title', 'System Mechanics')}</ModalHeader>
+            <ModalCloseButton />
+            <ModalBody pb={6}>
+                <Tabs variant="enclosed" colorScheme="cyan">
+                    <TabList mb={4}><Tab color="gray.400">Control Matrix</Tab><Tab color="gray.400">Engine</Tab></TabList>
+                    <TabPanels>
+                        <TabPanel><SimpleGrid columns={1} spacing={4} color="gray.300" fontSize="sm"><Box p={3} bg="whiteAlpha.100" borderRadius="md"><Text fontWeight="bold" color="cyan.300">L6 Segmentation</Text><Text fontSize="xs">{t('modal.l6_desc')}</Text></Box><Box p={3} bg="whiteAlpha.100" borderRadius="md"><Text fontWeight="bold" color="orange.300">L0 Kill Switch</Text><Text fontSize="xs">{t('modal.l0_desc')}</Text></Box></SimpleGrid></TabPanel>
+                        <TabPanel><Code bg="transparent" color="cyan.200" fontSize="xs">θ(t+1) = θ(t) - η * ∇J(θ)</Code></TabPanel>
+                    </TabPanels>
+                </Tabs>
+            </ModalBody>
+        </ModalContent>
+      </Modal>
+
+      <AnimatePresence>
+        {showLightbox && (
+          <MotionBox initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} position="absolute" top={0} left={0} w="full" h="full" bg="rgba(2, 4, 8, 0.98)" zIndex={100} display="flex" alignItems="center" justifyContent="center">
+            <VStack spacing={8} maxW="5xl" w="full" p={8} textAlign="center">
+                <VStack spacing={2}>
+                    <Heading className="font-burst" sx={{ fontSize: "48px !important", lineHeight: "1.0", textTransform: "uppercase" }}>AI TAKEOVER SIMULATOR</Heading>
+                </VStack>
+                <SimpleGrid columns={{ base: 2, md: 5 }} spacing={4} w="full">
+                    {engine.current.sectors.map((s) => (
+                        <Button key={s.id} variant="outline" borderColor="whiteAlpha.200" color={s.color} h="80px" onClick={() => handleSelectSector(s.id)} display="flex" flexDirection="column" gap={2} _hover={{ bg: "whiteAlpha.100", borderColor: s.color, boxShadow: `0 0 25px ${s.color}` }}>
+                            <Icon as={FaPlay} boxSize={3} />{s.name}
+                        </Button>
+                    ))}
+                </SimpleGrid>
+            </VStack>
+          </MotionBox>
+        )}
+      </AnimatePresence>
+      <SocialShareModal isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} simulationResult={`Stability: ${100 - metrics.entropy}% in ${selectedSectorName}.`} />
+    </Box>
+  );
+};

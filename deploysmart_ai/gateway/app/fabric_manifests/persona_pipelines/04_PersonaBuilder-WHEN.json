@@ -1,0 +1,147 @@
+{
+  "pid": 36,
+  "name": "PersonaBuilder-WHEN",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "p-when-PLACEHOLDER",
+              "token": "#{project.global.PIPELINE_AUTH_TOKEN}",
+              "response_url": "p-when-PLACEHOLDER/response",
+              "required_token": "enable",
+              "short_description": "Trigger Persona WHEN Analysis"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-clock\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger Persona WHEN Analysis</div></div>",
+            "typenode": false,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 50,
+            "pos_y": 200
+          },
+          "2": {
+            "id": 2,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.LLM_SMALL_2_ENDPOINT}",
+              "body": {
+                "json": {
+                  "prompt": "System: You are a sales strategist. You have been given the full persona profile for #{data.body.name}, a #{data.body.title}. Your task is to analyze the provided text to determine WHEN would be an opportune time to engage this person.\n\nFull Persona Context:\n- WHO: A #{data.body.function} #{data.body.seniority} who is a #{data.body.buying_role}.\n- WHAT: Responsible for #{data.body.responsibilities} with skills in #{data.body.hard_skills}.\n- WHERE: Active in #{data.body.physical_location}, speaks at events like #{data.body.events}, and contributes to communities like #{data.body.online_communities}.\n\nRecent Activity Text:\"#{data.body.contact_profile_text}\"\n\nTask: Based on the recent activity text and the full persona context, identify timely engagement triggers. Look for recent job changes, promotions, recently published content, or significant company news. Return ONLY a valid JSON object with keys 'recent_personal_triggers' (an array of strings) and 'recent_company_triggers' (an array of strings)."
+                },
+                "type": "json",
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "method": "post",
+              "params": [],
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.LLM_SMALL_2_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "progressMessage": "Analyzing engagement triggers...",
+              "short_description": "Use LLM to identify engagement triggers"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-robot\"></i> Send Request <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Use LLM to identify engagement triggers</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 350,
+            "pos_y": 200
+          },
+          "3": {
+            "id": 3,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.2.response.choices.0.text}",
+              "short_description": "Extract WHEN details from LLM response"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> FncJson <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Extract WHEN details from LLM response</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            },
+            "pos_x": 650,
+            "pos_y": 200
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-13T13:30:00.000Z",
+    "updatedAt": "2025-06-13T13:30:00.000Z",
+    "testData": {
+      "json": {
+        "contact_profile_text": "Excited to announce I've started a new role as Director of Cloud Strategy at Innovatech! Also, just published a new article on Medium about the future of FinOps. Our company also just closed a new round of funding.",
+        "name": "John Doe",
+        "title": "Senior VP of Engineering",
+        "seniority": "C-Level",
+        "function": "Technical",
+        "buying_role": "Decision Maker",
+        "responsibilities": [
+          "Lead a team of 50 engineers",
+          "Manage cloud infrastructure budget"
+        ],
+        "hard_skills": ["AWS", "GCP", "Kubernetes"],
+        "soft_skills": ["Leadership", "Strategic Planning"],
+        "physical_location": "New York, USA",
+        "online_communities": ["Kubernetes Project (GitHub)"],
+        "events": ["AWS re:Invent", "KubeCon"]
+      },
+      "active": "json"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "header": {
+    "diagnostic_mode": "MODE DIAGNOSTIC SYSTÈME",
+    "title_line_1": "Vous ne pouvez pas diriger",
+    "title_line_2": "ce que vous ne voyez pas.",
+    "description": "La prévision a montré la tempête. Voici la coque de votre navire."
+  },
+  "org": {
+    "startup": "Startup",
+    "sme": "PME",
+    "enterprise": "Grande Entreprise"
+  }
+}

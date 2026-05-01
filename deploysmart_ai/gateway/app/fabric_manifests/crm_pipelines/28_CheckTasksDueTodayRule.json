@@ -1,0 +1,125 @@
+{
+  "pid": 60,
+  "name": "CheckTasksDueTodayRule",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "check-tasks-today-PLACEHOLDER",
+              "response_url": "check-tasks-today-PLACEHOLDER/response",
+              "required_token": "disable",
+              "short_description": "Trigger to check for due tasks"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-tasks\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger to check for due tasks</div></div>",
+            "typenode": false,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 50,
+            "pos_y": 150
+          },
+          "2": {
+            "id": 2,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "short_description": "Find tasks due today and not completed",
+              "progressMessage": "Checking for today's tasks...",
+              "method": "get",
+              "url": "#{project.global.CRM_API_ENDPOINT}/module/Tasks?filter[date_due]=#{data.body.date}&filter[status][ne]=Completed",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.CRM_ACCESS_TOKEN}"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {},
+                "form_data": [],
+                "urlen_coded": []
+              }
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-server\"></i> Query Due Tasks <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Find tasks due today and not completed</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 300,
+            "pos_y": 150
+          },
+          "3": {
+            "id": 3,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.2.response}",
+              "short_description": "Parse the list of due tasks"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse CRM Response <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse the list of due tasks</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            },
+            "pos_x": 550,
+            "pos_y": 150
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-13T17:00:00.000Z",
+    "updatedAt": "2025-06-13T17:00:00.000Z",
+    "testData": {
+      "json": {
+        "date": "2025-06-13"
+      },
+      "active": "json"
+    }
+  }
+}

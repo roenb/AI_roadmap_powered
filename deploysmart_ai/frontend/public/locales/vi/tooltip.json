@@ -1,0 +1,9 @@
+export const tooltip = {
+  jobPostings: "Tổng số Bài đăng Tuyển dụng tại Hoa Kỳ cho nghề này.",
+  medianSalary: "Mức Lương Thường Niên Trung bình tại Hoa Kỳ cho nghề này.",
+  timelineEvent: "Sự kiện quan trọng ảnh hưởng đến dòng thời gian sẵn sàng AI.",
+  wagePremiumSection:
+    "Giải thích sự thay đổi tiền lương dự kiến cho vai trò này.",
+  employmentChangeSection:
+    "Giải thích sự thay đổi tổng số việc làm dự kiến cho vai trò này.",
+};

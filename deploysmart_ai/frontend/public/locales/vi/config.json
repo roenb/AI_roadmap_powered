@@ -1,0 +1,11 @@
+export const config = {
+  title: "Cấu hình hệ thống",
+  oauth: "Cài đặt OAuth",
+  saved: "Đã lưu cấu hình thành công!",
+  loadError: "Không thể tải cấu hình.",
+  oauthProvidersSectionTitle: "Nhà cung cấp SSO / OAuth",
+  "oauth.cloudProvider": "Nhà cung cấp SSO Cloud",
+  "oauth.deProvider": "Nhà cung cấp SSO DE",
+  "oauth.authUrlBase": "URL cơ sở xác thực",
+  "oauth.clientId": "Giá trị ID khách hàng",
+  "oauth.extraParams": "Mẫu tham số bổ sung (sử dụng {{CLIENT_ID}})",

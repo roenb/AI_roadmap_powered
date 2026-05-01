@@ -1,0 +1,90 @@
+# Root EditorConfig file
+root = true
+
+# ----------------------------------------
+# Base defaults for all files
+[*]
+end_of_line = lf
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# ----------------------------------------
+# Python
+[*.py]
+indent_size = 4
+
+# ----------------------------------------
+# JavaScript (ES, CommonJS)
+[*.js]
+indent_size = 2
+
+[*.cjs]
+indent_size = 2
+
+# ----------------------------------------
+# TypeScript
+[*.ts]
+indent_size = 2
+
+[*.tsx]
+indent_size = 2
+
+# ----------------------------------------
+# React/JSX
+[*.jsx]
+indent_size = 2
+
+# ----------------------------------------
+# JSON and config formats
+[*.json]
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = false
+
+[*.jsonc]
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = false
+
+[*.yml]
+indent_size = 2
+
+[*.yaml]
+indent_size = 2
+
+# ----------------------------------------
+# Go
+[*.go]
+indent_style = tab
+indent_size = 4
+
+# ----------------------------------------
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+insert_final_newline = true
+
+# ----------------------------------------
+# Shell / Config / Make
+[*.sh]
+indent_size = 4
+
+[*.env]
+trim_trailing_whitespace = false
+
+[*.makefile]
+indent_style = tab
+
+[Makefile]
+indent_style = tab
+
+# ----------------------------------------
+# HTML, XML
+[*.html]
+indent_size = 2
+
+[*.xml]
+indent_size = 2

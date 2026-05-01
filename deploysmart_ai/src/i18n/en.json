@@ -1,0 +1,31 @@
+{
+  "form": {
+    "heading": "AI Roadmap Creation",
+    "titleLabel": "Roadmap Title",
+    "descriptionLabel": "Project Description",
+    "industryLabel": "Industry",
+    "selectPlaceholder": "Select an Industry",
+    "tagsLabel": "Tags",
+    "tagsPlaceholder": "Add tags and press enter",
+    "submitButton": "Submit Roadmap",
+    "industryOptions": {
+      "fintech": "Fintech",
+      "healthcare": "Healthcare",
+      "education": "Education",
+      "e-commerce": "E-commerce",
+      "manufacturing": "Manufacturing",
+      "telecommunications": "Telecommunications",
+      "government": "Government",
+      "non-profit": "Non-profit"
+    }
+  },
+  "readiness": {
+    "historyHeading": "Readiness History",
+    "exportButton": "Export Data",
+    "deleteButton": "Delete My Data",
+    "reportId": "Report ID: {{id}}",
+    "status": "Status: {{status}}",
+    "viewButton": "View Report",
+    "noHistory": "No readiness reports found."
+  }
+}

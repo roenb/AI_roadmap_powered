@@ -1,0 +1,11 @@
+{
+  "title": "Calibrage du Compte",
+  "tier_status": "Statut du Niveau",
+  "persona": "Profil LinkedIn",
+  "sync_status": "Sync de la Matrice Globale",
+  "email_label": "E-mail Système",
+  "role_label": "Rôle Système",
+  "upgrade_btn": "Passer à Pro (4,99 $)",
+  "delete_btn": "Supprimer le Compte",
+  "persona_desc": "Profil dérivé du ciblage publicitaire et de la matrice de position."
+}

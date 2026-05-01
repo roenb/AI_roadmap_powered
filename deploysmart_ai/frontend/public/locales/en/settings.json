@@ -1,0 +1,23 @@
+export const settings = {
+  title: "Application Settings",
+  display: "Display",
+  toggleTheme: "Toggle",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  mode: "Mode",
+  syncSystemTheme: "Sync with System Theme",
+  syncEnabledNote: "Manual toggle disabled while system sync is active.",
+  notifications: "Notifications",
+  notificationsComingSoon: "Notification settings coming soon.",
+};
+export const llmSettings = {
+  aiProcessingMode: "AI Processing Mode",
+  chooseAIProcessingMode: "Choose an AI processing mode:",
+  cloudMode: "SmartTasks Cloud (Recommended)",
+  localMode: "Local Model (Advanced)",
+  localLLMConfigTitle: "Local LLM Configuration",
+  endpointURL: "Endpoint URL",
+  endpointURLPlaceholder: "e.g., http://localhost:8050/v1/chat/completions",
+  authToken: "Auth Token (Optional)",
+  authTokenPlaceholder: "Enter your LLM API key or bearer token",
+};

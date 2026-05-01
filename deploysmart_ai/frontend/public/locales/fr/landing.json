@@ -1,0 +1,48 @@
+{
+    "hero": {
+  "subtitle": "INITIALISATION DU SYSTÈME // RECONNAISSANCE DES MODÈLES",
+  "title": "On ne peut pas diriger ce qu'on ne peut pas voir.",
+  "description": "Vous souvenez-vous des guichetiers de banque ? Et des caissiers de supermarché ? Nous avons vu des rôles s'effacer au profit d'applications et de caisses automatiques pendant que le monde restait silencieux. Aujourd'hui, la courbe est verticale. Découvrez la structure conçue pour vous aider à garder votre place dans un monde en mutation.",
+  "red_pill_title": "La Coque de Sécurité",
+  "red_pill_desc": "Engagez les protocoles de confinement deploysmart_ai. Auditez la mécanique souveraine conçue pour maintenir l'intelligence humaine aux commandes des infrastructures critiques.",
+  "inventoryButton": "Auditer la Mécanique",
+  "blue_pill_title": "Le Marché Fantôme",
+  "blue_pill_desc": "Plongez dans l'histoire. Prévoyez la trajectoire d'un monde sans cadre de référence — où l'« invisible » disparaît de l'histoire et où la courbe prend le contrôle.",
+  "forecastButton": "Prévoir le Changement",
+  "choice_footer": "Choisissez votre voie. Choisissez votre avenir."
+},
+    "who_we_are": {
+      "section_label": "NOTRE MISSION",
+      "section_sublabel": "CONFINEMENT MÉCANIQUE",
+      "main_title": "Architectes du Plancher d'Entropie.",
+      "description": "deploysmart_ai n'est pas seulement un cadre ; c'est un mécanisme de défense pour la couche humaine. Nous construisons les contraintes mathématiques et mécaniques nécessaires pour garantir que les Agents Autonomes restent compatibles avec la survie économique humaine.",
+      "feature_1": {
+        "title": "Invariants du Système",
+        "desc": "Des frontières codées en dur que l'IA ne peut pas franchir, quelle que soit l'optimisation."
+      },
+      "feature_2": {
+        "title": "Intervention Humaine",
+        "desc": "Garantissant que le « circuit » de prise de décision nécessite toujours une clé biologique."
+      },
+      "cta_button": "Lire le Manifeste",
+      "visual_overlay": {
+        "label": "TÉLÉMÉTRIE EN DIRECT",
+        "title": "Synchronisation Globale des Nœuds",
+        "status": "ACTIF",
+        "latency": "Latence : 12ms"
+      },
+      "founders": {
+        "ceo_quote": "Avons-nous une stratégie de sécurité intégrée pour les flux de travail IA critiques ?",
+        "roen": {
+          "name": "Roen",
+          "title": "PDG & Architecte en Stratégie IA",
+          "bio": "Roen dirige la vision stratégique, intégrant plus d'une décennie de recherche en apprentissage profond avec une expérience SaaS d'entreprise. Il se concentre sur une mise en œuvre éthique de l'IA à haut RCI qui place l'humain au centre de la chaîne de valeur."
+        },
+        "le": {
+          "name": "Le",
+          "title": "CTO & Responsable de l'Ingénierie Centrale",
+          "bio": "Le est l'architecte en chef du moteur Cortex. Son expertise en fiabilité des systèmes à grande échelle et en infrastructure à faible latence garantit que nos prévisions sont aussi précises que rapides."
+        }
+      }
+    }
+  }

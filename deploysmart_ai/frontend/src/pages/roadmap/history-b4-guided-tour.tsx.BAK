@@ -1,0 +1,354 @@
+// src/pages/roadmap/history.tsx
+
+import React, { useState, useMemo } from 'react';
+import {
+  Box, Container, SimpleGrid, VStack, Text, Heading, Badge, 
+  HStack, Icon, Button, Modal, ModalOverlay, ModalContent, 
+  ModalHeader, ModalBody, ModalCloseButton, Tabs, TabList, 
+  TabPanels, Tab, TabPanel, Code, Progress, useDisclosure,
+  Tooltip, CircularProgress, CircularProgressLabel
+} from '@chakra-ui/react';
+import { motion } from 'framer-motion';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { FaTerminal, FaCogs, FaExclamationTriangle, FaCheckCircle, FaLock, FaMicrochip, FaEye } from 'react-icons/fa';
+import fs from 'fs';
+import path from 'path';
+import { useRouter } from 'next/router';
+
+// Layout & Components
+import MainLayout from '../../components/Layout/MainLayout';
+import { RoadmapHeader } from '../../components/roadmap/RoadmapHeader';
+
+const MotionBox = motion.create(Box) as any;
+
+export default function HistoryPage({ frameworkData }: any) {
+  const { t } = useTranslation('framework');
+  const router = useRouter();
+  
+  // STATE
+  const [orgType, setOrgType] = useState('enterprise'); 
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [selectedModule, setSelectedModule] = useState<any>(null);
+  const [isSimulating, setIsSimulating] = useState(false);
+
+  // LOGIC: Define Mandatory Layers per Org Type
+  const priorityMap: Record<string, number[]> = {
+    startup: [1, 2, 5, 8, 12],
+    enterprise: [1, 3, 4, 6, 9, 10, 11, 14],
+    government: [1, 4, 7, 10, 11, 13, 14],
+  };
+
+  // Get ALL sections (1-14) sorted by ID
+  const allSections = useMemo(() => {
+    if (!frameworkData?.sections) return [];
+    return frameworkData.sections.sort((a: any, b: any) => a.id - b.id);
+  }, [frameworkData]);
+
+  const handleTileClick = (module: any) => {
+    setSelectedModule(module);
+    setIsSimulating(false); // Reset simulation state
+    onOpen();
+  };
+
+  // Logic to handle the "Simulation" handoff
+  const handleRunSimulation = () => {
+    setIsSimulating(true);
+    // Simulate a system check delay
+    setTimeout(() => {
+        // In the future, this router push would include query params 
+        // to inject this specific layer's invariants into the Brain Engine
+        router.push(`/simulate-ai-control?layer=${selectedModule?.id}&mode=audit`);
+    }, 2000);
+  };
+
+  // Safety Check
+  if (!frameworkData?.sections) {
+    return (
+      <MainLayout>
+        <Box pt="150px" textAlign="center">
+          <Text color="red.400" fontSize="xl" fontFamily="mono">
+            // CRITICAL ERROR: FRAMEWORK DATA UNAVAILABLE
+          </Text>
+        </Box>
+      </MainLayout>
+    );
+  }
+
+  return (
+    <MainLayout>
+      <Container maxW="container.xl" pt="40px" pb="120px" position="relative" zIndex={2}>
+        
+        {/* 1. THE CONTROL HEADER */}
+        <RoadmapHeader selectedType={orgType} onSelect={setOrgType} />
+
+        {/* 2. THE SYSTEM GRID (ALL 14 LAYERS) */}
+        <Box borderTop="1px solid" borderColor="whiteAlpha.200" pt={10} mt={10}>
+          
+          <HStack justify="space-between" mb={8} align="flex-end">
+            <VStack align="start" spacing={1}>
+                <Text fontSize="xs" color="brand.electricBlue" letterSpacing="widest" fontWeight="bold">SYSTEM TOPOLOGY</Text>
+                <Text fontSize="sm" color="gray.500" fontFamily="mono">
+                // SHOWING ALL LAYERS. HIGHLIGHTING {orgType.toUpperCase()} VECTORS.
+                </Text>
+            </VStack>
+            <HStack>
+                <Badge variant="outline" colorScheme="red" px={2}>MANDATORY</Badge>
+                <Badge variant="outline" colorScheme="gray" px={2}>OPTIONAL</Badge>
+            </HStack>
+          </HStack>
+
+          <SimpleGrid columns={{ base: 1, md: 2, lg: 3, xl: 4 }} spacing={6}>
+            {allSections.map((section: any, index: number) => {
+              // Determine if this tile is "Mandatory" for the selected Org
+              const isMandatory = priorityMap[orgType]?.includes(section.id);
+              
+              // Dynamic Styling based on Mandatory Status
+              const borderColor = isMandatory ? "brand.neonPink" : "whiteAlpha.100";
+              const opacity = isMandatory ? 1 : 0.6;
+              const bg = isMandatory ? "rgba(255, 90, 95, 0.05)" : "rgba(5, 10, 20, 0.4)";
+              const shadow = isMandatory ? "0 0 20px rgba(255, 90, 95, 0.1)" : "none";
+
+              return (
+                <MotionBox
+                  key={section.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: index * 0.03 }}
+                  onClick={() => handleTileClick(section)}
+                  cursor="pointer"
+                  role="button"
+                  tabIndex={0}
+                  p={5}
+                  borderRadius="lg"
+                  bg={bg}
+                  border="1px solid"
+                  borderColor={borderColor}
+                  className="vos-glass"
+                  position="relative"
+                  overflow="hidden"
+                  opacity={opacity}
+                  _hover={{ 
+                    opacity: 1,
+                    borderColor: isMandatory ? "red.400" : "brand.electricBlue", 
+                    transform: "translateY(-4px)",
+                    boxShadow: "0 0 30px rgba(0, 240, 255, 0.1)" 
+                  }}
+                  onKeyDown={(e: any) => e.key === 'Enter' && handleTileClick(section)}
+                >
+                  {/* Status Indicator */}
+                  <HStack justify="space-between" mb={3}>
+                    <Badge 
+                        colorScheme={isMandatory ? 'red' : 'gray'} 
+                        fontSize="0.5em" 
+                        variant={isMandatory ? 'solid' : 'subtle'}
+                    >
+                        LAYER {section.id}
+                    </Badge>
+                    {isMandatory ? (
+                        <Icon as={FaExclamationTriangle} color="red.400" boxSize={3} />
+                    ) : (
+                        <Icon as={FaEye} color="gray.600" boxSize={3} />
+                    )}
+                  </HStack>
+                  
+                  {/* Content */}
+                  <VStack align="start" spacing={2} minH="120px">
+                    <Heading size="sm" color="white" fontFamily="heading" lineHeight="1.2">
+                        {section.title}
+                    </Heading>
+                    <Text fontSize="10px" color={isMandatory ? "brand.neonPink" : "cyan.300"} fontWeight="bold" letterSpacing="wider">
+                      {section.metaphor?.toUpperCase()}
+                    </Text>
+                    <Text fontSize="xs" color="gray.400" noOfLines={3} lineHeight="1.5">
+                      {section.prose || section.content?.en?.prose} 
+                    </Text>
+                  </VStack>
+
+                  {/* Footer Metric */}
+                  {isMandatory && (
+                      <Box w="full" pt={4} borderTop="1px solid" borderColor="whiteAlpha.100" mt={4}>
+                        <HStack justify="space-between">
+                            <Text fontSize="xx-small" color="red.300" fontFamily="mono">INVARIANT CHECK</Text>
+                            <Text fontSize="xx-small" color="white" fontFamily="mono">REQUIRED</Text>
+                        </HStack>
+                      </Box>
+                  )}
+                </MotionBox>
+              );
+            })}
+          </SimpleGrid>
+        </Box>
+
+        {/* 3. THE DIAGNOSTIC MODAL (Technical Deep Dive) */}
+        <Modal isOpen={isOpen} onClose={onClose} size="5xl" isCentered scrollBehavior="inside">
+          <ModalOverlay backdropFilter="blur(16px)" bg="rgba(0,0,0,0.8)" />
+          <ModalContent 
+            bg="#050a14" 
+            border="1px solid" 
+            borderColor={priorityMap[orgType]?.includes(selectedModule?.id) ? "brand.neonPink" : "brand.electricBlue"} 
+            borderRadius="xl"
+            boxShadow="0 0 60px rgba(0,0,0,0.6)"
+          >
+            <ModalHeader borderBottom="1px solid" borderColor="whiteAlpha.100" py={6} bg="blackAlpha.400">
+              <HStack justify="space-between">
+                <HStack>
+                    <Icon as={FaMicrochip} color="gray.500" />
+                    <VStack align="start" spacing={0}>
+                        <Text color="white" fontSize="lg" fontWeight="bold">{selectedModule?.title}</Text>
+                        <Text color="gray.500" fontSize="xs" fontFamily="mono">ID: MOD-{selectedModule?.id} // STATUS: {priorityMap[orgType]?.includes(selectedModule?.id) ? "CRITICAL" : "STANDARD"}</Text>
+                    </VStack>
+                </HStack>
+                <Badge variant="outline" colorScheme="cyan">V5.0 SPEC</Badge>
+              </HStack>
+            </ModalHeader>
+            <ModalCloseButton mt={4} />
+            
+            <ModalBody p={0}>
+              <Tabs variant="line" colorScheme="pink" isLazy>
+                <TabList px={6} pt={2} borderBottom="1px solid" borderColor="whiteAlpha.100">
+                  <Tab fontWeight="bold" fontSize="sm" _selected={{ color: "brand.neonPink", borderBottomColor: "brand.neonPink" }}>
+                    <Icon as={FaTerminal} mr={2} /> SCHEMATIC
+                  </Tab>
+                  <Tab fontWeight="bold" fontSize="sm" _selected={{ color: "brand.neonPink", borderBottomColor: "brand.neonPink" }}>
+                    <Icon as={FaLock} mr={2} /> INVARIANTS ({selectedModule?.technical_deep_dive?.invariants?.length || 0})
+                  </Tab>
+                  <Tab fontWeight="bold" fontSize="sm" _selected={{ color: "brand.neonPink", borderBottomColor: "brand.neonPink" }}>
+                    <Icon as={FaCogs} mr={2} /> SIMULATION
+                  </Tab>
+                </TabList>
+
+                <TabPanels>
+                  {/* TAB 1: SCHEMATIC */}
+                  <TabPanel p={8}>
+                    <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10}>
+                        <VStack align="start" spacing={6}>
+                            <Box>
+                                <Text fontSize="xs" fontWeight="bold" color="cyan.400" mb={2} letterSpacing="widest">MECHANICAL CONTEXT</Text>
+                                <Text fontSize="md" color="white" lineHeight="1.8">
+                                {selectedModule?.mechanical_context || "System architecture data encrypted. Authorization required for full decryption."}
+                                </Text>
+                            </Box>
+                            <Box>
+                                <Text fontSize="xs" fontWeight="bold" color="red.400" mb={2} letterSpacing="widest">FAILURE STATE</Text>
+                                <Text fontSize="sm" color="gray.400" fontStyle="italic">
+                                "Without this layer, the system risks {selectedModule?.id < 5 ? 'early-stage decoherence' : 'high-velocity alignment failure'}."
+                                </Text>
+                            </Box>
+                        </VStack>
+                        
+                        {/* Code Block */}
+                        <Box w="full" bg="#020408" p={5} borderRadius="md" border="1px solid" borderColor="whiteAlpha.200" fontFamily="mono">
+                            <HStack justify="space-between" mb={3} borderBottom="1px solid" borderColor="whiteAlpha.100" pb={2}>
+                                <Text fontSize="xs" color="green.400">./system_logic.py</Text>
+                                <HStack spacing={1}>
+                                    <Box w="8px" h="8px" borderRadius="full" bg="red.500" />
+                                    <Box w="8px" h="8px" borderRadius="full" bg="yellow.500" />
+                                    <Box w="8px" h="8px" borderRadius="full" bg="green.500" />
+                                </HStack>
+                            </HStack>
+                            <Code display="block" whiteSpace="pre-wrap" bg="transparent" color="gray.300" fontSize="xs" lineHeight="1.6">
+                                {selectedModule?.examples?.code_snippet || "# Code logic unavailable."}
+                            </Code>
+                        </Box>
+                    </SimpleGrid>
+                  </TabPanel>
+
+                  {/* TAB 2: INVARIANTS (REAL DATA) */}
+                  <TabPanel p={8}>
+                    <VStack align="start" spacing={6} w="full">
+                        <Heading size="sm" color="white">Hard Constraints</Heading>
+                        <Text fontSize="sm" color="gray.500" mb={4}>
+                            The following mathematical rules must be hard-coded into the AI's reward function for this layer.
+                        </Text>
+
+                        {/* Map over REAL invariants if they exist */}
+                        {selectedModule?.technical_deep_dive?.invariants ? (
+                            selectedModule.technical_deep_dive.invariants.map((inv: string, i: number) => (
+                                <Box key={i} w="full" p={4} bg="whiteAlpha.50" borderLeft="4px solid" borderColor="brand.neonPink">
+                                    <HStack align="start">
+                                        <Badge colorScheme="purple" mt={1}>INV-0{i+1}</Badge>
+                                        <Text fontSize="md" color="white" fontWeight="medium">{inv}</Text>
+                                    </HStack>
+                                </Box>
+                            ))
+                        ) : (
+                            <Box w="full" p={4} bg="red.900" borderLeft="4px solid" borderColor="red.500">
+                                <HStack>
+                                    <Icon as={FaExclamationTriangle} color="red.200" />
+                                    <Text color="red.100">No invariants detected for this module in current dataset.</Text>
+                                </HStack>
+                            </Box>
+                        )}
+                    </VStack>
+                  </TabPanel>
+
+                  {/* TAB 3: SIMULATION (THE BRIDGE) */}
+                  <TabPanel p={12} textAlign="center">
+                    {!isSimulating ? (
+                        <VStack spacing={8}>
+                            <Icon as={FaCogs} boxSize={16} color="gray.600" />
+                            <Box>
+                                <Heading size="lg" color="white" mb={2}>Run Layer Diagnostic</Heading>
+                                <Text color="gray.400" maxW="lg" mx="auto">
+                                    Initialize the <strong>Boardwalk Brain Engine</strong> with the specific constraints of {selectedModule?.title}. 
+                                    This will simulate 10,000 iterations of agent behavior under these rules.
+                                </Text>
+                            </Box>
+                            <Button 
+                                size="lg" 
+                                variant="redPill" // Your custom variant
+                                height="60px"
+                                fontSize="lg"
+                                rightIcon={<FaTerminal />}
+                                onClick={handleRunSimulation}
+                                _hover={{ transform: 'scale(1.05)', boxShadow: '0 0 20px rgba(255, 0, 0, 0.4)' }}
+                            >
+                                INJECT INVARIANTS & START SIM
+                            </Button>
+                        </VStack>
+                    ) : (
+                        <VStack spacing={8} py={10}>
+                            <CircularProgress isIndeterminate color="brand.neonPink" size="80px" trackColor="whiteAlpha.100">
+                                <CircularProgressLabel color="white" fontSize="xs">LOAD</CircularProgressLabel>
+                            </CircularProgress>
+                            <Box>
+                                <Text fontSize="lg" fontWeight="bold" color="white" className="font-burst">ESTABLISHING UPLINK...</Text>
+                                <Text fontSize="sm" color="gray.500" fontFamily="mono">Transferring Invariant Logic to Brain Engine...</Text>
+                            </Box>
+                        </VStack>
+                    )}
+                  </TabPanel>
+                </TabPanels>
+              </Tabs>
+            </ModalBody>
+          </ModalContent>
+        </Modal>
+
+      </Container>
+    </MainLayout>
+  );
+}
+
+// Reuse the same data source as Forecast
+export async function getStaticProps({ locale }: any) {
+  const resolvedLocale = locale || 'en';
+  const frameworkPath = path.join(process.cwd(), 'public/locales/en/framework.json');
+  let frameworkData = {};
+
+  try {
+    if (fs.existsSync(frameworkPath)) {
+      const content = fs.readFileSync(frameworkPath, 'utf8');
+      frameworkData = JSON.parse(content);
+    }
+  } catch (error) {
+    console.error(`❌ Error reading framework.json:`, error);
+  }
+
+  return {
+    props: {
+      ...(await serverSideTranslations(resolvedLocale, ['common', 'roadmap', 'framework'])),
+      frameworkData,
+    },
+  };
+}

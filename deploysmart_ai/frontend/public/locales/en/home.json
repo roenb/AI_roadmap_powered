@@ -1,0 +1,51 @@
+{
+  "hero": {
+    "title_line1": "THIS IS NOT A PREDICTION.",
+    "title_line2": "IT IS A",
+    "title_line3": "CALCULATION.",
+    "subtitle": "We have built a physics engine for the labor market. We don't just guess where your job is going—we map the velocity of the transition.",
+    "secret_tooltip": "SECRET: The best way to predict the future is to upload your past. Click to sync.",
+    "btn_story": "The Story",
+    "btn_mechanics": "The Mechanics",
+    "tip_story": "PRO TIP: The algorithm updates every Sunday. Subscribe to the newsletter to get your weekly coaching packet.",
+    "tip_mechanics": "SYSTEM VIEW: You are now viewing the raw IAIso Framework layers. This visualizes the 'Rate of Displacement' (RoD) governor logic."
+  },
+  "timeline": {
+    "event_1_title": "The Human Bottleneck",
+    "event_1_desc": "Currently, 60% of time in Tech roles is spent on data gathering. You are the engine, but you are also the bottleneck.",
+    "event_1_mech": "Latency Check: Human reaction time (250ms) is the primary constraint.",
+    "event_2_title": "The Agentic Handshake",
+    "event_2_desc": "Co-pilot tools begin to handle the 'drudgery'. Email drafting and scheduling happen automatically. You approve, you don't generate.",
+    "event_2_mech": "Delegation Protocol: Authority is transferred from User Key to Agent Token.",
+    "event_3_title": "The Inversion Point",
+    "event_3_desc": "Critical Shift: AI agents start executing multi-step workflows. Your value shifts from 'doing' to 'defining'.",
+    "event_3_mech": "Regime Shift: System autonomy crosses 51%."
+  },
+  "corporate": {
+    "title": "THE PRESSURE PARADOX",
+    "subtitle": "Why 'More Efficiency' might break your company.",
+    "content": "Every productivity gain adds pressure to a system never designed to contain it. We are not watching AI get smarter—we are watching pressure accumulate in a machine with no release valve.",
+    "stat_1": "40%",
+    "stat_1_desc": "Increase in Signal Noise",
+    "stat_2": "12mo",
+    "stat_2_desc": "Time to Structural Failure"
+  },
+  "future_jobs": {
+    "title": "ROLE EVOLUTION FORECAST",
+    "subtitle": "Data vs. Intuition: How your role transforms over 3 years.",
+    "legend_human": "Human Effort",
+    "legend_ai": "AI Output"
+  },
+  "gateway": {
+    "title": "WHAT WILL YOU DO NEXT?",
+    "subtitle": "The curve is vertical. You have two choices.",
+    "blue_pill_title": "THE BLUE PILL",
+    "blue_pill_desc": "Stay comfortable. Receive weekly digests on AI displacement stats.",
+    "blue_pill_placeholder": "Enter corporate email...",
+    "blue_pill_btn": "JOIN NEWSLETTER",
+    "red_pill_title": "THE RED PILL",
+    "red_pill_desc": "Audit the simulation. Connect your profile to see real-time skill deprecation.",
+    "red_pill_tag": "DEEP VECTOR ANALYSIS REQ.",
+    "red_pill_btn": "ANALYZE MY PROFILE"
+  }
+}

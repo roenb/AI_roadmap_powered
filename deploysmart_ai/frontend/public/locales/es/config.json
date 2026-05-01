@@ -1,0 +1,12 @@
+export const config = {
+  title: "Configuración del sistema",
+  oauth: "Configuración de OAuth",
+  saved: "¡Configuración guardada exitosamente!",
+  loadError: "Error al cargar la configuración.",
+  oauthProvidersSectionTitle: "Proveedores de SSO / OAuth",
+  "oauth.cloudProvider": "Proveedor de SSO en la nube",
+  "oauth.deProvider": "Proveedor de SSO DE",
+  "oauth.authUrlBase": "URL base de autenticación",
+  "oauth.clientId": "Valor de ID de cliente",
+  "oauth.extraParams":
+    "Plantilla de parámetros adicionales (usar {{CLIENT_ID}})",

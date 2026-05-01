@@ -1,0 +1,83 @@
+{
+    "metadata": {
+      "source_label": "Source",
+      "source_text": "Synthesized from McKinsey, Deloitte, WEF, Gartner, OECD reports (2023–2025)",
+      "last_updated": "2025-12-17",
+      "live_badge": "LIVE DATA"
+    },
+    "automation_risk": {
+      "title": "Global Automation Risk",
+      "system_vectors": "SYSTEM_ADOPTION_VECTORS",
+      "subtitle": "Adoption vs. Risk (2025–2028)",
+      "label_adoption": "Adoption",
+      "label_risk": "Risk",
+      "y_axis_label": "Percentage (%)",
+      "series_adoption": "Automation Adoption Rate",
+      "series_risk": "Jobs at High Risk",
+      "years": {
+        "2025": {
+          "automation_adoption_rate": 28,
+          "jobs_at_high_risk_percent": 14,
+          "notes": "McKinsey Global Institute: 14% of global workforce may need to switch occupations by 2030; early 2025 adoption trending at ~28% per Deloitte AI Index"
+        },
+        "2026": {
+          "automation_adoption_rate": 38,
+          "jobs_at_high_risk_percent": 19,
+          "notes": "Gartner predicts 40% of enterprises will have AI-augmented development by 2026"
+        },
+        "2027": {
+          "automation_adoption_rate": 52,
+          "jobs_at_high_risk_percent": 27,
+          "notes": "WEF Future of Jobs 2025: 50%+ of companies expect AI transformation by 2027"
+        },
+        "2028": {
+          "automation_adoption_rate": 68,
+          "jobs_at_high_risk_percent": 35,
+          "notes": "Projected inflection point based on exponential adoption curves (McKinsey/Oxford)"
+        }
+      }
+    },
+    "occupation_risk": {
+      "title": "Risk Tiers by Profession",
+      "tiers": {
+        "high": "High Risk",
+        "medium": "Medium Risk",
+        "low": "Low Risk"
+      },
+      "professions": {
+        "data_entry": "Data Entry Clerk",
+        "telemarketer": "Telemarketer",
+        "customer_service": "Customer Service Rep (routine)",
+        "bookkeeper": "Bookkeeper (basic)",
+        "assembly": "Assembly Line Worker",
+        "graphic_designer": "Graphic Designer",
+        "content_writer": "Content Writer",
+        "paralegal": "Paralegal",
+        "financial_analyst": "Financial Analyst (routine reporting)",
+        "truck_driver": "Truck Driver",
+        "software_engineer": "Software Engineer",
+        "nurse": "Nurse Practitioner",
+        "manager": "Strategic Manager",
+        "therapist": "Therapist",
+        "teacher": "Teacher (creative/mentoring focus)"
+      }
+    },
+    "emerging_roles": {
+      "title": "Emerging Roles (2028)",
+      "roles": [
+        "AI Ethics Officer",
+        "Human-AI Orchestrator",
+        "Data Curator",
+        "Augmented Reality Experience Designer",
+        "Lifelong Learning Coach"
+      ]
+    },
+    "trends": {
+      "title": "Key Trends",
+      "items": [
+        "AI is augmenting, not just automating: 70% of companies using AI report productivity gains (Deloitte 2025)",
+        "Reskilling urgency: 85M jobs displaced, 97M created by 2025 (WEF)",
+        "Hybrid roles dominate future: success depends on human + AI collaboration"
+      ]
+    }
+  }

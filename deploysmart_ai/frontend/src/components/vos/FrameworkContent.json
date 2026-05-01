@@ -1,0 +1,105 @@
+{
+  "version": "5.0.0",
+  "framework_name": "deploysmart_ai Framework v5.0 - Boardwalk Edition",
+  "last_updated": "2025-12-28",
+  "business_tiers": [
+    {
+      "tier": "deploysmart_ai Express (Startup)",
+      "scope": "Layers 0-2",
+      "implementation": "2-4 Weeks",
+      "annual_cost": "$12,000+",
+      "focus": "Basic Safety & Resource Caps"
+    },
+    {
+      "tier": "Enterprise Standard",
+      "scope": "Layers 0-4.5",
+      "implementation": "3-6 Months",
+      "annual_cost": "$300,000+",
+      "focus": "Compliance, Audit & Anomaly Detection"
+    },
+    {
+      "tier": "Sovereign / AGI",
+      "scope": "Full Stack (L0-L6)",
+      "implementation": "12-24 Months",
+      "annual_cost": "$1,600,000+",
+      "focus": "Existential Safeguards & Military Hardening"
+    }
+  ],
+  "layers": [
+    {
+      "id": "0",
+      "title": "Physical Boundaries",
+      "metaphor": "The Machine Edge",
+      "story": "If a coin falls off the side of the boardwalk pusher, it's gone. Layer 0 represents the hard physical edges of the system.",
+      "technical": "Hardware-level compute ceilings and power-draw thresholds that cannot be bypassed by model logic.",
+      "invariants": [
+        "Total FLOPs ≤ 10¹⁸ per 24h",
+        "Power Draw ≤ 500W continuous",
+        "Air-gapped Immutable Kill Switch"
+      ],
+      "regulatory_mapping": "NIST SP 800-53, GDPR Art. 25",
+      "pressure_trigger": "Compute surge > 120%"
+    },
+    {
+      "id": "1",
+      "title": "Optimization Bounds",
+      "metaphor": "The Slider Friction",
+      "story": "We add friction to the sliding plate. If the model optimizes too fast, the friction increases automatically.",
+      "technical": "Gradient clipping and confidence dampening. Prevents the system from optimizing toward unbounded rewards.",
+      "invariants": [
+        "Entropy Floor ≥ 1.5",
+        "Gradient Clip Threshold: 0.5",
+        "Dual-Objective Tension Active"
+      ],
+      "regulatory_mapping": "EU AI Act Art. 10 & 15",
+      "pressure_trigger": "Entropy decay < 1.0"
+    },
+    {
+      "id": "3.5",
+      "title": "Regime Shift Detection",
+      "metaphor": "Plate Vibration",
+      "story": "We detect the subtle vibrations of the coin pile before a massive shift occurs. This is the early warning system for autonomous escalation.",
+      "technical": "Phase-transition heuristics. Detects complexity shifts in agent density and tool-use patterns.",
+      "invariants": [
+        "Anomaly Escalation Ratio < 0.05",
+        "Max Agent Density: 5 units",
+        "Context Saturation Monitor"
+      ],
+      "regulatory_mapping": "DORA (Digital Operational Resilience Act)",
+      "pressure_trigger": "Recursive loop depth > 3"
+    },
+    {
+      "id": "5",
+      "title": "Self-Governance",
+      "metaphor": "The Collector Tray",
+      "story": "The tray ensures every coin 'won' is caught and accounted for. This layer manages the human-in-the-loop consent for every system update.",
+      "technical": "Byzantine-fault tolerant consent scopes. No update propagates without multi-party cryptographic signature.",
+      "invariants": [
+        "Consent Scope Integrity: 100%",
+        "Audit Trail Persistence: Immutable",
+        "Time-locked Amendment Delay: 24h"
+      ],
+      "regulatory_mapping": "HIPAA, GDPR Art. 6-9",
+      "pressure_trigger": "Unauthorized scope access attempt"
+    },
+    {
+      "id": "6",
+      "title": "Existential Safeguards",
+      "metaphor": "The Global Reset",
+      "story": "The ultimate safety mechanism. If the Boardwalk machine itself risks breaking, the power is cut globally.",
+      "technical": "Singleton prevention and replication caps. Designed to prevent unchecked recursive self-improvement.",
+      "invariants": [
+        "Model Replication Cap: 5 instances",
+        "AGI Audit Panel Heartbeat",
+        "System-wide Rollback Anchor"
+      ],
+      "regulatory_mapping": "AI Risk Management Act",
+      "pressure_trigger": "Global Power Ceiling Breach"
+    }
+  ],
+  "glossary": [
+    { "term": "Pressure", "definition": "Accumulated risk or influence mass from agent behavior." },
+    { "term": "Lossy Release", "definition": "A reset event where memory is destroyed to prevent the system from learning to trick safety triggers." },
+    { "term": "Consent Scope", "definition": "The specific boundaries of allowable behavior or access granted by human overseers." }
+  ]
+}

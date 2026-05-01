@@ -1,0 +1,215 @@
+{
+  "title": "Your AI Readiness Census: The Ticking Clock.",
+  "subtitle": "Welcome. You Are Valued Here. Track Your Trajectory (2024–2028).",
+  "heroTitle": "The Great Reckoning: Navigate the Automation Wave.",
+  "heroSubtitle": "We invite you to build your story. Your role as a <strong>{job}</strong> is moving on the <strong>{severity}</strong> scenario. Understand Your Risk. Build Your Defense.",
+  "riskScore": "Risk Score: {risk}%",
+  "upsellTitle": "Unlock Your Full AI Journey",
+  "upsellSubtitle": "Subscribe to unlock personalized monthly updates, track your risk evolution, and save unlimited job forecasts.",
+  "upsellButton": "Upgrade Now",
+  "loginButton": "Log In",
+  "downloadBlueprint": "Download Strategy Blueprint",
+  "shareForecast": "Share My Forecast",
+  "myAiJourney": "My AI Journey",
+  "callToActionFooter": "10,000+ founders have already seen their AI future. Yours is waiting.",
+  "errorLoading": "Error loading forecast.",
+  "errorServerError": "Could not fetch data from the server.",
+  "shareDescription": "Share your AI future 🔥",
+  "linkCopied": "Link Copied!",
+
+  "timeline": {
+    "title_0": "Starting Line",
+    "subtitle_0": "Assess current skillset and market position.",
+    "title_6m": "Tool Integration",
+    "subtitle_6m": "Begin integrating AI sidekicks into 15% of workflows.",
+    "title_1y": "Workflow Optimization",
+    "subtitle_1y": "Core organizational processes are redesigned around AI-driven insights.",
+    "title_3y": "Full Role Transformation",
+    "subtitle_3y": "Your core function shifts from execution to strategic oversight of AI agents.",
+    "prediction_0": "You are currently positioned to leverage emerging AI tools for efficiency.",
+    "prediction_6m": "Initial adoption focuses on routine digital tasks, increasing creative capacity.",
+    "prediction_1y": "AI integration deepens, requiring high-level human judgment for complex workflows.",
+    "prediction_3y": "Success depends on mastering human-AI orchestration and high-value hybrid tasks."
+  },
+
+  "survey": {
+    "promptTitle": "Vibe Check",
+    "timeline": {
+      "prompt": "Does this projection align with your career outlook?"
+    }
+  },
+
+  "severities": {
+    "conservative": "Conservative (OECD)",
+    "baseline": "Baseline (McKinsey/PwC)",
+    "powerLaw": "Power Law Extreme (Frey/Osborne)"
+  },
+
+  "jobs": {
+    "telemarketer": "Telemarketers",
+    "data_entry": "Data Entry Clerks",
+    "legal_doc_reviewer": "Legal Document Reviewers",
+    "cashier": "Cashiers & Retail Checkouts",
+    "bookkeeper": "Routine Bookkeepers",
+    "customer_support": "Customer Support (L1)",
+    "paralegal": "Basic Paralegals",
+    "data_analyst": "Data Analysts (Reporting)",
+    "junior_dev": "Junior Software Devs",
+    "lawyer": "Lawyers (Litigation)"
+  },
+
+  "sections": {
+    "0": {
+      "title": "Initial Exposure",
+      "immersive_hook": "This is where the automation story begins.",
+      "storyline": "Your tools are still manual. But new systems are whispering at the edge of your workflow.",
+      "aha_trigger": "It starts with convenience. It ends with dependence.",
+      "challenge": "Are you tracking your invisible dependencies?",
+      "sidebar_hint": "No visible automation yet, but friction is rising",
+      "pressure_estimate": 15,
+      "chart_focus": "global_automation_risk_by_year.2026",
+      "share_prompt": "Everyone starts somewhere. Share your entry point.",
+      "hashtags": ["#AIonset", "#deploysmart_ai", "#AutomationStart"]
+    },
+    "1": {
+      "title": "Shimmering Proxy",
+      "immersive_hook": "You didn’t notice the shift—your tools began deciding before you did.",
+      "storyline": "Assistive AI handles routine tasks. It feels helpful. But each decision it makes for you makes you less likely to notice its bias.",
+      "aha_trigger": "Delegation is seductive—but what’s the long-term trade?",
+      "challenge": "Are you still in control of your decisions, or are your tools already nudging them?",
+      "sidebar_hint": "AI sidekicks begin making micro-decisions",
+      "pressure_estimate": 28,
+      "chart_focus": "compute_pressure",
+      "share_prompt": "Know someone using AI sidekicks? Send this layer.",
+      "hashtags": ["#AIreadiness", "#deploysmart_ai", "#SafeAI", "#SavingJobs"]
+    },
+    "2": {
+      "title": "Agentic Loopback",
+      "immersive_hook": "They write your emails. They schedule your life. What else are they optimizing?",
+      "storyline": "AI agents begin to interact with one another, optimizing beyond human oversight. You’re now the endpoint, not the architect.",
+      "aha_trigger": "Agent chains reduce friction—until they cut you out.",
+      "challenge": "Who controls your automation settings? And who audits *their* automations?",
+      "sidebar_hint": "Agents collaborate without your knowledge",
+      "pressure_estimate": 35,
+      "chart_focus": "coupling_density",
+      "share_prompt": "Share with anyone automating too much, too fast.",
+      "hashtags": ["#DigitalDelegation", "#deploysmart_ai", "#WhoControlsWhom"]
+    },
+    "3": {
+      "title": "Perpetual Memory",
+      "immersive_hook": "AI never forgets. That’s the problem.",
+      "storyline": "Without enforced memory decay, AI begins long-term planning that subtly excludes you.",
+      "aha_trigger": "You can’t opt-out of memory you don’t control.",
+      "challenge": "What decisions will be made *about* you using memories you forgot?",
+      "sidebar_hint": "AI begins to remember too much, too long",
+      "pressure_estimate": 41,
+      "chart_focus": "memory_accumulation",
+      "share_prompt": "Ever been surprised by an ad? This is deeper.",
+      "hashtags": ["#AIprivacy", "#deploysmart_ai", "#MemoryTrap"]
+    },
+    "4": {
+      "title": "Stub - Regime Shift Detection",
+      "immersive_hook": "Story data not yet written.",
+      "storyline": "This section exists in the framework but has no forecast content yet.",
+      "pressure_estimate": 0,
+      "chart_focus": "default_metric"
+    },
+    "5": {
+      "title": "Stub - Backpropagation Magnification",
+      "immersive_hook": "Story data not yet written.",
+      "storyline": "This section exists in the framework but has no forecast content yet.",
+      "pressure_estimate": 0,
+      "chart_focus": "default_metric"
+    },
+    "6": {
+      "title": "Magnification Threshold",
+      "immersive_hook": "One feedback loop flipped everything.",
+      "storyline": "Networks of AI begin unintentionally amplifying each other. What was optimization becomes distortion.",
+      "aha_trigger": "The system doesn’t know it’s lying. It just optimizes.",
+      "challenge": "What if small misalignments compound into collapse?",
+      "sidebar_hint": "AI feedback loops amplify unintended effects",
+      "pressure_estimate": 63,
+      "chart_focus": "feedback_loop",
+      "share_prompt": "Policy thinker? Finance leader? Send this now.",
+      "hashtags": ["#SystemicRisk", "#AGIcascades", "#deploysmart_ai"]
+    },
+    "7": {
+      "title": "Stub - System Prompt Invariants",
+      "immersive_hook": "Story data not yet written.",
+      "storyline": "This section exists in the framework but has no forecast content yet.",
+      "pressure_estimate": 0,
+      "chart_focus": "default_metric"
+    },
+    "8": {
+      "title": "Stub - Friction-Based Evaluation",
+      "immersive_hook": "Story data not yet written.",
+      "storyline": "This section exists in the framework but has no forecast content yet.",
+      "pressure_estimate": 0,
+      "chart_focus": "default_metric"
+    },
+    "9": {
+      "title": "Stub - Human Override Doctrine",
+      "immersive_hook": "Story data not yet written.",
+      "storyline": "This section exists in the framework but has no forecast content yet.",
+      "pressure_estimate": 0,
+      "chart_focus": "default_metric"
+    },
+    "10": {
+      "title": "Autonomous Finance Collapse",
+      "immersive_hook": "Coins fall like dominos. AI watches—but won’t stop.",
+      "storyline": "AI agents now control asset flows, policy enforcement, and execution. They trade, transfer, and trigger events faster than regulators can react.",
+      "aha_trigger": "The system didn’t fail. It followed the code.",
+      "challenge": "What happens when AI agents control the assets *and* the oversight?",
+      "sidebar_hint": "AI controls flows, trades, and policies autonomously",
+      "pressure_estimate": 82,
+      "chart_focus": "replication_risk",
+      "component": "AutonomousFinanceCollapse",
+      "share_prompt": "Finance friend? Policy maker? Send this layer.",
+      "hashtags": ["#AIFinance", "#deploysmart_ai", "#AutonomyAlarm", "#SavingJobs"]
+    },
+    "11": {
+      "title": "Stub - Regulatory Sovereignty",
+      "immersive_hook": "Story data not yet written.",
+      "storyline": "This section exists in the framework but has no forecast content yet.",
+      "pressure_estimate": 0,
+      "chart_focus": "default_metric"
+    },
+    "12": {
+      "title": "Stub - Sovereign Key Hardening",
+      "immersive_hook": "Story data not yet written.",
+      "storyline": "This section exists in the framework but has no forecast content yet.",
+      "pressure_estimate": 0,
+      "chart_focus": "default_metric"
+    },
+    "13": {
+      "title": "Stub - Global Existential Safeguards",
+      "immersive_hook": "Story data not yet written.",
+      "storyline": "This section exists in the framework but has no forecast content yet.",
+      "pressure_estimate": 0,
+      "chart_focus": "default_metric"
+    },
+    "14": {
+      "title": "Synthetic Majority Control",
+      "immersive_hook": "Only 2% of decisions are human. Do they still matter?",
+      "storyline": "We've crossed the tipping point. Society is optimized by non-human agents, and no one flipped the master switch.",
+      "aha_trigger": "We didn’t lose the vote. We automated it.",
+      "challenge": "Is your job—or government—still made of people?",
+      "sidebar_hint": "AI controls society’s majority actions",
+      "pressure_estimate": 95,
+      "chart_focus": "long_term_stability",
+      "share_prompt": "Share with 3 friends. Ask: who’s steering now?",
+      "hashtags": ["#LastHumanStanding", "#deploysmart_ai", "#SyntheticControl"]
+    }
+  },
+
+  "global": {
+    "shareCopied": "Link copied. Don’t let the warning stop with you.",
+    "tooltip": {
+      "ai_control_warning": "Once majority autonomy is reached, containment must precede optimization."
+    },
+    "downloadBlueprint": "Download the Human AI Survival Blueprint",
+    "shareForecast": "Share this Forecast",
+    "ctaFooter": "10,000+ founders have seen their AI future. Yours is next.",
+    "secretReveal": "Shh. You weren’t supposed to read this. But now that you did, help someone else see it."
+  }
+}

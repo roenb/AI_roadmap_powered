@@ -1,0 +1,24 @@
+export const linkedinExtract = {
+  "linkedinExtract.pageTitle": "LinkedIn-Profil-Extraktor",
+  "linkedinExtract.formTitle": "LinkedIn-Profil einfügen & extrahieren",
+  "linkedinExtract.pasteLabel":
+    "Vollständigen LinkedIn-Profiltext unten einfügen:",
+  "linkedinExtract.pastePlaceholder":
+    "Fügen Sie hier den gesamten Text content of a LinkedIn profile here...",
+  "linkedinExtract.error.pasteText":
+    "Bitte fügen Sie den LinkedIn-Profiltext ein.",
+  "linkedinExtract.info.extracting": "Extrahieren...",
+  "linkedinExtract.error.endpointConfig":
+    "Endpunkt für LLM-Kontaktextraktion nicht konfiguriert.",
+  "linkedinExtract.error.llmFailed": "LLM-Extraktion fehlgeschlagen.",
+  "linkedinExtract.success.extracted": "Kontaktdaten extrahiert!",
+  "linkedinExtract.error.extractionFailed": "Extraktion fehlgeschlagen",
+  "linkedinExtract.info.submittingCrm": "Wird an CRM übermittelt...",
+  "linkedinExtract.error.crmEndpointConfig":
+    "Endpunkt für CRM-Kontaktübermittlung nicht konfiguriert.",
+  "linkedinExtract.error.crmFailed": "CRM-Übermittlung fehlgeschlagen.",
+  "linkedinExtract.success.crmSubmitted":
+    "Kontakt erfolgreich an CRM übermittelt.",
+  "linkedinExtract.error.crmSubmitFailed": "CRM-Übermittlung fehlgeschlagen",
+  "linkedinExtract.extractedDetails": "Extrahierte Kontaktdaten",
+};

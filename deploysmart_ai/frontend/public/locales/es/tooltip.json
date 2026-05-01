@@ -1,0 +1,9 @@
+export const tooltip = {
+  jobPostings: "Total de Ofertas de Empleo en EE. UU. para esta ocupación.",
+  medianSalary: "Salario Anual Medio en EE. UU. para esta ocupación.",
+  timelineEvent:
+    "Evento clave que influye en la línea de tiempo de preparación para la IA.",
+  wagePremiumSection: "Explica el cambio salarial proyectado para este rol.",
+  employmentChangeSection:
+    "Explica el cambio total de empleo proyectado para este rol.",
+};

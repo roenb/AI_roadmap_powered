@@ -1,0 +1,5 @@
+export const dynamicPayload = {
+  // Các khóa cho nội dung được tải không đồng bộ hoặc dựa trên đầu vào của người dùng
+  ai_readiness_level: "Mức độ sẵn sàng về AI",
+  score_description:
+    "Tổ chức của bạn đạt {{score}} trên 100 về mức độ sẵn sàng về AI.",

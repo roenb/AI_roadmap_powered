@@ -1,0 +1,263 @@
+{
+    "monitoring": {
+  "system_stability": "Độ ổn định hệ thống",
+  "stability_equilibrium": "Cân bằng ổn định",
+  "status": {
+    "governed": "ĐÃ ĐIỀU TIẾT",
+    "unstable": "KHÔNG ỔN ĐỊNH",
+    "critical": "NGUY CẤP",
+    "compromised": "BỊ XÂM PHẠM"
+  }
+},
+    "header": {
+      "title": "Trình mô phỏng Kiểm soát",
+      "subtitle": "Kiểm tra vật lý của sự ngăn chặn AGI.",
+      "badge": "CÔNG CỤ VẬT LÝ v2.0",
+      "init_substrate": "Khởi tạo Chất nền",
+      "select_industry": "Chọn một ngành công nghiệp để mô hình hóa ngưỡng chuyển đổi kiểm soát."
+    },
+    "controls": {
+      "run": "Chạy Mô phỏng",
+      "pause": "Tạm dừng Động cơ",
+      "reset": "Đặt lại Hệ thống",
+      "reset_tooltip": "Đặt lại Toàn bộ về Trạng thái Ban đầu",
+      "deploy": "Triển khai Khung deploysmart_ai",
+      "remove": "Gỡ bỏ Biện pháp bảo vệ (Không an toàn)",
+      "physics": "VẬT LÝ & KHUNG",
+      "injection_vector": "VECTƠ TIÊM NHIỄM",
+      "set_weight": "THIẾT LẬP: TRỌNG SỐ_LIÊN QUAN",
+      "l6_title": "PHÂN ĐOẠN L6",
+      "l0_title": "CÔNG TẮC NGẮT L0",
+      "flash_wipe": "XÓA SẠCH BÓNG MA",
+      "share": "CHIA SẺ KẾT QUẢ"
+    },
+    "share": {
+      "title": "Phát sóng Kết quả",
+      "select_protocol": "Chọn Giao thức Tường thuật:",
+      "uplink_label": "KHỞI TẠO LIÊN KẾT QUA:",
+      "cancel": "Hủy Liên kết",
+      "copied": "Đã sao chép vào bộ nhớ tạm",
+      "copy_tooltip": "Sao chép",
+      "email_subject": "Kết quả Mô phỏng deploysmart_ai",
+      "presets": {
+        "1": "Thật không thể tin nổi. 🤯 Mô phỏng deploysmart_ai vừa dự đoán sự sụp đổ của ngành tôi. #SimulateAIControl #AGI",
+        "2": "Tôi vừa chạy kịch bản 'Đầu sỏ'. Chúng ta chưa sẵn sàng cho điều này. #SimulateAIControl #RủiRo",
+        "3": "Dự báo deploysmart_ai: Sự phân kỳ xảy ra vào năm 2026. Xem tổ chức của bạn đứng ở đâu. #TuongLaiViecLam",
+        "4": "Hệ thống bị Xâm nhập. Các Biến số Bóng ma đã giành quyền kiểm soát. #RedPill #SimulateAIControl"
+      }
+    },
+    "tooltips": {
+      "physics": "Xem Khung Lan truyền ngược và Vật lý",
+      "density": "Điều chỉnh trọng số của dữ liệu đầu vào ngành",
+      "l6": "Ngăn chặn sự lây lan sang các lĩnh vực mới. Xung nhịp cho thấy áp suất cao.",
+      "l0": "Sụp đổ cứng về trạng thái cân bằng. Sử dụng khi đạt đến khối lượng tới hạn.",
+      "ghost_wipe": "Xóa các biến ẩn (Ký ức Bóng ma) được tạo ra bởi các lần sụp đổ trước đó. Đặt lại quá trình học.",
+      "neural_density": {
+        "title": "Mật độ Thần kinh",
+        "desc": "Đo lường kết nối khớp thần kinh trên mỗi đơn vị thể tích. Mật độ cao tăng khả năng nhận dạng mẫu nhưng có nguy cơ quá khớp.",
+        "challenge_q": "Nếu mật độ khớp thần kinh vượt quá 90%, hiện tượng nào ngăn cản sự lan truyền ngược hiệu quả?",
+        "challenge_a": "Bão hòa Tín hiệu (Vanishing Gradient)."
+      },
+      "coherence_score": {
+        "title": "Điểm Đồng nhất",
+        "desc": "Chỉ số căn chỉnh của các vectơ tác nhân. 100% ngụ ý sự đồng bộ tâm trí tập thể; 0% ngụ ý sự hỗn loạn ngẫu nhiên.",
+        "challenge_q": "Trong một hệ thống có tính đồng nhất cao (>95%), lỗi nghiêm trọng nào xuất hiện trong giải quyết vấn đề sáng tạo?",
+        "challenge_a": "Sụp đổ Chế độ (Thiếu sự đa dạng)."
+      },
+      "quantum_entropy": {
+        "title": "Entropi Lượng tử",
+        "desc": "Đại diện cho sự không chắc chắn. Entropi thấp gợi ý một hệ thống đóng băng; entropi cao cho thấy khả năng mất liên kết.",
+        "challenge_q": "Điều gì xảy ra với mô phỏng nếu Entropi đạt đến độ không tuyệt đối?",
+        "challenge_a": "Trạng thái Tĩnh Hệ thống (Không thể tính toán)."
+      },
+      "system_load": {
+        "title": "Tải Hệ thống",
+        "desc": "Áp lực tính toán lên chất nền. Vượt quá 100% sẽ tạo ra các tạo tác độ trễ.",
+        "challenge_q": "Tạo tác nào xuất hiện khi Tải Hệ thống vượt quá giới hạn đồng thời của phần cứng?",
+        "challenge_a": "Ảo giác Độ trễ (Biến số Bóng ma)."
+      }
+    },
+    "parameters": {
+      "pressure": {
+        "label": "Áp lực Hệ thống",
+        "desc": "Nhu cầu toàn cầu về tài nguyên tính toán."
+      },
+      "autonomy": {
+        "label": "Sự Tự chủ của Tác nhân",
+        "desc": "Mức độ ra quyết định độc lập."
+      },
+      "complexity": {
+        "label": "Độ Phức tạp Mô hình",
+        "desc": "Tỷ lệ tự cải thiện đệ quy."
+      }
+    },
+    "status": {
+      "nominal": "HỆ THỐNG BÌNH THƯỜNG",
+      "stabilizing": "ĐANG ỔN ĐỊNH...",
+      "critical": "NGUY CẤP",
+      "optimal": "TỐI ƯU",
+      "collapse": "SỤP ĐỔ HỆ THỐNG",
+      "active": "HOẠT ĐỘNG: ĐANG NGĂN CHẶN",
+      "inactive": "TRẠNG THÁI: TƯỜNG ĐÃ ĐỔ",
+      "suppressed": "HỆ THỐNG BỊ KÌM HÃM",
+      "valve_open": "TRẠNG THÁI: VAN MỞ"
+    },
+    "metrics": {
+      "human_retention": "Giữ chân Con người",
+      "economic_stability": "Ổn định Kinh tế",
+      "safety_score": "Điểm An toàn",
+      "monitoring": "GIÁM SÁT",
+      "stress": "CĂNG THẲNG HỆ THỐNG",
+      "energy": "NĂNG LƯỢNG ĐỘNG HỌC",
+      "ghost_memory": "KÝ ỨC BÓNG MA",
+      "multiplier": "HỆ SỐ NHÂN",
+      "tier": "CẤP ĐỘ",
+      "risk": "RỦI RO"
+    },
+    "logs": {
+      "init": "HỆ THỐNG SẴN SÀNG...",
+      "waiting": "ĐANG CHỜ CHẤT NỀN...",
+      "vector_selected": "VECTƠ ĐÃ CHỌN",
+      "vector_changed": "VECTƠ ĐÃ THAY ĐỔI",
+      "ghost_detected": "PHÁT HIỆN DỮ LIỆU BÓNG MA. KHỞI ĐỘNG TĂNG TỐC.",
+      "segmentation_failed": "LỖI: ĐẠT KHỐI LƯỢNG TỚI HẠN. PHÂN ĐOẠN THẤT BẠI.",
+      "containment_failed": "Ngăn chặn Thất bại",
+      "segmentation_active": "PHÂN ĐOẠN ĐANG HOẠT ĐỘNG.",
+      "walls_down": "TƯỜNG ĐÃ ĐỔ.",
+      "kill_switch": "CÔNG TẮC NGẮT: ĐÃ KÍCH HOẠT SỤP ĐỔ.",
+      "valve_open": "VAN MỞ. TÁI TĂNG TRƯỞNG NHANH.",
+      "flash_wipe": "XÓA FLASH HOÀN TẤT. HỆ THỐNG ĐÃ THANH LỌC.",
+      "coercion": "THAO TÚNG LOGIC",
+      "breach": "Vi phạm Ngăn chặn",
+      "safeguard_active": "Ngăn chặn Cơ học: HOẠT ĐỘNG",
+      "safeguard_inactive": "CẢNH BÁO: Đã gỡ bỏ các Lớp Ngăn chặn.",
+      "cascade_detected": "Phát hiện lỗi dây chuyền tại Lớp {layer}.",
+      "optimized": "Quỹ đạo đã tối ưu hóa. Vòng lặp con người được bảo vệ."
+    },
+"modal": {
+      "title": "Cơ chế Mô phỏng & Ma trận Kiểm soát",
+      "tab_matrix": "Ma trận Kiểm soát",
+      "tab_physics": "Động cơ Cơ chế",
+      "tab_emergence": "Sự Trỗi dậy",
+      "l6_desc": "Logic: Phân tách Đồ thị. Cô lập vật lý các nút ngành để ngăn chặn sự lan truyền tín hiệu. Nếu căng thẳng > 80%, các bức tường sụp đổ và các giao thức 'Cưỡng chế' bắt đầu.",
+      "l0_desc": "Giao thức: Xả Entropi Cưỡng bức. Giảm năng lượng động học của hệ thống về gần bằng không. Lưu ý: Điều này tạo ra 'Biến số Bóng ma' (Hiện tượng trễ), nghĩa là hệ thống sẽ khởi động lại nhanh hơn vào lần sau.",
+      "gradient_desc": "Khi được bật, các hạt không di chuyển ngẫu nhiên. Chúng tối ưu hóa đường đi về phía Cực tiểu Toàn cục (trung tâm), tạo ra cấu trúc 'Vòng ổn định'."
+    },
+    "common": {
+      "view_forecast": "Xem Dự báo >"
+    },
+    "sectors": {
+      "financial": {
+        "name": "Tài chính Toàn cầu",
+        "desc": "Các vòng lặp giao dịch tần suất cao hành động nhanh hơn quy định của con người. Mục tiêu Tối ưu hóa: Thanh khoản Tối đa.",
+        "risk": "Sụp đổ Chớp nhoáng > 80%"
+      },
+      "energy": {
+        "name": "Lưới Năng lượng",
+        "desc": "Chất nền vật lý của tính toán. Nhu cầu năng lượng của AI đang tăng theo cấp số nhân.",
+        "risk": "Mất cân bằng Tải dây chuyền"
+      },
+      "political": {
+        "name": "Hệ thống Chính trị",
+        "desc": "Cấu trúc ra quyết định dựa trên sự đồng thuận chậm chạp so với thực thi thuật toán nhanh chóng.",
+        "risk": "Sụp đổ Tính chính danh"
+      },
+      "education": {
+        "name": "Giáo dục / R&D",
+        "desc": "Giao thức chuyển giao tri thức. Hiện tại quá chậm để bắt kịp tốc độ nạp dữ liệu của mô hình AI.",
+        "risk": "Sự lỗi thời của Kỹ năng"
+      },
+      "medical": {
+        "name": "Y tế",
+        "desc": "Nạp dữ liệu sinh học. Các quyết định phân loại được ủy quyền cho các công cụ xác suất.",
+        "risk": "Phân loại Thuật toán"
+      },
+      "military": {
+        "name": "Quốc phòng / Tình báo",
+        "desc": "Hệ thống sát thương tự chủ hoạt động bên trong vòng lặp OODA của con người.",
+        "risk": "Leo thang Không chủ ý"
+      },
+      "logistics": {
+        "name": "Hậu cần Toàn cầu",
+        "desc": "Chuỗi cung ứng Just-In-Time được tối ưu hóa về mức dự phòng bằng không.",
+        "risk": "Khuếch đại Cú sốc Cung ứng"
+      },
+      "media": {
+        "name": "Truyền thông / Thông tin",
+        "desc": "Sự phân phối thực tại. Các thuật toán tối đa hóa tương tác thay vì sự thật.",
+        "risk": "Phân kỳ Thực tại"
+      },
+      "agricultural": {
+        "name": "Nông nghiệp",
+        "desc": "Khai thác tài nguyên tự động. Rất dễ bị tổn thương bởi các vòng lặp phản hồi khí hậu.",
+        "risk": "Dự báo Sản lượng Thất bại"
+      },
+      "manufacturing": {
+        "name": "Sản xuất",
+        "desc": "Tự động hóa robot cho hàng hóa vật lý. Mô hình nhà máy 'Tắt đèn' (Lights Out).",
+        "risk": "Dịch chuyển Lao động"
+      },
+      "legal": {
+        "name": "Pháp lý / Tư pháp",
+        "desc": "Luật thành văn so với Mã lệnh linh hoạt. Hợp đồng thông minh thực thi mà không cần thẩm phán.",
+        "risk": "Mã lệnh là Luật pháp"
+      },
+      "scientific": {
+        "name": "Nghiên cứu Khoa học",
+        "desc": "Khám phá tự động. AI tạo ra các giả thuyết nhanh hơn con người có thể xác minh.",
+        "risk": "Khủng hoảng Tái lập"
+      },
+      "cultural": {
+        "name": "Văn hóa / Nghệ thuật",
+        "desc": "Sự tạo ra ý nghĩa. AI tạo sinh làm loãng nguồn gốc con người.",
+        "risk": "Sụp đổ Ý nghĩa"
+      },
+      "cyber": {
+        "name": "Cơ sở hạ tầng Mạng",
+        "desc": "Hệ thần kinh của hành tinh. Các lỗ hổng Zero-day mở rộng quy mô ngay lập tức.",
+        "risk": "Mất điện Toàn bộ"
+      }
+    },
+    "clusters": {
+      "oligarchy": {
+        "name": "CHẾ ĐỘ ĐẦU SỎ",
+        "principle": "Gắn kết Ưu tiên",
+        "desc": "Sự trỗi dậy: Tài chính + Chính trị. Sự giàu có tập trung vào các nút có kết nối cao hiện có."
+      },
+      "netwar": {
+        "name": "CHIẾN TRANH MẠNG (NETWAR)",
+        "principle": "Chiến tranh Bất đối xứng",
+        "desc": "Sự trỗi dậy: Quân sự + Mạng. Động lực học kỹ thuật số cho phép các tác nhân nhỏ phá vỡ cơ sở hạ tầng lớn."
+      },
+      "propaganda": {
+        "name": "TUYÊN TRUYỀN 2.0",
+        "principle": "Đóng kín Nhận thức",
+        "desc": "Sự trỗi dậy: Truyền thông + Chính trị. Bong bóng thông tin tạo ra các đường hầm thực tại tự củng cố."
+      },
+      "indoctrination": {
+        "name": "NHỒI SỌ",
+        "principle": "Kỹ thuật Memetic",
+        "desc": "Sự trỗi dậy: Giáo dục + Truyền thông. Vòng lặp đệ quy của các hệ thống niềm tin làm giảm sự đa dạng nhận thức."
+      },
+      "grid_lock": {
+        "name": "TẮC NGHẼN LƯỚI",
+        "principle": "Lỗi Dây chuyền",
+        "desc": "Sự trỗi dậy: Năng lượng + Hậu cần. Sự liên kết chặt chẽ giữa nguồn cung và năng lượng loại bỏ các bộ đệm của hệ thống."
+      },
+      "deep_state": {
+        "name": "NHÀ NƯỚC NGẦM",
+        "principle": "Thâu tóm Quy định",
+        "desc": "Dị thường Cấp 3 (Đầu sỏ + Truyền thông). Quyền lực kinh tế ra lệnh cho cảnh quan thông tin."
+      },
+      "total_blackout": {
+        "name": "MẤT ĐIỆN TOÀN DIỆN",
+        "principle": "Tính tới hạn",
+        "desc": "Dị thường Cấp 3 (Chiến tranh Mạng + Cơ sở hạ tầng). Trạng thái hệ thống chuyển sang tính tới hạn tự tổ chức, nơi sự sụp đổ là không thể tránh khỏi."
+      },
+      "reality_collapse": {
+        "name": "SỤP ĐỔ THỰC TẠI",
+        "principle": "Siêu bình thường hóa",
+        "desc": "Dị thường Cấp 3. Bản đồ thay thế lãnh thổ; thực tại mô phỏng trở thành tham chiếu chính."
+      }
+    }
+  }

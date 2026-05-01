@@ -1,0 +1,5 @@
+export const dynamicPayload = {
+  // Schlüssel für Inhalte, die asynchron oder basierend auf Benutzereingaben geladen werden
+  ai_readiness_level: "KI-Bereitschaftsgrad",
+  score_description:
+    "Ihre Organisation erreichte {{score}} von 100 Punkten beim KI-Bereitschaftsgrad.",

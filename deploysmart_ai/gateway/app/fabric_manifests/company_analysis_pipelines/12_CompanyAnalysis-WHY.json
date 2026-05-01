@@ -1,0 +1,133 @@
+{
+  "pid": 45,
+  "name": "CompanyAnalysis-WHY",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "COMP_WHY_GENERATED_WEBHOOK_URL",
+              "token": "COMP_WHY_GENERATED_TOKEN",
+              "required_token": "enable",
+              "short_description": "Trigger Company WHY Analysis",
+              "response_url": "COMP_WHY_GENERATED_WEBHOOK_URL/response"
+            },
+            "class": "WebHook",
+            "html": "\n\t\t<div class=\"WebHook\">\n\t\t\t<div class=\"title-box\"><i class=\"fas fa-user\"></i> WebHook <span class=\"span_id\">ID:1</span></div>\n\t\t\t<div class=\"box\">\n\t\t\t\t<span event-click=\"openLightbox\">Configuration</span>\n\t\t\t</div>\n\t\t\t<div class=\"short_description\">Trigger Company WHY Analysis</div>\n\t\t</div>\n\t\t",
+            "typenode": false,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 50,
+            "pos_y": 200
+          },
+          "2": {
+            "id": 2,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.LLM_LARGE_1_ENDPOINT}",
+              "body": {
+                "json": {
+                  "prompt": "System: You are a strategic analyst. From the provided text about a company, infer its core mission, motivations, and potential pain points. Return a single, valid JSON object with keys 'mission_statement' (a string) and 'strategic_pain_points' (an array of strings).\n\nUser: #{data.body.company_text}"
+                },
+                "type": "json",
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.LLM_LARGE_1_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "progressMessage": "Analyzing strategic drivers...",
+              "short_description": "Use LLM to infer company motivations",
+              "params": []
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-robot\"></i> SendRequest <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Use LLM to infer company motivations</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "input": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 350,
+            "pos_y": 200
+          },
+          "3": {
+            "id": 3,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.2.response.choices.0.text}",
+              "short_description": "Parse the JSON object of motivations"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> FncJson <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse the JSON object of motivations</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            },
+            "pos_x": 650,
+            "pos_y": 200
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-13T15:00:00.000Z",
+    "updatedAt": "2025-06-13T15:00:00.000Z",
+    "testData": {
+      "json": {
+        "company_text": "Innovatech's mission is to democratize data analytics for all. Their latest initiative focuses on penetrating the mid-market segment, which has traditionally been underserved by high-cost enterprise solutions, creating significant budget friction for smaller companies."
+      },
+      "active": "json"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "toolName": "SmartCompose",
+  "slug": "smart-compose",
+  "version": "1.0.0",
+  "features": ["llm_builder", "message_templates"],
+  "requiredSubscription": "PRO",
+  "branding": {
+    "themeColor": "#4A90E2",
+    "logoUrl": "/assets/logo.svg"
+  }
+}

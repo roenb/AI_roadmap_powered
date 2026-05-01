@@ -1,0 +1,13 @@
+export const error = {
+  notAuthenticated: "Not authenticated. Please log in.",
+  genericApi: "An API error occurred. Please try again.",
+  "session.expired": "Your session has expired. Please log in again.",
+  "session.aboutToExpire":
+    "Your session is about to expire. You will be logged out soon.",
+  "404.title": "Oops! Page Not Found",
+  "404.message":
+    "It looks like you've stumbled into the wrong part of the data fabric. Even the Hulk can't find this page!",
+  "404.redirecting": "Redirecting to homepage in {{count}} seconds...",
+    "Redirecting to login page in {{count}} seconds...",
+  "sessionExpired.button": "Login Now",
+};

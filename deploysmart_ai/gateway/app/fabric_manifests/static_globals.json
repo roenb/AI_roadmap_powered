@@ -1,0 +1,6 @@
+{
+  "GOOGLE_AGENT_KEY": "placeholder_for_your_google_api_key",
+  "GOOGLE_AGENT_CX": "placeholder_for_your_google_custom_search_engine_id",
+  "CRM_API_ENDPOINT": "https://crm.smarttasks.cloud/legacy/api/v8",
+  "CRM_TOKEN_ENDPOINT": "https://crm.smarttasks.cloud/legacy/Api/access_token"
+}

@@ -1,0 +1,48 @@
+{
+    "hero": {
+  "subtitle": "KHỞI TẠO HỆ THỐNG // NHẬN DIỆN QUY LUẬT",
+  "title": "Bạn không thể chèo lái những gì bạn không thể thấy.",
+  "description": "Bạn có nhớ các giao dịch viên ngân hàng? Còn những nhân viên thu ngân siêu thị thì sao? Chúng ta đã chứng kiến các vai trò biến mất vào các ứng dụng và máy thanh toán tự động trong khi thế giới trở nên tĩnh lặng. Giờ đây, biểu đồ đang tăng vọt theo chiều dọc. Hãy làm quen với hệ thống được thiết kế để giúp bạn giữ vững vị thế trong một thế giới đang thay đổi.",
+  "red_pill_title": "Vỏ Bọc An Ninh",
+  "red_pill_desc": "Kích hoạt các giao thức kiểm soát deploysmart_ai. Kiểm chứng các cơ chế chủ quyền được thiết kế để giữ cho trí tuệ con người luôn nắm quyền điều hành các hạ tầng trọng yếu.",
+  "inventoryButton": "Kiểm Chứng Cơ Chế",
+  "blue_pill_title": "Thị Trường Bóng Ma",
+  "blue_pill_desc": "Bước vào câu chuyện. Dự báo quỹ đạo của một thế giới không có hệ thống quản lý — nơi những giá trị 'vô hình' biến mất khỏi lịch sử và quy luật tự động nắm quyền kiểm soát.",
+  "forecastButton": "Dự Báo Sự Thay Đổi",
+  "choice_footer": "Chọn con đường của bạn. Chọn tương lai của bạn."
+},
+    "who_we_are": {
+      "section_label": "SỨ MỆNH CỦA CHÚNG TÔI",
+      "section_sublabel": "SỰ KÌM HÃM CƠ HỌC",
+      "main_title": "Kiến trúc sư của Sàn Entropy.",
+      "description": "deploysmart_ai không chỉ là một khung làm việc; nó là một cơ chế phòng thủ cho tầng lớp con người. Chúng tôi xây dựng các ràng buộc toán học và cơ học cần thiết để đảm bảo các Tác nhân Tự hành vẫn tương thích với sự tồn tại kinh tế của con người.",
+      "feature_1": {
+        "title": "Các bất biến Hệ thống",
+        "desc": "Các ranh giới được mã hóa cứng mà AI không thể vượt qua, bất kể sự tối ưu hóa."
+      },
+      "feature_2": {
+        "title": "Sự can thiệp của Con người",
+        "desc": "Đảm bảo \"mạch\" ra quyết định luôn yêu cầu một chiếc chìa khóa sinh học."
+      },
+      "cta_button": "Đọc Tuyên ngôn",
+      "visual_overlay": {
+        "label": "ĐO TỪ XA TRỰC TIẾP",
+        "title": "Đồng bộ hóa Nút Toàn cầu",
+        "status": "HOẠT ĐỘNG",
+        "latency": "Độ trễ: 12ms"
+      },
+      "founders": {
+        "ceo_quote": "Liệu chúng ta có chiến lược an toàn dự phòng cho các quy trình công việc AI tối quan trọng không?",
+        "roen": {
+          "name": "Roen",
+          "title": "CEO & Kiến trúc sư Chiến lược AI",
+          "bio": "Roen dẫn dắt tầm nhìn chiến lược, tích hợp hơn một thập kỷ nghiên cứu học sâu với kinh nghiệm SaaS doanh nghiệp. Ông tập trung vào việc triển khai AI đạo đức, có RCI cao, giữ con người ở trung tâm của chuỗi giá trị."
+        },
+        "le": {
+          "name": "Le",
+          "title": "CTO & Trưởng nhóm Kỹ thuật Cốt lõi",
+          "bio": "Le là kiến trúc sư trưởng của động cơ Cortex. Chuyên môn của ông về độ tin cậy của hệ thống quy mô lớn và cơ sở hạ tầng độ trễ thấp đảm bảo các dự báo của chúng tôi vừa chính xác vừa nhanh chóng."
+        }
+      }
+    }
+  }

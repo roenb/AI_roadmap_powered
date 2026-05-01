@@ -1,0 +1,126 @@
+{
+  "pid": 52,
+  "name": "LookupCompanyRule",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "lookup-company-PLACEHOLDER",
+              "response_url": "lookup-company-PLACEHOLDER/response",
+              "short_description": "Trigger to find a company",
+              "required_token": "disable"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-search\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger to find a company</div></div>",
+            "typenode": false,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 50,
+            "pos_y": 150
+          },
+          "2": {
+            "id": 2,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "short_description": "Find an account by name or domain",
+              "progressMessage": "Looking up company in CRM...",
+              "method": "get",
+              "url": "#{project.global.CRM_API_ENDPOINT}/module/Accounts?filter[name][eq]=#{data.body.companyName}&filter[website][eq]=#{data.body.domain}",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.CRM_TOKEN}"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {},
+                "form_data": [],
+                "urlen_coded": []
+              }
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-server\"></i> Query SuiteCRM for Company <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Find an account by name or domain</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "pos_x": 300,
+            "pos_y": 150
+          },
+          "3": {
+            "id": 3,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.2.response}",
+              "short_description": "Parse JSON response of found companies"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse CRM Response <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse JSON response of found companies</div></div>",
+            "typenode": false,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            },
+            "pos_x": 550,
+            "pos_y": 150
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-13T17:00:00.000Z",
+    "updatedAt": "2025-06-13T17:00:00.000Z",
+    "testData": {
+      "json": {
+        "companyName": "Innovatech Solutions",
+        "domain": "innovatech.com"
+      },
+      "active": "json"
+    }
+  }
+}

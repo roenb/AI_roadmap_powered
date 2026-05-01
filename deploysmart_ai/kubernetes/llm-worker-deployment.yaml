@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-worker
+  namespace: llm
+  labels:
+    app: llm-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llm-worker
+  template:
+    metadata:
+      labels:
+        app: llm-worker
+        # Label to ensure this deployment uses the CPU node group by default
+        instance: cpu
+    spec:
+      serviceAccountName: llm-service-account
+      containers:
+        - name: worker
+          image: smarttasks/llm-worker:latest # Pre-baked image with Llama3.2
+          ports:
+            - containerPort: 8008
+          resources:
+            requests:
+              memory: "4Gi"
+              cpu: "2000m"
+            limits:
+              memory: "8Gi"
+              cpu: "4000m"
+          env:
+            - name: REDIS_HOST
+              value: redis-master.redis.svc.cluster.local # Internal K8s service name
+            - name: REDIS_QUEUE
+              value: llm_queue
+            - name: WORKLOAD_TYPE
+              value: cpu-inference
+---
+# Service to expose the LLM workers to the Traefik router
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-worker-service
+  namespace: llm
+spec:
+  selector:
+    app: llm-worker
+  ports:
+    - protocol: TCP
+      port: 8008
+      targetPort: 8008

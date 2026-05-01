@@ -1,0 +1,18 @@
+{
+  "header": {
+    "diagnostic_mode": "SYSTEM-DIAGNOSEMODUS",
+    "title_line_1": "Du kannst nicht lenken,",
+    "title_line_2": "was du nicht siehst.",
+    "description": "Die Prognose zeigte den Sturm. Dies ist der Rumpf Ihres Schiffes."
+  },
+  "org": {
+    "startup": "Startup",
+    "sme": "KMU",
+    "enterprise": "Großunternehmen"
+  },
+  "stages": {
+    "foundation": "Fundament",
+    "expansion": "Expansion",
+    "optimization": "Optimierung"
+  }
+}

@@ -1,0 +1,167 @@
+// src/utils/apiClient.js
+
+// Changed to import DEFAULT_SYSTEM_CONFIG
+import DEFAULT_SYSTEM_CONFIG from "../../config/system_config.json";
+
+// Define a helper to get the base URL based on authServer type
+const getApiBaseUrl = (authServer) => {
+    switch (authServer) {
+        case "cloud":
+            return (
+                DEFAULT_SYSTEM_CONFIG.oauthCloud?.api_base_url ||
+                "https://smarttasks.cloud/api"
+            );
+        case "de":
+            return (
+                DEFAULT_SYSTEM_CONFIG.oauthDE?.api_base_url ||
+                "https://smarttasks.de/api"
+            );
+        case "local": // FIX: Add local API base URL for dev
+            return (
+                DEFAULT_SYSTEM_CONFIG.oauthLocal?.api_base_url ||
+                "http://smarttasks.local/api"
+            );
+        default:
+            // Fallback to cloud if unknown, or throw an error depending on desired strictness
+            console.warn(
+                `Unknown authServer type: ${authServer}. Defaulting to cloud API base URL.`,
+            );
+            return (
+                DEFAULT_SYSTEM_CONFIG.oauthCloud?.api_base_url ||
+                "https://smarttasks.cloud/api"
+            );
+    }
+};
+
+const apiClientInstance = {
+    // Modified request to accept an explicit 'token' parameter for authentication
+    request: async (
+        method,
+        path,
+        data = null,
+        authServer = "cloud",
+        token = null,
+        customFetchOptions = {},
+    ) => {
+        // Determine the full URL. If 'path' is already an absolute URL, use it directly.
+        // Otherwise, prepend the base URL determined by authServer.
+        const url =
+            path.startsWith("http://") || path.startsWith("https://")
+                ? path
+                : `${getApiBaseUrl(authServer)}${path}`;
+
+        console.log(`>>> apiClient: Requesting ${method} ${url}`);
+        const headers = {
+            "Content-Type": "application/json",
+            ...customFetchOptions.headers, // Allow custom headers to override or add
+        };
+        // Add Authorization header if a token is provided
+        if (token) {
+            headers["Authorization"] = `Bearer ${token}`;
+        }
+
+        const config = {
+            method,
+            headers,
+            ...customFetchOptions, // Spread customFetchOptions after headers to allow body to be overridden
+        };
+        if (data) {
+            config.body = JSON.stringify(data);
+        }
+
+        try {
+            const response = await fetch(url, config);
+            if (!response.ok) {
+                let errorData;
+                try {
+                    errorData = await response.json();
+                } catch (e) {
+                    errorData = {
+                        message:
+                            response.statusText ||
+                            `HTTP error! Status: ${response.status}`,
+                    };
+                }
+                console.error(
+                    `>>> apiClient: API Error ${response.status} for ${method} ${url}:`,
+                    errorData,
+                );
+                // Graceful 404 handling
+                const errorMessage = errorData?.message || `HTTP error! Status: ${response.status}`;
+                console.error(`>>> apiClient: ${method} ${url} failed with ${response.status}`);
+
+                const error = new Error(errorMessage);
+                error.status = response.status;
+                error.data = errorData;
+
+                if (response.status === 404) {
+                // You can return null or a specific value
+                return null; // ✅ prevent crash on 404
+                }
+
+                throw error;
+
+            }
+            if (response.status === 204) {
+                return null;
+            }
+            const responseData = await response.json();
+            console.log(
+                `>>> apiClient: Response for ${method} ${url}:`,
+                responseData,
+            );
+            return responseData;
+        } catch (error) {
+            console.error(
+                `>>> apiClient: Network or other error for ${method} ${url}:`,
+                error,
+            );
+            if (error.status) throw error;
+            const networkError = new Error(
+                error.message || "A network error occurred.",
+            );
+            networkError.isNetworkError = true;
+            throw networkError;
+        }
+    },
+
+    // Helper methods now correctly pass paths relative to the /api base
+    // They also pass the token from the context, which AuthContext and other service calls will provide.
+    get: (path, authServer = "cloud", token = null, options = {}) =>
+        apiClientInstance.request(
+            "GET",
+            path,
+            null,
+            authServer,
+            token,
+            options,
+        ),
+    post: (path, data, authServer = "cloud", token = null, options = {}) =>
+        apiClientInstance.request(
+            "POST",
+            path,
+            data,
+            authServer,
+            token,
+            options,
+        ),
+    put: (path, data, authServer = "cloud", token = null, options = {}) =>
+        apiClientInstance.request(
+            "PUT",
+            path,
+            data,
+            authServer,
+            token,
+            options,
+        ),
+    delete: (path, authServer = "cloud", token = null, options = {}) =>
+        apiClientInstance.request(
+            "DELETE",
+            path,
+            null,
+            authServer,
+            token,
+            options,
+        ),
+};
+export default apiClientInstance;

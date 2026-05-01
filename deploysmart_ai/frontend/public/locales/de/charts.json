@@ -1,0 +1,83 @@
+{
+    "metadata": {
+      "source_label": "Quelle",
+      "source_text": "Synthetisiert aus Berichten von McKinsey, Deloitte, WEF, Gartner und der OECD (2023–2025)",
+      "last_updated": "17.12.2025",
+      "live_badge": "LIVE-DATEN"
+    },
+    "automation_risk": {
+      "title": "Globales Automatisierungsrisiko",
+      "system_vectors": "SYSTEM_ADAPTIONS_VEKTOREN",
+      "subtitle": "Adoption vs. Risiko (2025–2028)",
+      "label_adoption": "Adoption",
+      "label_risk": "Risiko",
+      "y_axis_label": "Prozentsatz (%)",
+      "series_adoption": "Automatisierungsrate",
+      "series_risk": "Schwellenwert für Arbeitsplatzverlust",
+      "years": {
+        "2025": {
+          "automation_adoption_rate": 28,
+          "jobs_at_high_risk_percent": 14,
+          "notes": "McKinsey Global Institute: 14 % der weltweiten Belegschaft müssen bis 2030 möglicherweise den Beruf wechseln; die Adoption Anfang 2025 liegt laut Deloitte AI Index bei ca. 28 %."
+        },
+        "2026": {
+          "automation_adoption_rate": 38,
+          "jobs_at_high_risk_percent": 19,
+          "notes": "Gartner prognostiziert, dass bis 2026 40 % der Unternehmen eine KI-gestützte Entwicklung implementiert haben werden."
+        },
+        "2027": {
+          "automation_adoption_rate": 52,
+          "jobs_at_high_risk_percent": 27,
+          "notes": "WEF Future of Jobs 2025: Über 50 % der Unternehmen erwarten eine KI-Transformation bis 2027."
+        },
+        "2028": {
+          "automation_adoption_rate": 68,
+          "jobs_at_high_risk_percent": 35,
+          "notes": "Prognostizierter Wendepunkt basierend auf exponentiellen Adoptionskurven (McKinsey/Oxford)."
+        }
+      }
+    },
+    "occupation_risk": {
+      "title": "Risikostufen nach Berufsgruppen",
+      "tiers": {
+        "high": "Hohes Risiko",
+        "medium": "Mittleres Risiko",
+        "low": "Geringes Risiko"
+      },
+      "professions": {
+        "data_entry": "Datenerfasser",
+        "telemarketer": "Telemarketing-Mitarbeiter",
+        "customer_service": "Kundenservice (Routineaufgaben)",
+        "bookkeeper": "Buchhalter (Grundlagen)",
+        "assembly": "Fließbandarbeiter",
+        "graphic_designer": "Grafikdesigner",
+        "content_writer": "Content-Ersteller / Texter",
+        "paralegal": "Rechtsanwaltsfachangestellter",
+        "financial_analyst": "Finanzanalyst (Routine-Reporting)",
+        "truck_driver": "LKW-Fahrer",
+        "software_engineer": "Software-Ingenieur",
+        "nurse": "Pflegefachkraft / Nurse Practitioner",
+        "manager": "Strategischer Manager",
+        "therapist": "Therapeut",
+        "teacher": "Lehrer (Fokus auf Kreativität/Mentoring)"
+      }
+    },
+    "emerging_roles": {
+      "title": "Zukunftsbilder: Neue Rollen (2028)",
+      "roles": [
+        "KI-Ethik-Beauftragter",
+        "Mensch-KI-Orchestrator",
+        "Data Curator (Datenkurator)",
+        "AR-Experience-Designer",
+        "Coach für lebenslanges Lernen"
+      ]
+    },
+    "trends": {
+      "title": "Wichtige Trends",
+      "items": [
+        "KI ergänzt, statt nur zu automatisieren: 70 % der Unternehmen, die KI nutzen, berichten von Produktivitätssteigerungen (Deloitte 2025)",
+        "Dringlichkeit der Umschulung: 85 Mio. Arbeitsplätze fallen weg, 97 Mio. entstehen neu bis 2025 (WEF)",
+        "Hybride Rollen dominieren die Zukunft: Erfolg hängt von der Zusammenarbeit zwischen Mensch und KI ab"
+      ]
+    }
+  }

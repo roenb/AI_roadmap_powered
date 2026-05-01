@@ -1,0 +1,65 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: predictivescalers.smarttasks.ai
+spec:
+  group: smarttasks.ai
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                targetDeployment:
+                  type: string
+                  description: The name of the Kubernetes Deployment to scale.
+                minReplicas:
+                  type: integer
+                  description: Minimum number of replicas.
+                maxReplicas:
+                  type: integer
+                  description: Maximum number of replicas.
+                predictionWindow:
+                  type: string
+                  description: Time window for which to predict load (e.g., 30m, 1h).
+                metrics:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      listName:
+                        type: string
+                      path:
+                        type: string
+              required: [targetDeployment, minReplicas, maxReplicas]
+  scope: Namespaced
+  names:
+    plural: predictivescalers
+    singular: predictivescaler
+    kind: PredictiveScaler
+    shortNames: [pscale]
+---
+# Custom resource instance that the controller will manage
+apiVersion: smarttasks.ai/v1
+kind: PredictiveScaler
+metadata:
+  name: llm-fleet-predictor
+  namespace: llm
+spec:
+  targetDeployment: llm-worker
+  minReplicas: 1
+  maxReplicas: 21
+  predictionWindow: 30m
+  metrics:
+    - type: redis_queue
+      listName: llm_queue
+    - type: http_requests
+      path: /generate
+      window: 5m

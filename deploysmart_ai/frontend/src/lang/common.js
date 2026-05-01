@@ -1,0 +1,18 @@
+export const common = {
+  selectPlaceholder: "Please select...",
+  submit: "Submit",
+  loadingDashboard: "Loading dashboard...",
+  errorFetchingFeatures: "Failed to fetch features",
+  accessDenied: "Access denied",
+  dashboardTitle: "Dashboard",
+  exploreFeature: "Explore Feature",
+  featureDetails: "Feature Details",
+  hideDetails: "Hide Details",
+  showDetails: "Show Details",
+  privacyPolicy: "Privacy Policy",
+  welcomeMessage: "Welcome to your AI Roadmap Dashboard",
+  getStarted: "Get started by exploring features",
+  configTitle: "Project Configuration",
+  configLoadError: "Failed to load configuration",
+  bulkUpdate: "Apply Bulk Update",
+};

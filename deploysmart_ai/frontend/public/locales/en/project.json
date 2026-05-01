@@ -1,0 +1,61 @@
+export const project = {
+  "creation.title": "Create New SmartTasks Project",
+  "creation.tab.projectDetails": "Project Details",
+  "creation.tab.addPipelines": "Pipelines (Inline in Manifest)", // MODIFIED: Simplified label
+  "creation.label.projectName": "Project Name",
+  "creation.label.projectJsonManifest": "Project JSON Manifest",
+  "creation.placeholder.projectName":
+    "Enter project name (e.g., My AI Assistant)",
+  "creation.placeholder.projectJsonManifest":
+    "Paste the full project JSON (including 'global' variables and 'rules' array)", // MODIFIED: Added instruction for rules array
+  "creation.button.createProject": "Create Project",
+  "creation.button.creating": "Creating Project...",
+  "creation.error.missingFields": "Missing fields.",
+  "creation.error.projectNameAndJsonRequired":
+    "Project name and project JSON are required.",
+  "creation.error.invalidPipelineJson": "Invalid Pipeline JSON",
+  "creation.error.failedToCreateProject":
+    "Failed to create project or pipelines.",
+  "creation.error.fileReadFailed": "Failed to read file.",
+  "creation.success.projectCreated": "Project created successfully!",
+  "creation.success.globalVariablesSet": "Global variables set successfully!",
+  "creation.success.pipelineCreated": "Pipeline created:",
+  "creation.success.allDone": "All operations completed!",
+  "creation.message.projectId": "Project ID:",
+  "creation.message.checkProjectConfig":
+    "Check the Project Configuration page to see your new project and pipelines.",
+
+  // REMOVED: Redundant file upload keys
+  // "creation.label.pipelineManifests": "Pipeline JSON Manifests",
+  // "creation.label.uploadedFiles": "Uploaded Files:",
+  // "creation.tip.uploadMultiple": "You can upload multiple pipeline JSON files at once.",
+
+  "config.title": "SmartTasks Project Configuration",
+  "config.globalVariables": "Global Variables:",
+  "config.noGlobalVariables": "No global variables defined.",
+  "config.pipelines": "Pipelines:",
+  "config.noPipelines": "No pipelines associated with this project.",
+  "config.noProjects.title": "No Projects Found",
+  "config.noProjects.description":
+    "It looks like there are no projects deployed yet.\nYou can create one from the 'Create Project' page.",
+  "config.noProjects.createNow": "Create Project Now",
+  "config.status.deployed": "Deployed",
+  "config.status.notDeployed": "Not Deployed",
+  "config.webhookUrl": "Webhook URL",
+  "config.error.fetchFailed": "Failed to fetch projects.",
+  "config.runToolButton": "Run Tool",
+  "config.toolRunning": "Running Tool...",
+  "config.toolRunSuccess": "Tool executed successfully!",
+  "config.toolRunFailed": "Tool execution failed.",
+  "config.syncedToBackend": "Synced to backend",
+  "config.backendSyncFailed": "Backend Sync Failed",
+  "config.localSave": "Local Save",
+  "config.allProjects": "All Projects",
+  "import.title": "Import Existing Projects & Pipelines",
+  "import.label.selectProject": "Select a Project:",
+  "import.label.selectPipelines": "Select Pipelines to Import:",
+  "import.placeholder.selectProject": "Select a project to view its pipelines",
+  "import.info.noPipelines": "No pipelines found for this project.",
+  "import.info.importSummary": "Import Summary",
+  "import.info.importResults":
+    "Successfully imported {{successful}} pipelines.\nsFailed: {{failed}}.",

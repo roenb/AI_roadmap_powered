@@ -1,0 +1,157 @@
+{
+  "features": [
+    {
+      "feature_slug": "llm_builder",
+      "name": "LLM Builder",
+      "plans_access": {
+        "FREE": false,
+        "PERSONAL": true,
+        "PROFESSIONAL": true,
+        "ENTERPRISE": true
+      },
+      "min_credits_required": 1
+    },
+    {
+      "feature_slug": "message_templates",
+      "name": "Message Templates",
+      "plans_access": {
+        "FREE": true,
+        "PERSONAL": true,
+        "PROFESSIONAL": true,
+        "ENTERPRISE": true
+      },
+      "min_credits_required": 0
+    },
+    {
+      "feature_slug": "advanced_analytics",
+      "name": "Advanced Analytics",
+      "plans_access": {
+        "FREE": false,
+        "PERSONAL": false,
+        "PROFESSIONAL": true,
+        "ENTERPRISE": true
+      },
+      "min_credits_required": 0
+    },
+    {
+      "feature_slug": "gpu_launcher",
+      "name": "GPU Launcher",
+      "description": "Launch and manage GPU instances on cloud providers for AI model deployment and computation.",
+      "min_credits_required": 0,
+      "core_capabilities": [
+        "Hugging Face GGUF model deployment",
+        "Adjustable VRAM allocation tiers (Cheapest, Power, MegaPower)",
+        "Manual model size override",
+        "EU region filtering",
+        "Start, Stop, Delete GPU instances",
+        "Real-time GPU status monitoring",
+        "Access to instance logs",
+        "Access to instance API endpoints (chat, tools, instructions, metadata)"
+      ],
+      "technical_requirements": ["Vast.ai API Key", "Hugging Face Token"],
+      "limits_by_plan": {
+        "FREE": {
+          "max_concurrent_gpus": 1,
+          "multi_platform_enabled": false,
+          "vram_multiplier_tiers_available": ["cheap"],
+          "default_disk_space_gb_per_instance": 100
+        },
+        "PERSONAL": {
+          "max_concurrent_gpus": 3,
+          "multi_platform_enabled": true,
+          "vram_multiplier_tiers_available": ["cheap", "power"],
+          "default_disk_space_gb_per_instance": 100
+        },
+        "PROFESSIONAL": {
+          "max_concurrent_gpus": 5,
+          "multi_platform_enabled": true,
+          "vram_multiplier_tiers_available": ["cheap", "power", "megapower"],
+          "default_disk_space_gb_per_instance": 100
+        },
+        "ENTERPRISE": {
+          "max_concurrent_gpus": -1,
+          "multi_platform_enabled": true,
+          "vram_multiplier_tiers_available": ["cheap", "power", "megapower"],
+          "default_disk_space_gb_per_instance": 100
+        }
+      },
+      "global_tool_defaults": {
+        "vram_multiplier_definitions": {
+          "cheap": 1.5,
+          "power": 2.5,
+          "megapower": 4.0,
+          "balanced": 1.5
+        },
+        "default_log_tail_lines": 1000,
+        "default_check_interval_seconds": 10,
+        "supported_cloud_platforms": [
+          "Vast.ai",
+          "AWS (coming soon)",
+          "Azure (coming soon)",
+          "HuggingFace Spaces (coming soon)"
+        ]
+      }
+    },
+    {
+      "feature_slug": "linkedin_helper",
+      "name": "LinkedIn Helper Application",
+      "description": "Assists with LinkedIn sales engagement by extracting contact and company information, composing personalized messages, and integrating with CRM systems.",
+      "min_credits_required": 0,
+      "core_capabilities": [
+        "Extract contact details (name, title, email, location) from raw LinkedIn profile text using LLM",
+        "Extract company information (name, ticker, industry, CEO, HQ, revenue, employees, description) from various text sources (10K, 8K, overview) via LLM or ticker lookup",
+        "Generate personalized connection messages based on contact/company details and context",
+        "Submit extracted contact and company data directly to CRM",
+        "Suggest follow-up messages based on previous notes",
+        "Schedule and track follow-up tasks",
+        "Monitor system and pipeline logs for operations"
+      ],
+      "technical_requirements": [
+        "OpenAI API Key (for LLM extraction and message generation)",
+        "CRM API access (e.g., SuiteCRM for contact/company submission)",
+        "Access to external APIs for company data enrichment (if not LLM-based)"
+      ],
+      "limits_by_plan": {
+        "FREE": {
+          "max_contact_extractions_per_month": 10,
+          "max_company_extractions_per_month": 5,
+          "max_message_generations_per_month": 15,
+          "crm_submission_enabled": false,
+          "follow_up_suggestions_enabled": false,
+          "advanced_analytics_enabled": false
+        },
+        "PERSONAL": {
+          "max_contact_extractions_per_month": 50,
+          "max_company_extractions_per_month": 20,
+          "max_message_generations_per_month": 75,
+          "crm_submission_enabled": true,
+          "follow_up_suggestions_enabled": true,
+          "advanced_analytics_enabled": false
+        },
+        "PROFESSIONAL": {
+          "max_contact_extractions_per_month": 200,
+          "max_company_extractions_per_month": 100,
+          "max_message_generations_per_month": 300,
+          "crm_submission_enabled": true,
+          "follow_up_suggestions_enabled": true,
+          "advanced_analytics_enabled": true
+        },
+        "ENTERPRISE": {
+          "max_contact_extractions_per_month": -1,
+          "max_company_extractions_per_month": -1,
+          "max_message_generations_per_month": -1,
+          "crm_submission_enabled": true,
+          "follow_up_suggestions_enabled": true,
+          "advanced_analytics_enabled": true
+        }
+      },
+      "global_tool_defaults": {
+        "default_llm_model": "gpt-4",
+        "default_extraction_temperature": 0.4,
+        "default_message_tone": "default",
+        "default_reminder_threshold_days": 5
+      }
+    }
+  ],
+  "default_plan_llm_access": false
+}

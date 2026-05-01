@@ -1,0 +1,68 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
+
+// Import language bundles
+import * as en from "../src/components/config/lang/en/lang";
+import * as de from "../src/components/config/lang/de/lang";
+import * as es from "../src/components/config/lang/es/lang";
+import * as fr from "../src/components/config/lang/fr/lang";
+import * as vi from "../src/components/config/lang/vi/lang";
+
+const ALL_LANGUAGES = ["en", "de", "es", "fr", "vi"];
+
+/**
+ * HELPER: Safely extracts namespaces from the language exports.
+ * This prevents the "missingKey" crashes that turn the screen black.
+ */
+const getResources = (langMod) => ({
+  common: langMod.default?.common || {},
+  dashboard: langMod.default?.dashboard || {},
+  forecast: langMod.default?.forecast || {},
+  readiness: langMod.default?.readiness || {},
+  config: langMod.default?.config || {},
+  settings: langMod.default?.settings || {},
+  // FIX: Added 'error' namespace to resolve the 404.title / 404.message warnings
+  error: langMod.default?.error || {},
+});
+
+const resources = {
+  en: getResources(en),
+  de: getResources(de),
+  es: getResources(es),
+  fr: getResources(fr),
+  vi: getResources(vi),
+};
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources,
+    fallbackLng: "en",
+    // lng: "en", // In Next.js, we usually let the detector handle this
+    supportedLngs: ALL_LANGUAGES,
+    debug: false, // Set to true only if debugging path resolution
+
+    // FIX: Include all namespaces used across the IAIso Framework
+    ns: ["common", "dashboard", "forecast", "readiness", "config", "settings", "error"],
+    defaultNS: "common",
+
+    interpolation: {
+      escapeValue: false,
+    },
+
+    // 🔑 CRITICAL FIX: enable nested key resolution for Boardwalk engine
+    keySeparator: ".",
+    nsSeparator: ":",
+
+    react: {
+      useSuspense: false,
+      // FIX: Ensure components don't unmount if a key is missing
+      bindI18n: 'languageChanged loaded',
+    },
+  });
+
+i18n.languages = ALL_LANGUAGES;
+
+export default i18n;

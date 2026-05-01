@@ -1,0 +1,13 @@
+{
+  "header": {
+    "diagnostic_mode": "MODO DE DIAGNÓSTICO DEL SISTEMA",
+    "title_line_1": "No puedes dirigir",
+    "title_line_2": "lo que no ves.",
+    "description": "El pronóstico mostró la tormenta. Este es el casco de tu barco."
+  },
+  "org": {
+    "startup": "Startup",
+    "sme": "PyME",
+    "enterprise": "Empresa"
+  }
+}

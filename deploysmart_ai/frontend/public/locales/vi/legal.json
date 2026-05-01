@@ -1,0 +1,52 @@
+{
+    "privacy": {
+      "title": "Chính sách Bảo mật",
+      "last_updated": "Cập nhật lần cuối: Tháng 1 năm 2026",
+      "intro": "Tại deploysmart_ai, chúng tôi coi trọng quyền riêng tư của bạn và cam kết bảo vệ dữ liệu cá nhân của bạn. Chính sách này phác thảo cách chúng tôi xử lý thông tin khi bạn sử dụng các công cụ mô phỏng và dịch vụ của chúng tôi.",
+      "sections": [
+        {
+          "title": "1. Thông tin chúng tôi thu thập",
+          "content": "Chúng tôi thu thập thông tin bạn cung cấp trực tiếp cho chúng tôi, chẳng hạn như khi bạn tạo tài khoản, nhập tham số mô phỏng hoặc liên hệ hỗ trợ. Điều này bao gồm thông tin liên hệ cơ bản (tên, email) và các chỉ số hoạt động được nhập vào trình mô phỏng."
+        },
+        {
+          "title": "2. Cách chúng tôi sử dụng dữ liệu của bạn",
+          "content": "Chúng tôi sử dụng dữ liệu của bạn để cung cấp, duy trì và cải thiện công cụ mô phỏng của chúng tôi. Dữ liệu nhập vào trình mô phỏng được xử lý để tạo dự báo và không được chia sẻ với bên thứ ba cho mục đích tiếp thị."
+        },
+        {
+          "title": "3. Bảo mật dữ liệu",
+          "content": "Chúng tôi thực hiện các biện pháp bảo mật theo tiêu chuẩn ngành, bao gồm mã hóa AES-256 cho dữ liệu lưu trữ và truyền tải, để bảo vệ thông tin của bạn khỏi sự truy cập trái phép."
+        },
+        {
+          "title": "4. Quyền của bạn",
+          "content": "Tùy thuộc vào vị trí của bạn, bạn có quyền truy cập, chỉnh sửa hoặc xóa dữ liệu cá nhân của mình. Bạn cũng có thể từ chối xử lý dữ liệu không thiết yếu thông qua cài đặt quyền riêng tư của chúng tôi."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Điều khoản Dịch vụ",
+      "last_updated": "Cập nhật lần cuối: Tháng 1 năm 2026",
+      "intro": "Vui lòng đọc kỹ các Điều khoản Dịch vụ này trước khi sử dụng nền tảng deploysmart_ai. Bằng cách truy cập dịch vụ của chúng tôi, bạn đồng ý bị ràng buộc bởi các điều khoản này.",
+      "sections": [
+        {
+          "title": "1. Chấp nhận các điều khoản",
+          "content": "Bằng cách truy cập hoặc sử dụng dịch vụ của chúng tôi, bạn đồng ý tuân thủ các Điều khoản này và tất cả các luật và quy định hiện hành. Nếu bạn không đồng ý với bất kỳ điều khoản nào, bạn sẽ bị cấm sử dụng trang web này."
+        },
+        {
+          "title": "2. Giấy phép sử dụng",
+          "content": "Quyền truy cập tạm thời vào công cụ mô phỏng deploysmart_ai được cấp cho mục đích đánh giá cá nhân hoặc nội bộ doanh nghiệp. Đây là việc cấp giấy phép, không phải chuyển nhượng quyền sở hữu."
+        },
+        {
+          "title": "3. Tuyên bố từ chối trách nhiệm mô phỏng",
+          "content": "Công cụ 'Mô phỏng Kiểm soát AI' và 'Dự báo' là các mô hình dự đoán dựa trên thuật toán xác suất. deploysmart_ai không bảo đảm về độ chính xác hoặc độ tin cậy của các dự đoán cụ thể trong tương lai."
+        },
+        {
+          "title": "4. Quyền sở hữu trí tuệ",
+          "content": "Các thuật toán cơ bản, thiết kế trực quan và kiến trúc phần mềm vẫn là tài sản độc quyền của deploysmart_ai. Các đầu vào do người dùng tạo ra vẫn là tài sản của người dùng."
+        },
+        {
+          "title": "5. Giới hạn trách nhiệm",
+          "content": "Trong mọi trường hợp, deploysmart_ai sẽ không chịu trách nhiệm cho bất kỳ thiệt hại nào (bao gồm, nhưng không giới hạn, thiệt hại do mất dữ liệu hoặc lợi nhuận) phát sinh từ việc sử dụng hoặc không thể sử dụng các tài liệu trên trang web của chúng tôi."
+        }
+      ]
+    }
+  }

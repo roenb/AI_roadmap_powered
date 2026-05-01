@@ -1,0 +1,63 @@
+{
+  "source": "Synthesized from McKinsey, Deloitte, WEF, Gartner, OECD reports (2023–2025)",
+  "last_updated": "2025-12-17",
+  "global_automation_risk_by_year": {
+    "2025": {
+      "automation_adoption_rate": 28,
+      "jobs_at_high_risk_percent": 14,
+      "source_notes": "McKinsey Global Institute: 14% of global workforce may need to switch occupations by 2030; early 2025 adoption trending at ~28% per Deloitte AI Index"
+    },
+    "2026": {
+      "automation_adoption_rate": 38,
+      "jobs_at_high_risk_percent": 19,
+      "source_notes": "Gartner predicts 40% of enterprises will have AI-augmented development by 2026"
+    },
+    "2027": {
+      "automation_adoption_rate": 52,
+      "jobs_at_high_risk_percent": 27,
+      "source_notes": "WEF Future of Jobs 2025: 50%+ of companies expect AI transformation by 2027"
+    },
+    "2028": {
+      "automation_adoption_rate": 68,
+      "jobs_at_high_risk_percent": 35,
+      "source_notes": "Projected inflection point based on exponential adoption curves (McKinsey/Oxford)"
+    }
+  },
+  "occupation_risk_tiers": {
+    "high_risk": [
+      "Data Entry Clerk",
+      "Telemarketer",
+      "Customer Service Rep (routine)",
+      "Bookkeeper (basic)",
+      "Assembly Line Worker"
+    ],
+    "medium_risk": [
+      "Graphic Designer",
+      "Content Writer",
+      "Paralegal",
+      "Financial Analyst (routine reporting)",
+      "Truck Driver"
+    ],
+    "low_risk": [
+      "Software Engineer",
+      "Nurse Practitioner",
+      "Strategic Manager",
+      "Therapist",
+      "Teacher (creative/mentoring focus)"
+    ]
+  },
+  "emerging_roles_2028": [
+    "AI Ethics Officer",
+    "Human-AI Orchestrator",
+    "Data Curator",
+    "Augmented Reality Experience Designer",
+    "Lifelong Learning Coach"
+  ],
+  "key_trends": [
+    "AI is augmenting, not just automating: 70% of companies using AI report productivity gains (Deloitte 2025)",
+    "Reskilling urgency: 85M jobs displaced, 97M created by 2025 (WEF)",
+    "Hybrid roles dominate future: success depends on human + AI collaboration"
+  ],
+  "community_signal_status": "warming_up",
+  "real_data_threshold_met": false
+}

@@ -1,0 +1,15 @@
+{
+  "telemetry": {
+    "title": "SYSTEMSTATUS",
+    "status_active": "EINDÄMMUNG AKTIV",
+    "status": {
+      "NOMINAL": "NOMINAL",
+      "UNSTABLE": "INSTABIL",
+      "CRITICAL": "KRITISCH"
+    },
+    "teaser": {
+      "title": "Statische Modelle versagen in dynamischen Systemen.",
+      "cta": "SIMULATION STARTEN"
+    }
+  }
+}

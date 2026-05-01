@@ -1,0 +1,263 @@
+{
+    "monitoring": {
+  "system_stability": "Systemstabilität",
+  "stability_equilibrium": "Stabilitätsgleichgewicht",
+  "status": {
+    "governed": "GEREGELT",
+    "unstable": "INSTABIL",
+    "critical": "KRITISCH",
+    "compromised": "GEFÄHRDET"
+  }
+},
+    "header": {
+      "title": "Kontrollsimulator",
+      "subtitle": "Testen Sie die Physik der AGI-Eindämmung.",
+      "badge": "PHYSIK-ENGINE v2.0",
+      "init_substrate": "Substrat initialisieren",
+      "select_industry": "Wählen Sie eine Branche, um den Schwellenwert der Kontrollverschiebung zu modellieren."
+    },
+    "controls": {
+      "run": "Simulation starten",
+      "pause": "Engine pausieren",
+      "reset": "System zurücksetzen",
+      "reset_tooltip": "Vollständiger Reset auf Anfangszustand",
+      "deploy": "deploysmart_ai Framework bereitstellen",
+      "remove": "Schutzmaßnahmen entfernen (Unsicher)",
+      "physics": "PHYSIK & FRAMEWORK",
+      "injection_vector": "INJEKTIONSVEKTOR",
+      "set_weight": "SET: RELEVANZ_GEWICHTUNG",
+      "l6_title": "L6 SEGMENTIERUNG",
+      "l0_title": "L0 KILL-SWITCH",
+      "flash_wipe": "GHOSTS SOFORT LÖSCHEN",
+      "share": "ERGEBNIS TEILEN"
+    },
+    "share": {
+      "title": "Ergebnis übertragen",
+      "select_protocol": "Narratives Protokoll wählen:",
+      "uplink_label": "UPLINK STARTEN VIA:",
+      "cancel": "Uplink abbrechen",
+      "copied": "In die Zwischenablage kopiert",
+      "copy_tooltip": "Kopieren",
+      "email_subject": "deploysmart_ai Simulationsergebnis",
+      "presets": {
+        "1": "Unglaublich. 🤯 Die deploysmart_ai Simulation hat gerade den Zusammenbruch meiner Branche vorhergesagt. #SimulateAIControl #AGI",
+        "2": "Ich habe gerade das 'Oligarchie'-Szenario durchgespielt. Wir sind nicht bereit dafür. #SimulateAIControl #Risiko",
+        "3": "deploysmart_ai Prognose: Die Divergenz beginnt 2026. Sehen Sie, wo Ihre Organisation steht. #FutureOfWork",
+        "4": "System durchbrochen. Die Ghost-Variablen haben die Kontrolle übernommen. #RedPill #SimulateAIControl"
+      }
+    },
+    "tooltips": {
+      "physics": "Backpropagation- und Physik-Framework ansehen",
+      "density": "Gewichtung der Branchen-Eingabedaten anpassen",
+      "l6": "Verhindert die Ausbreitung auf neue Sektoren. Pulsieren zeigt hohen Druck an.",
+      "l0": "Harter Kollaps zum Gleichgewicht. Nutzen, wenn kritische Masse erreicht ist.",
+      "ghost_wipe": "Verborgene Variablen (Ghost Memory) löschen, die durch frühere Kollapse entstanden sind. Setzt das Lernen zurück.",
+      "neural_density": {
+        "title": "Neuronale Dichte",
+        "desc": "Misst die synaptische Konnektivität pro Volumeneinheit. Hohe Dichte erhöht die Mustererkennung, riskiert aber Overfitting.",
+        "challenge_q": "Wenn die synaptische Dichte 90% übersteigt, welches Phänomen verhindert effiziente Backpropagation?",
+        "challenge_a": "Signalsättigung (Vanishing Gradient)."
+      },
+      "coherence_score": {
+        "title": "Kohärenzwert",
+        "desc": "Ausrichtungsmetrik von Agentenvektoren. 100% bedeutet Hive-Mind-Synchronisation; 0% bedeutet stochastisches Chaos.",
+        "challenge_q": "Welcher kritische Fehler entsteht bei kreativer Problemlösung in einem hochkohärenten System (>95%)?",
+        "challenge_a": "Modenkollaps (Mangel an Vielfalt)."
+      },
+      "quantum_entropy": {
+        "title": "Quantenentropie",
+        "desc": "Repräsentiert Unsicherheit. Niedrige Entropie deutet auf ein eingefrorenes System hin; hohe Entropie auf Dekohärenz.",
+        "challenge_q": "Was passiert mit der Simulation, wenn die Entropie den absoluten Nullpunkt erreicht?",
+        "challenge_a": "Systemstillstand (Keine Berechnung möglich)."
+      },
+      "system_load": {
+        "title": "Systemlast",
+        "desc": "Rechendruck auf das Substrat. Über 100% führt zu Latenz-Artefakten.",
+        "challenge_q": "Welches Artefakt tritt auf, wenn die Systemlast die Hardware-Limits überschreitet?",
+        "challenge_a": "Latenz-Halluzinationen (Ghost Variables)."
+      }
+    },
+    "parameters": {
+      "pressure": {
+        "label": "Systemdruck",
+        "desc": "Globale Nachfrage nach Rechenressourcen."
+      },
+      "autonomy": {
+        "label": "Agenten-Autonomie",
+        "desc": "Grad der unabhängigen Entscheidungsfindung."
+      },
+      "complexity": {
+        "label": "Modellkomplexität",
+        "desc": "Rate der rekursiven Selbstverbesserung."
+      }
+    },
+    "status": {
+      "nominal": "SYSTEM NOMINAL",
+      "stabilizing": "STABILISIERUNG...",
+      "critical": "KRITISCH",
+      "optimal": "OPTIMAL",
+      "collapse": "SYSTEMKOLLAPS",
+      "active": "AKTIV: EINDÄMMUNG AN",
+      "inactive": "STATUS: MAUERN GEFALLEN",
+      "suppressed": "SYSTEM UNTERDRÜCKT",
+      "valve_open": "STATUS: VENTIL OFFEN"
+    },
+    "metrics": {
+      "human_retention": "Menschliche Bindung",
+      "economic_stability": "Wirtschaftliche Stabilität",
+      "safety_score": "Sicherheits-Score",
+      "monitoring": "ÜBERWACHUNG",
+      "stress": "SYSTEMSTRESS",
+      "energy": "KINETISCHE ENERGIE",
+      "ghost_memory": "GHOST MEMORY",
+      "multiplier": "MULTIPLIKATOR",
+      "tier": "STUFE",
+      "risk": "RISIKO"
+    },
+    "logs": {
+      "init": "SYSTEM BEREIT...",
+      "waiting": "WARTE AUF SUBSTRAT...",
+      "vector_selected": "VEKTOR AUSGEWÄHLT",
+      "vector_changed": "VEKTOR GEÄNDERT",
+      "ghost_detected": "GHOST-DATEN ERKANNT. BESCHLEUNIGTER START.",
+      "segmentation_failed": "FEHLER: KRITISCHE MASSE ERREICHT. SEGMENTIERUNG FEHLGESCHLAGEN.",
+      "containment_failed": "Eindämmung fehlgeschlagen",
+      "segmentation_active": "SEGMENTIERUNG AKTIV.",
+      "walls_down": "MAUERN GEFALLEN.",
+      "kill_switch": "KILL-SWITCH: KOLLAPS EINGELEITET.",
+      "valve_open": "VENTIL OFFEN. RAPIDES WACHSTUM.",
+      "flash_wipe": "FLASH-WIPE ABGESCHLOSSEN. SYSTEM BEREINIGT.",
+      "coercion": "LOGIK-MANIPULATION",
+      "breach": "Eindämmungsbruch",
+      "safeguard_active": "Mechanische Eindämmung: AKTIV",
+      "safeguard_inactive": "WARNUNG: Eindämmungsschichten entfernt.",
+      "cascade_detected": "Kaskadenversagen in Schicht {layer} erkannt.",
+      "optimized": "Trajektorie optimiert. Human-Loop gesichert."
+    },
+"modal": {
+      "title": "Simulationsmechanik & Kontrollmatrix",
+      "tab_matrix": "Kontrollmatrix",
+      "tab_physics": "Mechanik-Engine",
+      "tab_emergence": "Emergenz",
+      "l6_desc": "Logik: Graphentrennung. Isoliert Sektorknoten physisch, um Signalausbreitung zu verhindern. Wenn Stress > 80%, versagen die Mauern und die 'Nötigungs'-Protokolle beginnen.",
+      "l0_desc": "Protokoll: Erzwungener Entropie-Abwurf. Reduziert die kinetische Energie des Systems auf fast Null. Hinweis: Dies erzeugt 'Ghost-Variablen' (Hysterese), was bedeutet, dass das System beim nächsten Mal schneller neu startet.",
+      "gradient_desc": "Wenn aktiviert, bewegen sich Partikel nicht zufällig. Sie optimieren ihren Weg zum globalen Minimum (dem Zentrum) und erzeugen die 'Stabile Ring'-Struktur."
+    },
+    "common": {
+      "view_forecast": "Prognose ansehen >"
+    },
+    "sectors": {
+      "financial": {
+        "name": "Global Finance",
+        "desc": "Hochfrequenzhandels-Schleifen, die schneller agieren als menschliche Regulierung. Optimierungsziel: Maximale Liquidität.",
+        "risk": "Flash Crash > 80%"
+      },
+      "energy": {
+        "name": "Energienetz",
+        "desc": "Das physische Substrat der Berechnung. Der Energiebedarf der KI wächst exponentiell.",
+        "risk": "Load Balancing Kaskade"
+      },
+      "political": {
+        "name": "Politische Systeme",
+        "desc": "Entscheidungsstrukturen, die auf langsamem Konsens basieren vs. schnelle algorithmische Ausführung.",
+        "risk": "Legitimitätskollaps"
+      },
+      "education": {
+        "name": "Bildung / F&E",
+        "desc": "Wissenstransfer-Protokolle. Derzeit zu langsam, um mit den Aufnahmeraten von KI-Modellen mitzuhalten.",
+        "risk": "Kompetenz-Obsoleszenz"
+      },
+      "medical": {
+        "name": "Gesundheitswesen",
+        "desc": "Biologische Datenaufnahme. Triage-Entscheidungen an Wahrscheinlichkeitsmaschinen delegiert.",
+        "risk": "Algorithmische Triage"
+      },
+      "military": {
+        "name": "Verteidigung / Intel",
+        "desc": "Autonome letale Systeme, die innerhalb des menschlichen OODA-Loops operieren.",
+        "risk": "Unbeabsichtigte Eskalation"
+      },
+      "logistics": {
+        "name": "Globale Logistik",
+        "desc": "Just-in-Time-Lieferketten, optimiert auf Null-Redundanz.",
+        "risk": "Versorgungsschock-Verstärkung"
+      },
+      "media": {
+        "name": "Medien / Info",
+        "desc": "Die Verteilung der Realität. Algorithmen maximieren Engagement über Wahrheit.",
+        "risk": "Realitäts-Divergenz"
+      },
+      "agricultural": {
+        "name": "Landwirtschaft",
+        "desc": "Automatisierte Ressourcengewinnung. Hochgradig anfällig für Klima-Rückkopplungsschleifen.",
+        "risk": "Erntevorhersage-Fehler"
+      },
+      "manufacturing": {
+        "name": "Fertigung",
+        "desc": "Robotische Automatisierung physischer Güter. Das 'Lights Out'-Fabrikmodell.",
+        "risk": "Arbeitskraft-Verdrängung"
+      },
+      "legal": {
+        "name": "Recht / Justiz",
+        "desc": "Kodifiziertes Recht vs. Fluider Code. Smart Contracts, die ohne Richter exekutieren.",
+        "risk": "Code ist Gesetz"
+      },
+      "scientific": {
+        "name": "Wissenschaft",
+        "desc": "Automatisierte Entdeckung. KI generiert Hypothesen schneller, als Menschen sie verifizieren können.",
+        "risk": "Replikationskrise"
+      },
+      "cultural": {
+        "name": "Kultur / Kunst",
+        "desc": "Die Generierung von Bedeutung. Generative KI verwässert menschliche Urheberschaft.",
+        "risk": "Bedeutungskollaps"
+      },
+      "cyber": {
+        "name": "Cyber-Infrastruktur",
+        "desc": "Das Nervensystem des Planeten. Zero-Day-Schwachstellen skalieren sofort.",
+        "risk": "Totaler Blackout"
+      }
+    },
+    "clusters": {
+      "oligarchy": {
+        "name": "OLIGARCHIE",
+        "principle": "Bevorzugte Anbindung",
+        "desc": "Emergenz: Finanzen + Politik. Reichtum konzentriert sich in Knoten mit bestehender hoher Konnektivität."
+      },
+      "netwar": {
+        "name": "NETWAR",
+        "principle": "Asymmetrische Kriegsführung",
+        "desc": "Emergenz: Militär + Cyber. Digitale Kinetik erlaubt kleinen Akteuren, große Infrastrukturen zu stören."
+      },
+      "propaganda": {
+        "name": "PROPAGANDA 2.0",
+        "principle": "Epistemische Schließung",
+        "desc": "Emergenz: Medien + Politik. Informationsblasen erzeugen selbstverstärkende Realitätstunnel."
+      },
+      "indoctrination": {
+        "name": "INDOKTRINATION",
+        "principle": "Memetisches Engineering",
+        "desc": "Emergenz: Bildung + Medien. Rekursive Schleife von Glaubenssystemen reduziert kognitive Diversität."
+      },
+      "grid_lock": {
+        "name": "GRID LOCK",
+        "principle": "Kaskadenversagen",
+        "desc": "Emergenz: Energie + Logistik. Enge Kopplung zwischen Versorgung und Strom entfernt Systempuffer."
+      },
+      "deep_state": {
+        "name": "DEEP STATE",
+        "principle": "Regulatorische Kaperung",
+        "desc": "Stufe 3 Anomalie (Oligarchie + Medien). Wirtschaftliche Macht diktiert die Informationslandschaft."
+      },
+      "total_blackout": {
+        "name": "TOTALER BLACKOUT",
+        "principle": "Kritikalität",
+        "desc": "Stufe 3 Anomalie (Netwar + Infrastruktur). Systemzustand bewegt sich zur selbstorganisierten Kritikalität, wo der Kollaps unvermeidlich ist."
+      },
+      "reality_collapse": {
+        "name": "REALITÄTSKOLLAPS",
+        "principle": "Hypernormalisierung",
+        "desc": "Stufe 3 Anomalie. Die Karte ersetzt das Territorium; simulierte Realität wird zur primären Referenz."
+      }
+    }
+  }

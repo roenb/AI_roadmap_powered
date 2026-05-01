@@ -1,0 +1,19 @@
+export default {
+  title: "Welcome to SmartTasks AI",
+  subtitle: "Your journey to AI readiness starts here.",
+  cloudLogin: "Login with Cloud SSO",
+  deLogin: "Login with DE SSO",
+  register: "Register / Local Login",
+  registerPrompt:
+    "Select your domain to continue registration or log in locally.",
+  cloud: "Cloud Domain",
+  onprem: "On-Premise Domain",
+  registerButton: "Create Account / Local Login",
+  forgotPassword: "Forgot Password?",
+  loginButton: "Login",
+  username: "Username",
+  password: "Password",
+  usernamePlaceholder: "Enter your username",
+  passwordPlaceholder: "Enter your password",
+  footerTagline: "Powered by SmartTasks AI",
+};

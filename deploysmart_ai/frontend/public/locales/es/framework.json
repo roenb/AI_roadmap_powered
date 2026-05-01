@@ -1,0 +1,19 @@
+{
+  "version": "5.0.2",
+  "codename": "Contención Mecánica",
+  "global_invariants": {
+    "back_prop_magnification": {
+      "default_state": "ACTIVADO",
+      "logic": "Evaluación recursiva de calidad y magnificación de alineación basada en invariantes de DeploySmart v5."
+    }
+  },
+  "sections": [
+    {
+      "id": 0,
+      "title": "Exposición Inicial",
+      "metaphor": "La Puerta Abierta",
+      "immersive_hook": "Aquí comienza la historia.",
+      "prose": "El primer paso es reconocer la realidad."
+    }
+  ]
+}

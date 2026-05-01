@@ -1,0 +1,23 @@
+export const linkedinExtract = {
+  "linkedinExtract.pageTitle": "Extracteur de profil LinkedIn",
+  "linkedinExtract.formTitle": "Coller le profil LinkedIn & Extraire",
+  "linkedinExtract.pasteLabel":
+    "Coller le texte intégral du profil LinkedIn ci-dessous :",
+  "linkedinExtract.pastePlaceholder":
+    "Coller ici tout le contenu texte d'un profil LinkedIn...",
+  "linkedinExtract.error.pasteText":
+    "Veuillez coller le texte du profil LinkedIn.",
+  "linkedinExtract.info.extracting": "Extraction...",
+  "linkedinExtract.error.endpointConfig":
+    "Point de terminaison d'extraction de contact LLM non configuré.",
+  "linkedinExtract.error.llmFailed": "Échec de l'extraction LLM.",
+  "linkedinExtract.success.extracted": "Données de contact extraites !",
+  "linkedinExtract.error.extractionFailed": "Échec de l'extraction",
+  "linkedinExtract.info.submittingCrm": "Soumission au CRM...",
+  "linkedinExtract.error.crmEndpointConfig":
+    "Point de terminaison de soumission de contact CRM non configuré.",
+  "linkedinExtract.error.crmFailed": "Échec de la soumission CRM.",
+  "linkedinExtract.success.crmSubmitted": "Contact soumis au CRM avec succès.",
+  "linkedinExtract.error.crmSubmitFailed": "Échec de la soumission CRM",
+  "linkedinExtract.extractedDetails": "Détails du contact extrait",
+};

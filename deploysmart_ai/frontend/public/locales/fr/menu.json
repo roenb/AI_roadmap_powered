@@ -1,0 +1,22 @@
+export const menu = {
+  dashboard: "Tableau de bord",
+  publicForecastTool: "Prévisions de Préparation à l'IA",
+  gvsJourney: "Mon Parcours IA", // NEW
+  userProfile: "Profil utilisateur",
+  appSettings: "Paramètres de l'application",
+  systemConfig: "Configuration système",
+  projects: "Projets",
+  feedback: "Commentaires",
+  logout: "Déconnexion",
+  aiTools: "Outils IA",
+  roadmap: {
+    title: "Générateur de feuille de route IA",
+  },
+  assistant: {
+    title: "Demander à notre assistant",
+  },
+  header: {
+    defaultUserName: "Utilisateur",
+    toggleTheme: "Basculer",
+    severitySelectorTitle: "Sélectionner la Sévérité du Scénario",
+  },

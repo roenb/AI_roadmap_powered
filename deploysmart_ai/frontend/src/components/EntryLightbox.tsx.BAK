@@ -1,0 +1,201 @@
+import React, { useState, useEffect, useMemo } from "react";
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  Button,
+  VStack,
+  Text,
+  FormControl,
+  FormLabel,
+  Link,
+  useDisclosure,
+  HStack,
+  Badge,
+  Icon,
+  Input,
+  List,
+  ListItem,
+  Heading,
+} from "@chakra-ui/react";
+import { MdWork, MdRocketLaunch } from "react-icons/md";
+import { useTranslation } from "react-i18next";
+
+interface EntryLightboxProps {
+  onComplete: (data: { occupationId: string; experience: string }) => void;
+  occupations: any[];
+}
+
+export const EntryLightbox: React.FC<EntryLightboxProps> = ({
+  onComplete,
+  occupations,
+}) => {
+  const { t, i18n } = useTranslation(["forecast", "gdpr"]);
+  const { isOpen, onClose } = useDisclosure({ defaultIsOpen: true });
+
+  const [search, setSearch] = useState("");
+  const [selectedOcc, setSelectedOcc] = useState<any>(null);
+  const [experience, setExperience] = useState("mid");
+  const [gdprAccepted, setGdprAccepted] = useState(false);
+
+  // Detect Browser Language on Mount
+  useEffect(() => {
+    const browserLang = navigator.language.split("-")[0];
+    const supported = ["en", "vi", "fr", "de", "es"];
+    if (supported.includes(browserLang)) i18n.changeLanguage(browserLang);
+  }, [i18n]);
+
+  const filtered = useMemo(() => {
+    if (!search) return [];
+    return occupations
+      .filter((o) => o.name.toLowerCase().includes(search.toLowerCase()))
+      .slice(0, 5);
+  }, [search, occupations]);
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={() => {}}
+      closeOnOverlayClick={false}
+      size="xl"
+      isCentered
+    >
+      <ModalOverlay
+        backdropFilter="blur(25px) saturate(180%)"
+        bg="rgba(0,0,0,0.8)"
+      />
+      <ModalContent
+        bg="#0F0F1E"
+        color="white"
+        borderRadius="3xl"
+        border="1px solid rgba(255,255,255,0.1)"
+        p={4}
+      >
+        <ModalHeader textAlign="center" pt={8}>
+          <VStack spacing={2}>
+            <Badge colorScheme="blue" variant="outline">
+              PHASE 1: ACQUISITION
+            </Badge>
+            <Heading
+              size="xl"
+              bgGradient="linear(to-r, #FF5A5F, #4A90E2)"
+              bgClip="text"
+            >
+              {t("lightbox.title", "The Great Reckoning")}
+            </Heading>
+          </VStack>
+        </ModalHeader>
+
+        <ModalBody>
+          <VStack spacing={8} py={4}>
+            <Text textAlign="center" opacity={0.8}>
+              {t(
+                "lightbox.subtitle",
+                "Analyze how AI will reconstruct your role over the next 5 years.",
+              )}
+            </Text>
+
+            <FormControl isRequired>
+              <FormLabel fontSize="sm" fontWeight="bold" color="#BEE3F8">
+                {t("lightbox.occLabel", "What best describes your role?")}
+              </FormLabel>
+              <Input
+                placeholder={t(
+                  "lightbox.searchPlaceholder",
+                  "Search occupations...",
+                )}
+                bg="whiteAlpha.100"
+                border="none"
+                borderRadius="xl"
+                h="55px"
+                value={selectedOcc ? selectedOcc.name : search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setSelectedOcc(null);
+                }}
+              />
+              {filtered.length > 0 && !selectedOcc && (
+                <List
+                  bg="#1A1A2E"
+                  borderRadius="xl"
+                  mt={2}
+                  border="1px solid rgba(255,255,255,0.1)"
+                  overflow="hidden"
+                  zIndex={10}
+                >
+                  {filtered.map((o) => (
+                    <ListItem
+                      key={o.id}
+                      p={4}
+                      cursor="pointer"
+                      _hover={{ bg: "blue.900" }}
+                      onClick={() => setSelectedOcc(o)}
+                    >
+                      <HStack>
+                        <Icon as={MdWork} color="blue.300" />
+                        <Text fontSize="sm">{o.name}</Text>
+                      </HStack>
+                    </ListItem>
+                  ))}
+                </List>
+              )}
+            </FormControl>
+
+            <VStack
+              align="start"
+              w="full"
+              p={6}
+              bg="whiteAlpha.50"
+              borderRadius="2xl"
+              border="1px solid rgba(255,255,255,0.05)"
+            >
+              <HStack w="full" justify="space-between">
+                <Text fontSize="xs" fontWeight="bold">
+                  {t("gdpr:consentTitle", "Data Rights")}
+                </Text>
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  colorScheme="blue"
+                  onClick={() => setGdprAccepted(!gdprAccepted)}
+                >
+                  {gdprAccepted ? "Accepted" : "Accept Terms"}
+                </Button>
+              </HStack>
+              <Text fontSize="2xs" opacity={0.6}>
+                {t(
+                  "gdpr:notice",
+                  "Anonymized data is processed for trajectory modeling. You maintain the Right to be Forgotten.",
+                )}
+                <Link color="blue.300" ml={1} href="/privacy" isExternal>
+                  {t("gdpr:learnMore", "Policy")}
+                </Link>
+              </Text>
+            </VStack>
+          </VStack>
+        </ModalBody>
+
+        <ModalFooter pb={8}>
+          <Button
+            w="full"
+            h="65px"
+            colorScheme="brand"
+            borderRadius="2xl"
+            fontSize="lg"
+            rightIcon={<MdRocketLaunch />}
+            isDisabled={!selectedOcc || !gdprAccepted}
+            onClick={() => {
+              onComplete({ occupationId: selectedOcc.id, experience });
+              onClose();
+            }}
+          >
+            {t("lightbox.continue", "Enter Transition Manifold")}
+          </Button>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+};

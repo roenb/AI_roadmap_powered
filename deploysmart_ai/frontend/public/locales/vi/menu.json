@@ -1,0 +1,22 @@
+export const menu = {
+  dashboard: "Bảng điều khiển",
+  publicForecastTool: "Dự báo Mức độ Sẵn sàng AI",
+  gvsJourney: "Hành Trình AI Của Tôi", // NEW
+  userProfile: "Hồ sơ người dùng",
+  appSettings: "Cài đặt ứng dụng",
+  systemConfig: "Cấu hình hệ thống",
+  projects: "Dự án",
+  feedback: "Phản hồi",
+  logout: "Đăng xuất",
+  aiTools: "Công cụ AI",
+  roadmap: {
+    title: "Trình tạo lộ trình AI",
+  },
+  assistant: {
+    title: "Hỏi Trợ lý của chúng tôi",
+  },
+  header: {
+    defaultUserName: "Người dùng",
+    toggleTheme: "Chuyển đổi chủ đề",
+    severitySelectorTitle: "Chọn Mức độ Nghiêm trọng Kịch bản",
+  },

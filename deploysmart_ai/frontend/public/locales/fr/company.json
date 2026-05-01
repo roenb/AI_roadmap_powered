@@ -1,0 +1,21 @@
+export const company = {
+  "companyForm.tab.textInput": "Saisie de texte",
+  "companyForm.tab.ticker": "Symbole boursier",
+  "companyForm.tab.fileUpload": "Téléchargement de fichier",
+  "companyForm.error.enterText": "Veuillez saisir du texte.",
+  "companyForm.success.textExtract": "Extrait du texte",
+  "companyForm.error.textExtract": "Échec de l'extraction du texte",
+  "companyForm.error.enterTicker": "Veuillez saisir un symbole boursier.",
+  "companyForm.success.tickerExtract": "Extrait du symbole boursier",
+  "companyForm.error.tickerExtract":
+    "Échec de l'extraction du symbole boursier",
+  "companyForm.info.uploading": "Téléchargement et extraction du fichier...",
+  "companyForm.success.fileExtract": "Fichier traité et champs renseignés",
+  "companyForm.error.fileUpload": "Échec du téléchargement du fichier",
+  "companyForm.info.submittingCrm": "Soumission au CRM...",
+  "companyForm.success.crmSubmit": "Entreprise soumise au CRM",
+  "companyForm.error.crmSubmit": "Échec de la soumission CRM",
+  "companyForm.finalDetails": "Détails finaux de l'entreprise",
+  "companyForm.processing": "Traitement en cours...",
+  "error.fileExtract": "Échec de l'extraction du fichier",
+};

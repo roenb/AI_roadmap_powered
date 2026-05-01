@@ -1,0 +1,63 @@
+export const project = {
+  "creation.title": "Créer un nouveau projet SmartTasks",
+  "creation.tab.projectDetails": "Détails du projet",
+  "creation.tab.addPipelines": "Pipelines (En ligne dans le manifeste)", // MODIFIED: Simplified label
+  "creation.label.projectName": "Nom du projet",
+  "creation.label.projectJsonManifest": "Manifeste JSON du projet",
+  "creation.placeholder.projectName":
+    "Saisir le nom du projet (ex: Mon assistant IA)",
+  "creation.placeholder.projectJsonManifest":
+    "Coller le JSON complet du projet (y compris les 'global' variables et le 'rules' array)", // MODIFIED: Added instruction for rules array
+  "creation.button.createProject": "Créer le projet",
+  "creation.button.creating": "Création du projet...",
+  "creation.error.missingFields": "Champs manquants.",
+  "creation.error.projectNameAndJsonRequired":
+    "Le nom du projet et le JSON du projet sont requis.",
+  "creation.error.invalidPipelineJson": "JSON de pipeline non valide",
+  "creation.error.failedToCreateProject":
+    "Échec de la création du projet ou des pipelines.",
+  "creation.error.fileReadFailed": "Échec de la lecture du fichier.",
+  "creation.success.projectCreated": "Projet créé avec succès !",
+  "creation.success.globalVariablesSet":
+    "Variables globales définies avec succès !",
+  "creation.success.pipelineCreated": "Pipeline créé:",
+  "creation.success.allDone": "Toutes les opérations terminées !",
+  "creation.message.projectId": "ID du projet:",
+  "creation.message.checkProjectConfig":
+    "Vérifiez la page de configuration du projet pour voir votre nouveau projet et vos pipelines.",
+
+  // REMOVED: Redundant file upload keys
+  // "creation.label.pipelineManifests": "Manifestes JSON de pipeline",
+  // "creation.label.uploadedFiles": "Fichiers téléchargés:",
+  // "creation.tip.uploadMultiple": "Vous pouvez télécharger plusieurs fichiers JSON de pipeline à la fois.",
+
+  "config.title": "Configuration de projet SmartTasks",
+  "config.globalVariables": "Variables globales:",
+  "config.noGlobalVariables": "Aucune variable globale définie.",
+  "config.pipelines": "Pipelines:",
+  "config.noPipelines": "Aucun pipeline associé à ce projet.",
+  "config.noProjects.title": "Aucun projet trouvé",
+  "config.noProjects.description":
+    "Il semble qu'aucun projet n'ait encore été déployé. /nsVous pouvez en créer un à partir de la page 'Créer un projet'.",
+  "config.noProjects.createNow": "Créer le projet maintenant",
+  "config.status.deployed": "Déployé",
+  "config.status.notDeployed": "Non déployé",
+  "config.webhookUrl": "URL du webhook",
+  "config.error.fetchFailed": "Échec de la récupération des projets.",
+  "config.runToolButton": "Exécuter l'Outil",
+  "config.toolRunning": "Exécution de l'Outil...",
+  "config.toolRunSuccess": "Outil exécuté avec succès !",
+  "config.toolRunFailed": "L'exécution de l'outil a échoué.",
+  "config.syncedToBackend": "Synchronisé avec le backend",
+  "config.backendSyncFailed": "La synchronisation du backend a échoué",
+  "config.localSave": "Enregistrement local",
+  "config.allProjects": "Tous les projets",
+  "import.title": "Importer Projets existants & Pipelines",
+  "import.label.selectProject": "Sélectionnez un projet:",
+  "import.label.selectPipelines": "Sélectionnez les pipelines à importer:",
+  "import.placeholder.selectProject":
+    "Sélectionnez un projet pour voir ses pipelines",
+  "import.info.noPipelines": "Aucun pipeline trouvé pour ce projet.",
+  "import.info.importSummary": "Résumé de l'importation",
+  "import.info.importResults":
+    "{{successful}} pipelines importés avec succès.\nsÉchec: {{failed}}.",

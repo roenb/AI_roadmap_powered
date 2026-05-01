@@ -1,0 +1,7 @@
+export const engagement = {
+  votes: "Votos",
+  voteGimmick: "Artificio",
+  sentimentResult: "Resultado de Sentimiento",
+  sentimentPrompt: "¿Cuál es su sentimiento sobre esta predicción?",
+  voteTakeOff: "Despegar",
+};

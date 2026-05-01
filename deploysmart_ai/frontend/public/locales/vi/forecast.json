@@ -1,0 +1,19 @@
+{
+  "telemetry": {
+    "title": "TRẠNG THÁI HỆ THỐNG",
+    "status_active": "NGĂN CHẶN ĐANG KÍCH HOẠT",
+    "status": {
+      "NOMINAL": "BÌNH THƯỜNG",
+      "UNSTABLE": "BẤT ỔN",
+      "CRITICAL": "NGUY CẤP",
+      "OPTIMAL": "TỐI ƯU"
+    },
+    "teaser": {
+      "title": "Mô hình tĩnh thất bại trong Hệ thống động.",
+      "subtitle": "Kiểm tra Điểm gãy của Ngành công nghiệp bạn.",
+      "description": "Khung DeploySmart cung cấp lý thuyết. Trình mô phỏng Kiểm soát cung cấp bằng chứng.",
+      "cta": "VÀO MÔ PHỎNG",
+      "warning": "* Cảnh báo: Kết quả dựa trên các biến quỹ đạo hiện tại."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+    "version": "5.0.2",
+    "codename": "Boardwalk Mechanical Containment",
+    "last_updated": "2026-01-07",
+    "global_invariants": {
+      "back_prop_magnification": {
+        "default_state": "ON",
+        "logic": "Đánh giá chất lượng đệ quy và phóng đại sự liên kết của đầu ra mô hình dựa trên các bất biến lan truyền ngược cốt lõi của deploysmart_ai v5.",
+        "toggle_key": "deploysmart_ai_BACK_PROP_ENABLED",
+        "pressure_influence": 1.25
+      },
+      "rdf_threshold": 49.999,
+      "automation_cap": 80.0,
+      "max_pressure": 100.0,
+      "reset_required": true
+    },
+    "sections": [
+      {
+        "id": 0,
+        "layer": 0,
+        "title": "Tiếp xúc ban đầu",
+        "metaphor": "Cánh cửa mở",
+        "immersive_hook": "Đây là nơi câu chuyện tự động hóa bắt đầu.",
+        "storyline": "Công cụ của bạn vẫn còn thủ công. Nhưng các hệ thống mới đang thì thầm tại...",
+        "technical_deep_dive": {
+          "layer_id": "infrastructure",
+          "metrics": [
+            "Latency",
+            "Throughput",
+            "Safety"
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "layer": 14,
+        "title": "Đường Đến Chiến Thắng",
+        "hook": "Đã có động cơ. Giờ hãy thắng.",
+        "prose": "Đến 2028, hệ thống tồn tại là hệ thống chấp nhận ranh giới.",
+        "metaphor": "Thanh Toán Cuối Cùng: Chiến thắng là của chúng ta.",
+        "key_insight": "Chiến thắng là tính toàn vẹn của kiểm soát."
+      }
+    ],
+    "funnel": {
+      "anonymous": "Khách ẩn danh",
+      "guest": "Khách truy cập",
+      "linkedin_user": "Tài khoản LinkedIn",
+      "subscriber": "Người đăng ký bản tin",
+      "access_denied": "Bạn cần nâng cấp quyền truy cập để xem dữ liệu này."
+    }
+}

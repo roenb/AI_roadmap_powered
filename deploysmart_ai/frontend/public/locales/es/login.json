@@ -1,0 +1,19 @@
+export default {
+  title: "Bienvenido a SmartTasks AI",
+  subtitle: "Su camino hacia la preparación para la IA comienza aquí.",
+  cloudLogin: "Iniciar sesión con SSO en la Nube",
+  deLogin: "Iniciar sesión con SSO DE",
+  register: "Registrarse / Inicio de sesión local",
+  registerPrompt:
+    "Seleccione su dominio para continuar el registro o inicie sesión localmente.",
+  cloud: "Dominio en la Nube",
+  onprem: "Dominio Local (On-Premise)",
+  registerButton: "Crear cuenta / Iniciar sesión local",
+  forgotPassword: "¿Olvidó su contraseña?",
+  loginButton: "Iniciar sesión",
+  username: "Nombre de usuario",
+  password: "Contraseña",
+  usernamePlaceholder: "Ingrese su nombre de usuario",
+  passwordPlaceholder: "Ingrese su contraseña",
+  footerTagline: "Desarrollado por SmartTasks AI",
+};

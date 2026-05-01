@@ -1,0 +1,63 @@
+export const project = {
+  "creation.title": "Neues SmartTasks-Projekt erstellen",
+  "creation.tab.projectDetails": "Projektdetails",
+  "creation.tab.addPipelines": "Pipelines (Inline im Manifest)", // MODIFIED: Simplified label
+  "creation.label.projectName": "Projektname",
+  "creation.label.projectJsonManifest": "Projekt-JSON-Manifest",
+  "creation.placeholder.projectName":
+    "Projektnamen eingeben (z.B. Mein KI-Assistent)",
+  "creation.placeholder.projectJsonManifest":
+    "Fügen Sie das vollständige Projekt-JSON ein (einschließlich 'global'-Variablen und 'rules'-Array)", // MODIFIED: Added instruction for rules array
+  "creation.button.createProject": "Projekt erstellen",
+  "creation.button.creating": "Projekt wird erstellt...",
+  "creation.error.missingFields": "Fehlende Felder.",
+  "creation.error.projectNameAndJsonRequired":
+    "Projektname und Projekt-JSON sind erforderlich.",
+  "creation.error.invalidPipelineJson": "Ungültiges Pipeline-JSON",
+  "creation.error.failedToCreateProject":
+    "Fehler beim Erstellen des Projekts oder der Pipelines.",
+  "creation.error.fileReadFailed": "Fehler beim Lesen der Datei.",
+  "creation.success.projectCreated": "Projekt erfolgreich erstellt!",
+  "creation.success.globalVariablesSet":
+    "Globale Variablen erfolgreich festgelegt!",
+  "creation.success.pipelineCreated": "Pipeline erstellt:",
+  "creation.success.allDone": "Alle Vorgänge abgeschlossen!",
+  "creation.message.projectId": "Projekt-ID:",
+  "creation.message.checkProjectConfig":
+    "Überprüfen Sie die Projektkonfigurationsseite, um Ihr neues Projekt und Ihre Pipelines anzuzeigen.",
+
+  // REMOVED: Redundant file upload keys
+  // "creation.label.pipelineManifests": "Pipeline-JSON-Manifeste",
+  // "creation.label.uploadedFiles": "Hochgeladene Dateien:",
+  // "creation.tip.uploadMultiple": "Sie können mehrere Pipeline-JSON-Dateien gleichzeitig hochladen.",
+
+  "config.title": "SmartTasks-Projektkonfiguration",
+  "config.globalVariables": "Globale Variablen:",
+  "config.noGlobalVariables": "Keine globalen Variablen definiert.",
+  "config.pipelines": "Pipelines:",
+  "config.noPipelines": "Keine Pipelines diesem Projekt zugeordnet.",
+  "config.noProjects.title": "Keine Projekte gefunden",
+  "config.noProjects.description":
+    "Es sieht so aus, als ob noch keine Projekte bereitgestellt wurden.\nSie können eines auf der Seite 'Projekt erstellen' erstellen.",
+  "config.noProjects.createNow": "Projekt jetzt erstellen",
+  "config.status.deployed": "Bereitgestellt",
+  "config.status.notDeployed": "Nicht bereitgestellt",
+  "config.webhookUrl": "Webhook-URL",
+  "config.error.fetchFailed": "Fehler beim Abrufen von Projekten.",
+  "config.runToolButton": "Tool ausführen",
+  "config.toolRunning": "Tool wird ausgeführt...",
+  "config.toolRunSuccess": "Tool erfolgreich ausgeführt!",
+  "config.toolRunFailed": "Tool-Ausführung fehlgeschlagen.",
+  "config.syncedToBackend": "Mit Backend synchronisiert",
+  "config.backendSyncFailed": "Backend-Synchronisierung fehlgeschlagen",
+  "config.localSave": "Lokal gespeichert",
+  "config.allProjects": "Alle Projekte",
+  "import.title": "Vorhandene Projekte & Pipelines importieren",
+  "import.label.selectProject": "Projekt auswählen:",
+  "import.label.selectPipelines": "Pipelines zum Importieren auswählen:",
+  "import.placeholder.selectProject":
+    "Projekt auswählen, um seine Pipelines anzuzeigen",
+  "import.info.noPipelines": "Keine Pipelines für dieses Projekt gefunden.",
+  "import.info.importSummary": "Import-Zusammenfassung",
+  "import.info.importResults":
+    "{{successful}} Pipelines erfolgreich importiert.\nsFehlgeschlagen: {{failed}}.",

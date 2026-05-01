@@ -1,0 +1,31 @@
+export const feedback = {
+  title: "Proporcionar comentarios",
+  description:
+    "¡Valoramos su opinión! Por favor, háganos saber si tiene solicitudes de funciones, encontró un error o tiene alguna otra sugerencia.",
+  "label.subject": "Asunto",
+  "placeholder.subject":
+    "ej., Solicitud de función: Modo oscuro, Error: Problema de inicio de sesión",
+  "label.yourFeedback": "Su comentario",
+  "placeholder.feedback":
+    "Describa su solicitud, error o sugerencia en detalle...",
+  "label.includeUserInfo":
+    "Compartir mi información de usuario (correo electrónico, nombre de usuario) con este comentario.",
+  "tooltip.includeUserInfo": `Si está marcado, su correo electrónico y nombre de usuario se enviarán con su comentario para ayudarnos a comprender el contexto.\nDe lo contrario, el comentario será anónimo.`,
+  "label.requestResponse": "Me gustaría una respuesta a mi comentario.",
+  "tooltip.requestResponse": `Solo podremos responder si elige compartir su información de usuario.\nSi está marcado, podemos comunicarnos con usted con respecto a su comentario.`,
+  "warning.cannotRespond":
+    "No se puede solicitar una respuesta si no se comparte la información del usuario.",
+  "button.sendFeedback": "Enviar comentario",
+  "button.sending": "Enviando...",
+  "error.missingFields": "Campos faltantes",
+  "error.allFieldsRequired":
+    "Por favor, complete tanto el asunto como su comentario.",
+  "error.configError": "Error de configuración",
+  "error.authServerUnknown":
+    "No se puede determinar el punto final de comentarios adecuado.\nPor favor inicie sesión.",
+  "success.sent": "¡Comentario enviado!",
+  "success.thanks": "Gracias por su valioso comentario.",
+  "error.sendFailed": "Error al enviar comentario",
+  "footer.poweredBy": "Desarrollado por SmartTasks Cortex",
+  "footer.backToDashboard": "Volver al Panel de control",
+};

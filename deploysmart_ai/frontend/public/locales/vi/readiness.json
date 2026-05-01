@@ -1,0 +1,5 @@
+export const readiness = {
+  intro: "Bắt đầu đánh giá của bạn để tìm điểm sẵn sàng AI của bạn.",
+  q1_title: "Đánh giá Bộ kỹ năng hiện tại",
+  title: "Đánh giá mức độ sẵn sàng AI",
+};

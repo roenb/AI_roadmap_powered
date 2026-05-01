@@ -1,0 +1,22 @@
+export const company = {
+  "companyForm.tab.textInput": "Entrada de texto",
+  "companyForm.tab.ticker": "Símbolo de cotización",
+  "companyForm.tab.fileUpload": "Carga de archivos",
+  "companyForm.error.enterText": "Por favor, introduzca texto.",
+  "companyForm.success.textExtract": "Extraído del texto",
+  "companyForm.error.textExtract": "Error al extraer texto",
+  "companyForm.error.enterTicker":
+    "Por favor, introduzca un símbolo de cotización.",
+  "companyForm.success.tickerExtract": "Extraído del símbolo de cotización",
+  "companyForm.error.tickerExtract":
+    "Error al extraer el símbolo de cotización",
+  "companyForm.info.uploading": "Cargando y extrayendo archivo...",
+  "companyForm.success.fileExtract": "Archivo procesado y campos rellenados",
+  "companyForm.error.fileUpload": "Error al cargar el archivo",
+  "companyForm.info.submittingCrm": "Enviando a CRM...",
+  "companyForm.success.crmSubmit": "Empresa enviada a CRM",
+  "companyForm.error.crmSubmit": "Error al enviar a CRM",
+  "companyForm.finalDetails": "Detalles finales de la empresa",
+  "companyForm.processing": "Procesando...",
+  "error.fileExtract": "Error al extraer el archivo",
+};

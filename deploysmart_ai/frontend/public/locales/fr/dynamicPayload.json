@@ -1,0 +1,5 @@
+export const dynamicPayload = {
+  // Clés pour le contenu chargé de manière asynchrone ou basé sur l'entrée de l'utilisateur
+  ai_readiness_level: "Niveau de préparation à l'IA",
+  score_description:
+    "Votre organisation a obtenu {{score}} sur 100 en préparation à l'IA.",

@@ -1,0 +1,22 @@
+export const linkedinExtract = {
+  "linkedinExtract.pageTitle": "LinkedIn Profile Extractor",
+  "linkedinExtract.formTitle": "Paste LinkedIn Profile & Extract",
+  "linkedinExtract.pasteLabel": "Paste Full LinkedIn Profile Text Below:",
+  "linkedinExtract.pastePlaceholder":
+    "Paste entire text content of a LinkedIn profile here...",
+  "linkedinExtract.error.pasteText": "Please paste LinkedIn profile text.",
+  "linkedinExtract.info.extracting": "Extracting...",
+  "linkedinExtract.error.endpointConfig":
+    "LLM contact extraction endpoint not configured.",
+  "linkedinExtract.error.llmFailed": "LLM extraction failed.",
+  "linkedinExtract.success.extracted": "Contact data extracted!",
+  "linkedinExtract.error.extractionFailed": "Extraction Failed",
+  "linkedinExtract.info.submittingCrm": "Submitting to CRM...",
+  "linkedinExtract.error.crmEndpointConfig":
+    "CRM contact submission endpoint not configured.",
+  "linkedinExtract.error.crmFailed": "CRM submission failed.",
+  "linkedinExtract.success.crmSubmitted":
+    "Contact successfully submitted to CRM.",
+  "linkedinExtract.error.crmSubmitFailed": "CRM Submission Failed",
+  "linkedinExtract.extractedDetails": "Extracted Contact Details",
+};

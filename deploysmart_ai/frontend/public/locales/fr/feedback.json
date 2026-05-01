@@ -1,0 +1,30 @@
+export const feedback = {
+  title: "Fournir des commentaires",
+  description:
+    "Nous apprécions vos commentaires ! Veuillez nous faire savoir si vous avez des demandes de fonctionnalités, avez trouvé un bug, ou avez d'autres suggestions.",
+  "label.subject": "Sujet",
+  "placeholder.subject":
+    "Ex: Demande de fonctionnalité : Mode sombre, Bug : Problème de connexion",
+  "label.yourFeedback": "Vos commentaires",
+  "placeholder.feedback":
+    "Décrivez votre demande, bug ou suggestion en détail...",
+  "label.includeUserInfo":
+    "Partager mes informations utilisateur (e-mail, nom d'utilisateur) avec ce commentaire.",
+  "tooltip.includeUserInfo": `Si coché, votre e-mail et votre nom d'utilisateur seront envoyés avec vos commentaires pour nous aider à comprendre le contexte.\nSinon, les commentaires seront anonymes.`,
+  "label.requestResponse": "J'aimerais une réponse à mes commentaires.",
+  "tooltip.requestResponse": `Nous ne pourrons répondre que si vous choisissez de partager vos informations utilisateur.\nSi coché, nous pourrons vous contacter concernant vos commentaires.`,
+  "warning.cannotRespond":
+    "Impossible de demander une réponse si les informations utilisateur ne sont pas partagées.",
+  "button.sendFeedback": "Envoyer les commentaires",
+  "button.sending": "Envoi...",
+  "error.missingFields": "Champs manquants",
+  "error.allFieldsRequired": "Veuillez remplir le sujet et vos commentaires.",
+  "error.configError": "Erreur de configuration",
+  "error.authServerUnknown":
+    "Impossible de déterminer le point de terminaison de feedback approprié.\nVeuillez vous connecter.",
+  "success.sent": "Commentaires envoyés !",
+  "success.thanks": "Merci pour vos précieux commentaires.",
+  "error.sendFailed": "Échec de l'envoi des commentaires",
+  "footer.poweredBy": "Propulsé par SmartTasks Cortex",
+  "footer.backToDashboard": "Retour au Tableau de bord",
+};

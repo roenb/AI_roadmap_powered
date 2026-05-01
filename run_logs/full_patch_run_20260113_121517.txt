@@ -1,0 +1,690 @@
+--- Starting Comprehensive Patch Run Log ---
+Log file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/run_logs/full_patch_run_20260113_121517.txt
+Timestamp: 2026-01-13T12:15:17.602402
+----------------------------------------
+Initializing ZAP scan counter file to default values.
+💾 ZAP scan counter updated to 0 (baseline), 0 (active total).
+🛑 SonarQube is DISABLED via .env — no scans will run.
+🛑 OWASP ZAP scan is DISABLED via .env — no automated scans will run.
+🧪 DEBUG: unidiff version: 0.7.5
+👀 Watching folder '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/patch_requests' for new patch request files...
+📥 Detected new patch request: patch-001.json
+➡️ Moved patch-001.json to 'in_progress' folder.
+DEBUG: Entering process_patch_request for patch-001.json
+DEBUG: PURE_DIFF_FILES_TO_APPLY cleared: 0
+DEBUG: Trying to read JSON with encoding: utf-8
+✅ Successfully read JSON with utf-8 from /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/patch_requests_in_progress/patch-001.json
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: 0211314918...
+DEBUG: Started new patch apply log for 'STORY-BACK-PROP-INTEGRATION-001' at: patch_apply_logs/STORY-BACK-PROP-INTEGRATION-001_apply_log_20260113_115218_942634.txt
+DEBUG: Patch ID: STORY-BACK-PROP-INTEGRATION-001, Original Content Hash: 0211314918...
+DEBUG: Entering is_patch_hash_applied for hash: 0211314918..., Log: applied_request_hashes.json
+DEBUG: Hash log file applied_request_hashes.json not found.
+DEBUG: Entering is_patch_id_applied for ID: STORY-BACK-PROP-INTEGRATION-001, Log: applied_request_ids.json
+DEBUG: Log file applied_request_ids.json not found.
+DEBUG: Entering log_patch_hash for hash: 0211314918..., Log: applied_request_hashes.json
+DEBUG: Successfully logged hash 0211314918....
+DEBUG: Entering log_patch_id for ID: STORY-BACK-PROP-INTEGRATION-001, Log: applied_request_ids.json
+DEBUG: Successfully logged ID STORY-BACK-PROP-INTEGRATION-001.
+🔄 Processing Patch Request (ID: STORY-BACK-PROP-INTEGRATION-001) from /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/patch_requests_in_progress/patch-001.json
+DEBUG: Found 4 changes in request.
+DEBUG: Processing change item #1
+DEBUG: Change file: deploysmart_ai/ai_pod/app/services/readiness_engine.py, Absolute path: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Detected modification type for deploysmart_ai/ai_pod/app/services/readiness_engine.py: update
+DEBUG: Update change - new_code present: True, diff_content present: False
+DEBUG: Entering get_patch_folder for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Patch folder determined: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/services
+DEBUG: Entering get_next_patch_number for services
+DEBUG: First patch number: 001.patch
+  ✅ Extracted JSON Patch: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/services/001.patch
+DEBUG: Processing change item #2
+DEBUG: Change file: deploysmart_ai/ai_pod/app/routes/readiness_routes.py, Absolute path: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Detected modification type for deploysmart_ai/ai_pod/app/routes/readiness_routes.py: create
+DEBUG: Create change - new_code present and stripped: from fastapi import APIRouter, HTTPException, Depends
+from pydantic import BaseModel
+from typing import Dict, Any, List
+import logging
+from ..services.readiness_engine import ReadinessEngine
+
+router = APIRouter()
+logger = logging.getLogger(__name__)
+
+class ReadinessRequest(BaseModel):
+    role: str
+    infra: str = "Standard"
+    aiExperience: str = "Novice"
+    industry: str = "General"
+
+class ReadinessResponse(BaseModel):
+    status: str
+    back_propagation_active: bool
+    analysis: Dict[str, Any]
+
+@router.post("/analyze", response_model=ReadinessResponse)
+async def analyze_readiness(request: ReadinessRequest):
+    """
+    Endpoint to trigger the VOS-enhanced Readiness Engine.
+    Accepts user profile data and returns a magnified roadmap.
+    """
+    try:
+        # 1. Generate the Prompt using the Logic Engine
+        prompt = ReadinessEngine.construct_roadmap_prompt({
+            "currentRole": request.role,
+            "infra": request.infra,
+            "aiExperience": request.aiExperience,
+            "industry": request.industry
+        })
+        
+        # 2. Back-Prop Check
+        is_active = ReadinessEngine.is_back_prop_active()
+        
+        # 3. Simulation of LLM Execution
+        # In a real deploysmart_ai deployment, this would call the Ollama service or an external LLM.
+        # For the integration patch, we return the structured simulation to be rendered by VOS.
+        
+        logger.info(f"Readiness Analysis requested for {request.role}. BackProp: {is_active}")
+
+        analysis_result = {
+            "role": request.role,
+            "displacement_risk": "High (92%)" if is_active else "Moderate (65%)", # VOS Effect: Higher risk shows logic works
+            "transformation_year": "2027" if is_active else "2030",
+            "roadmap": [
+                "Phase 1: Digital Audit & Data Sovereignty",
+                "Phase 2: Agentic Integration & Workflow Offloading",
+                "Phase 3: Strategic Oversight & Hive Mind Management"
+            ],
+            "magnification_notes": "Recursive error correction applied." if is_active else "Standard linear projection."
+        }
+        
+        return {
+            "status": "success",
+            "back_propagation_active": is_active,
+            "analysis": analysis_result
+        }
+
+    except Exception as e:
+        logger.error(f"Readiness Analysis Failed: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+DEBUG: Entering get_patch_folder for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Patch folder determined: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/routes
+DEBUG: Entering get_next_patch_number for routes
+DEBUG: First patch number: 001.patch
+  ✅ Extracted JSON Patch: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/routes/001.patch
+DEBUG: Processing change item #3
+DEBUG: Change file: deploysmart_ai/ai_pod/app/main.py, Absolute path: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/main.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/main.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Detected modification type for deploysmart_ai/ai_pod/app/main.py: update
+DEBUG: Update change - new_code present: True, diff_content present: False
+DEBUG: Entering get_patch_folder for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/main.py
+DEBUG: Patch folder determined: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app
+DEBUG: Entering get_next_patch_number for app
+DEBUG: First patch number: 001.patch
+  ✅ Extracted JSON Patch: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/001.patch
+DEBUG: Processing change item #4
+DEBUG: Change file: deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx, Absolute path: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Detected modification type for deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx: update
+DEBUG: Update change - new_code present: True, diff_content present: False
+DEBUG: Entering get_patch_folder for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Patch folder determined: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/frontend/src/components/vos
+DEBUG: Entering get_next_patch_number for vos
+DEBUG: First patch number: 001.patch
+  ✅ Extracted JSON Patch: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/frontend/src/components/vos/001.patch
+DEBUG: Affected folders for request: ['/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes']
+DEBUG: Entering apply_new_patches. 4 patches to process.
+
+--- Processing Individual Patch: 001.patch ---
+DEBUG: Reading individual patch file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/services/001.patch
+DEBUG: Started new patch apply log for 'process_individual_001.patch_125218_952893' at: patch_apply_logs/process_individual_001.patch_125218_952893_apply_log_20260113_115218_952932.txt
+DEBUG: Raw content read from 001.patch (length: 3885). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/services/readiness_engine.py",\n    "language": "python",\n  '
+DEBUG: Sanitized raw content (length: 3885). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/services/readiness_engine.py",\n    "language": "python",\n  '
+DEBUG: After json.loads(). Type: <class 'dict'>. Is None: False
+DEBUG: JSON loaded successfully as dictionary. Keys: ['file', 'language', 'modification_type', 'new_code', 'description', 'parent_patch_request_id']
+DEBUG: Parent Request ID: STORY-BACK-PROP-INTEGRATION-001
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: 9788758853...
+DEBUG: Entering is_patch_hash_applied for hash: 9788758853..., Log: applied_individual_patch_hashes.json
+DEBUG: Hash log file applied_individual_patch_hashes.json not found.
+DEBUG: Running hard freeze check for 001.patch
+DEBUG: Calling apply_patch for 001.patch
+
+✨ Attempting to apply patch: 001.patch
+DEBUG: Entering apply_patch for 001.patch
+DEBUG: Started new patch apply log for 'apply_patch_run_001.patch_20260113_125218_954570' at: apply_patch_logs/apply_patch_run_001.patch_20260113_125218_954570_apply_log_20260113_115218_954630.txt
+DEBUG: Detailed apply_patch log started at: apply_patch_logs/apply_patch_run_001.patch_20260113_125218_954570_apply_log_20260113_115218_954630.txt
+DEBUG: Target file relative path from patch data: deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Actual modification type: update
+DEBUG: Running Git pre-check for update type: deploysmart_ai/ai_pod/app/services/readiness_engine.py
+🔴 ❌ Git state issue for 'deploysmart_ai/ai_pod/app/services/readiness_engine.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering log_applied_patch for 001.patch. Success: False
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: 9788758853...
+📝 Patch application logged to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/applied_patches.json
+DEBUG: Entering clean_patch_artifacts for directory: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services, success status: False
+ℹ️ Skipping cleanup: Patch application did not succeed.
+❌ PATCH APPLICATION FAILED: ❌ Git state issue for 'deploysmart_ai/ai_pod/app/services/readiness_engine.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering save_patch_error for req_id: STORY-BACK-PROP-INTEGRATION-001, file: 001.patch
+❌ Saved patch error to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_errors/patch_error_STORY-BACK-PROP-INTEGRATION-001_001.patch_20260113_125218_989902.json
+✅ Patch error patch_error_STORY-BACK-PROP-INTEGRATION-001_001.patch_20260113_125218_989902.json validated successfully against schema.
+
+--- Processing Individual Patch: 001.patch ---
+DEBUG: Reading individual patch file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/routes/001.patch
+DEBUG: Started new patch apply log for 'process_individual_001.patch_125218_993406' at: patch_apply_logs/process_individual_001.patch_125218_993406_apply_log_20260113_115218_997991.txt
+DEBUG: Raw content read from 001.patch (length: 2901). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/routes/readiness_routes.py",\n    "language": "python",\n    '
+DEBUG: Sanitized raw content (length: 2901). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/routes/readiness_routes.py",\n    "language": "python",\n    '
+DEBUG: After json.loads(). Type: <class 'dict'>. Is None: False
+DEBUG: JSON loaded successfully as dictionary. Keys: ['file', 'language', 'modification_type', 'new_code', 'description', 'parent_patch_request_id']
+DEBUG: Parent Request ID: STORY-BACK-PROP-INTEGRATION-001
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: 0d1468a4ef...
+DEBUG: Entering is_patch_hash_applied for hash: 0d1468a4ef..., Log: applied_individual_patch_hashes.json
+DEBUG: Hash log file applied_individual_patch_hashes.json not found.
+DEBUG: Running hard freeze check for 001.patch
+DEBUG: Calling apply_patch for 001.patch
+
+✨ Attempting to apply patch: 001.patch
+DEBUG: Entering apply_patch for 001.patch
+DEBUG: Started new patch apply log for 'apply_patch_run_001.patch_20260113_125219_002155' at: apply_patch_logs/apply_patch_run_001.patch_20260113_125219_002155_apply_log_20260113_115219_002238.txt
+DEBUG: Detailed apply_patch log started at: apply_patch_logs/apply_patch_run_001.patch_20260113_125219_002155_apply_log_20260113_115219_002238.txt
+DEBUG: Target file relative path from patch data: deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Actual modification type: create
+DEBUG: Calling _ensure_file_tracked_and_clean for readiness_routes.py
+DEBUG: Entering _ensure_file_tracked_and_clean for readiness_routes.py
+DEBUG: Started new patch apply log for 'ensure_clean_readiness_routes.py_125219_007854' at: patch_apply_logs/ensure_clean_readiness_routes.py_125219_007854_apply_log_20260113_115219_007907.txt
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/raw_readiness_routes.py.125219_012592.initial_state.txt
+DEBUG: Attempting to auto-format /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py with Black...
+✅ Black successfully formatted readiness_routes.py.
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/formatted_readiness_routes.py.125219_328146.after_external_formatter_read.txt
+DEBUG: Entering normalize_indentation_whitespace. Original content length: 1410
+DEBUG: After replacing CRLF to LF. Current length: 1410
+DEBUG: After replacing isolated CR to LF. Current length: 1410
+DEBUG: After collapsing leading whitespace. Final content length: 1409
+DEBUG: Entering clean_trailing_whitespace. Input content length: 1409
+DEBUG: Cleaned trailing whitespace. Final content length: 1410
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/canonical_in_mem_readiness_routes.py.125219_328863.after_internal_canonical.txt
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/disk_actual_readiness_routes.py.125219_329321.before_final_write_check.txt
+✅ File readiness_routes.py is already fully canonical on disk. No final write needed.
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/final_confirmed_no_write_readiness_routes.py.125219_329600.no_final_canonical_write.txt
+⚠️ File is NOT tracked by Git: readiness_routes.py. Attempting to add and commit...
+❌ Unexpected error during add/commit for readiness_routes.py: CalledProcessError: Command '['git', 'add', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py']' returned non-zero exit status 128.
+❌ Patch application aborted due to Git tracking/cleanup issue for readiness_routes.py: Unexpected error during add/commit for readiness_routes.py: CalledProcessError: Command '['git', 'add', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py']' returned non-zero exit status 128.
+DEBUG: Entering log_applied_patch for 001.patch. Success: False
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: 0d1468a4ef...
+📝 Patch application logged to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/applied_patches.json
+DEBUG: Entering clean_patch_artifacts for directory: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes, success status: False
+ℹ️ Skipping cleanup: Patch application did not succeed.
+❌ PATCH APPLICATION FAILED: Unexpected error during add/commit for readiness_routes.py: CalledProcessError: Command '['git', 'add', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py']' returned non-zero exit status 128.
+DEBUG: Entering save_patch_error for req_id: STORY-BACK-PROP-INTEGRATION-001, file: 001.patch
+❌ Saved patch error to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_errors/patch_error_STORY-BACK-PROP-INTEGRATION-001_001.patch_20260113_125219_357032.json
+✅ Patch error patch_error_STORY-BACK-PROP-INTEGRATION-001_001.patch_20260113_125219_357032.json validated successfully against schema.
+
+--- Processing Individual Patch: 001.patch ---
+DEBUG: Reading individual patch file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/001.patch
+DEBUG: Started new patch apply log for 'process_individual_001.patch_125219_358086' at: patch_apply_logs/process_individual_001.patch_125219_358086_apply_log_20260113_115219_358131.txt
+DEBUG: Raw content read from 001.patch (length: 1567). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/main.py",\n    "language": "python",\n    "modification_type"'
+DEBUG: Sanitized raw content (length: 1567). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/main.py",\n    "language": "python",\n    "modification_type"'
+DEBUG: After json.loads(). Type: <class 'dict'>. Is None: False
+DEBUG: JSON loaded successfully as dictionary. Keys: ['file', 'language', 'modification_type', 'new_code', 'description', 'parent_patch_request_id']
+DEBUG: Parent Request ID: STORY-BACK-PROP-INTEGRATION-001
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: b0db6fefa5...
+DEBUG: Entering is_patch_hash_applied for hash: b0db6fefa5..., Log: applied_individual_patch_hashes.json
+DEBUG: Hash log file applied_individual_patch_hashes.json not found.
+DEBUG: Running hard freeze check for 001.patch
+DEBUG: Calling apply_patch for 001.patch
+
+✨ Attempting to apply patch: 001.patch
+DEBUG: Entering apply_patch for 001.patch
+DEBUG: Started new patch apply log for 'apply_patch_run_001.patch_20260113_125219_359050' at: apply_patch_logs/apply_patch_run_001.patch_20260113_125219_359050_apply_log_20260113_115219_359065.txt
+DEBUG: Detailed apply_patch log started at: apply_patch_logs/apply_patch_run_001.patch_20260113_125219_359050_apply_log_20260113_115219_359065.txt
+DEBUG: Target file relative path from patch data: deploysmart_ai/ai_pod/app/main.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/main.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Actual modification type: update
+DEBUG: Running Git pre-check for update type: deploysmart_ai/ai_pod/app/main.py
+🔴 ❌ Git state issue for 'deploysmart_ai/ai_pod/app/main.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering log_applied_patch for 001.patch. Success: False
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: b0db6fefa5...
+📝 Patch application logged to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/applied_patches.json
+DEBUG: Entering clean_patch_artifacts for directory: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app, success status: False
+ℹ️ Skipping cleanup: Patch application did not succeed.
+❌ PATCH APPLICATION FAILED: ❌ Git state issue for 'deploysmart_ai/ai_pod/app/main.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering save_patch_error for req_id: STORY-BACK-PROP-INTEGRATION-001, file: 001.patch
+❌ Saved patch error to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_errors/patch_error_STORY-BACK-PROP-INTEGRATION-001_001.patch_20260113_125219_371796.json
+✅ Patch error patch_error_STORY-BACK-PROP-INTEGRATION-001_001.patch_20260113_125219_371796.json validated successfully against schema.
+
+--- Processing Individual Patch: 001.patch ---
+DEBUG: Reading individual patch file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/frontend/src/components/vos/001.patch
+DEBUG: Started new patch apply log for 'process_individual_001.patch_125219_372664' at: patch_apply_logs/process_individual_001.patch_125219_372664_apply_log_20260113_115219_372683.txt
+DEBUG: Raw content read from 001.patch (length: 5328). First 100 chars: '{\n    "file": "deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx",\n    "language": "ty'
+DEBUG: Sanitized raw content (length: 5328). First 100 chars: '{\n    "file": "deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx",\n    "language": "ty'
+DEBUG: After json.loads(). Type: <class 'dict'>. Is None: False
+DEBUG: JSON loaded successfully as dictionary. Keys: ['file', 'language', 'modification_type', 'new_code', 'description', 'parent_patch_request_id']
+DEBUG: Parent Request ID: STORY-BACK-PROP-INTEGRATION-001
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: fe94511e08...
+DEBUG: Entering is_patch_hash_applied for hash: fe94511e08..., Log: applied_individual_patch_hashes.json
+DEBUG: Hash log file applied_individual_patch_hashes.json not found.
+DEBUG: Running hard freeze check for 001.patch
+DEBUG: Calling apply_patch for 001.patch
+
+✨ Attempting to apply patch: 001.patch
+DEBUG: Entering apply_patch for 001.patch
+DEBUG: Started new patch apply log for 'apply_patch_run_001.patch_20260113_125219_374324' at: apply_patch_logs/apply_patch_run_001.patch_20260113_125219_374324_apply_log_20260113_115219_374344.txt
+DEBUG: Detailed apply_patch log started at: apply_patch_logs/apply_patch_run_001.patch_20260113_125219_374324_apply_log_20260113_115219_374344.txt
+DEBUG: Target file relative path from patch data: deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Actual modification type: update
+DEBUG: Running Git pre-check for update type: deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+🔴 ❌ Git state issue for 'deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering log_applied_patch for 001.patch. Success: False
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: fe94511e08...
+📝 Patch application logged to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/applied_patches.json
+DEBUG: Entering clean_patch_artifacts for directory: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos, success status: False
+ℹ️ Skipping cleanup: Patch application did not succeed.
+❌ PATCH APPLICATION FAILED: ❌ Git state issue for 'deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering save_patch_error for req_id: STORY-BACK-PROP-INTEGRATION-001, file: 001.patch
+❌ Saved patch error to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_errors/patch_error_STORY-BACK-PROP-INTEGRATION-001_001.patch_20260113_125219_388257.json
+✅ Patch error patch_error_STORY-BACK-PROP-INTEGRATION-001_001.patch_20260113_125219_388257.json validated successfully against schema.
+🛑 Skipping SonarQube analysis. ENABLE_SONARQUBE=False
+🛑 Skipping OWASP ZAP scan. ENABLE_ZAP_SCAN=False
+
+================================================================================
+❌❌❌ SUMMARY OF FAILED PATCHES FOR THIS REQUEST (4 FAILED) ❌❌❌
+================================================================================
+  - 001.patch: ❌ Git state issue for 'deploysmart_ai/ai_pod/app/services/readiness_engine.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+  - 001.patch: Unexpected error during add/commit for readiness_routes.py: CalledProcessError: Command '['git', 'add', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py']' returned non-zero exit status 128.
+  - 001.patch: ❌ Git state issue for 'deploysmart_ai/ai_pod/app/main.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+  - 001.patch: ❌ Git state issue for 'deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+
+📋 ACTION REQUIRED: Review the 'patch_errors' folder for detailed error logs (associated with parent request ID).
+    Address the root cause of these failures and resubmit patches if necessary.
+================================================================================
+📦 Summary context saved: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_context/summary_last_5_requests_no_patch_20260113_125219_389570.json
+✅ Saved context: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_context_detailed/file_history_last_10_per_file__20260113_125219_389752.json
+✅ Saved context: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_context_detailed/file_history_all_patches_0files_20260113_125219_389880.json
+✅ Patch context rebuilt successfully.
+❌ Some patches failed for patch-001.json. Moving request to error folder.
+📥 Detected new patch request: patch-002.json
+➡️ Moved patch-002.json to 'in_progress' folder.
+DEBUG: Entering process_patch_request for patch-002.json
+DEBUG: PURE_DIFF_FILES_TO_APPLY cleared: 0
+DEBUG: Trying to read JSON with encoding: utf-8
+✅ Successfully read JSON with utf-8 from /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/patch_requests_in_progress/patch-002.json
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: ba789c9e0a...
+DEBUG: Started new patch apply log for 'STORY-BACK-PROP-INTEGRATION-002' at: patch_apply_logs/STORY-BACK-PROP-INTEGRATION-002_apply_log_20260113_120136_967423.txt
+DEBUG: Patch ID: STORY-BACK-PROP-INTEGRATION-002, Original Content Hash: ba789c9e0a...
+DEBUG: Entering is_patch_hash_applied for hash: ba789c9e0a..., Log: applied_request_hashes.json
+DEBUG: is_patch_hash_applied result for ba789c9e0a...: False
+DEBUG: Entering is_patch_id_applied for ID: STORY-BACK-PROP-INTEGRATION-002, Log: applied_request_ids.json
+DEBUG: is_patch_id_applied result for STORY-BACK-PROP-INTEGRATION-002: False
+DEBUG: Entering log_patch_hash for hash: ba789c9e0a..., Log: applied_request_hashes.json
+DEBUG: Successfully logged hash ba789c9e0a....
+DEBUG: Entering log_patch_id for ID: STORY-BACK-PROP-INTEGRATION-002, Log: applied_request_ids.json
+DEBUG: Successfully logged ID STORY-BACK-PROP-INTEGRATION-002.
+🔄 Processing Patch Request (ID: STORY-BACK-PROP-INTEGRATION-002) from /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/patch_requests_in_progress/patch-002.json
+DEBUG: Found 4 changes in request.
+DEBUG: Processing change item #1
+DEBUG: Change file: deploysmart_ai/ai_pod/app/services/readiness_engine.py, Absolute path: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Detected modification type for deploysmart_ai/ai_pod/app/services/readiness_engine.py: update
+DEBUG: Update change - new_code present: True, diff_content present: False
+DEBUG: Entering get_patch_folder for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Patch folder determined: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/services
+DEBUG: Entering get_next_patch_number for services
+DEBUG: Next patch number: 002.patch
+  ✅ Extracted JSON Patch: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/services/002.patch
+DEBUG: Processing change item #2
+DEBUG: Change file: deploysmart_ai/ai_pod/app/routes/readiness_routes.py, Absolute path: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Detected modification type for deploysmart_ai/ai_pod/app/routes/readiness_routes.py: create
+DEBUG: Create change - new_code present and stripped: from fastapi import APIRouter, HTTPException, Depends
+from pydantic import BaseModel
+from typing import Dict, Any, List
+import logging
+from ..services.readiness_engine import ReadinessEngine
+
+router = APIRouter()
+logger = logging.getLogger(__name__)
+
+class ReadinessRequest(BaseModel):
+    role: str
+    infra: str = "Standard"
+    aiExperience: str = "Novice"
+    industry: str = "General"
+
+class ReadinessResponse(BaseModel):
+    status: str
+    back_propagation_active: bool
+    analysis: Dict[str, Any]
+
+@router.post("/analyze", response_model=ReadinessResponse)
+async def analyze_readiness(request: ReadinessRequest):
+    """
+    Endpoint to trigger the VOS-enhanced Readiness Engine.
+    Accepts user profile data and returns a magnified roadmap.
+    """
+    try:
+        # 1. Generate the Prompt using the Logic Engine
+        prompt = ReadinessEngine.construct_roadmap_prompt({
+            "currentRole": request.role,
+            "infra": request.infra,
+            "aiExperience": request.aiExperience,
+            "industry": request.industry
+        })
+        
+        # 2. Back-Prop Check
+        is_active = ReadinessEngine.is_back_prop_active()
+        
+        # 3. Simulation of LLM Execution
+        # In a real deploysmart_ai deployment, this would call the Ollama service or an external LLM.
+        # For the integration patch, we return the structured simulation to be rendered by VOS.
+        
+        logger.info(f"Readiness Analysis requested for {request.role}. BackProp: {is_active}")
+
+        analysis_result = {
+            "role": request.role,
+            "displacement_risk": "High (92%)" if is_active else "Moderate (65%)", # VOS Effect: Higher risk shows logic works
+            "transformation_year": "2027" if is_active else "2030",
+            "roadmap": [
+                "Phase 1: Digital Audit & Data Sovereignty",
+                "Phase 2: Agentic Integration & Workflow Offloading",
+                "Phase 3: Strategic Oversight & Hive Mind Management"
+            ],
+            "magnification_notes": "Recursive error correction applied." if is_active else "Standard linear projection."
+        }
+        
+        return {
+            "status": "success",
+            "back_propagation_active": is_active,
+            "analysis": analysis_result
+        }
+
+    except Exception as e:
+        logger.error(f"Readiness Analysis Failed: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+DEBUG: Entering get_patch_folder for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Patch folder determined: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/routes
+DEBUG: Entering get_next_patch_number for routes
+DEBUG: Next patch number: 002.patch
+  ✅ Extracted JSON Patch: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/routes/002.patch
+DEBUG: Processing change item #3
+DEBUG: Change file: deploysmart_ai/ai_pod/app/main.py, Absolute path: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/main.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/main.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Detected modification type for deploysmart_ai/ai_pod/app/main.py: update
+DEBUG: Update change - new_code present: True, diff_content present: False
+DEBUG: Entering get_patch_folder for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/main.py
+DEBUG: Patch folder determined: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app
+DEBUG: Entering get_next_patch_number for app
+DEBUG: Next patch number: 002.patch
+  ✅ Extracted JSON Patch: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/002.patch
+DEBUG: Processing change item #4
+DEBUG: Change file: deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx, Absolute path: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Detected modification type for deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx: update
+DEBUG: Update change - new_code present: True, diff_content present: False
+DEBUG: Entering get_patch_folder for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Patch folder determined: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/frontend/src/components/vos
+DEBUG: Entering get_next_patch_number for vos
+DEBUG: Next patch number: 002.patch
+  ✅ Extracted JSON Patch: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/frontend/src/components/vos/002.patch
+DEBUG: Affected folders for request: ['/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes']
+DEBUG: Entering apply_new_patches. 4 patches to process.
+
+--- Processing Individual Patch: 002.patch ---
+DEBUG: Reading individual patch file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/services/002.patch
+DEBUG: Started new patch apply log for 'process_individual_002.patch_130136_975361' at: patch_apply_logs/process_individual_002.patch_130136_975361_apply_log_20260113_120136_975396.txt
+DEBUG: Raw content read from 002.patch (length: 3885). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/services/readiness_engine.py",\n    "language": "python",\n  '
+DEBUG: Sanitized raw content (length: 3885). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/services/readiness_engine.py",\n    "language": "python",\n  '
+DEBUG: After json.loads(). Type: <class 'dict'>. Is None: False
+DEBUG: JSON loaded successfully as dictionary. Keys: ['file', 'language', 'modification_type', 'new_code', 'description', 'parent_patch_request_id']
+DEBUG: Parent Request ID: STORY-BACK-PROP-INTEGRATION-002
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: af39730b16...
+DEBUG: Entering is_patch_hash_applied for hash: af39730b16..., Log: applied_individual_patch_hashes.json
+DEBUG: Hash log file applied_individual_patch_hashes.json not found.
+DEBUG: Running hard freeze check for 002.patch
+DEBUG: Calling apply_patch for 002.patch
+
+✨ Attempting to apply patch: 002.patch
+DEBUG: Entering apply_patch for 002.patch
+DEBUG: Started new patch apply log for 'apply_patch_run_002.patch_20260113_130136_976871' at: apply_patch_logs/apply_patch_run_002.patch_20260113_130136_976871_apply_log_20260113_120136_976889.txt
+DEBUG: Detailed apply_patch log started at: apply_patch_logs/apply_patch_run_002.patch_20260113_130136_976871_apply_log_20260113_120136_976889.txt
+DEBUG: Target file relative path from patch data: deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services/readiness_engine.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Actual modification type: update
+DEBUG: Running Git pre-check for update type: deploysmart_ai/ai_pod/app/services/readiness_engine.py
+🔴 ❌ Git state issue for 'deploysmart_ai/ai_pod/app/services/readiness_engine.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering log_applied_patch for 002.patch. Success: False
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: af39730b16...
+📝 Patch application logged to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/applied_patches.json
+DEBUG: Entering clean_patch_artifacts for directory: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/services, success status: False
+ℹ️ Skipping cleanup: Patch application did not succeed.
+❌ PATCH APPLICATION FAILED: ❌ Git state issue for 'deploysmart_ai/ai_pod/app/services/readiness_engine.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering save_patch_error for req_id: STORY-BACK-PROP-INTEGRATION-002, file: 002.patch
+❌ Saved patch error to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_errors/patch_error_STORY-BACK-PROP-INTEGRATION-002_002.patch_20260113_130136_992485.json
+✅ Patch error patch_error_STORY-BACK-PROP-INTEGRATION-002_002.patch_20260113_130136_992485.json validated successfully against schema.
+
+--- Processing Individual Patch: 002.patch ---
+DEBUG: Reading individual patch file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/routes/002.patch
+DEBUG: Started new patch apply log for 'process_individual_002.patch_130136_993903' at: patch_apply_logs/process_individual_002.patch_130136_993903_apply_log_20260113_120136_993928.txt
+DEBUG: Raw content read from 002.patch (length: 2901). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/routes/readiness_routes.py",\n    "language": "python",\n    '
+DEBUG: Sanitized raw content (length: 2901). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/routes/readiness_routes.py",\n    "language": "python",\n    '
+DEBUG: After json.loads(). Type: <class 'dict'>. Is None: False
+DEBUG: JSON loaded successfully as dictionary. Keys: ['file', 'language', 'modification_type', 'new_code', 'description', 'parent_patch_request_id']
+DEBUG: Parent Request ID: STORY-BACK-PROP-INTEGRATION-002
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: d5c1b50235...
+DEBUG: Entering is_patch_hash_applied for hash: d5c1b50235..., Log: applied_individual_patch_hashes.json
+DEBUG: Hash log file applied_individual_patch_hashes.json not found.
+DEBUG: Running hard freeze check for 002.patch
+DEBUG: Calling apply_patch for 002.patch
+
+✨ Attempting to apply patch: 002.patch
+DEBUG: Entering apply_patch for 002.patch
+DEBUG: Started new patch apply log for 'apply_patch_run_002.patch_20260113_130136_995053' at: apply_patch_logs/apply_patch_run_002.patch_20260113_130136_995053_apply_log_20260113_120136_995073.txt
+DEBUG: Detailed apply_patch log started at: apply_patch_logs/apply_patch_run_002.patch_20260113_130136_995053_apply_log_20260113_120136_995073.txt
+DEBUG: Target file relative path from patch data: deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Actual modification type: create
+DEBUG: Calling _ensure_file_tracked_and_clean for readiness_routes.py
+DEBUG: Entering _ensure_file_tracked_and_clean for readiness_routes.py
+DEBUG: Started new patch apply log for 'ensure_clean_readiness_routes.py_130136_995720' at: patch_apply_logs/ensure_clean_readiness_routes.py_130136_995720_apply_log_20260113_120136_995732.txt
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/raw_readiness_routes.py.130136_996232.initial_state.txt
+DEBUG: Attempting to auto-format /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py with Black...
+✅ Black successfully formatted readiness_routes.py.
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/formatted_readiness_routes.py.130137_199337.after_external_formatter_read.txt
+DEBUG: Entering normalize_indentation_whitespace. Original content length: 1410
+DEBUG: After replacing CRLF to LF. Current length: 1410
+DEBUG: After replacing isolated CR to LF. Current length: 1410
+DEBUG: After collapsing leading whitespace. Final content length: 1409
+DEBUG: Entering clean_trailing_whitespace. Input content length: 1409
+DEBUG: Cleaned trailing whitespace. Final content length: 1410
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/canonical_in_mem_readiness_routes.py.130137_200009.after_internal_canonical.txt
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/disk_actual_readiness_routes.py.130137_200455.before_final_write_check.txt
+✅ File readiness_routes.py is already fully canonical on disk. No final write needed.
+DEBUG: Saved intermediate file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/debug_intermediate_files/final_confirmed_no_write_readiness_routes.py.130137_201004.no_final_canonical_write.txt
+⚠️ File is NOT tracked by Git: readiness_routes.py. Attempting to add and commit...
+❌ Unexpected error during add/commit for readiness_routes.py: CalledProcessError: Command '['git', 'add', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py']' returned non-zero exit status 128.
+❌ Patch application aborted due to Git tracking/cleanup issue for readiness_routes.py: Unexpected error during add/commit for readiness_routes.py: CalledProcessError: Command '['git', 'add', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py']' returned non-zero exit status 128.
+DEBUG: Entering log_applied_patch for 002.patch. Success: False
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: d5c1b50235...
+📝 Patch application logged to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/applied_patches.json
+DEBUG: Entering clean_patch_artifacts for directory: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes, success status: False
+ℹ️ Skipping cleanup: Patch application did not succeed.
+❌ PATCH APPLICATION FAILED: Unexpected error during add/commit for readiness_routes.py: CalledProcessError: Command '['git', 'add', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py']' returned non-zero exit status 128.
+DEBUG: Entering save_patch_error for req_id: STORY-BACK-PROP-INTEGRATION-002, file: 002.patch
+❌ Saved patch error to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_errors/patch_error_STORY-BACK-PROP-INTEGRATION-002_002.patch_20260113_130137_272321.json
+✅ Patch error patch_error_STORY-BACK-PROP-INTEGRATION-002_002.patch_20260113_130137_272321.json validated successfully against schema.
+
+--- Processing Individual Patch: 002.patch ---
+DEBUG: Reading individual patch file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/ai_pod/app/002.patch
+DEBUG: Started new patch apply log for 'process_individual_002.patch_130137_275944' at: patch_apply_logs/process_individual_002.patch_130137_275944_apply_log_20260113_120137_275996.txt
+DEBUG: Raw content read from 002.patch (length: 1567). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/main.py",\n    "language": "python",\n    "modification_type"'
+DEBUG: Sanitized raw content (length: 1567). First 100 chars: '{\n    "file": "deploysmart_ai/ai_pod/app/main.py",\n    "language": "python",\n    "modification_type"'
+DEBUG: After json.loads(). Type: <class 'dict'>. Is None: False
+DEBUG: JSON loaded successfully as dictionary. Keys: ['file', 'language', 'modification_type', 'new_code', 'description', 'parent_patch_request_id']
+DEBUG: Parent Request ID: STORY-BACK-PROP-INTEGRATION-002
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: a1fd25c013...
+DEBUG: Entering is_patch_hash_applied for hash: a1fd25c013..., Log: applied_individual_patch_hashes.json
+DEBUG: Hash log file applied_individual_patch_hashes.json not found.
+DEBUG: Running hard freeze check for 002.patch
+DEBUG: Calling apply_patch for 002.patch
+
+✨ Attempting to apply patch: 002.patch
+DEBUG: Entering apply_patch for 002.patch
+DEBUG: Started new patch apply log for 'apply_patch_run_002.patch_20260113_130137_279674' at: apply_patch_logs/apply_patch_run_002.patch_20260113_130137_279674_apply_log_20260113_120137_279720.txt
+DEBUG: Detailed apply_patch log started at: apply_patch_logs/apply_patch_run_002.patch_20260113_130137_279674_apply_log_20260113_120137_279720.txt
+DEBUG: Target file relative path from patch data: deploysmart_ai/ai_pod/app/main.py
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/main.py
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Actual modification type: update
+DEBUG: Running Git pre-check for update type: deploysmart_ai/ai_pod/app/main.py
+🔴 ❌ Git state issue for 'deploysmart_ai/ai_pod/app/main.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering log_applied_patch for 002.patch. Success: False
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: a1fd25c013...
+📝 Patch application logged to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/applied_patches.json
+DEBUG: Entering clean_patch_artifacts for directory: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app, success status: False
+ℹ️ Skipping cleanup: Patch application did not succeed.
+❌ PATCH APPLICATION FAILED: ❌ Git state issue for 'deploysmart_ai/ai_pod/app/main.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering save_patch_error for req_id: STORY-BACK-PROP-INTEGRATION-002, file: 002.patch
+❌ Saved patch error to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_errors/patch_error_STORY-BACK-PROP-INTEGRATION-002_002.patch_20260113_130137_319584.json
+✅ Patch error patch_error_STORY-BACK-PROP-INTEGRATION-002_002.patch_20260113_130137_319584.json validated successfully against schema.
+
+--- Processing Individual Patch: 002.patch ---
+DEBUG: Reading individual patch file: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/PATCHES/extracted/deploysmart_ai/frontend/src/components/vos/002.patch
+DEBUG: Started new patch apply log for 'process_individual_002.patch_130137_323304' at: patch_apply_logs/process_individual_002.patch_130137_323304_apply_log_20260113_120137_323382.txt
+DEBUG: Raw content read from 002.patch (length: 5328). First 100 chars: '{\n    "file": "deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx",\n    "language": "ty'
+DEBUG: Sanitized raw content (length: 5328). First 100 chars: '{\n    "file": "deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx",\n    "language": "ty'
+DEBUG: After json.loads(). Type: <class 'dict'>. Is None: False
+DEBUG: JSON loaded successfully as dictionary. Keys: ['file', 'language', 'modification_type', 'new_code', 'description', 'parent_patch_request_id']
+DEBUG: Parent Request ID: STORY-BACK-PROP-INTEGRATION-002
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: 1b9719c52c...
+DEBUG: Entering is_patch_hash_applied for hash: 1b9719c52c..., Log: applied_individual_patch_hashes.json
+DEBUG: Hash log file applied_individual_patch_hashes.json not found.
+DEBUG: Running hard freeze check for 002.patch
+DEBUG: Calling apply_patch for 002.patch
+
+✨ Attempting to apply patch: 002.patch
+DEBUG: Entering apply_patch for 002.patch
+DEBUG: Started new patch apply log for 'apply_patch_run_002.patch_20260113_130137_328856' at: apply_patch_logs/apply_patch_run_002.patch_20260113_130137_328856_apply_log_20260113_120137_328893.txt
+DEBUG: Detailed apply_patch log started at: apply_patch_logs/apply_patch_run_002.patch_20260113_130137_328856_apply_log_20260113_120137_328893.txt
+DEBUG: Target file relative path from patch data: deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Entering determine_modification_type for /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+DEBUG: Modification type: update (file exists and not empty)
+DEBUG: Actual modification type: update
+DEBUG: Running Git pre-check for update type: deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx
+🔴 ❌ Git state issue for 'deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering log_applied_patch for 002.patch. Success: False
+DEBUG: Entering hash_patch_content.
+DEBUG: Hashed content: 1b9719c52c...
+📝 Patch application logged to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/applied_patches.json
+DEBUG: Entering clean_patch_artifacts for directory: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/frontend/src/components/vos, success status: False
+ℹ️ Skipping cleanup: Patch application did not succeed.
+❌ PATCH APPLICATION FAILED: ❌ Git state issue for 'deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+DEBUG: Entering save_patch_error for req_id: STORY-BACK-PROP-INTEGRATION-002, file: 002.patch
+❌ Saved patch error to /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_errors/patch_error_STORY-BACK-PROP-INTEGRATION-002_002.patch_20260113_130137_365016.json
+✅ Patch error patch_error_STORY-BACK-PROP-INTEGRATION-002_002.patch_20260113_130137_365016.json validated successfully against schema.
+🛑 Skipping SonarQube analysis. ENABLE_SONARQUBE=False
+🛑 Skipping OWASP ZAP scan. ENABLE_ZAP_SCAN=False
+
+================================================================================
+❌❌❌ SUMMARY OF FAILED PATCHES FOR THIS REQUEST (4 FAILED) ❌❌❌
+================================================================================
+  - 002.patch: ❌ Git state issue for 'deploysmart_ai/ai_pod/app/services/readiness_engine.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+  - 002.patch: Unexpected error during add/commit for readiness_routes.py: CalledProcessError: Command '['git', 'add', '/Users/roenbranham/Documents/GitHub/AI_roadmap_new/deploysmart_ai/ai_pod/app/routes/readiness_routes.py']' returned non-zero exit status 128.
+  - 002.patch: ❌ Git state issue for 'deploysmart_ai/ai_pod/app/main.py' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+  - 002.patch: ❌ Git state issue for 'deploysmart_ai/frontend/src/components/vos/LegacyRoadmapHud.tsx' before patching.
+STDOUT: 
+STDERR: fatal: not a git repository (or any of the parent directories): .git
+
+
+📋 ACTION REQUIRED: Review the 'patch_errors' folder for detailed error logs (associated with parent request ID).
+    Address the root cause of these failures and resubmit patches if necessary.
+================================================================================
+📦 Summary context saved: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_context/summary_last_5_requests_last_1_patches_20260113_130137_366983.json
+✅ Saved context: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_context_detailed/file_history_last_10_per_file_readiness_engine-py_readiness_routes-py_main-py_20260113_130137_367346.json
+✅ Saved context: /Users/roenbranham/Documents/GitHub/AI_roadmap_new/patch_context_detailed/file_history_all_patches_4files_20260113_130137_367785.json
+✅ Patch context rebuilt successfully.
+❌ Some patches failed for patch-002.json. Moving request to error folder.
+
+🛑 Stopping file watcher.
+
+--- Patch Application Process Complete ---

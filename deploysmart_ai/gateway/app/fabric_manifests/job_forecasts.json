@@ -1,0 +1,163 @@
+{
+  "Software Developer": {
+    "conservative": {
+      "risk": 20,
+      "wagePremium": 30,
+      "employmentChange": 40
+    },
+    "baseline": {
+      "risk": 40,
+      "wagePremium": 60,
+      "employmentChange": 25
+    },
+    "powerLaw": {
+      "risk": 70,
+      "wagePremium": 90,
+      "employmentChange": 5
+    },
+    "timeline": [
+      "Routine coding augmented → Focus on complex architecture",
+      "AI pair-programming standard → 40-300% productivity surge",
+      "Senior roles thrive; junior automation heavy",
+      "AI-native development dominates—creators lead"
+    ]
+  },
+  "Accountant": {
+    "conservative": {
+      "risk": 30,
+      "wagePremium": 20,
+      "employmentChange": 15
+    },
+    "baseline": {
+      "risk": 60,
+      "wagePremium": 35,
+      "employmentChange": -10
+    },
+    "powerLaw": {
+      "risk": 92,
+      "wagePremium": 45,
+      "employmentChange": -65
+    },
+    "timeline": [
+      "Bookkeeping fully automated",
+      "Shift to strategic advisory & compliance",
+      "AI handles 80% routine tasks",
+      "Human judgment in ethics/tax strategy premium"
+    ]
+  },
+  "Marketing Manager": {
+    "conservative": {
+      "risk": 25,
+      "wagePremium": 25,
+      "employmentChange": 20
+    },
+    "baseline": {
+      "risk": 50,
+      "wagePremium": 50,
+      "employmentChange": 10
+    },
+    "powerLaw": {
+      "risk": 75,
+      "wagePremium": 70,
+      "employmentChange": -20
+    },
+    "timeline": [
+      "Content generation automated",
+      "Strategy & brand voice human-led",
+      "Personalization at scale",
+      "Creative direction + AI orchestration wins"
+    ]
+  },
+  "Teacher/Educator": {
+    "conservative": {
+      "risk": 10,
+      "wagePremium": 40,
+      "employmentChange": 30
+    },
+    "baseline": {
+      "risk": 25,
+      "wagePremium": 60,
+      "employmentChange": 25
+    },
+    "powerLaw": {
+      "risk": 45,
+      "wagePremium": 80,
+      "employmentChange": 15
+    },
+    "timeline": [
+      "Admin & grading automated",
+      "Personalized learning plans",
+      "Mentorship & emotional intelligence core",
+      "Human-AI co-teaching standard"
+    ]
+  },
+  "Ethical AI Compliance Officer": {
+    "conservative": {
+      "risk": 5,
+      "wagePremium": 50,
+      "employmentChange": 80
+    },
+    "baseline": {
+      "risk": 8,
+      "wagePremium": 75,
+      "employmentChange": 120
+    },
+    "powerLaw": {
+      "risk": 12,
+      "wagePremium": 100,
+      "employmentChange": 200
+    },
+    "timeline": [
+      "Emerging regulations drive demand",
+      "Bias audits & governance frameworks",
+      "Essential for EU AI Act / global compliance",
+      "Senior roles shape responsible AI future"
+    ]
+  },
+  "AI Ethicist": {
+    "conservative": {
+      "risk": 3,
+      "wagePremium": 60,
+      "employmentChange": 100
+    },
+    "baseline": {
+      "risk": 5,
+      "wagePremium": 85,
+      "employmentChange": 150
+    },
+    "powerLaw": {
+      "risk": 8,
+      "wagePremium": 120,
+      "employmentChange": 250
+    },
+    "timeline": [
+      "Philosophical oversight begins",
+      "Fairness & transparency mandates",
+      "Board-level influence",
+      "Defines human values in AI systems"
+    ]
+  },
+  "Prompt Engineer": {
+    "conservative": {
+      "risk": 15,
+      "wagePremium": 40,
+      "employmentChange": 60
+    },
+    "baseline": {
+      "risk": 30,
+      "wagePremium": 70,
+      "employmentChange": 100
+    },
+    "powerLaw": {
+      "risk": 50,
+      "wagePremium": 90,
+      "employmentChange": 80
+    },
+    "timeline": [
+      "Crafting effective prompts",
+      "Domain-specific optimization",
+      "Evolves into AI workflow designer",
+      "Core skill across industries"
+    ]
+  }
+}

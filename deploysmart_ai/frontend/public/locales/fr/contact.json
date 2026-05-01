@@ -1,0 +1,27 @@
+{
+  "subtitle": "Prendre contact",
+  "title": "Façonnons l'avenir",
+  "description": "Que vous ayez des questions sur notre technologie ou besoin d'une consultation, notre équipe est prête à vous aider.",
+  "info": {
+    "email_label": "Écrivez-nous",
+    "security_label": "Priorité Confidentialité",
+    "security_text": "Votre communication est chiffrée et confidentielle."
+  },
+  "form": {
+    "name": "Votre Nom",
+    "email": "Adresse E-mail",
+    "message": "Message",
+    "placeholder_name": "Jean Dupont",
+    "placeholder_message": "Comment pouvons-nous vous aider ?",
+    "sending": "Envoi...",
+    "submit": "Envoyer le message"
+  },
+  "toast": {
+    "error_title": "Informations Manquantes",
+    "error_desc": "Veuillez remplir tous les champs pour envoyer votre message.",
+    "success_title": "Message Envoyé",
+    "success_desc": "Merci. Notre équipe vous répondra sous peu.",
+    "fail_title": "Erreur d'Envoi",
+    "fail_desc": "Veuillez réessayer plus tard ou nous écrire directement."
+  }
+}

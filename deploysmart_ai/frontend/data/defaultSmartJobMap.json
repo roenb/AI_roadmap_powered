@@ -1,0 +1,48 @@
+{
+  "Marketing Manager": {
+    "base_disruption_index": 0.65,
+    "levels": {
+      "entry": {
+        "title": "AI Content Coordinator",
+        "match_probability": 0.92,
+        "risk_multiplier": 1.4,
+        "emerging_tasks": [
+          "Prompt engineering for creative assets",
+          "Automated SEO auditing",
+          "AI-driven sentiment analysis"
+        ]
+      },
+      "senior": {
+        "title": "Growth Orchestrator",
+        "match_probability": 0.88,
+        "risk_multiplier": 0.9,
+        "emerging_tasks": [
+          "Multi-agent campaign management",
+          "Predictive LTV modeling",
+          "AI Toolchain optimization"
+        ]
+      },
+      "exec": {
+        "title": "Chief AI Strategy Officer (Marketing)",
+        "match_probability": 0.85,
+        "risk_multiplier": 0.6,
+        "emerging_tasks": [
+          "Ethical AI governance",
+          "Budgeting for Synthetic media",
+          "Org-wide AI literacy roadmap"
+        ]
+      }
+    }
+  },
+  "Default": {
+    "base_disruption_index": 0.5,
+    "levels": {
+      "mid": {
+        "title": "AI-Augmented Professional",
+        "match_probability": 0.75,
+        "risk_multiplier": 1.0,
+        "emerging_tasks": ["Workflow automation", "Data-driven decision making"]
+      }
+    }
+  }
+}

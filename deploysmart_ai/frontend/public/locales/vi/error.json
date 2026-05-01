@@ -1,0 +1,13 @@
+export const error = {
+  notAuthenticated: "Chưa xác thực.\nVui lòng đăng nhập.",
+  genericApi: "Đã xảy ra lỗi API.\nVui lòng thử lại.",
+  "session.expired": "Phiên của bạn đã hết hạn.\nVui lòng đăng nhập lại.",
+  "session.aboutToExpire":
+    "Phiên của bạn sắp hết hạn.\nBạn sẽ bị đăng xuất sớm.",
+  "404.title": "Rất tiếc! Không tìm thấy trang",
+  "404.message":
+    "Có vẻ như bạn đã lạc vào nhầm phần của 'data fabric'. Ngay cả Hulk cũng không thể tìm thấy trang này!",
+  "404.redirecting": "Đang chuyển hướng đến trang chủ trong {{count}} giây...",
+    "Đang chuyển hướng đến trang đăng nhập trong {{count}} giây...",
+  "sessionExpired.button": "Đăng nhập ngay",
+};

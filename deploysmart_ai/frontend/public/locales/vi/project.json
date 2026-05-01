@@ -1,0 +1,61 @@
+export const project = {
+  "creation.title": "Tạo dự án SmartTasks mới",
+  "creation.tab.projectDetails": "Chi tiết dự án",
+  "creation.tab.addPipelines": "Pipelines (Nội tuyến trong Manifest)", // MODIFIED: Simplified label
+  "creation.label.projectName": "Tên dự án",
+  "creation.label.projectJsonManifest": "Manifest JSON dự án",
+  "creation.placeholder.projectName":
+    "Nhập tên dự án (ví dụ: Trợ lý AI của tôi)",
+  "creation.placeholder.projectJsonManifest":
+    "Dán toàn bộ JSON dự án (bao gồm các biến 'global' và 'rules' array)", // MODIFIED: Added instruction for rules array
+  "creation.button.createProject": "Tạo dự án",
+  "creation.button.creating": "Đang tạo dự án...",
+  "creation.error.missingFields": "Thiếu trường.",
+  "creation.error.projectNameAndJsonRequired":
+    "Tên dự án và JSON dự án là bắt buộc.",
+  "creation.error.invalidPipelineJson": "JSON Pipeline không hợp lệ",
+  "creation.error.failedToCreateProject": "Không thể tạo dự án hoặc pipeline.",
+  "creation.error.fileReadFailed": "Không thể đọc tệp.",
+  "creation.success.projectCreated": "Đã tạo dự án thành công!",
+  "creation.success.globalVariablesSet": "Đã đặt biến toàn cục thành công!",
+  "creation.success.pipelineCreated": "Đã tạo Pipeline:",
+  "creation.success.allDone": "Tất cả các hoạt động đã hoàn tất!",
+  "creation.message.projectId": "ID dự án:",
+  "creation.message.checkProjectConfig":
+    "Kiểm tra trang Cấu hình dự án để xem dự án và pipeline mới của bạn.",
+
+  // REMOVED: Redundant file upload keys
+  // "creation.label.pipelineManifests": "Manifest JSON Pipeline",
+  // "creation.label.uploadedFiles": "Tệp đã tải lên:",
+  // "creation.tip.uploadMultiple": "Bạn có thể tải lên nhiều tệp JSON pipeline cùng một lúc.",
+
+  "config.title": "Cấu hình dự án SmartTasks",
+  "config.globalVariables": "Biến toàn cục:",
+  "config.noGlobalVariables": "Không có biến toàn cục nào được định nghĩa.",
+  "config.pipelines": "Pipelines:",
+  "config.noPipelines": "Không có pipeline nào được liên kết với dự án này.",
+  "config.noProjects.title": "Không tìm thấy dự án nào",
+  "config.noProjects.description":
+    "Có vẻ như chưa có dự án nào được triển khai.\nBạn có thể tạo một dự án từ trang 'Tạo dự án'.",
+  "config.noProjects.createNow": "Tạo dự án ngay bây giờ",
+  "config.status.deployed": "Đã triển khai",
+  "config.status.notDeployed": "Chưa triển khai",
+  "config.webhookUrl": "URL Webhook",
+  "config.error.fetchFailed": "Không thể tìm nạp dự án.",
+  "config.runToolButton": "Chạy Công cụ",
+  "config.toolRunning": "Đang chạy Công cụ...",
+  "config.toolRunSuccess": "Đã chạy Công cụ thành công!",
+  "config.toolRunFailed": "Chạy Công cụ thất bại.",
+  "config.syncedToBackend": "Đã đồng bộ hóa với backend",
+  "config.backendSyncFailed": "Đồng bộ hóa backend thất bại",
+  "config.localSave": "Lưu cục bộ",
+  "config.allProjects": "Tất cả các dự án",
+  "import.title": "Nhập dự án & Pipelines hiện có",
+  "import.label.selectProject": "Chọn một dự án:",
+  "import.label.selectPipelines": "Chọn các pipeline để nhập:",
+  "import.placeholder.selectProject":
+    "Chọn một dự án để xem các pipeline của nó",
+  "import.info.noPipelines": "Không tìm thấy pipeline nào cho dự án này.",
+  "import.info.importSummary": "Tóm tắt nhập",
+  "import.info.importResults":
+    "Đã nhập {{successful}} pipeline mới, bỏ qua {{skipped}} pipeline hiện có.",

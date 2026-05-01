@@ -1,0 +1,27 @@
+{
+  "subtitle": "Liên hệ",
+  "title": "Cùng định hình tương lai",
+  "description": "Dù bạn có câu hỏi về công nghệ của chúng tôi hay cần tư vấn tùy chỉnh, đội ngũ của chúng tôi sẵn sàng hỗ trợ bạn.",
+  "info": {
+    "email_label": "Gửi Email",
+    "security_label": "Ưu tiên Quyền riêng tư",
+    "security_text": "Giao tiếp của bạn được mã hóa và bảo mật."
+  },
+  "form": {
+    "name": "Tên của bạn",
+    "email": "Địa chỉ Email",
+    "message": "Tin nhắn",
+    "placeholder_name": "Nguyễn Văn A",
+    "placeholder_message": "Chúng tôi có thể giúp gì cho bạn?",
+    "sending": "Đang gửi...",
+    "submit": "Gửi Tin Nhắn"
+  },
+  "toast": {
+    "error_title": "Thiếu Thông Tin",
+    "error_desc": "Vui lòng điền đầy đủ các trường để gửi tin nhắn.",
+    "success_title": "Đã Gửi Tin Nhắn",
+    "success_desc": "Cảm ơn. Đội ngũ của chúng tôi sẽ phản hồi sớm.",
+    "fail_title": "Lỗi Gửi",
+    "fail_desc": "Vui lòng thử lại sau hoặc gửi email trực tiếp cho chúng tôi."
+  }
+}

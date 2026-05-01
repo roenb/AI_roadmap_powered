@@ -1,0 +1,49 @@
+{
+  "pid": 201,
+  "name": "LLM_FORECAST_MASTER",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "required_token": "enable"
+            },
+            "outputs": {
+              "out": {
+                "connections": [
+                  {
+                    "node": "2"
+                  }
+                ]
+              }
+            }
+          },
+          "2": {
+            "id": 2,
+            "name": "SendRequest",
+            "data": {
+              "url": "#{project.global.LLM_LARGE_1_ENDPOINT}",
+              "body": {
+                "json": {
+                  "prompt": "Forecast macro + micro trends from input: #{data.body.input}"
+                }
+              }
+            },
+            "inputs": {
+              "in": {
+                "connections": [
+                  {
+                    "node": "1"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

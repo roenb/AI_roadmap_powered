@@ -1,0 +1,11 @@
+export const tooltip = {
+  jobPostings:
+    "Gesamtzahl der Stellenausschreibungen in den USA für diesen Beruf.",
+  medianSalary: "Median des jährlichen Gehalts in den USA für diesen Beruf.",
+  timelineEvent:
+    "Schlüsselereignis, das die KI-Bereitschafts-Timeline beeinflusst.",
+  wagePremiumSection:
+    "Erläutert die prognostizierte Lohnänderung für diese Rolle.",
+  employmentChangeSection:
+    "Erläutert die prognostizierte Gesamtbeschäftigungsänderung für diese Rolle.",
+};

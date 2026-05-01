@@ -1,0 +1,640 @@
+{
+  "pid": 40,
+  "name": "PersonaBuilder-Full-Orchestrator",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "persona-final-PLACEHOLDER",
+              "short_description": "Trigger Final Persona Generation"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-play-circle\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger Final Persona Generation</div></div>",
+            "pos_x": 50,
+            "pos_y": 400,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "2": {
+            "id": 2,
+            "name": "1. Call WHO",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.PERSONA_CONTACT_WHO_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "contact_profile_text": "#{data.body.contact_profile_text}"
+                }
+              },
+              "short_description": "Call WHO Pipeline"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-share-square\"></i> Call WHO <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Call WHO Pipeline</div></div>",
+            "pos_x": 250,
+            "pos_y": 100,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "3": {
+            "id": 3,
+            "name": "Parse WHO",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.2.response.choices.0.text}",
+              "short_description": "Parse WHO results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse WHO <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse WHO results</div></div>",
+            "pos_x": 450,
+            "pos_y": 100,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "4": {
+            "id": 4,
+            "name": "2. Call WHAT",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.PERSONA_WHAT_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "contact_profile_text": "#{data.body.contact_profile_text}",
+                  "name": "#{data.3.results.name}",
+                  "title": "#{data.3.results.title}",
+                  "seniority": "#{data.3.results.seniority}",
+                  "function": "#{data.3.results.function}",
+                  "buying_role": "#{data.3.results.buying_role}"
+                }
+              },
+              "short_description": "Call WHAT Pipeline"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-share-square\"></i> Call WHAT <span class=\"span_id\">ID:4</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Call WHAT Pipeline</div></div>",
+            "pos_x": 250,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "5",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "5": {
+            "id": 5,
+            "name": "Parse WHAT",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.4.response.choices.0.text}",
+              "short_description": "Parse WHAT results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse WHAT <span class=\"span_id\">ID:5</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse WHAT results</div></div>",
+            "pos_x": 450,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "6",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "6": {
+            "id": 6,
+            "name": "3. Call WHERE",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.PERSONA_WHERE_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "contact_profile_text": "#{data.body.contact_profile_text}",
+                  "who_data": "#{data.3.results}",
+                  "what_data": "#{data.5.results}"
+                }
+              },
+              "short_description": "Call WHERE Pipeline"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-share-square\"></i> Call WHERE <span class=\"span_id\">ID:6</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Call WHERE Pipeline</div></div>",
+            "pos_x": 250,
+            "pos_y": 300,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "5",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "7": {
+            "id": 7,
+            "name": "Parse WHERE",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.6.response.choices.0.text}",
+              "short_description": "Parse WHERE results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse WHERE <span class=\"span_id\">ID:7</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse WHERE results</div></div>",
+            "pos_x": 450,
+            "pos_y": 300,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "6",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "8",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "8": {
+            "id": 8,
+            "name": "4. Call WHEN",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.PERSONA_WHEN_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "contact_profile_text": "#{data.body.contact_profile_text}",
+                  "who_data": "#{data.3.results}",
+                  "what_data": "#{data.5.results}",
+                  "where_data": "#{data.7.results}"
+                }
+              },
+              "short_description": "Call WHEN Pipeline"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-share-square\"></i> Call WHEN <span class=\"span_id\">ID:8</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Call WHEN Pipeline</div></div>",
+            "pos_x": 250,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "9",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "9": {
+            "id": 9,
+            "name": "Parse WHEN",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.8.response.choices.0.text}",
+              "short_description": "Parse WHEN results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse WHEN <span class=\"span_id\">ID:9</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse WHEN results</div></div>",
+            "pos_x": 450,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "8",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "10",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "10": {
+            "id": 10,
+            "name": "5. Call WHY",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.PERSONA_WHY_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "contact_profile_text": "#{data.body.contact_profile_text}",
+                  "who_data": "#{data.3.results}",
+                  "what_data": "#{data.5.results}",
+                  "where_data": "#{data.7.results}",
+                  "when_data": "#{data.9.results}"
+                }
+              },
+              "short_description": "Call WHY Pipeline"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-share-square\"></i> Call WHY <span class=\"span_id\">ID:10</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Call WHY Pipeline</div></div>",
+            "pos_x": 250,
+            "pos_y": 500,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "9",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "11",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "11": {
+            "id": 11,
+            "name": "Parse WHY",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.10.response.choices.0.text}",
+              "short_description": "Parse WHY results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse WHY <span class=\"span_id\">ID:11</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse WHY results</div></div>",
+            "pos_x": 450,
+            "pos_y": 500,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "10",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "12",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "12": {
+            "id": 12,
+            "name": "6. Call HOW",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.PERSONA_HOW_URL}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.PIPELINE_AUTH_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "contact_profile_text": "#{data.body.contact_profile_text}",
+                  "who_data": "#{data.3.results}",
+                  "what_data": "#{data.5.results}",
+                  "where_data": "#{data.7.results}",
+                  "when_data": "#{data.9.results}",
+                  "why_data": "#{data.11.results}"
+                }
+              },
+              "short_description": "Call HOW Pipeline"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-share-square\"></i> Call HOW <span class=\"span_id\">ID:12</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Call HOW Pipeline</div></div>",
+            "pos_x": 250,
+            "pos_y": 600,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "11",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "13",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "13": {
+            "id": 13,
+            "name": "Parse HOW",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.12.response.choices.0.text}",
+              "short_description": "Parse HOW results"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Parse HOW <span class=\"span_id\">ID:13</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse HOW results</div></div>",
+            "pos_x": 450,
+            "pos_y": 600,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "12",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "14",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "14": {
+            "id": 14,
+            "name": "Generate Final Profile",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.LLM_LARGE_3_ENDPOINT}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.LLM_LARGE_3_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "prompt": "System: You are a master sales psychologist. Synthesize the complete persona data into a final, actionable profile. Use frameworks like OCEAN and DISC.\n\nFull Persona Data:\n- WHO: #{data.3.results}\n- WHAT: #{data.5.results}\n- WHERE: #{data.7.results}\n- WHEN: #{data.9.results}\n- WHY: #{data.11.results}\n- HOW: #{data.13.results}\n\nTask: Return a JSON object with keys: 'executive_summary', 'psychological_profile' (with 'ocean_analysis' and 'disc_analysis'), 'key_motivators', 'sales_triggers', and 'recommended_messaging' (with 'style_and_tone' and 'sample_opener')."
+                }
+              },
+              "short_description": "7. Generate final psych profile."
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-brain\"></i> Generate Final Profile <span class=\"span_id\">ID:14</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">7. Generate final psych profile.</div></div>",
+            "pos_x": 700,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "13",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "15",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "15": {
+            "id": 15,
+            "name": "Final Output",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.14.response.choices.0.text}",
+              "short_description": "Extract final profile JSON."
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> Final Output <span class=\"span_id\">ID:15</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Extract final profile JSON.</div></div>",
+            "pos_x": 950,
+            "pos_y": 400,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "14",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-13T14:30:00.000Z",
+    "updatedAt": "2025-06-13T14:30:00.000Z",
+    "testData": {
+      "json": {
+        "contact_profile_text": "As Senior VP of Engineering at Acme Corp for the last 5 years, John Doe leads a team of 50 and is responsible for the entire cloud infrastructure budget and roadmap. He frequently posts on Hacker News about Go and Rust, and recently spoke at CloudConf 2025. His posts are concise, technical, and focus on performance benchmarks. He just announced on LinkedIn that his team is looking for new ways to improve developer velocity."
+      },
+      "active": "json"
+    }
+  }
+}

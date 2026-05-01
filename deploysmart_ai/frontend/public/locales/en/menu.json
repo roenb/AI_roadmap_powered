@@ -1,0 +1,22 @@
+export const menu = {
+  dashboard: "Dashboard",
+  publicForecastTool: "AI Readiness Forecast",
+  gvsJourney: "My AI Journey", // NEW
+  userProfile: "User Profile",
+  appSettings: "App Settings",
+  systemConfig: "System Config",
+  projects: "Projects",
+  feedback: "Feedback",
+  logout: "Logout",
+  aiTools: "AI Tools",
+  roadmap: {
+    title: "AI Roadmap Generator",
+  },
+  assistant: {
+    title: "Ask Our Assistant",
+  },
+  header: {
+    defaultUserName: "User",
+    toggleTheme: "Toggle Theme",
+    severitySelectorTitle: "Select Scenario Severity",
+  },

@@ -1,0 +1,13 @@
+export const settings = {
+  title: "Anwendungseinstellungen",
+  display: "Anzeige",
+  toggleTheme: "Umschalten",
+  "theme.light": "Hell",
+  "theme.dark": "Dunkel",
+  mode: "Modus",
+  syncSystemTheme: "Mit System-Theme synchronisieren",
+  syncEnabledNote:
+    "Manuelle Umschaltung deaktiviert, während Systemsynchronisierung aktiv ist.",
+  notifications: "Benachrichtigungen",
+  notificationsComingSoon: "Benachrichtigungseinstellungen folgen in Kürze.",
+};

@@ -1,0 +1,178 @@
+{
+  "pid": 49,
+  "name": "CompanyAnalysis-SWOT",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "comp-swot-PLACEHOLDER",
+              "token": "#{project.global.PIPELINE_AUTH_TOKEN}",
+              "required_token": "enable",
+              "short_description": "Trigger SWOT & Business Analysis"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-search-dollar\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger SWOT & Business Analysis</div></div>",
+            "pos_x": 50,
+            "pos_y": 200,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "2": {
+            "id": 2,
+            "name": "1. Generate Analysis JSON",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.LLM_LARGE_2_ENDPOINT}",
+              "body": {
+                "json": {
+                  "prompt": "System: You are an expert business consultant. From the provided text, perform a SWOT analysis (Strengths, Weaknesses, Opportunities, Threats). Also identify the competitive landscape and key industry trends. Return ONLY a valid JSON object with keys 'swot' (an object with 'strengths', 'weaknesses', 'opportunities', 'threats' as array-of-string keys), 'competitive_landscape' (an array of strings), and 'industry_trends' (an array of strings).\n\nUser: #{data.body.business_text}"
+                },
+                "type": "json"
+              },
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.LLM_LARGE_2_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "short_description": "Use LLM to generate SWOT and market analysis",
+              "progressMessage": "Performing SWOT analysis..."
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-robot\"></i> 1. Generate Analysis JSON <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Use LLM to generate SWOT and market analysis</div></div>",
+            "pos_x": 300,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "3": {
+            "id": 3,
+            "name": "2. Parse SWOT JSON",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.2.response.choices.0.text}",
+              "short_description": "Parse the SWOT analysis from LLM"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> 2. Parse SWOT JSON <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse the SWOT analysis from LLM</div></div>",
+            "pos_x": 550,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "4": {
+            "id": 4,
+            "name": "3. Format as HTML Report",
+            "class": "SendRequest",
+            "data": {
+              "url": "#{project.global.LLM_SMALL_1_ENDPOINT}",
+              "method": "post",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.LLM_SMALL_1_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": {
+                "type": "json",
+                "json": {
+                  "prompt": "System: You are an expert data visualizer. Convert the following JSON into a clean, well-formatted HTML <table>. The table should have two columns: 'Category' and 'Details'. Create a row (<tr><td>) and table for Strengths, Weaknesses, Opportunities, and Threats, listing each item as a bullet point (<ul><li>) within its cell. Do the same for 'competitive_landscape' and 'industry_trends'. Return only the raw <table>...</table> HTML.\n\nJSON Input:\n#{data.3.results}"
+                }
+              },
+              "short_description": "Use LLM to convert analysis JSON to an HTML table",
+              "progressMessage": "Formatting report..."
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-table\"></i> 3. Format as HTML Report <span class=\"span_id\">ID:4</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Use LLM to convert analysis JSON to an HTML table</div></div>",
+            "pos_x": 800,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-13T16:00:00.000Z",
+    "updatedAt": "2025-06-13T16:00:00.000Z",
+    "testData": {
+      "json": {
+        "business_text": "Innovatech Solutions faces stiff competition from established giants like DataBricks and Snowflake, but differentiates itself with a focus on user-friendly UI and flexible pricing. An opportunity exists in the mid-market, which is currently underserved. However, a weakness is their smaller brand recognition. A key industry trend is the move towards multi-cloud analytics solutions."
+      },
+      "active": "json"
+    }
+  }
+}

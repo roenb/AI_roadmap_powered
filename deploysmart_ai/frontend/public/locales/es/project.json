@@ -1,0 +1,64 @@
+export const project = {
+  "creation.title": "Crear nuevo proyecto SmartTasks",
+  "creation.tab.projectDetails": "Detalles del proyecto",
+  "creation.tab.addPipelines": "Canalizaciones (en línea en el manifiesto)", // MODIFIED: Simplified label
+  "creation.label.projectName": "Nombre del proyecto",
+  "creation.label.projectJsonManifest": "Manifiesto JSON del proyecto",
+  "creation.placeholder.projectName":
+    "Ingrese el nombre del proyecto (ej: Mi asistente de IA)",
+  "creation.placeholder.projectJsonManifest":
+    "Pegue el JSON completo del proyecto (incluidas las 'global' variables y el 'rules' array)", // MODIFIED: Added instruction for rules array
+  "creation.button.createProject": "Crear proyecto",
+  "creation.button.creating": "Creando proyecto...",
+  "creation.error.missingFields": "Campos faltantes.",
+  "creation.error.projectNameAndJsonRequired":
+    "El nombre del proyecto y el JSON del proyecto son obligatorios.",
+  "creation.error.invalidPipelineJson": "JSON de canalización no válido",
+  "creation.error.failedToCreateProject":
+    "Error al crear el proyecto o las canalizaciones.",
+  "creation.error.fileReadFailed": "Error al leer el archivo.",
+  "creation.success.projectCreated": "¡Proyecto creado exitosamente!",
+  "creation.success.globalVariablesSet":
+    "¡Variables globales establecidas exitosamente!",
+  "creation.success.pipelineCreated": "Canalización creada:",
+  "creation.success.allDone": "¡Todas las operaciones completadas!",
+  "creation.message.projectId": "ID del proyecto:",
+  "creation.message.checkProjectConfig":
+    "Verifique la página de configuración del proyecto para ver su nuevo proyecto y sus canalizaciones.",
+
+  // REMOVED: Redundant file upload keys
+  // "creation.label.pipelineManifests": "Manifiestos JSON de canalización",
+  // "creation.label.uploadedFiles": "Archivos cargados:",
+  // "creation.tip.uploadMultiple": "Puede cargar varios archivos JSON de canalización a la vez.",
+
+  "config.title": "Configuración de proyecto SmartTasks",
+  "config.globalVariables": "Variables globales:",
+  "config.noGlobalVariables": "No hay variables globales definidas.",
+  "config.pipelines": "Canalizaciones:",
+  "config.noPipelines": "No hay canalizaciones asociadas a este proyecto.",
+  "config.noProjects.title": "No se encontraron proyectos",
+  "config.noProjects.description":
+    "Parece que aún no se han implementado proyectos.\nsPuede crear uno desde la página 'Crear proyecto'.",
+  "config.noProjects.createNow": "Crear proyecto ahora",
+  "config.status.deployed": "Implementado",
+  "config.status.notDeployed": "No implementado",
+  "config.webhookUrl": "URL de Webhook",
+  "config.error.fetchFailed": "Error al obtener proyectos.",
+  "config.runToolButton": "Ejecutar Herramienta",
+  "config.toolRunning": "Ejecutando Herramienta...",
+  "config.toolRunSuccess": "¡Herramienta ejecutada exitosamente!",
+  "config.toolRunFailed": "La ejecución de la herramienta falló.",
+  "config.syncedToBackend": "Sincronizado con el backend",
+  "config.backendSyncFailed": "La sincronización con el backend falló",
+  "config.localSave": "Guardar localmente",
+  "config.allProjects": "Todos los proyectos",
+  "import.title": "Importar Proyectos y Canalizaciones Existentes",
+  "import.label.selectProject": "Seleccionar un Proyecto:",
+  "import.label.selectPipelines": "Seleccionar Canalizaciones para Importar:",
+  "import.placeholder.selectProject":
+    "Seleccionar un proyecto para ver sus canalizaciones",
+  "import.info.noPipelines":
+    "No se encontraron canalizaciones para este proyecto.",
+  "import.info.importSummary": "Resumen de Importación",
+  "import.info.importResults":
+    "Se importaron {{successful}} canalizaciones exitosamente.\nFallaron: {{failed}}.",

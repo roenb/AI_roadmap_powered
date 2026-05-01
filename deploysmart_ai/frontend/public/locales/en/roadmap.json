@@ -1,0 +1,114 @@
+{
+    "header": {
+      "diagnostic_mode": "SYSTEM DIAGNOSTIC MODE",
+      "title_line_1": "You Cannot Steer",
+      "title_line_2": "What You Cannot See.",
+      "description": "The Forecast showed you the storm. This is the hull of your ship. Select your organizational structure to inspect the specific <strong>Mechanical Invariants</strong> required to survive the pressure."
+    },
+        "inventory": {
+          "title": "Organizational Invariants",
+          "subtitle": "The Forecast showed you the storm. This is the hull of your ship. Select your organizational structure to inspect the specific Mechanical Invariants required to survive the pressure."
+        },
+    "viewer": {
+      "system_analysis": "SYSTEM DIAGNOSTIC MODE",
+      "settings_tooltip": "Configure Layer Parameters",
+      "kritis_warning": "High-value target protocol active. Latency requirements absolute."
+    },
+    "org": {
+      "startup": "Startup",
+      "startup_tooltip": "Agility vs. Stability",
+      "sme": "Small/Med Biz",
+      "sme_tooltip": "Efficiency vs. Displacement",
+      "enterprise": "Enterprise",
+      "enterprise_tooltip": "Scale vs. Control",
+      "government": "Government",
+      "government_tooltip": "Sovereignty vs. Speed",
+      "kritis": "Critical Infra",
+      "kritis_tooltip": "Uptime vs. Entropy",
+      "nato": "Intl. Bodies (NATO)",
+      "nato_tooltip": "Supranational defense and interoperability standards."
+    },
+    "history": {
+      "topology_label": "SYSTEM TOPOLOGY",
+      "highlighting": "// HIGHLIGHTING VECTORS FOR: {{org}}",
+      "badge_critical": "CRITICAL",
+      "badge_optional": "OPTIONAL",
+      "layer_prefix": "LAYER",
+      "data_unavailable": "System data unavailable.",
+      "spec_badge": "V5.0 SPEC",
+      "tab_schematic": "SCHEMATIC",
+      "tab_invariants": "INVARIANTS",
+      "tab_simulation": "SIMULATION",
+      "context_unavailable": "Context unavailable.",
+      "code_unavailable": "# Code logic unavailable.",
+      "config_title": "{{org}} Configuration",
+      "config_desc": "Active invariants for {{module}} within a {{org}} context.",
+      "defaults_msg": "Standard defaults active. No critical overrides for {{org}} in this layer.",
+      "btn_simulate": "INJECT {{org}} LOGIC & SIMULATE",
+      "status_simulating": "SIMULATING {{org}} SCENARIO..."
+    },
+    "timeline": [
+      {
+        "year": "2020",
+        "title": "The GPT Event",
+        "description": "Large Language Models breach the Turing test for creative writing, signaling the start of the exponential curve.",
+        "type": "historical"
+      },
+      {
+        "year": "2023",
+        "title": "Agentic Emergence",
+        "description": "Auto-GPT and BabyAGI demonstrate autonomous loops. The concept of 'Human-in-the-loop' begins to erode.",
+        "type": "historical"
+      },
+      {
+        "year": "2025",
+        "title": "The Context Window Collapse",
+        "description": "Infinite context models remove the need for RAG. Corporate knowledge bases are ingested whole.",
+        "type": "historical"
+      },
+      {
+        "year": "2026+",
+        "title": "The Divergence",
+        "description": "Historical data ends here. The future is probabilistic. Use the engine to calculate your specific trajectory based on your Organization Type.",
+        "type": "simulation_cta",
+        "action_label": "RUN SIMULATION >"
+      }
+    ],
+    "inv": {
+      "startup": {
+        "1": { "a": "Cashflow Velocity > Burn Rate", "b": "Product Iteration < 2 Weeks" },
+        "2": { "a": "Market Fit Confirmation > 80%", "b": "CAC < LTV" },
+        "5": { "a": "Rapid Prototyping Cycles", "b": "Fail-Fast Protocols" },
+        "8": { "a": "Investor Reporting Cadence", "b": "Runway > 6 Months" }
+      },
+      "sme": {
+        "1": { "a": "Regional Compliance Check", "b": "Supply Chain Redundancy > 1" },
+        "3": { "a": "Employee Retention > 90%", "b": "Local Tax Adherence" },
+        "7": { "a": "GDPR Basic Compliance", "b": "Customer Data Siloing" }
+      },
+      "enterprise": {
+        "1": { "a": "Shareholder Value Optimization", "b": "Global Brand Consistency" },
+        "4": { "a": "Data Sovereignty (GDPR/CCPA)", "b": "Quarterly Audit Trails" },
+        "6": { "a": "Identity Access Management (IAM)", "b": "Zero Trust Architecture" },
+        "14": { "a": "ESG Reporting Standards", "b": "Board Oversight Protocols" }
+      },
+      "government": {
+        "1": { "a": "Public Trust Index > 50%", "b": "Budget Adherence = Absolute" },
+        "4": { "a": "Citizen Data Privacy", "b": "FOIA Compliance" },
+        "7": { "a": "Procurement Regulations", "b": "Vendor Security Vetting" },
+        "13": { "a": "National Security Interlocks", "b": "Legacy System Support" }
+      },
+      "kritis": {
+        "1": { "a": "Uptime Guarantee 99.999%", "b": "Grid Load Balancing" },
+        "2": { "a": "Physical Security Perimeter", "b": "Cyber-Physical Bridging" },
+        "6": { "a": "SCADA System Isolation", "b": "Air-Gapped Backups" },
+        "12": { "a": "Disaster Recovery < 4 Hours", "b": "Emergency Broadcast Link" }
+      },
+      "nato": {
+        "1": { "a": "STANAG Interoperability", "b": "Chain of Command Verification" },
+        "4": { "a": "State-Level Threat Defense", "b": "Quantum Encryption Standard" },
+        "9": { "a": "Multi-National Data Sharing", "b": "Satellite Uplink Redundancy" },
+        "14": { "a": "Geneva Convention Constraints", "b": "Rules of Engagement (ROE)" }
+      }
+    }
+  }

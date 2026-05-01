@@ -1,0 +1,78 @@
+// pages/roadmap/history.tsx
+import React from 'react';
+import { Box, Text } from '@chakra-ui/react';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { VOSEngine } from '../../components/vos/VOSEngine';
+import { PublicHeader } from '../../components/Layout/PublicHeader';
+import ParticlesBackground from '../../components/ParticlesBackground';
+import RoadmapHistoryView from '../../components/vos/RoadmapHistoryView';
+import CenteredLayout from '../../components/layout/CenteredLayout';
+import { CompanySizeLightbox } from '../../components/vos/CompanySizeLightbox';
+
+import fs from 'fs';
+import path from 'path';
+
+export default function HistoryPage({ frameworkData }: any) {
+  if (!frameworkData?.sections) {
+    return (
+      <Box pt="120px">
+        <Text color="red.400" mt="100px" textAlign="center">
+          Framework data unavailable. Please check locale JSON.
+        </Text>
+      </Box>
+    );
+  }
+
+  return (
+    <Box minH="100vh" position="relative" overflow="hidden" bg="transparent">
+      {/* ✅ Restore Particles */}
+      <ParticlesBackground />
+
+      {/* ✅ Sticky Nav */}
+      <PublicHeader />
+
+      {/* ✅ Full VOS Engine Context */}
+      <VOSEngine>
+        {/* ✅ Consistent Padding using CenteredLayout */}
+        <CenteredLayout pt="120px" zIndex={2} position="relative">
+          {/* ✅ Lightbox */}
+          <CompanySizeLightbox />
+
+          {/* ✅ Main Glass Card with Roadmap */}
+            <RoadmapHistoryView sections={frameworkData.sections} />
+        </CenteredLayout>
+      </VOSEngine>
+    </Box>
+  );
+}
+
+export async function getStaticProps({ locale }: any) {
+  const resolvedLocale = locale || 'en';
+  const frameworkPath = path.join(
+    process.cwd(),
+    'public',
+    'locales',
+    resolvedLocale,
+    'framework.json'
+  );
+
+  let frameworkData = {};
+
+  try {
+    if (fs.existsSync(frameworkPath)) {
+      const content = fs.readFileSync(frameworkPath, 'utf8');
+      frameworkData = JSON.parse(content);
+    } else {
+      console.warn(`⚠️ framework.json not found for locale: ${resolvedLocale}`);
+    }
+  } catch (error) {
+    console.error(`❌ Error reading framework.json:`, error);
+  }
+
+  return {
+    props: {
+      ...(await serverSideTranslations(resolvedLocale, ['common', 'framework'])),
+      frameworkData,
+    },
+  };
+}

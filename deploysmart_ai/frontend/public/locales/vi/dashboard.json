@@ -1,0 +1,42 @@
+export const dashboard = {
+  welcomeMessage: "Chào mừng đến với Nền tảng Hệ thống Cơ sở!",
+  getStarted:
+    "Đây là bảng điều khiển cơ bản.\nBạn có thể bắt đầu xây dựng các chức năng cụ thể của công cụ từ đây.",
+  summary: "Xem tổng quan về hệ thống cơ sở.",
+  activeLeads: "Mục hoạt động",
+  companiesOnboarded: "Module hoạt động",
+  engagementRate: "Tình trạng hệ thống",
+  pipelineOverview: "Tổng quan hệ thống",
+  pipelinePlaceholder:
+    "Các chỉ số chính và trạng thái hệ thống sẽ được hiển thị tại đây.",
+  "enterpriseSales.title":
+    "Mở khóa toàn bộ tiềm năng với các Giải pháp Doanh nghiệp",
+  "enterpriseSales.message":
+    "Bạn quan tâm đến việc cài đặt tại chỗ 'data fabric' mạnh mẽ của chúng tôi, tích hợp tùy chỉnh hoặc giá cấp doanh nghiệp cho việc sử dụng nâng cao và hỗ trợ chuyên dụng?",
+  "enterpriseSales.button": "Liên hệ bộ phận kinh doanh",
+  "availableFeatures.title": "Các tính năng hiện có của bạn",
+  "availableFeatures.yourPlanTab": "Các tính năng của gói của bạn",
+  "availableFeatures.comparePlansTab": "So sánh các gói",
+  planNameSuffix: "Gói",
+  "toolUsageStats.title": "Thống kê sử dụng công cụ:",
+  "toolUsageStats.selectPlaceholder": "Chọn một công cụ để xem thống kê",
+  "toolUsageStats.currentPlan": "Gói hiện tại:",
+  "toolUsageStats.globalPrefix": "Toàn cầu",
+  "toolUsageStats.usageNA": "Sử dụng: N/A - yêu cầu dữ liệu backend",
+  "toolUsageStats.selectPrompt":
+    "Chọn một công cụ để xem thống kê và lợi ích của nó.",
+  "featureDetails.benefitsTitle": "Lợi ích cho",
+  "featureDetails.forYourPlan": "gói của bạn:",
+  "featureDetails.minCredits": "Tín dụng tối thiểu cần có:",
+  "featureDetails.coreCapabilities": "Các khả năng cốt lõi:",
+  "featureDetails.techRequirements": "Các yêu cầu kỹ thuật:",
+  "featureDetails.requiresHigherPlan": "Yêu cầu gói cao hơn",
+  yourPlan: "Gói của bạn",
+  planTier: "Bậc đăng ký hiện tại của bạn",
+  apiRateLimit: "Giới hạn tốc độ API",
+  requestsPerPeriod: "yêu cầu/chu kỳ",
+  apiCallsRemaining: "Số lượt gọi API còn lại",
+  inCurrentPeriod: "trong chu kỳ hiện tại",
+  apiUsage: "Sử dụng API",
+  ofTotalLimit: "trong tổng giới hạn của bạn",
+};

@@ -1,0 +1,42 @@
+export const dashboard = {
+  welcomeMessage: "Willkommen auf der Basissystemplattform!",
+  getStarted:
+    "Dies ist ein grundlegendes Dashboard.\nSie können hier mit dem Aufbau Ihrer toolspezifischen Funktionen beginnen.",
+  summary: "Zusammenfassende Ansicht für das Basissystem.",
+  activeLeads: "Aktive Elemente",
+  companiesOnboarded: "Module aktiv",
+  engagementRate: "Systemzustand",
+  pipelineOverview: "Systemübersicht",
+  pipelinePlaceholder:
+    "Wichtige Metriken und der Systemstatus werden hier angezeigt.",
+  "enterpriseSales.title":
+    "Erschließen Sie das volle Potenzial mit Enterprise-Lösungen",
+  "enterpriseSales.message":
+    "Interessiert an einer On-Premise-Installation unseres leistungsstarken Daten-Fabric, kundenspezifischen Integrationen oder Preisen auf Unternehmensebene für erweiterte Nutzung und dedizierten Support?",
+  "enterpriseSales.button": "Vertrieb kontaktieren",
+  "availableFeatures.title": "Ihre verfügbaren Funktionen",
+  "availableFeatures.yourPlanTab": "Ihre Plan-Funktionen",
+  "availableFeatures.comparePlansTab": "Pläne vergleichen",
+  planNameSuffix: "Plan",
+  "toolUsageStats.title": "Tool-Nutzungsstatistiken:",
+  "toolUsageStats.selectPlaceholder": "Tool für Statistiken auswählen",
+  "toolUsageStats.currentPlan": "Aktueller Plan:",
+  "toolUsageStats.globalPrefix": "Global",
+  "toolUsageStats.usageNA": "Nutzung: N/A - erfordert Backend-Daten",
+  "toolUsageStats.selectPrompt":
+    "Wählen Sie ein Tool aus, um dessen Statistiken und Vorteile anzuzeigen.",
+  "featureDetails.benefitsTitle": "Vorteile für",
+  "featureDetails.forYourPlan": "Ihren Plan:",
+  "featureDetails.minCredits": "Min. Credits erforderlich:",
+  "featureDetails.coreCapabilities": "Kernfunktionen:",
+  "featureDetails.techRequirements": "Technische Anforderungen:",
+  "featureDetails.requiresHigherPlan": "Erfordert einen höheren Plan",
+  yourPlan: "Ihr Plan",
+  planTier: "Ihre aktuelle Abonnementstufe",
+  apiRateLimit: "API-Ratenlimit",
+  requestsPerPeriod: "Anfragen/Zeitraum",
+  apiCallsRemaining: "Verbleibende API-Aufrufe",
+  inCurrentPeriod: "im aktuellen Zeitraum",
+  apiUsage: "API-Nutzung",
+  ofTotalLimit: "Ihres Gesamylimits",
+};

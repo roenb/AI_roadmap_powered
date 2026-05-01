@@ -1,0 +1,28 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Patch Error Log Schema",
+    "description": "Schema for patch_errors/*.json files created by save_patch_error.",
+    "type": "object",
+    "required": ["patch_id", "patch_file", "error_message", "timestamp"],
+    "properties": {
+      "patch_id": {
+        "type": "string",
+        "description": "ID of the patch associated with the error."
+      },
+      "patch_file": {
+        "type": "string",
+        "description": "File path to the patch file where error occurred."
+      },
+      "error_message": {
+        "type": "string",
+        "description": "Human-readable description of the error."
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO8601 timestamp when the error was recorded."
+      }
+    },
+    "additionalProperties": false
+  }
+  

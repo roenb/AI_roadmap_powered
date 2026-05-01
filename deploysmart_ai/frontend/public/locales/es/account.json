@@ -1,0 +1,11 @@
+{
+  "title": "Calibración de Cuenta",
+  "tier_status": "Estado de Nivel",
+  "persona": "Persona de LinkedIn",
+  "sync_status": "Sincronización de Matriz Global",
+  "email_label": "Correo del Sistema",
+  "role_label": "Rol del Sistema",
+  "upgrade_btn": "Actualizar a Pro ($4.99)",
+  "delete_btn": "Eliminar Cuenta",
+  "persona_desc": "Persona derivada de la matriz de segmentación y posición."
+}

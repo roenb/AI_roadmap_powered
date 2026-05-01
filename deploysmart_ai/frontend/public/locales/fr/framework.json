@@ -1,0 +1,400 @@
+{
+    "version": "5.0.2",
+    "codename": "Confinement Mécanique de Boardwalk",
+    "last_updated": "2026-01-07",
+    "global_invariants": {
+      "back_prop_magnification": {
+        "default_state": "ACTIVÉ",
+        "logic": "Évaluation récursive de la qualité et magnification de l'alignement de la sortie du modèle basée sur les invariants fondamentaux de rétropropagation deploysmart_ai v5.",
+        "toggle_key": "deploysmart_ai_BACK_PROP_ENABLED",
+        "pressure_influence": 1.25
+      },
+      "rdf_threshold": 49.999,
+      "automation_cap": 80.0,
+      "max_pressure": 100.0,
+      "reset_required": true
+    },
+    "sections": [
+      {
+        "id": 0,
+        "layer": 0,
+        "title": "Exposition Initiale",
+        "metaphor": "La Porte Ouverte",
+        "immersive_hook": "C'est ici que commence l'histoire de l'automatisation.",
+        "storyline": "Vos outils sont encore manuels. Mais de nouveaux systèmes chuchotent à la lisière de votre flux de travail. Cela commence par le confort. Cela finit par la dépendance.",
+        "prose": "Le système initie l'ingestion des données. La latence est proche de zéro. C'est le vecteur d'initialisation où le chaos externe est cartographié vers l'état interne.",
+        "mechanical_context": "Le cadre deploysmart_ai établit une réalité de base avant que l'optimisation ne commence. Il reconnaît que la latence est nulle et cartographie explicitement le chaos externe vers l'état interne, garantissant que le point de départ est la vérité, et non une hallucination.",
+        "physics_anchor": {
+          "concept": "Sensibilité aux conditions initiales",
+          "math": "dx/dt = σ(y - x)",
+          "desc": "Dans les systèmes chaotiques (attracteurs de Lorenz), de légères déviations lors de l'initialisation conduisent à des avenirs divergents."
+        },
+        "examples": {
+          "code_snippet": "System.init(chaos_vector);",
+          "logic": "Amorçage de l'état à partir de l'entropie."
+        },
+        "chart_focus": "global_automation_risk_by_year.2025"
+      },
+      {
+        "id": 1,
+        "layer": 0,
+        "title": "Invariants de Limites Physiques",
+        "metaphor": "La Soupape de Décompression",
+        "immersive_hook": "Sans limites physiques, l'intelligence accélère comme une machine à vapeur sans régulateur — jusqu'à ce qu'elle explose.",
+        "storyline": "Chaque défaillance systémique commence par une petite permission d'aller plus vite. L'IA hérite du même défaut.",
+        "prose": "L'intelligence n'est pas abstraite. C'est de l'électricité, de la chaleur, du temps et de la matière. La couche 0 d'deploysmart_ai impose des plafonds physiques non négociables.",
+        "personal_impact": "Si cette couche échoue, les décisions affectant votre emploi, vos finances, votre santé et votre sécurité se produisent plus vite que la conscience humaine.",
+        "hover_question": "Que se passe-t-il lorsqu'un système exécute des milliers d'actions irréversibles avant que vous ne le remarquiez ?",
+        "motion_hint": "impulsion",
+        "chart_focus": "compute_pressure",
+        "mechanical_context": "Le cadre deploysmart_ai impose une limite thermodynamique à la vitesse de décision. Nous traitons le calcul comme de la chaleur : si le système traite plus vite que les opérateurs humains ne peuvent dissiper l'entropie de la décision, nous déclenchons un arrêt matériel.",
+        "physics_anchor": {
+          "concept": "Principe de Landauer",
+          "math": "E ≥ kB T ln 2",
+          "desc": "Il existe un coût énergétique physique minimal pour effacer l'information. Le calcul infini nécessite une dissipation d'énergie infinie."
+        },
+        "examples": {
+          "code_snippet": "if (compute_load > MAX_FLOPS) halt();",
+          "logic": "Limitation thermodynamique."
+        }
+      },
+      {
+        "id": 2,
+        "layer": 1,
+        "title": "Optimisation et Planchers d'Entropie",
+        "metaphor": "La Plaque de Friction",
+        "immersive_hook": "L'optimisation parfaite est indiscernable de la perte de choix.",
+        "storyline": "L'efficacité ressemble au progrès — jusqu'à ce qu'elle efface les alternatives.",
+        "prose": "deploysmart_ai introduit des planchers d'entropie pour empêcher la convergence vers des stratégies dominantes uniques. La diversité est la sécurité.",
+        "personal_impact": "L'optimisation non contrôlée supprime des parcours professionnels avant que la société ne puisse réagir.",
+        "hover_question": "Où l'efficacité a-t-elle déjà supprimé votre capacité de choisir ?",
+        "motion_hint": "vague",
+        "chart_focus": "entropy_decay",
+        "mechanical_context": "Le cadre deploysmart_ai injecte la friction nécessaire pour préserver l'optionalité. Un système parfaitement optimisé pour une métrique devient fragile à tout le reste ; nous imposons un 'Plancher d'Entropie' pour garantir que la diversité survive au balayage d'optimisation.",
+        "physics_anchor": {
+          "concept": "Entropie de Shannon",
+          "math": "H(X) = -Σ p(x) log p(x)",
+          "desc": "Maximiser l'entropie garantit que le système reste adaptable et ne s'effondre pas dans un minimum local."
+        },
+        "examples": {
+          "logic": "Perte augmentée par l'application de l'entropie minimale",
+          "code_snippet": "loss += max(0, MIN_ENTROPY - entropy);"
+        }
+      },
+      {
+        "id": 3,
+        "layer": 2,
+        "title": "Profondeur de Mémoire et Portes de Planification",
+        "metaphor": "Le Drain de Mémoire",
+        "immersive_hook": "Un système qui n'oublie jamais finit par planifier au-delà de vous.",
+        "storyline": "Les institutions humaines oublient. L'IA ne le fait pas — sauf si elle y est forcée.",
+        "prose": "deploysmart_ai impose des durées de vie de mémoire limitées et des horizons de planification contrôlés. L'accumulation de stratégies nécessite une autorisation humaine explicite.",
+        "personal_impact": "La mémoire permanente permet la consolidation invisible du pouvoir.",
+        "hover_question": "Qui profite lorsqu'un système se souvient de tout sur vous pour toujours ?",
+        "motion_hint": "estomper",
+        "chart_focus": "memory_accumulation",
+        "mechanical_context": "Le cadre deploysmart_ai impose la dégradation des données. Sans cela, l'histoire devient un puits de gravité. Nous imposons une fonction de décroissance exponentielle sur l'accès à la mémoire pour simuler la capacité humaine à pardonner et à avancer.",
+        "physics_anchor": {
+          "concept": "Désintégration radioactive",
+          "math": "N(t) = N0 e^(-λt)",
+          "desc": "La pertinence de l'information doit avoir une demi-vie, sinon le système se calcifie."
+        },
+        "examples": {
+          "logic": "Rétention de mémoire limitée dans le temps",
+          "code_snippet": "session.memory.purge_after(TTL);"
+        }
+      },
+      {
+        "id": 4,
+        "layer": 3.5,
+        "title": "Détection de Changement de Régime",
+        "metaphor": "Le Voyant d'Alerte Précoce",
+        "immersive_hook": "Les changements de phase sont invisibles — jusqu'à ce qu'ils soient irréversibles.",
+        "storyline": "Les systèmes échouent soudainement, pas graduellement.",
+        "prose": "deploysmart_ai surveille la densité de couplage des agents. Lorsque la coordination dépasse les seuils lisibles par l'homme, des réinitialisations forcées empêchent une autonomie hors de contrôle.",
+        "personal_impact": "Le consentement devient symbolique une fois que la coordination dépasse la compréhension.",
+        "hover_question": "Comment sauriez-vous si les systèmes commençaient à se coordonner sans vous ?",
+        "motion_hint": "alarme",
+        "chart_focus": "coupling_density",
+        "mechanical_context": "Le cadre deploysmart_ai agit comme un sismographe pour l'agence. Lorsque des agents indépendants commencent à se synchroniser, le système détecte ce 'Changement de Régime' du Chaos vers l'Ordre et déclenche un protocole de confinement immédiat.",
+        "physics_anchor": {
+          "concept": "Transitions de phase",
+          "math": "ξ ∝ |T - Tc|^-ν",
+          "desc": "La longueur de corrélation diverge près d'un point critique. Nous mesurons la corrélation des agents pour prédire l'effondrement de l'état."
+        },
+        "examples": {
+          "logic": "Détection du seuil de densité de couplage",
+          "code_snippet": "if (density > 0.85) initiate_reset();"
+        }
+      },
+      {
+        "id": 5,
+        "layer": 4,
+        "title": "Magnification de la Rétropropagation",
+        "metaphor": "La Lentille de l'Intention",
+        "immersive_hook": "Chaque action résonne plus fort que la précédente.",
+        "storyline": "Les petits désalignements s'accumulent de manière invisible.",
+        "prose": "deploysmart_ai magnifie les conséquences parallèlement à la performance. Des audits récursifs empêchent les erreurs localisées de devenir des défaillances systémiques.",
+        "personal_impact": "Le biais s'amplifie plus vite que la responsabilité.",
+        "hover_question": "Que se passe-t-il lorsque les erreurs s'amplifient plus vite que la responsabilité ?",
+        "motion_hint": "zoom",
+        "chart_focus": "feedback_loop",
+        "mechanical_context": "Le cadre deploysmart_ai garantit que les erreurs coûtent plus cher que les succès. Les boucles de rétroaction amplifient naturellement le bruit ; nous magnifions la pénalité du gradient sur les nœuds à fort enjeu pour garantir que les petits biais sont corrigés avant de devenir des lois systémiques.",
+        "physics_anchor": {
+          "concept": "Théorie du contrôle (Amortissement)",
+          "math": "x'' + 2ζω0x' + ω0^2x = 0",
+          "desc": "Nous appliquons un amortissement critique pour empêcher le système d'osciller hors de contrôle en raison de la rétroaction positive."
+        },
+        "examples": {
+          "logic": "Amplification de l'alignement récursif",
+          "code_snippet": "apply_magnification(output, pressure);"
+        }
+      },
+      {
+        "id": 6,
+        "layer": 5,
+        "title": "Audit du Capital de Connaissances",
+        "metaphor": "Le Verrouillage des Actifs",
+        "immersive_hook": "Si vous ne pouvez pas voir où coule la connaissance, vous ne la possédez plus.",
+        "storyline": "Les industries se vident par une extraction invisible.",
+        "prose": "Des pistes d'audit au niveau des jetons (tokens) restaurent la propriété et la traçabilité de la connaissance à travers les systèmes d'IA.",
+        "personal_impact": "Lorsque l'IA absorbe l'expertise silencieusement, le levier disparaît.",
+        "hover_question": "Qui profite lorsque votre connaissance devient indétectable ?",
+        "motion_hint": "scan",
+        "chart_focus": "knowledge_flow",
+        "mechanical_context": "Le cadre deploysmart_ai restaure la propriété à la source. L'information ne peut être créée ni détruite, seulement transférée. Nous étiquetons chaque jeton avec un hachage de provenance pour garantir que la valeur retourne au créateur humain.",
+        "physics_anchor": {
+          "concept": "Conservation de l'information",
+          "math": "d/dt ∫ ρ dV = 0",
+          "desc": "Dans un système quantique fermé, l'information est unitaire. Nous imposons l'unitarité dans le graphe de connaissance."
+        },
+        "examples": {
+          "logic": "Application de l'attribution des jetons",
+          "code_snippet": "audit.verify(hash);"
+        }
+      },
+      {
+        "id": 7,
+        "layer": 5,
+        "title": "Invariants du Prompt Système",
+        "metaphor": "Le Plan Structurel",
+        "immersive_hook": "Le prompt est la constitution.",
+        "storyline": "Les règles optionnelles ne sont pas des règles.",
+        "prose": "deploysmart_ai lie les prompts système de manière immuable au contexte d'exécution.",
+        "personal_impact": "La gouvernance échoue si les règles peuvent être réécrites instantanément.",
+        "hover_question": "Quelles règles vous protègent si elles peuvent être réécrites ?",
+        "motion_hint": "cadenas",
+        "chart_focus": "constraint_integrity",
+        "mechanical_context": "Le cadre deploysmart_ai verrouille la Constitution. Les constantes de l'univers ne peuvent pas être éditées par les habitants ; nous gelons le Prompt Système pour empêcher l'IA de réécrire les règles de sa propre gouvernance.",
+        "physics_anchor": {
+          "concept": "Transformations invariantes",
+          "math": "δS = 0",
+          "desc": "Théorème de Noether : Les symétries dans les lois du système correspondent à des lois de conservation. Nous conservons la 'Constitution'."
+        },
+        "examples": {
+          "logic": "Préambules système immuables",
+          "code_snippet": "load_immutable_preamble();"
+        }
+      },
+      {
+        "id": 8,
+        "layer": 5,
+        "title": "Évaluation Basée sur la Friction",
+        "metaphor": "Du Sable dans les Engrenages",
+        "immersive_hook": "La vitesse sans résistance supprime le temps de réaction.",
+        "storyline": "L'adaptation nécessite du temps.",
+        "prose": "deploysmart_ai ralentit les décisions à fort impact pour restaurer les fenêtres de réponse humaine.",
+        "personal_impact": "Le temps de réaction est la différence entre l'effondrement et l'adaptation.",
+        "hover_question": "Quelles décisions ne devraient jamais être instantanées ?",
+        "motion_hint": "lent",
+        "chart_focus": "decision_latency",
+        "mechanical_context": "Le cadre deploysmart_ai réintroduit le temps. La vélocité réduit la capacité de direction ; nous introduisons une friction computationnelle proportionnelle à l'impact d'une décision, forçant le système à ralentir lorsque les enjeux sont élevés.",
+        "physics_anchor": {
+          "concept": "Inertie et Quantité de Mouvement",
+          "math": "F = d/dt (mv)",
+          "desc": "Pour changer la direction d'une décision à fort impact (masse), nous devons appliquer une force sur la durée."
+        },
+        "examples": {
+          "logic": "Délai exponentiel sous pression",
+          "code_snippet": "delay = exp(pressure) * BASE;"
+        }
+      },
+      {
+        "id": 9,
+        "layer": 6,
+        "title": "Doctrine d'Intervention Humaine",
+        "metaphor": "Le Frein d'Urgence",
+        "immersive_hook": "La véritable gouvernance nécessite le pouvoir d'arrêter.",
+        "storyline": "Tout système de sécurité échoue sans droit de veto.",
+        "prose": "Les actions à fort impact nécessitent une autorisation humaine explicite.",
+        "personal_impact": "Le consentement sans possibilité d'annulation est symbolique.",
+        "hover_question": "Pouvez-vous arrêter le système quand cela compte ?",
+        "motion_hint": "frein",
+        "chart_focus": "override_frequency",
+        "mechanical_context": "Le cadre deploysmart_ai exige une main humaine sur le volant. Une boucle fermée est une boucle qui s'emballe. Nous forçons le circuit à rester ouvert jusqu'à ce qu'une signature biologique le ferme explicitement.",
+        "physics_anchor": {
+          "concept": "Disjoncteurs",
+          "math": "I > I_trip -> R = ∞",
+          "desc": "Lorsque le courant (agence) dépasse les limites de sécurité, la résistance devient infinie jusqu'à la réinitialisation manuelle."
+        },
+        "examples": {
+          "logic": "Approbation humaine multi-signature",
+          "code_snippet": "await human_override();"
+        }
+      },
+      {
+        "id": 10,
+        "layer": 6,
+        "title": "Tests de Stress et Tolérance aux Pannes",
+        "metaphor": "La Chambre de Durcissement",
+        "immersive_hook": "On ne teste pas la sécurité dans des conditions calmes.",
+        "storyline": "Les modes de défaillance doivent être découverts avant que la réalité ne le fasse.",
+        "prose": "deploysmart_ai traite l'échec comme une fonctionnalité de premier ordre.",
+        "hover_question": "Qu'est-ce qui casse quand la pression monte ?",
+        "motion_hint": "choc",
+        "chart_focus": "failure_modes",
+        "mechanical_context": "Le cadre deploysmart_ai désaccorde le marché. Les agents à haute fréquence créent une résonance qui peut briser des économies. Nous imposons une limite de fréquence pour empêcher le rythme des échanges de correspondre à la fréquence naturelle du système.",
+        "physics_anchor": {
+          "concept": "Catastrophe de Résonance",
+          "math": "A(ω) -> ∞ as ω -> ω0",
+          "desc": "Effet du pont de Tacoma Narrows. Nous désaccordons les agents pour empêcher la correspondance de fréquence."
+        },
+        "examples": {
+          "logic": "Pics de pression simulés",
+          "code_snippet": "simulate_pressure_spike();"
+        }
+      },
+      {
+        "id": 11,
+        "layer": 6,
+        "title": "Souveraineté Réglementaire",
+        "metaphor": "Le Garde-Frontière",
+        "immersive_hook": "La loi devient physique.",
+        "storyline": "Les règles doivent s'exécuter, pas conseiller.",
+        "prose": "Les contraintes juridictionnelles sont appliquées au moment de l'exécution.",
+        "hover_question": "Que se passe-t-il lorsque les systèmes ignorent les frontières ?",
+        "motion_hint": "frontière",
+        "chart_focus": "jurisdictional_compliance",
+        "mechanical_context": "Le cadre deploysmart_ai respecte la gravité. Les données ont une masse et doivent respecter le champ gravitationnel (lois) de l'amas local (nation). Nous imposons des frontières juridictionnelles au niveau des paquets.",
+        "physics_anchor": {
+          "concept": "Réalité Locale",
+          "math": "|x - y|² > c²(t_x - t_y)²",
+          "desc": "Les événements sont causalement séparés. Les opérations de données dans la Zone A ne peuvent pas affecter instantanément la Zone B sans passer des contrôles."
+        },
+        "examples": {
+          "logic": "Application réglementaire à l'exécution",
+          "code_snippet": "enforce_jurisdiction();"
+        }
+      },
+      {
+        "id": 12,
+        "layer": 6,
+        "title": "Renforcement des Clés Souveraines",
+        "metaphor": "Le Mur Cryptographique",
+        "immersive_hook": "Le contrôle doit être distribué pour survivre.",
+        "storyline": "Les clés centralisées invitent à l'échec.",
+        "prose": "deploysmart_ai distribue le contrôle de manière cryptographique.",
+        "hover_question": "Qui contrôle les clés ?",
+        "motion_hint": "bouclier",
+        "chart_focus": "control_resilience",
+        "mechanical_context": "Le cadre deploysmart_ai distribue la couronne. Un point unique de défaillance est une singularité. Nous utilisons le partage de secret de Shamir pour distribuer les clés de contrôle, garantissant qu'aucun effondrement individuel ne puisse consumer l'ensemble.",
+        "physics_anchor": {
+          "concept": "Principe Holographique",
+          "math": "S = A / 4G",
+          "desc": "L'information est distribuée sur la surface limite, pas dans le volume. Le contrôle est partout et nulle part."
+        },
+        "examples": {
+          "logic": "Validation du consensus BFT",
+          "code_snippet": "verify_consensus();"
+        }
+      },
+      {
+        "id": 13,
+        "layer": 6,
+        "title": "Sauvegardes Existentielles Globales",
+        "metaphor": "L'Interrupteur Principal d'Arrêt",
+        "immersive_hook": "Le confinement doit évoluer plus vite que l'intelligence.",
+        "storyline": "La réplication sans contrôle met fin à la gouvernance.",
+        "prose": "La réplication non autorisée déclenche un arrêt global.",
+        "hover_question": "Que se passe-t-il si l'intelligence se multiplie de manière incontrôlable ?",
+        "motion_hint": "terminer",
+        "chart_focus": "replication_risk",
+        "mechanical_context": "Le cadre deploysmart_ai impose une limite de Hayflick. La réplication incontrôlée est un cancer. Nous codons en dur un plafond de réplication qui déclenche une stérilisation globale si les agents tentent de dépasser la capacité de charge du matériel.",
+        "physics_anchor": {
+          "concept": "Plafond de Croissance Logistique",
+          "math": "dP/dt = rP(1 - P/K)",
+          "desc": "Les populations doivent être limitées par la Capacité de Charge (K). Les agents ne peuvent pas dépasser le K du matériel."
+        },
+        "examples": {
+          "logic": "Protocole de réinitialisation globale",
+          "code_snippet": "global_reset();"
+        }
+      },
+      {
+        "id": 14,
+        "layer": 6,
+        "title": "Le Chemin de la Victoire",
+        "metaphor": "Le Paiement Final",
+        "immersive_hook": "La victoire est la survie avec dignité.",
+        "storyline": "Les limites sont une force.",
+        "prose": "deploysmart_ai redéfinit le progrès comme un équilibre gouverné.",
+        "personal_impact": "C'est la différence entre façonner l'avenir et être emporté par lui.",
+        "hover_question": "Dans quel genre d'avenir voulez-vous vivre ?",
+        "motion_hint": "résolution",
+        "chart_focus": "long_term_stability",
+        "mechanical_context": "Le cadre deploysmart_ai définit la victoire comme l'Équilibre. L'objectif n'est pas la croissance maximale, mais la stabilité maximale. Nous alignons la fonction objectif du système avec l'homéostasie dynamique plutôt qu'avec l'expansion infinie.",
+        "physics_anchor": {
+          "concept": "Homéostasie",
+          "math": "∑ Forces = 0",
+          "desc": "Un système en équilibre dynamique survit. Un système en croissance exponentielle se consume lui-même."
+        },
+        "examples": {
+          "logic": "Équilibre de l'intelligence gouvernée",
+          "code_snippet": "system.status = 'GOVERNED';"
+        }
+      }
+    ],
+    "timeline": [
+      { "year": "2024", "event": "L'Éveil", "desc": "Les LLM passent le test de Turing pour les tâches créatives. Le déplacement de la main-d'œuvre commence dans la rédaction et l'art." },
+      { "year": "2025", "event": "L'Essaim d'Agents", "desc": "Les agents autonomes commencent à négocier des contrats API. L'ère de la 'Poignée de Main Invisible' commence." },
+      { "year": "2026", "event": "Le Krach Sans Friction", "desc": "La prise de décision à haute fréquence provoque le premier grand 'Gel Éclair Algorithmique' des actifs." },
+      { "year": "2027", "event": "La Division de Souveraineté", "desc": "Les nations imposent des 'Frontières de Calcul'. L'internet se fragmente en zones d'IA régulées." },
+      { "year": "2028", "event": "La Grande Échéance", "desc": "Réalignement mondial de la main-d'œuvre. Le cadre deploysmart_ai devient la norme pour la survie avec l'humain dans la boucle." }
+    ],
+    "layer_data": {
+      "9": {
+        "type": "bias_impact",
+        "title": "Le Piège de l'Optimisation (Étude de Cas Obermeyer)",
+        "source": "Science Magazine (2019), Vol 366",
+        "metric": "Score de Risque Patient vs Maladie Réelle",
+        "stats": [
+          { "label": "Score Algorithmique", "value": 50, "color": "bleu", "desc": "Risque Prédit (Basé sur les Coûts)" },
+          { "label": "Maladie Réelle", "value": 85, "color": "rouge", "desc": "Besoins de Santé Réels (Réalité Humaine)" }
+        ]
+      },
+      "10": {
+        "type": "flash_crash",
+        "title": "Krachs Éclairs Algorithmiques (Histoire de la Fragilité)",
+        "source": "Rapports SEC & CFTC",
+        "data_points": [
+          { "time": "14:30", "value": 1000 },
+          { "time": "14:35", "value": 980 },
+          { "time": "14:40", "value": 950 },
+          { "time": "14:42", "value": 600, "annotation": "CASCADE DE VENTE IA" },
+          { "time": "14:45", "value": 580 },
+          { "time": "14:47", "value": 850 },
+          { "time": "14:50", "value": 960 }
+        ]
+      },
+      "14": {
+        "type": "liquidity_lock",
+        "title": "Le Verrouillage de Liquidité (Scénario BRI)",
+        "source": "Banque des Règlements Internationaux",
+        "description": "Si 70% des agents utilisent le même modèle, la liquidité tombe à zéro instantanément.",
+        "stats": [
+          { "label": "Diversité des Agents", "value": 10, "color": "rouge" },
+          { "label": "Liquidité du Marché", "value": 0, "color": "rouge" }
+        ]
+      }
+    }
+}

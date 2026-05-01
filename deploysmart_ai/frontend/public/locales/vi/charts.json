@@ -1,0 +1,70 @@
+{
+    "metadata": {
+      "source_label": "Nguồn",
+      "source_text": "Tổng hợp từ các báo cáo của McKinsey, Deloitte, WEF, Gartner và OECD (2023–2025)",
+      "last_updated": "17-12-2025"
+    },
+    "automation_risk": {
+      "title": "Rủi ro Tự động hóa Toàn cầu",
+      "y_axis_label": "Phần trăm (%)",
+      "series_adoption": "Tỷ lệ Áp dụng Tự động hóa",
+      "series_risk": "Công việc có Rủi ro Cao",
+      "years": {
+        "2025": {
+          "notes": "Viện Nghiên cứu Toàn cầu McKinsey: 14% lực lượng lao động toàn cầu có thể cần chuyển đổi nghề nghiệp vào năm 2030; tỷ lệ áp dụng đầu năm 2025 đang ở mức ~28% theo Chỉ số AI của Deloitte."
+        },
+        "2026": {
+          "notes": "Gartner dự báo 40% doanh nghiệp sẽ triển khai phát triển phần mềm được hỗ trợ bởi AI vào năm 2026."
+        },
+        "2027": {
+          "notes": "Báo cáo Tương lai Việc làm 2025 của WEF: Hơn 50% công ty kỳ vọng chuyển đổi AI vào năm 2027."
+        },
+        "2028": {
+          "notes": "Điểm bùng phát dự kiến dựa trên các đường cong áp dụng theo hàm mũ (McKinsey/Oxford)."
+        }
+      }
+    },
+    "occupation_risk": {
+      "title": "Các Mức độ Rủi ro theo Nghề nghiệp",
+      "tiers": {
+        "high": "Rủi ro Cao",
+        "medium": "Rủi ro Trung bình",
+        "low": "Rủi ro Thấp"
+      },
+      "professions": {
+        "data_entry": "Nhân viên Nhập liệu",
+        "telemarketer": "Nhân viên Tiếp thị qua Điện thoại",
+        "customer_service": "Chăm sóc Khách hàng (theo quy trình)",
+        "bookkeeper": "Nhân viên Kế toán (cơ bản)",
+        "assembly": "Công nhân Dây chuyền Lắp ráp",
+        "graphic_designer": "Thiết kế Đồ họa",
+        "content_writer": "Người viết Nội dung",
+        "paralegal": "Trợ lý Pháp lý",
+        "financial_analyst": "Chuyên viên Phân tích Tài chính (báo cáo định kỳ)",
+        "truck_driver": "Lái xe Tải",
+        "software_engineer": "Kỹ sư Phần mềm",
+        "nurse": "Điều dưỡng viên Cao cấp",
+        "manager": "Quản lý Chiến lược",
+        "therapist": "Chuyên gia Trị liệu",
+        "teacher": "Giáo viên (tập trung vào Sáng tạo/Cố vấn)"
+      }
+    },
+    "emerging_roles": {
+      "title": "Các Vai trò Mới nổi (2028)",
+      "roles": [
+        "Giám đốc Đạo đức AI",
+        "Người Điều phối Hợp tác Người-AI",
+        "Chuyên gia Quản lý Dữ liệu",
+        "Nhà thiết kế Trải nghiệm Thực tế Tăng cường (AR)",
+        "Huấn luyện viên Học tập Suốt đời"
+      ]
+    },
+    "trends": {
+      "title": "Các Xu hướng Chính",
+      "items": [
+        "AI đang hỗ trợ, không chỉ là tự động hóa: 70% công ty sử dụng AI báo cáo tăng năng suất (Deloitte 2025)",
+        "Tính cấp thiết của việc đào tạo lại kỹ năng: 85 triệu việc làm bị thay thế, 97 triệu việc làm mới được tạo ra vào năm 2025 (WEF)",
+        "Các vai trò hỗn hợp sẽ chiếm ưu thế: thành công phụ thuộc vào sự hợp tác giữa Con người + AI"
+      ]
+    }
+  }

@@ -1,0 +1,14 @@
+{
+    "last_updated": "2026-01-13T11:15:17.602672+00:00",
+    "baseline_scans_since_last_active": 0,
+    "total_baseline_scans_run": 0,
+    "total_active_scans_run": 0,
+    "metadata": {
+        "description": "Stores counters for OWASP ZAP scans to control scan frequency in patch management system.",
+        "baseline_threshold_for_active": 5,
+        "scan_types": [
+            "baseline",
+            "active"
+        ]
+    }
+}

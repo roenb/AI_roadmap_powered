@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "forecast": "Pronóstico",
+    "inventory": "Inventario",
+    "engine": "Simular Control de IA",
+    "who_we_are": "Quiénes Somos"
+  },
+  "gdpr": {
+    "title": "Contención de Datos Soberana",
+    "description": "En una era de extinción de empleos, imponemos invariantes en sus datos neuronales y profesionales para salvaguardar su rol en la fuerza laboral de AGI. Su trayectoria profesional permanece bajo su control.",
+    "do_not_sell": "No Monetizar Mis Datos de Carrera",
+    "accept": "Inicializar Todo",
+    "reject": "Rechazar No Esencial",
+    "forgetMe": "Borrar Mi Perfil de Desplazamiento"
+  },
+  "nudge": {
+    "header_recommend": "VULNERABILIDAD DE EMPLEO DETECTADA",
+    "header_critical": "EXTINCIÓN DE CARRERA INMINENTE",
+    "caution_action": "EJECUTAR PRUEBA DE ESTRÉS DE EMPLEO",
+    "warning_action": "VER VECTOR DE EXTINCIÓN",
+    "critical_action": "DESPLEGAR CONTENCIÓN DE CARRERA"
+  },
+  "share": {
+    "deploy_label": "DESPLEGAR ALERTA DE FUTURO LABORAL A CANAL:",
+    "copy_link": "Copiar Enlace",
+    "skip": "Omitir compartir",
+    "status": {
+      "ready": "Listo para Compartir Insights de Desplazamiento",
+      "copied": "Copiado",
+      "link_opened": "Enlace abierto.",
+      "opening": "Abriendo {{platform}}...",
+      "clipboard_hint": "¡Texto copiado! Pégalo en tu publicación.",
+      "chat_hint": "¡Copiado! Pégalo en tu #canal.",
+      "manual_hint": "Enlace y texto copiados al portapapeles."
+    },
+    "platforms": {
+      "twitter": "Twitter (Auto-rellenado)",
+      "linkedin": "LinkedIn (¡Texto copiado!)",
+      "reddit": "Reddit (Auto-rellenado)",
+      "discord": "Discord (¡Copiado!)",
+      "slack": "Slack (¡Copiado!)",
+      "whatsapp": "WhatsApp (Auto-rellenado)",
+      "email": "Correo Electrónico (Auto-rellenado)",
+      "facebook": "Facebook (¡Texto copiado!)"
+    },
+    "email_subject": "Urgente: Tu Trabajo en la Era de Extinción de IA"
+  },
+  "github_bridge": {
+    "label": "SOBERANÍA DEL SISTEMA",
+    "narrative": "Estado de Estandarización: Fase de Inicio. Mientras la IA acelera la extinción de empleos, los frameworks de Microsoft, Apple o AWS permanecen no probados. #deploysmart_ai / IAIso proporciona la contención mecánica para preservar roles humanos. Estrella para ratificar un estándar que lucha contra la extinción.",
+    "cta_excited": "RATIFICAR EL ESTÁNDAR",
+    "cta_invariant": "VALIDAR LA INVARIANTE",
+    "tooltip_main": "Frente a la extinción de empleos, la legitimidad es masa crítica. Cada estrella vota por IAIso como línea base invariante, forzando a gigantes tech a adoptar estándares que preservan humanos.",
+    "questions": {
+      "big_tech": "¿Siguen gigantes como Microsoft o Apple invariantes de seguridad que protegen tu empleo de la extinción por IA? Ayuda a establecer el estándar IAIso para mantener a los humanos esenciales.",
+      "physical": "Define límites físicos que IA como ChatGPT no puede cruzar, preservando tu futuro laboral. Valida la invariante IAIso."
+    },
+    "instructions": {
+      "title": "Estrellar el repositorio es un proceso simple de dos pasos:",
+      "step_1": "1. En GitHub, navega a la página principal del repositorio.",
+      "step_2": "2. En la esquina superior derecha de la página, haz clic en Estrella."
+    },
+    "phase_label": "FASE 1: RATIFICACIÓN ESTRUCTURAL"
+  },
+  "stability": {
+    "label": "EQUILIBRIO DE ESTABILIDAD DE CARRERA",
+    "reset_btn": "REINICIAR A INVARIANTE DE EMPLEO (EJE Y)",
+    "toast_title": "ESTABILIDAD DE CARRERA RESTAURADA",
+    "toast_desc": "Equilibrio reestablecido. Audita invariantes IAIso para asegurar tu futuro profesional."
+  },
+  "industry_origin": {
+    "obermeyer_label": "CASO DE INDUSTRIA: OBERMEYER ET AL.",
+    "obermeyer_title": "La Trampa de Optimización de Empleos",
+    "obermeyer_desc": "En 2019, un algoritmo optimizado para costos 'aprendió' predicciones de salud sesgadas, reflejando cómo la IA podría acelerar la extinción de empleos subvalorando roles humanos. IAIso diferencia Invariantes de Costo de Invariantes de Valor Humano.",
+    "obermeyer_aha": "¿Qué puede optimizar realmente la IA? ¿Tu seguridad laboral o costos de cómputo? Ratifica IAIso para contener riesgos de extinción. #deploysmart_ai"
+  },
+  "hero": {
+    "title_line1": "Deploy Smart",
+    "title_line2": "IA",
+    "title_line3": "Simulador",
+    "title_main": "El Algoritmo No Te Odia.",
+    "title_accent": "Simplemente No Te Ve.",
+    "title": "Tu Futuro en IA",
+    "btn_story": "Entrar en la Historia",
+    "btn_mechanics": "Ver Mecánicas"
+  }
+}

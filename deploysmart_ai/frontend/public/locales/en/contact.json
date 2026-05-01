@@ -1,0 +1,27 @@
+{
+  "subtitle": "Get in Touch",
+  "title": "Let’s Shape the Future",
+  "description": "Whether you have questions about our technology or need a custom consultation, our team is ready to help you navigate the shift.",
+  "info": {
+    "email_label": "Email Us",
+    "security_label": "Privacy Priority",
+    "security_text": "Your communication is encrypted and confidential."
+  },
+  "form": {
+    "name": "Your Name",
+    "email": "Email Address",
+    "message": "Message",
+    "placeholder_name": "John Doe",
+    "placeholder_message": "How can we help you?",
+    "sending": "Sending...",
+    "submit": "Send Message"
+  },
+  "toast": {
+    "error_title": "Missing Information",
+    "error_desc": "Please complete all fields to send your message.",
+    "success_title": "Message Sent",
+    "success_desc": "Thank you. Our team will respond shortly.",
+    "fail_title": "Submission Error",
+    "fail_desc": "Please try again later or email us directly."
+  }
+}

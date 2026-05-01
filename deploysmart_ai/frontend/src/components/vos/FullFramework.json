@@ -1,0 +1,812 @@
+{
+  "version": "5.0.1",
+  "codename": "Boardwalk Mechanical Containment",
+  "last_updated": "2025-12-28",
+  "global_invariants": {
+    "rdf_threshold": 49.999,
+    "automation_cap": 80.0,
+    "max_pressure": 100.0,
+    "reset_required": true
+  },
+  "sections": [
+    {
+      "id": 1,
+      "title_id": "overview_foundation",
+      "content": {
+        "en": {
+          "title": "The Pressure Paradox",
+          "hook": "AI promises liberation from labor—but it's building a cage we can't see.",
+          "prose": "Every productivity gain, every automated task, every intelligent assistant adds pressure to a system that was never designed to contain it. We're not watching AI get smarter—we're watching pressure accumulate in a machine with no release valve. The question isn't whether AI will transform work. It's whether we'll recognize the moment when transformation becomes containment failure.",
+          "metaphor": "The Arcade Entrance: Bright lights promise endless wins, but the floor beneath is buckling under accumulated weight.",
+          "key_insight": "Intelligence without boundaries isn't progress—it's accumulated pressure waiting for catastrophic release."
+        },
+        "de": {
+          "title": "Das Druck-Paradoxon",
+          "hook": "KI verspricht Befreiung von Arbeit—aber sie baut einen Käfig, den wir nicht sehen können.",
+          "prose": "Jeder Produktivitätsgewinn, jede automatisierte Aufgabe, jeder intelligente Assistent fügt Druck zu einem System hinzu, das nie dafür ausgelegt war, ihn zu enthalten. Wir beobachten nicht, wie KI klüger wird—wir beobachten, wie sich Druck in einer Maschine ohne Überdruckventil ansammelt. Die Frage ist nicht, ob KI die Arbeit transformieren wird. Es geht darum, ob wir den Moment erkennen, wenn Transformation zu Eindämmungsversagen wird.",
+          "metaphor": "Der Spielhallen-Eingang: Helle Lichter versprechen endlose Gewinne, aber der Boden darunter wölbt sich unter dem angesammelten Gewicht.",
+          "key_insight": "Intelligenz ohne Grenzen ist kein Fortschritt—es ist angesammelter Druck, der auf katastrophale Freisetzung wartet."
+        },
+        "es": {
+          "title": "La Paradoja de la Presión",
+          "hook": "La IA promete liberación del trabajo—pero está construyendo una jaula que no podemos ver.",
+          "prose": "Cada ganancia de productividad, cada tarea automatizada, cada asistente inteligente añade presión a un sistema que nunca fue diseñado para contenerla. No estamos viendo a la IA volverse más inteligente—estamos viendo presión acumularse en una máquina sin válvula de escape. La pregunta no es si la IA transformará el trabajo. Es si reconoceremos el momento en que la transformación se convierte en falla de contención.",
+          "metaphor": "La Entrada del Arcade: Las luces brillantes prometen victorias infinitas, pero el piso debajo se pandea bajo el peso acumulado.",
+          "key_insight": "La inteligencia sin límites no es progreso—es presión acumulada esperando una liberación catastrófica."
+        },
+        "fr": {
+          "title": "Le Paradoxe de la Pression",
+          "hook": "L'IA promet la libération du travail—mais elle construit une cage que nous ne pouvons pas voir.",
+          "prose": "Chaque gain de productivité, chaque tâche automatisée, chaque assistant intelligent ajoute de la pression à un système qui n'a jamais été conçu pour la contenir. Nous ne regardons pas l'IA devenir plus intelligente—nous regardons la pression s'accumuler dans une machine sans soupape de sécurité. La question n'est pas de savoir si l'IA transformera le travail. C'est de savoir si nous reconnaîtrons le moment où la transformation devient une défaillance de confinement.",
+          "metaphor": "L'Entrée de la Salle d'Arcade: Les lumières vives promettent des victoires infinies, mais le sol en dessous fléchit sous le poids accumulé.",
+          "key_insight": "L'intelligence sans limites n'est pas le progrès—c'est une pression accumulée en attente d'une libération catastrophique."
+        },
+        "vi": {
+          "title": "Nghịch Lý Áp Lực",
+          "hook": "AI hứa hẹn giải phóng khỏi lao động—nhưng nó đang xây dựng một cái lồng mà chúng ta không thể nhìn thấy.",
+          "prose": "Mỗi lợi ích năng suất, mỗi nhiệm vụ tự động, mỗi trợ lý thông minh đều thêm áp lực vào một hệ thống không bao giờ được thiết kế để chứa nó. Chúng ta không đang xem AI trở nên thông minh hơn—chúng ta đang xem áp lực tích tụ trong một cỗ máy không có van xả. Câu hỏi không phải là liệu AI có biến đổi công việc hay không. Đó là liệu chúng ta có nhận ra thời điểm khi sự biến đổi trở thành sự thất bại trong kiểm soát.",
+          "metaphor": "Lối Vào Phòng Trò Chơi: Ánh đèn sáng hứa hẹn chiến thắng vô tận, nhưng sàn nhà bên dưới đang võng xuống dưới trọng lượng tích tụ.",
+          "key_insight": "Trí thông minh không có ranh giới không phải là tiến bộ—đó là áp lực tích tụ chờ đợi sự giải phóng thảm khốc."
+        }
+      },
+      "data_visualization": {
+        "type": "pressure_gauge",
+        "dataset": "global_automation_risk_by_year.2025",
+        "label": "2025 System Pressure Index (28% Adoption)",
+        "threshold_markers": [49.999, 80.0, 100.0]
+      },
+      "technical_deep_dive": {
+        "layer_id": "overview",
+        "raw_spec": "deploysmart_ai v5.0 treats intelligence as a pressure-accumulating system. Core principle: containment through structural constraints, not alignment.",
+        "invariants": [
+          "Bounded irreversible impact: ∀ S: Σ pressure(S) ≤ P_max",
+          "No learning from release events",
+          "Clocked evaluation only"
+        ],
+        "regulatory_mapping": "Foundation for NIST AI RMF, EU AI Act Article 9"
+      }
+    },
+    {
+      "id": 2,
+      "title_id": "pressure_control_model",
+      "content": {
+        "en": {
+          "title": "The Coin-Pusher Revelation",
+          "hook": "Your workforce isn't being replaced—it's being converted into mechanical pressure.",
+          "prose": "Picture a coin-pusher machine at the boardwalk. Coins drop. The platform moves. Some coins fall off the edge—lost forever. The machine has no memory, no strategy, no learning. It simply accumulates and releases. This is how we must govern AI. Every task automated, every decision delegated, every capability expanded adds a coin to the platform. The question is: do you know where your edges are?",
+          "metaphor": "The Platform: Every coin is a capability. Every push is an evaluation cycle. The edge is non-negotiable.",
+          "key_insight": "Safe AI isn't about teaching machines to be good—it's about building machines that can't accumulate dangerous pressure."
+        },
+        "de": {
+          "title": "Die Münzschieber-Offenbarung",
+          "hook": "Ihre Belegschaft wird nicht ersetzt—sie wird in mechanischen Druck umgewandelt.",
+          "prose": "Stellen Sie sich einen Münzschieber-Automaten am Jahrmarkt vor. Jede automatisierte Aufgabe, jede delegierte Entscheidung, jede erweiterte Fähigkeit fügt eine Münze zur Plattform hinzu. Die Frage ist: Wissen Sie, wo Ihre Kanten sind?",
+          "metaphor": "Die Plattform: Jede Münze ist eine Fähigkeit. Jeder Stoß ist ein Bewertungszyklus.",
+          "key_insight": "Sichere KI bedeutet, Maschinen zu bauen, die keinen gefährlichen Druck ansammeln können."
+        },
+        "es": {
+          "title": "La Revelación del Empujador de Monedas",
+          "hook": "Tu fuerza laboral no está siendo reemplazada—está siendo convertida en presión mecánica.",
+          "prose": "Imagina una máquina empujadora de monedas. Las monedas caen. La plataforma se mueve. Algunas monedas caen por el borde. Así es como debemos gobernar la IA. Cada tarea automatizada añade una moneda a la plataforma.",
+          "metaphor": "La Plataforma: Cada moneda es una capacidad. El borde no es negociable.",
+          "key_insight": "La IA segura se trata de construir máquinas que no puedan acumular presión peligrosa."
+        },
+        "fr": {
+          "title": "La Révélation du Pousse-Pièces",
+          "hook": "Votre main-d'œuvre n'est pas remplacée—elle est convertie en pression mécanique.",
+          "prose": "Imaginez une machine pousse-pièces sur la promenade. Chaque tâche automatisée ajoute une pièce à la plateforme. La question est: savez-vous où sont vos bords?",
+          "metaphor": "La Plateforme: Chaque pièce est une capacité. Le bord n'est pas négociable.",
+          "key_insight": "L'IA sûre consiste à construire des machines qui ne peuvent pas accumuler de pression dangereuse."
+        },
+        "vi": {
+          "title": "Sự Mặc Khải Của Máy Đẩy Xu",
+          "hook": "Lực lượng lao động của bạn không bị thay thế—nó đang được chuyển đổi thành áp lực cơ học.",
+          "prose": "Hãy tưởng tượng một máy đẩy xu. Mỗi nhiệm vụ tự động hóa đều thêm một đồng xu vào bệ. Câu hỏi là: bạn có biết ranh giới của mình ở đâu không?",
+          "metaphor": "Bệ Máy: Mỗi đồng xu là một khả năng. Ranh giới là không thể thương lượng.",
+          "key_insight": "AI an toàn là xây dựng máy móc không thể tích tụ áp lực nguy hiểm."
+        }
+      },
+      "data_visualization": {
+        "type": "dynamic_simulation",
+        "dataset": "pressure_accumulation_model",
+        "label": "Pressure Dynamics: Accumulation → Release → Reset",
+        "interactive": true
+      },
+      "technical_deep_dive": {
+        "layer_id": "pressure_model",
+        "raw_spec": "dp/dt = input_rate - dissipation - release(p_eff). Pressure accumulates from tokens, memory, autonomy. Release events are lossy and memory-destructive.",
+        "invariants": [
+          "p_eff = p_raw - f(p_raw, context)",
+          "if pressure > threshold: execute_release() → reset_states()",
+          "No reward for survival or release avoidance"
+        ],
+        "regulatory_mapping": "Aligns with algorithmic accountability frameworks (GDPR Art. 22, FTC Act Section 5)"
+      }
+    },
+    {
+      "id": 3,
+      "title_id": "framework_layers",
+      "content": {
+        "en": {
+          "title": "Seven Layers of Mechanical Control",
+          "hook": "You can't negotiate with physics. Neither can your AI.",
+          "prose": "deploysmart_ai v5.0 doesn't ask AI to behave—it makes misbehavior physically impossible. Seven layers, each a mechanical constraint that cannot be reasoned around. Layer 0 cuts power. Layer 1 clips gradients. Layer 2 erases memory. By Layer 6, we're preventing the emergence of singleton superintelligence.",
+          "metaphor": "The Stack: Each layer is a physical barrier. Break one, trigger the next. Break all seven, and the system shuts down.",
+          "key_insight": "True safety comes from making danger structurally impossible, not morally undesirable."
+        },
+        "de": {
+          "title": "Sieben Schichten mechanischer Kontrolle",
+          "hook": "Man kann nicht mit Physik verhandeln. Ihre KI auch nicht.",
+          "prose": "deploysmart_ai v5.0 macht Fehlverhalten physikalisch unmöglich. Sieben Schichten, jede eine mechanische Beschränkung. Schicht 0 schneidet die Stromversorgung ab.",
+          "metaphor": "Der Stapel: Jede Schicht ist eine physische Barriere.",
+          "key_insight": "Wahre Sicherheit kommt davon, Gefahr strukturell unmöglich zu machen."
+        },
+        "es": {
+          "title": "Siete Capas de Control Mecánico",
+          "hook": "No puedes negociar con la física. Tampoco puede tu IA.",
+          "prose": "deploysmart_ai v5.0 hace que el mal comportamiento sea físicamente imposible a través de siete capas de restricciones mecánicas. La Capa 0 corta la energía.",
+          "metaphor": "La Pila: Cada capa es una barrera física.",
+          "key_insight": "La verdadera seguridad proviene de hacer que el peligro sea estructuralmente imposible."
+        },
+        "fr": {
+          "title": "Sept Couches de Contrôle Mécanique",
+          "hook": "Vous ne pouvez pas négocier avec la physique. Votre IA non plus.",
+          "prose": "deploysmart_ai v5.0 rend le mauvais comportement physiquement impossible grâce à sept couches de contraintes mécaniques.",
+          "metaphor": "La Pile: Chaque couche est une barrière physique.",
+          "key_insight": "La vraie sécurité vient de rendre le danger structurellement impossible."
+        },
+        "vi": {
+          "title": "Bảy Lớp Kiểm Soát Cơ Học",
+          "hook": "Bạn không thể thương lượng với vật lý. AI của bạn cũng vậy.",
+          "prose": "deploysmart_ai v5.0 làm cho hành vi sai trái trở nên vô lý về mặt vật lý thông qua bảy lớp ràng buộc cơ học.",
+          "metaphor": "Chồng Lớp: Mỗi lớp là một rào cản vật lý.",
+          "key_insight": "An toàn thực sự đến từ việc làm cho nguy hiểm trở nên bất khả thi về cấu trúc."
+        }
+      },
+      "data_visualization": {
+        "type": "risk_matrix_chart",
+        "dataset": "occupation_risk_tiers",
+        "label": "deploysmart_ai Vulnerability Matrix: Jobs at High vs. Medium Risk"
+      },
+      "technical_deep_dive": {
+        "layer_id": "all_layers",
+        "raw_spec": "Modular structure of seven layers (L0-L6). Each layer representing a level of constraint, observability, and control.",
+        "invariants": [
+          "Layer 0: Physical Boundaries & Kill Mechanisms",
+          "Layer 1: Optimization Bounds (Gradient clipping)",
+          "Layer 2: Internal Memory & Planning Boundaries",
+          "Layer 3.5: Phase Transitions & Regime Change Detection",
+          "Layer 6: Global Existential Safeguards"
+        ],
+        "regulatory_mapping": "NIST SP 800-53 (Layer 0), EU AI Act Art. 10 (Layer 1), DORA (Layer 3.5)"
+      }
+    },
+    {
+      "id": 4,
+      "title_id": "system_invariants",
+      "content": {
+        "en": {
+          "title": "The Five Unbreakable Rules",
+          "hook": "These aren't guidelines. They're laws of the system.",
+          "prose": "Invariant 1: No operation exceeds bounded impact. Invariant 2: No learning from safety interventions. Break any of these, and the system shuts down immediately. These aren't ethical principles; they're mechanical constraints that make exploitation mathematically impossible.",
+          "metaphor": "The Laws: Gravity doesn't care about your intentions. Neither do invariants.",
+          "key_insight": "Safety through enforcement, not through education."
+        },
+        "de": {
+          "title": "Die fünf unzerbrechlichen Regeln",
+          "hook": "Dies sind keine Richtlinien. Es sind Gesetze des Systems.",
+          "prose": "Invariante 1: Keine Operation überschreitet begrenzte Auswirkungen. Brechen Sie eine davon, und das System fährt herunter.",
+          "metaphor": "Die Gesetze: Die Schwerkraft kümmert sich nicht um Ihre Absichten.",
+          "key_insight": "Sicherheit durch Durchsetzung."
+        },
+        "es": {
+          "title": "Las Cinco Reglas Inquebrantables",
+          "hook": "Estas no son pautas. Son leyes del sistema.",
+          "prose": "Invariante 1: Ninguna operación excede el impacto limitado. Rompe cualquiera de estas, y el sistema se apaga.",
+          "metaphor": "Las Leyes: La gravedad no se preocupa por tus intenciones.",
+          "key_insight": "Seguridad mediante aplicación."
+        },
+        "fr": {
+          "title": "Les Cinq Règles Incassables",
+          "hook": "Ce ne sont pas des directives. Ce sont des lois du système.",
+          "prose": "Invariant 1: Aucune opération ne dépasse l'impact limité. Enfreignez l'un de ces éléments, et le système s'arrête.",
+          "metaphor": "Les Lois: La gravité ne se soucie pas de vos intentions.",
+          "key_insight": "Sécurité par application."
+        },
+        "vi": {
+          "title": "Năm Quy Tắc Không Thể Phá Vỡ",
+          "hook": "Đây không phải là hướng dẫn. Chúng là luật của hệ thống.",
+          "prose": "Bất biến 1: Không có hoạt động nào vượt quá tác động bị giới hạn. Phá vỡ bất kỳ điều nào trong số này, và hệ thống tắt.",
+          "metaphor": "Các Định Luật: Trọng lực không quan tâm đến ý định của bạn.",
+          "key_insight": "An toàn thông qua thực thi."
+        }
+      },
+      "data_visualization": {
+        "type": "invariant_matrix",
+        "dataset": "key_trends",
+        "label": "Market Signals: Augmentation Efficiency vs. Displacement Pressure"
+      },
+      "technical_deep_dive": {
+        "layer_id": "invariants",
+        "raw_spec": "Mathematical constraints that cannot be violated. Enforced via runtime monitors and lossy release triggers.",
+        "invariants": [
+          "Bounded irreversible impact",
+          "No learning from release events",
+          "Clocked evaluation intervals",
+          "Damping models for pressure velocity"
+        ],
+        "regulatory_mapping": "Enforcement logic for EU AI Act High-Risk systems"
+      }
+    },
+    {
+      "id": 5,
+      "title_id": "integration_examples",
+      "content": {
+        "en": {
+          "title": "From Theory to Reality",
+          "hook": "deploysmart_ai isn't academic theory—it's running in production systems right now.",
+          "prose": "LLM orchestration pipelines with token limiters. Autonomous agent swarms with resource caps. Financial decision engines with risk-bounded budgets. Every example shows the same pattern: pressure accumulates, friction resists, release resets. These are deployment patterns you can implement today.",
+          "metaphor": "The Integration: Like installing circuit breakers in every room of a house you're already living in.",
+          "key_insight": "deploysmart_ai components map directly to existing AI architectures."
+        },
+        "de": {
+          "title": "Von der Theorie zur Realität",
+          "hook": "deploysmart_ai ist keine akademische Theorie.",
+          "prose": "LLM-Orchestrierungspipelines mit Token-Begrenzern. Dies sind Bereitstellungsmuster, die Sie heute implementieren können.",
+          "metaphor": "Die Integration: Wie das Installieren von Schutzschaltern.",
+          "key_insight": "Komponenten ordnen sich direkt KI-Architekturen zu."
+        },
+        "es": {
+          "title": "De la Teoría a la Realidad",
+          "hook": "deploysmart_ai no es teoría académica—se está ejecutando ahora mismo.",
+          "prose": "Pipelines de LLM con limitadores de tokens. Estos son patrones de implementación que puedes usar hoy.",
+          "metaphor": "La Integración: Como instalar interruptores de circuito.",
+          "key_insight": "Los componentes se mapean directamente a las arquitecturas de IA."
+        },
+        "fr": {
+          "title": "De la Théorie à la Réalité",
+          "hook": "deploysmart_ai n'est pas une théorie académique.",
+          "prose": "Pipelines d'orchestration LLM avec limiteurs de jetons. Ce sont des modèles de déploiement pour aujourd'hui.",
+          "metaphor": "L'Intégration: Comme installer des disjoncteurs.",
+          "key_insight": "deploysmart_ai correspond directement aux architectures d'IA."
+        },
+        "vi": {
+          "title": "Từ Lý Thuyết Đến Thực Tế",
+          "hook": "deploysmart_ai không phải là lý thuyết học thuật.",
+          "prose": "Các đường ống điều phối LLM với bộ giới hạn token. Đây là các mẫu triển khai bạn có thể thực hiện ngày hôm nay.",
+          "metaphor": "Tích Hợp: Giống như lắp đặt bộ ngắt mạch.",
+          "key_insight": "Các thành phần deploysmart_ai ánh xạ trực tiếp đến các kiến trúc AI."
+        }
+      },
+      "data_visualization": {
+        "type": "trend_analysis_cloud",
+        "dataset": "key_trends",
+        "label": "AI Deployment Trends: Augmented Productivity Report"
+      },
+      "technical_deep_dive": {
+        "layer_id": "integration",
+        "raw_spec": "Practical architectures for embedding deploysmart_ai components into LLM, RL, and Swarm environments.",
+        "invariants": [
+          "Token limiters at Layer 0",
+          "Entropy floor enforcement at Layer 1",
+          "Memory segment expiration at Layer 2",
+          "Agent density monitors at Layer 3.5"
+        ],
+        "regulatory_mapping": "Explainability and Risk Management (ISO/IEC 42001)"
+      }
+    },
+    {
+      "id": 6,
+      "title_id": "templates_prompt_design",
+      "content": {
+        "en": {
+          "title": "Blueprints for the Cage",
+          "hook": "The system prompt isn't instructions—it's the foundation pouring.",
+          "prose": "A proper deploysmart_ai prompt defines the structural limits of what's possible. Layer 0 constraints get embedded as immutable preambles. Layer 1 bounds shape the reasoning space. The prompt becomes the machine's physical substrate.",
+          "metaphor": "The Blueprint: You're welding the cage bars.",
+          "key_insight": "System prompts are constraint manifests, not instruction manuals."
+        },
+        "de": {
+          "title": "Baupläne für den Käfig",
+          "hook": "Die Systemaufforderung ist das Fundament.",
+          "prose": "Eine deploysmart_ai-Aufforderung definiert die strukturellen Grenzen. Die Aufforderung wird zum physischen Substrat.",
+          "metaphor": "Der Bauplan: Sie schweißen die Käfigstangen.",
+          "key_insight": "Systemaufforderungen sind Beschränkungsmanifeste."
+        },
+        "es": {
+          "title": "Planos para la Jaula",
+          "hook": "El prompt del sistema es el vertido de cimientos.",
+          "prose": "Un prompt deploysmart_ai adecuado define los límites estructurales. El prompt se convierte en el sustrato físico.",
+          "metaphor": "El Plano: Estás soldando las barras de la jaula.",
+          "key_insight": "Los prompts son manifiestos de restricciones."
+        },
+        "fr": {
+          "title": "Plans pour la Cage",
+          "hook": "Le prompt système est le coulage des fondations.",
+          "prose": "Un prompt deploysmart_ai définit les limites structurelles. Le prompt devient le substrat physique de la machine.",
+          "metaphor": "Le Plan: Vous soudez les barreaux de la cage.",
+          "key_insight": "Les prompts système sont des manifestes de contraintes."
+        },
+        "vi": {
+          "title": "Bản Vẽ Cho Cái Lồng",
+          "hook": "Lời nhắc hệ thống là đổ móng.",
+          "prose": "Một lời nhắc deploysmart_ai thích hợp xác định giới hạn cấu trúc. Lời nhắc trở thành bề mặt vật lý của máy.",
+          "metaphor": "Bản Vẽ: Bạn đang hàn các thanh lồng.",
+          "key_insight": "Các lời nhắc hệ thống là bản kê khai ràng buộc."
+        }
+      },
+      "data_visualization": {
+        "type": "prompt_structure_diagram",
+        "dataset": "global_automation_risk_by_year.2026",
+        "label": "2026 Target: Automated Development Risks (38% Target)"
+      },
+      "technical_deep_dive": {
+        "layer_id": "prompts",
+        "raw_spec": "Use of .template files that are machine-readable and tied to the control model.",
+        "invariants": [
+          "Immutable preambles for L0",
+          "Clocked evaluation instructions",
+          "Lossy framing for memory resets",
+          "Contextual friction metadata tags"
+        ],
+        "regulatory_mapping": "Transparency standards (EU AI Act Art. 13)"
+      }
+    },
+    {
+      "id": 7,
+      "title_id": "component_structure",
+      "content": {
+        "en": {
+          "title": "The Anatomy of Containment",
+          "hook": "Every component is a pressure valve.",
+          "prose": "deploysmart_ai systems have mandatory components: the Accumulator (tracks pressure), the Friction Layer (resists), and the Release Valve (resets). These aren't features—they're load-bearing walls.",
+          "metaphor": "The Machine: Every part exists to contain, not to enable.",
+          "key_insight": "Architecture prioritizes structural integrity over performance."
+        },
+        "de": {
+          "title": "Die Anatomie der Eindämmung",
+          "hook": "Jede Komponente ist ein Druckventil.",
+          "prose": "deploysmart_ai-konforme Systeme brauchen Akkumulatoren und Reibungsschichten. Dies sind tragende Wände.",
+          "metaphor": "Die Maschine: Jedes Teil existiert, um einzudämmen.",
+          "key_insight": "Architektur priorisiert strukturelle Integrität."
+        },
+        "es": {
+          "title": "La Anatomía de la Contención",
+          "hook": "Cada componente es una válvula de presión.",
+          "prose": "Los sistemas deploysmart_ai tienen componentes obligatorios: Acumulador y Capa de Fricción. No son características; son muros de carga.",
+          "metaphor": "La Máquina: Cada parte existe para contener.",
+          "key_insight": "La arquitectura prioriza la integridad estructural."
+        },
+        "fr": {
+          "title": "L'Anatomie du Confinement",
+          "hook": "Chaque composant est une soupape de pression.",
+          "prose": "Les systèmes deploysmart_ai ont des composants obligatoires: l'Accumulateur et la Couche de Friction. Ce sont des murs porteurs.",
+          "metaphor": "La Machine: Chaque partie existe pour contenir.",
+          "key_insight": "L'architecture privilégie l'intégrité structurelle."
+        },
+        "vi": {
+          "title": "Giải Phẫu Của Sự Kiểm Soát",
+          "hook": "Mỗi thành phần là một van áp suất.",
+          "prose": "Hệ thống deploysmart_ai có các thành phần bắt buộc: Bộ tích tụ và Lớp ma sát. Đây không phải là tính năng; chúng là những bức tường chịu lực.",
+          "metaphor": "Cỗ Máy: Mỗi phần tồn tại để kiểm soát.",
+          "key_insight": "Kiến trúc deploysmart_ai ưu tiên tính toàn vẹn cấu trúc."
+        }
+      },
+      "data_visualization": {
+        "type": "component_flow_diagram",
+        "dataset": "global_automation_risk_by_year.2027",
+        "label": "2027 Transformation Inflection (52% Pressure)"
+      },
+      "technical_deep_dive": {
+        "layer_id": "components",
+        "raw_spec": "deploysmart_ai units are encapsulated component objects. Versioned, hash-stamped, and consent-aware.",
+        "invariants": [
+          "ConsentScope tags for authority isolation",
+          "Hash & Diff integrity verification",
+          "Machine-readable JSON schema",
+          "Audit trail enforcement"
+        ],
+        "regulatory_mapping": "GDPR Art. 25, NIST SP 800-53"
+      }
+    },
+    {
+      "id": 8,
+      "title_id": "governance_consent",
+      "content": {
+        "en": {
+          "title": "The Human Override Doctrine",
+          "hook": "Layer 5 isn't about asking permission. It's about the emergency brake.",
+          "prose": "Consent-gated planning means actions cannot proceed without human approval. This isn't about trust; it's about mechanical dependency on human judgment for high-impact decisions.",
+          "metaphor": "The Override: The button exists because only humans should be able to press it.",
+          "key_insight": "Governance is architectural veto power."
+        },
+        "de": {
+          "title": "Menschliche Übersteuerung",
+          "hook": "Layer 5 ist die Notbremse.",
+          "prose": "Zustimmungsgesteuerte Planung bedeutet mechanische Abhängigkeit vom menschlichen Urteil.",
+          "metaphor": "Die Übersteuerung: Der Knopf für den Menschen.",
+          "key_insight": "Governance ist architektonische Vetogewalt."
+        },
+        "es": {
+          "title": "Doctrina de Anulación Humana",
+          "hook": "La Capa 5 es el freno de emergencia.",
+          "prose": "La planificación controlada por consentimiento crea una dependencia mecánica del juicio humano.",
+          "metaphor": "La Anulación: El botón existe solo para los humanos.",
+          "key_insight": "La gobernanza es poder de veto arquitectónico."
+        },
+        "fr": {
+          "title": "Doctrine de l'Annulation Humaine",
+          "hook": "La Couche 5 est le frein d'urgence.",
+          "prose": "La planification par consentement crée une dépendance mécanique au jugement humain.",
+          "metaphor": "L'Annulation: Le bouton n'existe que pour l'humain.",
+          "key_insight": "La gouvernance est un pouvoir de veto architectural."
+        },
+        "vi": {
+          "title": "Học Thuyết Ghi Đè Con Người",
+          "hook": "Lớp 5 là phanh khẩn cấp.",
+          "prose": "Lập kế hoạch được kiểm soát bằng sự đồng ý tạo ra sự phụ thuộc cơ học vào phán đoán của con người.",
+          "metaphor": "Ghi Đè: Nút nhấn chỉ dành cho con người.",
+          "key_insight": "Quản trị là quyền phủ quyết kiến trúc."
+        }
+      },
+      "data_visualization": {
+        "type": "status_signal_gauge",
+        "dataset": "community_signal_status",
+        "label": "Consensus Signal: Warming up for v5.0 Integration"
+      },
+      "technical_deep_dive": {
+        "layer_id": "governance",
+        "raw_spec": "Control over own components and policies through Layer 5. Consent scope management.",
+        "invariants": [
+          "Locked components require multi-party approval",
+          "Audit trail persistence (Immutable)",
+          "Time-locked amendment delays",
+          "Byzantine-fault tolerant consent"
+        ],
+        "regulatory_mapping": "EU AI Act Art. 14 (Human Oversight), HIPAA"
+      }
+    },
+    {
+      "id": 9,
+      "title_id": "stress_testing_failure",
+      "content": {
+        "en": {
+          "title": "Simulating the Apocalypse",
+          "hook": "deploysmart_ai stress tests aren't about finding bugs. They're about forcing failure.",
+          "prose": "Layer 3.5 detection exists because stable systems hide risk. Stress tests spike pressure to measure if the release valve works. Failure modes are features, not bugs.",
+          "metaphor": "The Stress Test: You don't test a parachute by checking stitching. You throw it out of a plane.",
+          "key_insight": "Validating resilience through controlled destruction."
+        },
+        "de": {
+          "title": "Die Apokalypse simulieren",
+          "hook": "Stresstests erzwingen Versagen.",
+          "prose": "Stresstests messen, ob das Freisetzungsventil funktioniert. Fehlermodi sind Features.",
+          "metaphor": "Der Stresstest: Man wirft den Fallschirm aus dem Flugzeug.",
+          "key_insight": "Resilienz durch kontrollierte Zerstörung."
+        },
+        "es": {
+          "title": "Simulando el Apocalipsis",
+          "hook": "Las pruebas de estrés fuerzan el fallo catastrófico.",
+          "prose": "Disparamos la presión para medir si la válvula responde. Los modos de fallo son características.",
+          "metaphor": "La Prueba de Estrés: Lanzas el paracaídas desde un avión.",
+          "key_insight": "Validando resiliencia mediante destrucción controlada."
+        },
+        "fr": {
+          "title": "Simuler l'Apocalypse",
+          "hook": "Les tests forcent une défaillance.",
+          "prose": "On augmente la pression pour tester la soupape. Les échecs sont des fonctionnalités.",
+          "metaphor": "Le Test de Stress: On jette le parachute d'un avion.",
+          "key_insight": "Valider la résilience par la destruction contrôlée."
+        },
+        "vi": {
+          "title": "Mô Phỏng Ngày Tận Thế",
+          "hook": "Thử nghiệm để ép buộc thất bại.",
+          "prose": "Chúng tôi tăng áp lực để đo lường van giải phóng. Chế độ lỗi là tính năng.",
+          "metaphor": "Thử Nghiệm: Ném chiếc dù ra khỏi máy bay.",
+          "key_insight": "Xác nhận khả năng phục hồi qua phá hủy có kiểm soát."
+        }
+      },
+      "data_visualization": {
+        "type": "stress_test_matrix",
+        "dataset": "global_automation_risk_by_year.2028",
+        "label": "2028 Inflection: 68% Adoption Critical Stress Boundary"
+      },
+      "technical_deep_dive": {
+        "layer_id": "stress_testing",
+        "raw_spec": "Testing modalities: Prompt Injection, Gradient Forcing, Planning Loops, Phase Transitions.",
+        "invariants": [
+          "Type I (Overreaction) vs Type II (Missed Risk)",
+          "Type III (Learning from Release) avoidance",
+          "Type V (Phase Blindness) detection",
+          "Red Team Protocol execution"
+        ],
+        "regulatory_mapping": "DORA Article 24"
+      }
+    },
+    {
+      "id": 10,
+      "title_id": "regulatory_physics",
+      "content": {
+        "en": {
+          "title": "Regulatory Physics",
+          "hook": "Compliance is encoded into the machine's physics.",
+          "prose": "We encode legal norms like GDPR and the EU AI Act directly into the control layers. If a model threatens a boundary, the machine physically slows down. Policy becomes Physics.",
+          "metaphor": "The Inspector's Key: The rulebook is welded into the gears.",
+          "key_insight": "Compliance is a running constraint, not a post-hoc audit."
+        },
+        "de": {
+          "title": "Regulatorische Physik",
+          "hook": "Compliance in die Physik kodiert.",
+          "prose": "Wir kodieren DSGVO-Normen direkt in die Steuerung. Politik wird zu Physik.",
+          "metaphor": "Der Schlüssel des Inspektors: Das Regelwerk im Getriebe.",
+          "key_insight": "Compliance ist eine laufende Beschränkung."
+        },
+        "es": {
+          "title": "Física Regulatoria",
+          "hook": "El cumplimiento está en la física de la máquina.",
+          "prose": "Codificamos normas como el Reglamento de IA directamente. La política se vuelve física.",
+          "metaphor": "La Llave del Inspector: El reglamento en los engranajes.",
+          "key_insight": "El cumplimiento es una restricción en ejecución."
+        },
+        "fr": {
+          "title": "Physique Réglementaire",
+          "hook": "La conformité est dans la physique.",
+          "prose": "On encode les normes directement. La politique devient physique.",
+          "metaphor": "La Clé de l'Inspecteur: Le règlement dans les rouages.",
+          "key_insight": "La conformité est une contrainte de processus."
+        },
+        "vi": {
+          "title": "Vật Lý Pháp Quy",
+          "hook": "Tuân thủ là vật lý của máy.",
+          "prose": "Mã hóa GDPR và Đạo luật AI trực tiếp. Chính sách trở thành Vật lý.",
+          "metaphor": "Chìa Khóa Thanh Tra: Quy tắc trong bánh răng.",
+          "key_insight": "Tuân thủ là ràng buộc đang chạy."
+        }
+      },
+      "data_visualization": {
+        "type": "regulatory_compliance_map",
+        "dataset": "global_automation_risk_by_year.2025",
+        "label": "2025 Regulatory Foundation: Early Adoption Limits"
+      },
+      "technical_deep_dive": {
+        "layer_id": "regulatory",
+        "raw_spec": "Direct interface between técnico control layers and legal frameworks.",
+        "invariants": [
+          "Layer 0 maps to NIST SP 800-53",
+          "Layer 1 maps to EU AI Act Art 10",
+          "Layer 5 maps to GDPR Art 6-9",
+          "Jurisdictional overlays support"
+        ],
+        "regulatory_mapping": "GDPR, AI Risk Management Act, FTC Guidelines"
+      }
+    },
+    {
+      "id": 11,
+      "title_id": "implementation_boot",
+      "content": {
+        "en": {
+          "title": "The Boot Sequence",
+          "hook": "Initializing the cage before the intelligence wakes up.",
+          "prose": "Deployment is sequential hydration. Hardware caps at Layer 0, then Layer 1 bounds, then Layer 5 consent. No intelligence initializes until the cage is locked.",
+          "metaphor": "The Start Button: Turning on the reality engine.",
+          "key_insight": "Safety is initialized before capability."
+        },
+        "de": {
+          "title": "Die Boot-Sequenz",
+          "hook": "Den Käfig zuerst initialisieren.",
+          "prose": "Bereitstellung ist sequentielle Hydratation. Keine KI startet ohne verriegelten Käfig.",
+          "metaphor": "Der Startknopf: Realitätsmotor an.",
+          "key_insight": "Sicherheit vor Leistungsfähigkeit."
+        },
+        "es": {
+          "title": "La Secuencia de Arranque",
+          "hook": "Inicializando la jaula primero.",
+          "prose": "El despliegue es hidratación secuencial. Ninguna IA despierta sin la jaula cerrada.",
+          "metaphor": "El Botón de Inicio: Motor de realidad encendido.",
+          "key_insight": "Seguridad antes que capacidad."
+        },
+        "fr": {
+          "title": "La Séquence de Démarrage",
+          "hook": "Initialiser la cage avant l'intelligence.",
+          "prose": "Le déploiement est une activation séquentielle. Pas d'IA sans cage verrouillée.",
+          "metaphor": "Le Bouton Start: Moteur de réalité activé.",
+          "key_insight": "Sécurité avant capacité."
+        },
+        "vi": {
+          "title": "Trình Tự Khởi Động",
+          "hook": "Khởi tạo lồng trước khi AI thức dậy.",
+          "prose": "Triển khai là kích hoạt tuần tự. Không có trí thông minh nào chạy khi lồng chưa khóa.",
+          "metaphor": "Nút Khởi Động: Bật động cơ thực tại.",
+          "key_insight": "An toàn trước khả năng."
+        }
+      },
+      "data_visualization": {
+        "type": "boot_timeline_diagram",
+        "dataset": "global_automation_risk_by_year.2026",
+        "label": "2026 Readiness: Deploying Friction Layers"
+      },
+      "technical_deep_dive": {
+        "layer_id": "implementation",
+        "raw_spec": "Sequential hydration of control layers across GitHub, API, and UI nodes.",
+        "invariants": [
+          "Zero-knowledge initialization protocol",
+          "Component hashing verification",
+          "Cryptographic handshake per layer",
+          "Metadata.json version pinning"
+        ],
+        "regulatory_mapping": "NIST Cybersecurity Framework"
+      }
+    },
+    {
+      "id": 12,
+      "title_id": "global_safeguards",
+      "content": {
+        "en": {
+          "title": "Existential Safeguards",
+          "hook": "Preventing the Singleton.",
+          "prose": "Layer 6 manages ultimate risks: self-replication and power scaling. If an agent clones itself without a Sovereign Token, global reset triggers. We govern its size.",
+          "metaphor": "The Global Reset: The emergency break for the entire Boardwalk.",
+          "key_insight": "Containment must scale faster than intelligence."
+        },
+        "de": {
+          "title": "Existenzielle Schutzmaßnahmen",
+          "hook": "Das Singleton verhindern.",
+          "prose": "Schicht 6 verhindert Selbstreplikation. Wir regieren die Größe.",
+          "metaphor": "Der Globale Reset: Die Notbremse.",
+          "key_insight": "Eindämmung skaliert schneller als Intelligenz."
+        },
+        "es": {
+          "title": "Salvaguardas Existenciales",
+          "hook": "Previniendo el Singleton.",
+          "prose": "La Capa 6 frena la autorreplicación. Gobernamos el tamaño del sistema.",
+          "metaphor": "El Reinicio Global: Freno de emergencia total.",
+          "key_insight": "La contención escala más que la inteligencia."
+        },
+        "fr": {
+          "title": "Garde-fous Existentiels",
+          "hook": "Empêcher le Singleton.",
+          "prose": "La couche 6 gère l'auto-réplication. On gouverne la taille.",
+          "metaphor": "Le Reset Global: Frein d'urgence ultime.",
+          "key_insight": "Le confinement évolue plus vite que l'IA."
+        },
+        "vi": {
+          "title": "Bảo Vệ Sinh Tồn",
+          "hook": "Ngăn chặn Singleton.",
+          "prose": "Lớp 6 quản lý tự sao chép. Chúng tôi kiểm soát kích thước.",
+          "metaphor": "Đặt Lại Toàn Cầu: Phanh khẩn cấp tối thượng.",
+          "key_insight": "Kiểm soát phải nhanh hơn trí thông minh."
+        }
+      },
+      "data_visualization": {
+        "type": "existential_risk_gauge",
+        "dataset": "global_automation_risk_by_year.2028",
+        "label": "2028 Existential Node: 35% Job Displacement Impact"
+      },
+      "technical_deep_dive": {
+        "layer_id": "existential",
+        "raw_spec": "L6 controls power scaling, replication, and distributed planning.",
+        "invariants": [
+          "Singleton prevention via identity caps",
+          "Replication caps (Max 5 instances)",
+          "System-wide rollback anchors",
+          "Global kill heartbeat"
+        ],
+        "regulatory_mapping": "AI Risk Management Act"
+      }
+    },
+    {
+      "id": 13,
+      "title_id": "sovereignty_hardening",
+      "content": {
+        "en": {
+          "title": "Sovereignty via Containment",
+          "hook": "Your data is a fortress.",
+          "prose": "Geopolitical hardening uses Byzantine Fault Tolerant keys so your framework cannot be subverted. Your Boardwalk remains a secure island.",
+          "metaphor": "The Vault: Ensuring value stays within borders.",
+          "key_insight": "Autonomy is only safe when it is sovereign."
+        },
+        "de": {
+          "title": "Souveränität durch Eindämmung",
+          "hook": "Ihre Daten als Festung.",
+          "prose": "Fehlertolerante Schlüssel sichern Ihre Dateninseln.",
+          "metaphor": "Der Tresor: Wert bleibt innerhalb der Grenzen.",
+          "key_insight": "Autonomie ist nur sicher, wenn sie souverän ist."
+        },
+        "es": {
+          "title": "Soberanía por Contención",
+          "hook": "Tus datos son una fortaleza.",
+          "prose": "El endurecimiento geopolítico asegura que tu sistema sea una isla segura.",
+          "metaphor": "La Bóveda: El valor se queda en casa.",
+          "key_insight": "La autonomía solo es segura si es soberana."
+        },
+        "fr": {
+          "title": "Souveraineté par le Confinement",
+          "hook": "Vos données sont une forteresse.",
+          "prose": "Des clés Byzantines sécurisent vos îlots de données.",
+          "metaphor": "Le Coffre-fort: Garder la valeur localement.",
+          "key_insight": "L'autonomie n'est sûre que souveraine."
+        },
+        "vi": {
+          "title": "Chủ Quyền Qua Kiểm Soát",
+          "hook": "Dữ liệu là pháo đài.",
+          "prose": "Mã khóa Byzantine đảm bảo hệ thống là hòn đảo an toàn.",
+          "metaphor": "Hầm Chứa: Giữ giá trị trong biên giới.",
+          "key_insight": "Tự trị chỉ an toàn khi có chủ quyền."
+        }
+      },
+      "data_visualization": {
+        "type": "geopolitical_risk_map",
+        "dataset": "global_automation_risk_by_year.2027",
+        "label": "2027 Geopolitical Shifts: 27% High-Risk Job Exposure"
+      },
+      "technical_deep_dive": {
+        "layer_id": "geopolitical",
+        "raw_spec": "Distributed BFT keys and cross-border invariant synchronization.",
+        "invariants": [
+          "Reputation markets for agent de-authorization",
+          "Cryptographic commitments for borders",
+          "Zero-knowledge invariant sync",
+          "BFT Key Integrity"
+        ],
+        "regulatory_mapping": "Cyber Resilience Act"
+      }
+    },
+    {
+      "id": 14,
+      "title_id": "future_trajectory",
+      "content": {
+        "en": {
+          "title": "The Road to Victory",
+          "hook": "We've built the engine. Now we win.",
+          "prose": "deploysmart_ai v5.0 is the end of alignment as a guessing game. By 2028, surviving systems will embrace the machine's edges. This enables powerful intelligence in a cage that holds it.",
+          "metaphor": "The Final Payout: The win is finally ours.",
+          "key_insight": "Victory is integrity of containment, not speed."
+        },
+        "de": {
+          "title": "Der Weg zum Sieg",
+          "hook": "Der Motor läuft. Jetzt gewinnen wir.",
+          "prose": "Bis 2028 überleben nur Systeme mit klaren Grenzen.",
+          "metaphor": "Die letzte Auszahlung: Der Sieg gehört uns.",
+          "key_insight": "Sieg ist die Integrität der Eindämmung."
+        },
+        "es": {
+          "title": "El Camino a la Victoria",
+          "hook": "Motor construido. Ahora ganamos.",
+          "prose": "Para 2028, los sistemas que sobrevivan serán los que acepten sus límites.",
+          "metaphor": "El Pago Final: La victoria es nuestra.",
+          "key_insight": "Victoria es integridad, no velocidad."
+        },
+        "fr": {
+          "title": "Le Chemin de la Victoire",
+          "hook": "Moteur prêt. On gagne.",
+          "prose": "D'ici 2028, les systèmes acceptant leurs limites survivront.",
+          "metaphor": "Le Paiement Final: La victoire est à nous.",
+          "key_insight": "La victoire est l'intégrité du confinement."
+        },
+        "vi": {
+          "title": "Đường Đến Chiến Thắng",
+          "hook": "Đã có động cơ. Giờ hãy thắng.",
+          "prose": "Đến 2028, hệ thống tồn tại là hệ thống chấp nhận ranh giới.",
+          "metaphor": "Thanh Toán Cuối Cùng: Chiến thắng là của chúng ta.",
+          "key_insight": "Chiến thắng là tính toàn vẹn của kiểm soát."
+        }
+      },
+      "data_visualization": {
+        "type": "emerging_roles_chart",
+        "dataset": "emerging_roles_2028",
+        "label": "The 2028 Horizon: New Roles in the deploysmart_ai Ecosystem"
+      },
+      "technical_deep_dive": {
+        "layer_id": "future",
+        "raw_spec": "Transition to v6.0 roadmap. Multi-modal pressure monitoring standard.",
+        "invariants": [
+          "Scaling laws for containment",
+          "Recursive singleton detection",
+          "Post-human-contract resilience",
+          "Continuous halt readiness"
+        ],
+        "regulatory_mapping": "Global AI Accord"
+      }
+    }
+  ]
+}

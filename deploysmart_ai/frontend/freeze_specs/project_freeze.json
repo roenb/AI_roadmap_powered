@@ -1,0 +1,87 @@
+{
+  "project_id": "Chakra-UI-ui-base",
+  "frozen_specs": [
+    {
+      "component": "SidebarMenu",
+      "path": "src/components/SidebarMenu.jsx",
+      "frozen_elements": [
+        "Responsive width and sticky positioning",
+        "Language switcher integration via useLang and t(key) API",
+        "Menu items for Dashboard and Configuration using NextLink and Chakra Button",
+        "Icon alignment and theming for sidebar elements",
+        "Label rendering must use i18n translation keys for all menu items and controls",
+        "Logout functionality integration with AuthContext"
+      ]
+    },
+    {
+      "component": "LangContext",
+      "path": "src/components/context/LangContext.js",
+      "frozen_elements": [
+        "provider and consumer interface",
+        "default language fallback logic",
+        "exposed useLang hook",
+        "t(key) function for label resolution from i18next",
+        "console warnings for missing keys (dev mode)",
+        "context-wide consistency of language",
+        "dynamic update of availableLangs based on i18n resources"
+      ]
+    },
+    {
+      "component": "lang.js",
+      "path": "src/components/config/lang.js",
+      "frozen_elements": [
+        "multi-language structure with nested translation key mapping (en, de, fr, es, vi)",
+        "exact parameter keys used by all base UI components (Dashboard, Config, Login, Header, Sidebar)",
+        "structure must align with useLang and i18n system",
+        "fields must be scoped by context (e.g., menu, config, login, dashboard)",
+        "placeholder keys for future UserProfile and Settings pages"
+      ]
+    },
+    {
+      "component": "ConfigPage",
+      "path": "src/pages/config.js",
+      "frozen_elements": [
+        "Render OAuth provider blocks from localStorage or system_config.json",
+        "Label rendering through t(key) only for all UI elements",
+        "Must validate translation keys exist in lang.js for displayed elements",
+        "Preserve dynamic setFieldsValue and message logic via useToast",
+        "Handles loading and saving states",
+        "Pipeline configuration section must be removed"
+      ]
+    },
+    {
+      "component": "global CSS",
+      "path": "src/styles/globals.css",
+      "frozen_elements": [
+        "Basic HTML/Body resets for 100% height",
+        "Default body font family and background color (Chakra theming preferred for specifics)",
+        "Must visually support multilingual labels without breaking layout"
+      ]
+    },
+    {
+      "component": "_app.js",
+      "path": "src/pages/_app.js",
+      "frozen_elements": [
+        "ChakraProvider with extended theme (colors, fonts, component variants)",
+        "AuthProvider and LangProvider wrapping the application",
+        "MainLayout integration for pages requiring it (excluding /login, /callback)",
+        "Global stylesheet (globals.css) and i18n loader (config/i18n.js) imports",
+        "Theme definitions for lightSidebar and darkSidebar colors and component variants (Button, Input, etc.)"
+      ]
+    }
+  ],
+  "freezing_rules": {
+    "enforce_export_structure": true,
+    "reject_direct_context_access": false,
+    "enforce_useLang_hook": true,
+    "enforce_useAuth_hook": true,
+    "reject_ant_deprecations": true,
+    "require_multilang_keys_for_labels": true,
+    "preserve_layout_wrappers": true,
+    "validate_tab_and_menu_items_structure": false,
+    "require_field_labels_use_t_hook": true,
+    "disallow_hardcoded_text": true,
+    "enforce_key_presence_for_all_languages": true
+  },
+  "created_at": "2025-05-29T05:30:00Z"
+}

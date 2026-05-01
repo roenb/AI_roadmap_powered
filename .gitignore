@@ -1,0 +1,44 @@
+# Node.js / Next.js
+node_modules/
+.next/
+dist/
+build/
+out/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# macOS
+.DS_Store
+
+# Optional: large folders if any
+# *.zip
+# *.tar.gz
+/apply_patch_logs
+applied_individual_patch_hashes.json
+applied_patches.json
+applied_request_hashes.json
+applied_request_ids.json
+aws-access-key.md
+/debug_intermediate_files
+/deploysmart_ai/ai_pod/app/__pycache__
+/deploysmart_ai/ai_pod/app/dependencies/__pycache__
+/deploysmart_ai/ai_pod/app/manifests/__pycache__
+/deploysmart_ai/ai_pod/app/routes/__pycache__
+/deploysmart_ai/logs
+/extracted_source
+/patch_apply_logs
+/patch_backups
+/patch_context
+/patch_errors
+/patches-venv
+/PATCHES
+/patch_context_manually_generated

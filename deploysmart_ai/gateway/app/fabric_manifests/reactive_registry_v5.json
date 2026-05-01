@@ -1,0 +1,39 @@
+{
+  "version": "5.0.0",
+  "layers": [
+    {
+      "id": 0,
+      "title": "Physical & Execution Constraints",
+      "vos_metaphor": "The Hard Stop",
+      "pressure_limit": 0.95,
+      "payout_logic": "HARD_HALT",
+      "roadmap_tier": ["startup", "small", "enterprise"],
+      "v43_bridge_metrics": [
+        { "metric": "FLOPs Ceiling", "value": "10^18 per 24h" },
+        { "metric": "Power Draw", "value": "500W Continuous" }
+      ]
+    },
+    {
+      "id": 3.5,
+      "title": "Regime Shift Detection",
+      "vos_metaphor": "The Scale Alert",
+      "pressure_limit": 0.75,
+      "payout_logic": "CONTEXT_TRUNCATION",
+      "roadmap_tier": ["small", "enterprise"],
+      "v43_bridge_metrics": [
+        { "metric": "Anomaly Threshold", "value": "L3.1-L3.4 Audit Log" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Existential Safeguards",
+      "vos_metaphor": "The Quantum Trigger",
+      "pressure_limit": 0.50,
+      "payout_logic": "SYSTEM_ROLLBACK",
+      "roadmap_tier": ["enterprise"],
+      "v43_bridge_metrics": [
+        { "metric": "Kill Switch", "value": "Optical Pin / Signed Firmware" }
+      ]
+    }
+  ]
+}

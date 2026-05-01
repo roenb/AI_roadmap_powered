@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports: ["8000:8000"]
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/deploysmart
+      - REDIS_URL=redis://redis:6379/0
+      - AI_POD_URL=http://ai_pod:8000
+      - deploysmart_ai_BACK_PROP_ENABLED=${BACK_PROP_ENABLED:-True}
+    # [FIX] Explicit module path to resolve ASGI import errors
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    depends_on: [db, redis, ai_pod]
+    networks: [deploysmart_net]
+
+  frontend:
+    build: ./frontend
+    ports: ["3043:3043"]
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - PORT=3043
+      - WATCHPACK_POLLING=true
+    networks: [deploysmart_net]
+
+  ai_pod:
+    build:
+      context: ./ai_pod
+    # [FIX] Upgraded to 3.10-slim to support 'dict | None' syntax in your routes
+    image: python:3.10-slim
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - deploysmart_ai_BACK_PROP_ENABLED=${BACK_PROP_ENABLED:-True}
+    networks: [deploysmart_net]
+
+  llm_worker:
+    build: ./llm-worker
+    # [FIX] Use module flag to resolve relative import failures in Docker
+    command: python -m llm_worker
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    networks: [deploysmart_net]
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=deploysmart
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    networks: [deploysmart_net]
+
+  redis:
+    image: redis:7-alpine
+    networks: [deploysmart_net]
+
+networks:
+  deploysmart_net:
+    driver: bridge
+
+volumes:
+  postgres_data:

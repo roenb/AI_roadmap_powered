@@ -1,0 +1,13 @@
+export const settings = {
+  title: "Cài đặt ứng dụng",
+  display: "Hiển thị",
+  toggleTheme: "Chuyển đổi",
+  "theme.light": "Sáng",
+  "theme.dark": "Tối",
+  mode: "Chế độ",
+  syncSystemTheme: "Đồng bộ với chủ đề hệ thống",
+  syncEnabledNote:
+    "Chuyển đổi thủ công bị vô hiệu hóa khi đồng bộ hóa hệ thống đang hoạt động.",
+  notifications: "Thông báo",
+  notificationsComingSoon: "Cài đặt thông báo sẽ sớm ra mắt.",
+};

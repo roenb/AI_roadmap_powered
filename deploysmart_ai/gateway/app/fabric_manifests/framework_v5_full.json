@@ -1,0 +1,25 @@
+{
+  "sections": [
+    {
+      "id": 6.1,
+      "title": "Layer 0: Physical Boundaries",
+      "startup_required": true,
+      "content": "Hard edges enforced at the compute layer. Max tokens/tick = 1200."
+    },
+    {
+      "id": 6.5,
+      "title": "Layer 3.5: Regime Shift Detection",
+      "startup_required": false,
+      "small_business_required": true,
+      "content": "Detection of scaling anomalies as agent density increases."
+    },
+    {
+      "id": 12.2,
+      "title": "Regulatory Mapping Matrix",
+      "startup_required": false,
+      "small_business_required": false,
+      "enterprise_required": true,
+      "content": "Mapping deploysmart_ai layers to EU AI Act and NIST SP 800-53."
+    }
+  ]
+}

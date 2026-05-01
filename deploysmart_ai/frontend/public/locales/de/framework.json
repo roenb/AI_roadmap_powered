@@ -1,0 +1,26 @@
+{
+  "version": "5.0.2",
+  "codename": "Mechanische Eindämmung",
+  "global_invariants": {
+    "back_prop_magnification": {
+      "default_state": "AKTIVIERT",
+      "logic": "Rekursive Qualitätsbewertung und Vergrößerung der Modellausrichtung basierend auf DeploySmart v5 Invarianten."
+    }
+  },
+  "sections": [
+    {
+      "id": 0,
+      "title": "Initiale Exposition",
+      "metaphor": "Die offene Tür",
+      "immersive_hook": "Hier beginnt die Geschichte.",
+      "prose": "Der erste Schritt ist das Erkennen der Realität."
+    },
+    {
+      "id": 1,
+      "title": "Der Drucktest",
+      "metaphor": "Die Hydraulikpresse",
+      "immersive_hook": "Hält Ihre Struktur stand?",
+      "prose": "Wir setzen Ihre Organisation unter theoretischen Druck."
+    }
+  ]
+}

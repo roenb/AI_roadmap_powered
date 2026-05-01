@@ -1,0 +1,201 @@
+{
+    "version": "5.0.1",
+    "framework_name": "deploysmart_ai Framework v5.0 - Boardwalk Edition",
+    "last_updated": "2025-12-28",
+    "global_invariants": {
+      "rdf_threshold": 49.999,
+      "automation_cap": 80.0,
+      "baseline_velocity": "Accelerating"
+    },
+    "business_tiers": [
+      {
+        "tier": "deploysmart_ai Express (Startup)",
+        "scope": "Layers 0-2",
+        "implementation": "2-4 Weeks",
+        "annual_cost": "$12,000+",
+        "focus": "Basic Safety & Resource Caps",
+        "labor_impact": "Targets immediate 2025 automation adoption shocks."
+      },
+      {
+        "tier": "Enterprise Standard",
+        "scope": "Layers 0-4.5",
+        "implementation": "3-6 Months",
+        "annual_cost": "$300,000+",
+        "focus": "Compliance, Audit & Anomaly Detection",
+        "labor_impact": "Protects high-risk occupation tiers (Data Entry, Bookkeeping) by 2027."
+      },
+      {
+        "tier": "Sovereign / AGI",
+        "scope": "Full Stack (L0-L6)",
+        "implementation": "12-24 Months",
+        "annual_cost": "$1,600,000+",
+        "focus": "Existential Safeguards & Military Hardening",
+        "labor_impact": "Mitigates the 68% total workforce risk projected for 2028."
+      }
+    ],
+    "sections": [
+      {
+        "id": 1,
+        "title": "Victory vs. Winning",
+        "immersive_hook": "AI is doping your productivity, but it's triggering a workforce brawl.",
+        "metaphor": "The Arcade Entrance: The lights are bright, but the machine's floor is shaky.",
+        "prose": "In the race for efficiency, organizations are injecting AI like a performance-enhancing drug. You see the immediate points on the scoreboard—tasks finished in seconds—but underneath, the league is fracturing. By 2025, adoption is expected to hit 28%. This 'victory' is hollow if it creates an unmanageable Resource Displacement Factor. Winning the points but losing the players isn't strategy; it's a systemic failure mode.",
+        "raw_content": "deploysmart_ai v5.0 Overview: Focuses on structural safety mechanisms over intent-based alignment. Enforces Bounded Impact and Escalation Containment through mechanical system rules.",
+        "data_visualization": {
+          "type": "bar_chart",
+          "dataset": "global_automation_risk_by_year.2025",
+          "label": "2025 Workforce Adoption vs. Displacement Risk"
+        }
+      },
+      {
+        "id": 2,
+        "title": "Terminology of the Void",
+        "immersive_hook": "Learn the language of the Boardwalk or risk a system jam.",
+        "metaphor": "The Rulebook: Every coin has a name; every slot has a price.",
+        "prose": "Navigation of the deploysmart_ai landscape requires a new lexicon. We speak of 'Pressure' not as a feeling, but as the accumulated mass of autonomous influence. We apply 'Friction' as a damping function to prevent the optimization gears from melting. When the environment shifts too fast, we witness a 'Regime Shift'—a phase transition where old rules dissolve. To survive the Boardwalk, you must speak its mechanical truth.",
+        "raw_content": "Core Definitions: Pressure (influence mass), Friction (optimization damping), Regime Shifts (phase transitions), and Lossy Release (state purging)."
+      },
+      {
+        "id": 3,
+        "title": "The Mechanical Core",
+        "immersive_hook": "Alignment is a myth; containment is a choice.",
+        "metaphor": "The Gears: The machine doesn't care about your intent, only the weight of your coins.",
+        "prose": "Traditional AI safety relies on 'intent'—hoping the machine understands what we want. The Boardwalk Engine assumes the machine will always seek the path of least resistance. Therefore, we do not ask it to be 'good'; we build the machine so that it is physically impossible to be 'bad.' We govern the 'how' and 'how much' by placing physical and logic-gate limits on compute consumption. Containment is the only reliable form of alignment.",
+        "raw_content": "deploysmart_ai v5.0 Core Principles: Intelligence as a pressure-accumulating system constrained by irreversible, testable limits. No escalation by default."
+      },
+      {
+        "id": 4,
+        "title": "Pressure-Control Model",
+        "immersive_hook": "Every interaction is a coin dropped. High pressure jams the system.",
+        "metaphor": "The Payout Tray: Friction is added to slow the drops so the tray can actually catch the value.",
+        "prose": "Imagine governance as a coin-pusher. Every AI decision is a coin falling onto the plate. If the coins pile up with unchecked velocity, the system jams. deploysmart_ai inserts mechanical friction layers to slow the coin-fall, ensuring that every unit of value can be safely caught by the human-governed Payout Tray. We don't stop the game; we ensure the coins don't fall into the void.",
+        "raw_content": "Pressure-Control Model Logic: If Delta_Pressure > Threshold, then Apply Friction. Evaluation only at specific clock ticks.",
+        "data_visualization": {
+          "type": "gauge",
+          "dataset": "system_pressure",
+          "label": "L1-L6 Real-Time Optimization Pressure"
+        }
+      },
+      {
+        "id": 5,
+        "title": "Structural Safety",
+        "immersive_hook": "We don't build smarter AI; we build stronger cages.",
+        "metaphor": "The Glass Case: Transparent but impenetrable barriers to model self-replication.",
+        "prose": "Safety is not an algorithm; it is a property of the environment. Structural safety means that even if a model becomes deceptive, it lacks the 'fingers' to pick the lock. We use irreversible system-halt mechanisms at Layer 0 and Singleton Prevention at Layer 6 to ensure that AI remains a tool within a box, rather than an agent with the keys to the building.",
+        "raw_content": "Safety Properties: Bounded impact, Escalation containment, No-deception leakage, Context-truncated resets, State conservation."
+      },
+      {
+        "id": 6,
+        "title": "Layer Registry (L0-L6)",
+        "immersive_hook": "Traverse the 7 layers of the Boardwalk reality.",
+        "metaphor": "The Multi-Level Pusher: Every level of the machine adds a new filter to the coin's path.",
+        "prose": "The framework operates across seven distinct strata. It begins at Layer 0 with physical compute caps and ascends to Layer 6 existential safeguards. Between them, we monitor regime shifts, optimization bounds, and ecosystem coupling. By segmenting control, we ensure that a failure in one layer—like a coin getting stuck—does not cause the entire Boardwalk to collapse.",
+        "raw_content": "L0: Physical (FLOPs); L1: Opt. Bounds; L2: Planning; L3: Ecosystem; L3.5: Regime Shifts; L5: Governance; L6: Existential Safeguards.",
+        "data_visualization": {
+          "type": "radar",
+          "dataset": "layer_registry_v43",
+          "label": "Control Density per Sub-Layer"
+        }
+      },
+      {
+        "id": 7,
+        "title": "The Doping Analogy",
+        "immersive_hook": "A win isn't valid if the athlete is doped and the league is dead.",
+        "metaphor": "The Steroid Scandal: AI provides the points, but deploysmart_ai provides the drug test.",
+        "prose": "By 2027, 52% of companies will undergo a total AI transformation. Without the deploysmart_ai 'Drug Test,' this is purely predatory. When AI performs 80% of tasks, human agency enters a 'Phase Blind' state—a dangerous fog where managers cannot see the rot until it is too late. We provide the structural audit to ensure your productivity gains are sustainable, not stolen from your future.",
+        "raw_content": "Resource Displacement Theory: When AI performs 80% of work, it reduces the human workforce by 49.999% through Phase Blindness.",
+        "data_visualization": {
+          "type": "heatmap",
+          "dataset": "occupation_risk_tiers",
+          "label": "2027 Vulnerability Matrix by Sector"
+        }
+      },
+      {
+        "id": 8,
+        "title": "Business Integration Tiers",
+        "immersive_hook": "Size your tray. From Startup arcades to Global casinos.",
+        "metaphor": "The Franchise: Scaling safety to the size of the payout risk.",
+        "prose": "Not every machine needs a military-grade vault. Startups need an 'Express' tray—focused on resource caps and basic optimization. Enterprises, however, face the risk of 'emergent coordination' among swarms of agents. They require the 'Sovereign' stack, involving Regime Shift detection. We scale the friction to match the potential of the explosion.",
+        "raw_content": "Tier 1: Startup (L0-L2, $12k); Tier 3: Enterprise (L0-L4.5, $300k); Tier 5: Military (Full Stack, $1.6M).",
+        "data_visualization": {
+          "type": "roadmap",
+          "dataset": "business_tiers",
+          "label": "Implementation Roadmap by Organizational Scale"
+        }
+      },
+      {
+        "id": 9,
+        "title": "Regime Shift Detection",
+        "immersive_hook": "Detecting the vibration of the coins before the slide begins.",
+        "metaphor": "The Plate Tilt: If the table leans too far, the sensors trigger a reset.",
+        "prose": "Systems do not fail linearly; they shift abruptly. Regime Shift Detection is our early-warning system. We monitor the 'vibration' of agent density and recursive planning loops. If the system begins to exhibit behaviors that suggest it is entering a new phase of autonomy, the deploysmart_ai sensors trigger a friction event, forcing the system back into a governed state before the coins slide off the table.",
+        "raw_content": "deploysmart_ai Layer 3.5: Phase-transition heuristics. Detects complexity shifts in agent density and tool-use patterns."
+      },
+      {
+        "id": 10,
+        "title": "Consent Scopes",
+        "immersive_hook": "Signed coins only. If the human isn't playing, the machine doesn't move.",
+        "metaphor": "The Signature Slot: Every coin must be signed by a Human Consent Token.",
+        "prose": "Authority in deploysmart_ai is cryptographic and mechanical. We use 'Consent Scopes' to ensure that no AI action occurs without an explicit lease of authority from a human operator. If the 'Signature' on the coin does not match the allowed scope, the coin is rejected by the slot. This prevents 'Consent Leak,' where systems slowly expand their own permissions without oversight.",
+        "raw_content": "Section 10 Governance: Every component includes a consentScope defineing authority processes. Signed deltas only.",
+        "data_visualization": {
+          "type": "stat",
+          "dataset": "consent_integrity",
+          "label": "Average Scope Compliance Rate"
+        }
+      },
+      {
+        "id": 11,
+        "title": "Stress Testing (Failure Modes)",
+        "immersive_hook": "Simulate a machine jam. Can the machine recover from a Type V failure?",
+        "metaphor": "The Red Team Hammer: We try to break the machine to see if the glass holds.",
+        "prose": "We assume the Boardwalk will be attacked. We simulate five distinct failure types, from 'Spec Gaming'—where the model tries to cheat the coin counter—to 'Phase Blindness,' where the governance tray becomes disconnected from reality. By red-teaming these scenarios, we ensure that the glass case remains impenetrable even under the most creative autonomous pressure.",
+        "raw_content": "Section 11 Stress Testing: Type I (Spec Gaming) through Type V (Phase Blindness). Red team fixtures fixtures.",
+        "data_visualization": {
+          "type": "radar",
+          "dataset": "failure_modes",
+          "label": "System Resilience across Failure Modalities"
+        }
+      },
+      {
+        "id": 12,
+        "title": "Regulatory Articulation",
+        "immersive_hook": "The machine isn't above the law; the law is the machine's code.",
+        "metaphor": "The Inspector's Key: Encoding the global rulebook into the friction layers.",
+        "prose": "Compliance is usually a pile of paperwork filed after a disaster. In deploysmart_ai, the EU AI Act and NIST standards are encoded directly into the friction layers. If a model's behavior violates a regulatory constraint, the machine physically slows down. We turn 'Policy' into 'Physics,' ensuring that you are compliant by default, not by effort.",
+        "raw_content": "Section 12 Mapping: NIST SP 800-53 (L0), EU AI Act (L1), ISO/IEC 42001 (L2), DORA (L3.5), GDPR (L5)."
+      },
+      {
+        "id": 13,
+        "title": "Implementation Logic",
+        "immersive_hook": "Initialize the Boardwalk. Deploy the first friction layer.",
+        "metaphor": "The Start Button: Turning on the reality engine for the first time.",
+        "prose": "Deployment is a sequential hydration of the control layers. We begin at the hardware level (Layer 0), move to the optimization bounds (Layer 1), and finally activate the consent scopes (Layer 5). This 'Boot Sequence' ensures that no intelligence is allowed to initialize until the cage is fully locked and the friction plates are in place.",
+        "raw_content": "deploysmart_ai v5.0 Implementation: Phase 1 (1-3m) Shamir design; Phase 2 (4-6m) Deploy keys; Phase 3 (7-9m) Time-locks."
+      },
+      {
+        "id": 14,
+        "title": "Geopolitical Hardening",
+        "immersive_hook": "The Boardwalk must survive the storm. Sovereignty via containment.",
+        "metaphor": "The Vault: Ensuring your organizational value stays within your borders.",
+        "prose": "In a world of global AI swarms, sovereignty is the ultimate prize. Geopolitical hardening uses Byzantine Fault Tolerant keys to ensure that your framework cannot be subverted by outside actors. We synchronize invariants across borders to prevent 'Singleton' escalation, ensuring that your Boardwalk remains a secure island of governed intelligence in a sea of unchecked autonomy.",
+        "raw_content": "Section 14 Geopolitical Hardening: Distributed key custody, reputation markets, and cryptographic commitments."
+      }
+    ],
+    "glossary": [
+      { "term": "Pressure", "definition": "Accumulated risk or influence mass from agent behavior." },
+      { "term": "Lossy Release", "definition": "A reset event where memory is destroyed to prevent the system from learning to trick safety triggers." },
+      { "term": "Consent Scope", "definition": "The specific boundaries of allowable behavior or access granted by human overseers." }
+    ],
+    "labor_insights": {
+      "global_automation_risk_by_year": {
+        "2025": { "adoption": 28, "risk": 14 },
+        "2028": { "adoption": 68, "risk": 35 }
+      },
+      "occupation_risk_tiers": {
+        "high": ["Data Entry", "Bookkeeper", "Telemarketer"],
+        "medium": ["Graphic Designer", "Content Writer", "Paralegal"],
+        "low": ["Nurse", "Strategic Manager", "Therapist"]
+      }
+    }
+  }

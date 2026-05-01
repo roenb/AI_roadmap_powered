@@ -1,0 +1,5 @@
+export const engagement = {
+  sentimentPrompt: "Will this job benefit from AI?",
+  voteTakeOff: "Take off (I'm Prepared)",
+  voteGimmick: "Gimmick (I'm Complacent)",
+  votes: "{{count}} votes",

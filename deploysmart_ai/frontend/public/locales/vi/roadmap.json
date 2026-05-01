@@ -1,0 +1,13 @@
+{
+  "header": {
+    "diagnostic_mode": "CHẾ ĐỘ CHẨN ĐOÁN HỆ THỐNG",
+    "title_line_1": "Bạn Không Thể Lái",
+    "title_line_2": "Thứ Bạn Không Thấy.",
+    "description": "Dự báo đã chỉ ra cơn bão. Đây là thân tàu của bạn. Chọn cấu trúc tổ chức của bạn để kiểm tra các Bất biến Cơ học cụ thể cần thiết để tồn tại dưới áp lực."
+  },
+  "org": {
+    "startup": "Khởi nghiệp",
+    "sme": "Doanh nghiệp vừa và nhỏ",
+    "enterprise": "Doanh nghiệp lớn"
+  }
+}

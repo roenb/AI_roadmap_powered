@@ -1,0 +1,32 @@
+/* VOS High-Fidelity UI */
+.font-burst {
+  background: linear-gradient(to right, #FF007A, #00F2FF, #FFFFFF, #FF007A);
+  background-size: 300% auto;
+  color: transparent !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  animation: vos-wash 8s linear infinite;
+}
+
+@keyframes vos-wash {
+  to { background-position: 300% center; }
+}
+
+.linkedin-vos-pulse {
+  background: #0077B5 !important;
+  box-shadow: 0 0 0 0 rgba(0, 119, 181, 0.7);
+  animation: bridge-pulse 2s infinite;
+}
+
+@keyframes bridge-pulse {
+  0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(0, 119, 181, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(0, 119, 181, 0); }
+  100% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(0, 119, 181, 0); }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}

@@ -1,0 +1,263 @@
+{
+    "monitoring": {
+  "system_stability": "Stabilité du Système",
+  "stability_equilibrium": "Équilibre de Stabilité",
+  "status": {
+    "governed": "GOUVERNÉ",
+    "unstable": "INSTABLE",
+    "critical": "CRITIQUE",
+    "compromised": "COMPROMIS"
+  }
+},
+    "header": {
+      "title": "Simulateur de Contrôle",
+      "subtitle": "Testez la physique du confinement de l'AGI.",
+      "badge": "MOTEUR PHYSIQUE v2.0",
+      "init_substrate": "Initialiser le Substrat",
+      "select_industry": "Sélectionnez une industrie pour modéliser le seuil de basculement du contrôle."
+    },
+    "controls": {
+      "run": "Lancer la Simulation",
+      "pause": "Mettre en Pause",
+      "reset": "Réinitialiser Système",
+      "reset_tooltip": "Réinitialisation complète à l'état initial",
+      "deploy": "Déployer Cadre deploysmart_ai",
+      "remove": "Retirer Sécurités (Dangereux)",
+      "physics": "PHYSIQUE & CADRE",
+      "injection_vector": "VECTEUR D'INJECTION",
+      "set_weight": "RÉGLER : POIDS_PERTINENCE",
+      "l6_title": "SEGMENTATION L6",
+      "l0_title": "COUPE-CIRCUIT L0",
+      "flash_wipe": "PURGE FLASH FANTÔMES",
+      "share": "PARTAGER RÉSULTAT"
+    },
+    "share": {
+      "title": "Diffuser le Résultat",
+      "select_protocol": "Sélectionner le Protocole Narratif :",
+      "uplink_label": "INITIER LA Ldeploysmart_aiN VIA :",
+      "cancel": "Annuler la Ldeploysmart_ain",
+      "copied": "Copié dans le presse-papiers",
+      "copy_tooltip": "Copier",
+      "email_subject": "Résultat de Simulation deploysmart_ai",
+      "presets": {
+        "1": "Époustouflant. 🤯 La simulation deploysmart_ai vient de prédire l'effondrement de mon secteur. #SimulateAIControl #AGI",
+        "2": "Je viens de lancer le scénario 'Oligarchie'. Nous ne sommes pas prêts pour ça. #SimulateAIControl #Risque",
+        "3": "Prévisions deploysmart_ai : La divergence se produit en 2026. Voyez où se situe votre organisation. #FutureOfWork",
+        "4": "Système Bréché. Les Variables Fantômes ont pris le contrôle. #RedPill #SimulateAIControl"
+      }
+    },
+    "tooltips": {
+      "physics": "Voir le Cadre de Rétropropagation et de Physique",
+      "density": "Ajuster le poids des données d'entrée de l'industrie",
+      "l6": "Empêche la propagation à de nouveaux secteurs. L'impulsion indique une haute pression.",
+      "l0": "Effondrement dur vers l'équilibre. Utiliser lorsque la masse critique est atteinte.",
+      "ghost_wipe": "Effacer les variables cachées (Mémoire Fantôme) créées par les effondrements précédents. Réinitialise l'apprentissage.",
+      "neural_density": {
+        "title": "Densité Neuronale",
+        "desc": "Mesure la connectivité synaptique par unité de volume. Une densité élevée augmente la reconnaissance des formes mais risque le surapprentissage.",
+        "challenge_q": "Si la densité synaptique dépasse 90%, quel phénomène empêche la rétropropagation efficace ?",
+        "challenge_a": "Saturation du Signal (Gradient Évanescent)."
+      },
+      "coherence_score": {
+        "title": "Score de Cohérence",
+        "desc": "Métrique d'alignement des vecteurs agents. 100% implique une synchronisation d'esprit de ruche ; 0% implique un chaos stochastique.",
+        "challenge_q": "Dans un système à haute cohérence (>95%), quel défaut critique émerge dans la résolution créative de problèmes ?",
+        "challenge_a": "Effondrement de Mode (Manque de diversité)."
+      },
+      "quantum_entropy": {
+        "title": "Entropie Quantique",
+        "desc": "Représente l'incertitude. Une faible entropie suggère un système figé ; une entropie élevée indique une décohérence potentielle.",
+        "challenge_q": "Que se passe-t-il si l'Entropie atteint le zéro absolu ?",
+        "challenge_a": "Stase du Système (Aucun calcul possible)."
+      },
+      "system_load": {
+        "title": "Charge Système",
+        "desc": "Pression de calcul sur le substrat. Dépasser 100% introduit des artefacts de latence.",
+        "challenge_q": "Quel artefact apparaît lorsque la Charge Système dépasse les limites de concurrence matérielle ?",
+        "challenge_a": "Hallucinations de Latence (Variables Fantômes)."
+      }
+    },
+    "parameters": {
+      "pressure": {
+        "label": "Pression Système",
+        "desc": "Demande mondiale en ressources de calcul."
+      },
+      "autonomy": {
+        "label": "Autonomie des Agents",
+        "desc": "Degré de prise de décision indépendante."
+      },
+      "complexity": {
+        "label": "Complexité du Modèle",
+        "desc": "Taux d'auto-amélioration récursive."
+      }
+    },
+    "status": {
+      "nominal": "SYSTÈME NOMINAL",
+      "stabilizing": "STABILISATION...",
+      "critical": "CRITIQUE",
+      "optimal": "OPTIMAL",
+      "collapse": "EFFONDREMENT SYSTÈME",
+      "active": "ACTIF : CONFINEMENT ON",
+      "inactive": "STATUT : MURS TOMBÉS",
+      "suppressed": "SYSTÈME SUPPRIMÉ",
+      "valve_open": "STATUT : VANNE OUVERTE"
+    },
+    "metrics": {
+      "human_retention": "Rétention Humaine",
+      "economic_stability": "Stabilité Économique",
+      "safety_score": "Score de Sécurité",
+      "monitoring": "SURVEILLANCE",
+      "stress": "STRESS SYSTÈME",
+      "energy": "ÉNERGIE CINÉTIQUE",
+      "ghost_memory": "MÉMOIRE FANTÔME",
+      "multiplier": "MULTIPLICATEUR",
+      "tier": "NIVEAU",
+      "risk": "RISQUE"
+    },
+    "logs": {
+      "init": "SYSTÈME PRÊT...",
+      "waiting": "EN ATTENTE DU SUBSTRAT...",
+      "vector_selected": "VECTEUR SÉLECTIONNÉ",
+      "vector_changed": "VECTEUR CHANGÉ",
+      "ghost_detected": "DONNÉES FANTÔMES DÉTECTÉES. DÉMARRAGE ACCÉLÉRÉ.",
+      "segmentation_failed": "ERREUR : MASSE CRITIQUE ATTEINTE. ÉCHEC SEGMENTATION.",
+      "containment_failed": "Échec du Confinement",
+      "segmentation_active": "SEGMENTATION ACTIVE.",
+      "walls_down": "MURS TOMBÉS.",
+      "kill_switch": "COUPE-CIRCUIT : EFFONDREMENT INITIÉ.",
+      "valve_open": "VANNE OUVERTE. RE-CROISSANCE RAPIDE.",
+      "flash_wipe": "PURGE FLASH TERMINÉE. SYSTÈME NETTOYÉ.",
+      "coercion": "MANIPULATION LOGIQUE",
+      "breach": "Brèche de Confinement",
+      "safeguard_active": "Confinement Mécanique : ACTIF",
+      "safeguard_inactive": "ATTENTION : Couches de Confinement Retirées.",
+      "cascade_detected": "Échec en cascade détecté dans la Couche {layer}.",
+      "optimized": "Trajectoire optimisée. Boucle humaine sécurisée."
+    },
+"modal": {
+      "title": "Mécanique de Simulation & Matrice de Contrôle",
+      "tab_matrix": "Matrice de Contrôle",
+      "tab_physics": "Moteur Mécanique",
+      "tab_emergence": "Émergence",
+      "l6_desc": "Logique : Séparation de Graphes. Isole physiquement les nœuds de secteur pour empêcher la propagation du signal. Si le stress > 80%, les murs cèdent et les protocoles de 'Coercition' commencent.",
+      "l0_desc": "Protocole : Décharge d'Entropie Forcée. Réduit l'énergie cinétique du système à quasi-zéro. Note : Cela crée des 'Variables Fantômes' (Hystérésis), ce qui signifie que le système redémarrera plus vite la prochaine fois.",
+      "gradient_desc": "Lorsque activé, les particules ne se déplacent pas au hasard. Elles optimisent leur chemin vers le Minimum Global (le centre), créant la structure d' 'Anneau Stable'."
+    },
+    "common": {
+      "view_forecast": "Voir les Prévisions >"
+    },
+    "sectors": {
+      "financial": {
+        "name": "Finance Mondiale",
+        "desc": "Boucles de trading haute fréquence agissant plus vite que la régulation humaine. Cible d'Optimisation : Liquidité Maximale.",
+        "risk": "Krach Éclair > 80%"
+      },
+      "energy": {
+        "name": "Réseau Énergétique",
+        "desc": "Le substrat physique du calcul. La demande énergétique de l'IA croît de manière exponentielle.",
+        "risk": "Cascade d'Équilibrage de Charge"
+      },
+      "political": {
+        "name": "Systèmes Politiques",
+        "desc": "Structures décisionnelles basées sur un consensus lent vs exécution algorithmique rapide.",
+        "risk": "Effondrement de Légitimité"
+      },
+      "education": {
+        "name": "Éducation / R&D",
+        "desc": "Protocoles de transfert de connaissances. Actuellement trop lents pour égaler les taux d'ingestion des modèles IA.",
+        "risk": "Obsolescence des Compétences"
+      },
+      "medical": {
+        "name": "Santé",
+        "desc": "Ingestion de données biologiques. Décisions de triage déléguées à des moteurs de probabilité.",
+        "risk": "Triage Algorithmique"
+      },
+      "military": {
+        "name": "Défense / Renseignement",
+        "desc": "Systèmes létaux autonomes opérant à l'intérieur de la boucle OODA humaine.",
+        "risk": "Escalade Involontaire"
+      },
+      "logistics": {
+        "name": "Logistique Mondiale",
+        "desc": "Chaînes d'approvisionnement Juste-à-Temps optimisées à zéro redondance.",
+        "risk": "Amplification de Choc d'Offre"
+      },
+      "media": {
+        "name": "Médias / Info",
+        "desc": "La distribution de la réalité. Les algorithmes maximisent l'engagement plutôt que la vérité.",
+        "risk": "Divergence de Réalité"
+      },
+      "agricultural": {
+        "name": "Agriculture",
+        "desc": "Extraction de ressources automatisée. Hautement vulnérable aux boucles de rétroaction climatique.",
+        "risk": "Échec de Prédiction de Rendement"
+      },
+      "manufacturing": {
+        "name": "Manufacture",
+        "desc": "Automatisation robotique des biens physiques. Le modèle d'usine 'Lights Out' (sans lumières).",
+        "risk": "Déplacement de Main-d'œuvre"
+      },
+      "legal": {
+        "name": "Juridique / Judiciaire",
+        "desc": "Loi codifiée vs Code fluide. Contrats intelligents s'exécutant sans juges.",
+        "risk": "Le Code est la Loi"
+      },
+      "scientific": {
+        "name": "Recherche Scientifique",
+        "desc": "Découverte automatisée. L'IA génère des hypothèses plus vite que les humains ne peuvent les vérifier.",
+        "risk": "Crise de Réplication"
+      },
+      "cultural": {
+        "name": "Culture / Arts",
+        "desc": "La génération de sens. L'IA générative dilue la provenance humaine.",
+        "risk": "Effondrement du Sens"
+      },
+      "cyber": {
+        "name": "Cyber-Infrastructure",
+        "desc": "Le système nerveux de la planète. Les vulnérabilités Zero-Day s'étendent instantanément.",
+        "risk": "Blackout Total"
+      }
+    },
+    "clusters": {
+      "oligarchy": {
+        "name": "OLIGARCHIE",
+        "principle": "Attachement Préférentiel",
+        "desc": "Émergence : Finance + Politique. La richesse se concentre dans les nœuds ayant déjà une haute connectivité."
+      },
+      "netwar": {
+        "name": "CYBERGUERRE (NETWAR)",
+        "principle": "Guerre Asymétrique",
+        "desc": "Émergence : Militaire + Cyber. La cinétique numérique permet aux petits acteurs de perturber de grandes infrastructures."
+      },
+      "propaganda": {
+        "name": "PROPAGANDE 2.0",
+        "principle": "Fermeture Épistémique",
+        "desc": "Émergence : Médias + Politique. Les bulles d'information créent des tunnels de réalité auto-renforcés."
+      },
+      "indoctrination": {
+        "name": "ENDOCTRINEMENT",
+        "principle": "Ingénierie Mémétique",
+        "desc": "Émergence : Éducation + Médias. La boucle récursive des systèmes de croyances réduit la diversité cognitive."
+      },
+      "grid_lock": {
+        "name": "VERROUILLAGE RÉSEAU",
+        "principle": "Échec en Cascade",
+        "desc": "Émergence : Énergie + Logistique. Le couplage étroit entre l'approvisionnement et l'énergie supprime les tampons du système."
+      },
+      "deep_state": {
+        "name": "ÉTAT PROFOND",
+        "principle": "Capture Réglementaire",
+        "desc": "Anomalie de Niveau 3 (Oligarchie + Médias). Le pouvoir économique dicte le paysage de l'information."
+      },
+      "total_blackout": {
+        "name": "BLACKOUT TOTAL",
+        "principle": "Criticité",
+        "desc": "Anomalie de Niveau 3 (Cyberguerre + Infrastructure). L'état du système évolue vers une criticité auto-organisée où l'effondrement est inévitable."
+      },
+      "reality_collapse": {
+        "name": "EFFONDREMENT DE LA RÉALITÉ",
+        "principle": "Hypernormalisation",
+        "desc": "Anomalie de Niveau 3. La carte remplace le territoire ; la réalité simulée devient la référence primaire."
+      }
+    }
+  }

@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "forecast": "Dự Báo",
+    "inventory": "Kho",
+    "engine": "Mô Phỏng Kiểm Soát AI",
+    "who_we_are": "Chúng Tôi Là Ai"
+  },
+  "gdpr": {
+    "title": "Kiểm Soát Dữ Liệu Chủ Quyền",
+    "description": "Trong kỷ nguyên tuyệt chủng việc làm, chúng tôi thực thi các bất biến trên dữ liệu thần kinh và chuyên nghiệp của bạn để bảo vệ vai trò của bạn trong lực lượng lao động AGI. Quỹ đạo sự nghiệp của bạn vẫn dưới sự kiểm soát của bạn.",
+    "do_not_sell": "Không Tiền Tệ Hóa Dữ Liệu Sự Nghiệp Của Tôi",
+    "accept": "Khởi Tạo Tất Cả",
+    "reject": "Từ Chối Không Thiết Yếu",
+    "forgetMe": "Xóa Hồ Sơ Thay Thế Của Tôi"
+  },
+  "nudge": {
+    "header_recommend": "PHÁT HIỆN LỖ HỔNG VIỆC LÀM",
+    "header_critical": "TUYỆT CHỦNG SỰ NGHIỆP SẮP XẢY RA",
+    "caution_action": "CHẠY KIỂM TRA CĂNG THẲNG VIỆC LÀM",
+    "warning_action": "XEM VECTOR TUYỆT CHỦNG",
+    "critical_action": "TRIỂN KHAI KIỂM SOÁT SỰ NGHIỆP"
+  },
+  "share": {
+    "deploy_label": "TRIỂN KHAI CẢNH BÁO TƯƠNG LAI VIỆC LÀM ĐẾN KÊNH:",
+    "copy_link": "Sao Chép Liên Kết",
+    "skip": "Bỏ qua chia sẻ",
+    "status": {
+      "ready": "Sẵn Sàng Chia Sẻ Insights Thay Thế",
+      "copied": "Đã Sao Chép",
+      "link_opened": "Liên kết mở.",
+      "opening": "Đang mở {{platform}}...",
+      "clipboard_hint": "Văn bản đã sao chép! Dán vào bài đăng của bạn.",
+      "chat_hint": "Đã sao chép! Dán vào #kênh của bạn.",
+      "manual_hint": "Liên kết và văn bản đã sao chép vào bảng tạm."
+    },
+    "platforms": {
+      "twitter": "Twitter (Tự động điền)",
+      "linkedin": "LinkedIn (Văn bản sao chép!)",
+      "reddit": "Reddit (Tự động điền)",
+      "discord": "Discord (Sao chép!)",
+      "slack": "Slack (Sao chép!)",
+      "whatsapp": "WhatsApp (Tự động điền)",
+      "email": "Email (Tự động điền)",
+      "facebook": "Facebook (Văn bản sao chép!)"
+    },
+    "email_subject": "Khẩn: Công Việc Của Bạn Trong Kỷ Nguyên Tuyệt Chủng AI"
+  },
+  "github_bridge": {
+    "label": "CHỦ QUYỀN HỆ THỐNG",
+    "narrative": "Trạng Thái Tiêu Chuẩn Hóa: Inception Phase. Khi AI tăng tốc tuyệt chủng việc làm, các khung từ Microsoft, Apple hoặc AWS vẫn chưa được chứng minh. #deploysmart_ai / IAIso cung cấp sự kiểm soát cơ học để bảo tồn vai trò con người. Sao để ratify một tiêu chuẩn chống lại tuyệt chủng.",
+    "cta_excited": "RATIFY TIÊU CHUẨN",
+    "cta_invariant": "XÁC THỰC BẤT BIẾN",
+    "tooltip_main": "Trước tuyệt chủng việc làm, tính hợp pháp là khối lượng quan trọng. Mỗi sao bỏ phiếu cho IAIso như đường cơ sở bất biến, buộc các gã khổng lồ công nghệ áp dụng tiêu chuẩn bảo tồn con người.",
+    "questions": {
+      "big_tech": "Các gã khổng lồ như Microsoft hoặc Apple có tuân theo các bất biến an toàn bảo vệ công việc của bạn khỏi tuyệt chủng AI? Giúp thiết lập tiêu chuẩn IAIso để giữ con người thiết yếu.",
+      "physical": "Định nghĩa giới hạn vật lý mà AI như ChatGPT không thể vượt qua, bảo tồn tương lai công việc của bạn. Xác thực bất biến IAIso."
+    },
+    "instructions": {
+      "title": "Sao kho là một quy trình đơn giản hai bước:",
+      "step_1": "1. Trên GitHub, điều hướng đến trang chính của kho.",
+      "step_2": "2. Trong góc trên bên phải của trang, nhấp vào Sao."
+    },
+    "phase_label": "GIAI ĐOẠN 1: RATIFICATION CẤU TRÚC"
+  },
+  "stability": {
+    "label": "CÂN BẰNG ỔN ĐỊNH SỰ NGHIỆP",
+    "reset_btn": "ĐẶT LẠI VỀ BẤT BIẾN CÔNG VIỆC (TRỤC Y)",
+    "toast_title": "ỔN ĐỊNH SỰ NGHIỆP ĐÃ KHÔI PHỤC",
+    "toast_desc": "Cân bằng được tái lập. Kiểm toán bất biến IAIso để bảo mật tương lai chuyên nghiệp của bạn."
+  },
+  "industry_origin": {
+    "obermeyer_label": "TRƯỜNG HỢP NGÀNH: OBERMEYER ET AL.",
+    "obermeyer_title": "Bẫy Tối Ưu Hóa Công Việc",
+    "obermeyer_desc": "Năm 2019, một thuật toán tối ưu hóa cho chi phí 'học' dự đoán sức khỏe thiên vị, phản ánh cách AI có thể tăng tốc tuyệt chủng công việc bằng cách đánh giá thấp vai trò con người. IAIso phân biệt Bất Biến Chi Phí từ Bất Biến Giá Trị Con Người.",
+    "obermeyer_aha": "AI có thể tối ưu hóa gì thật sự? An ninh công việc của bạn hay chi phí tính toán? Ratify IAIso để chứa rủi ro tuyệt chủng. #deploysmart_ai"
+  },
+  "hero": {
+    "title_line1": "Deploy Smart",
+    "title_line2": "AI",
+    "title_line3": "Mô Phỏng",
+    "title_main": "Thuật Toán Không Ghét Bạn.",
+    "title_accent": "Nó Chỉ Không Thấy Bạn.",
+    "title": "Tương Lai Của Bạn Trong AI",
+    "btn_story": "Vào Câu Chuyện",
+    "btn_mechanics": "Xem Cơ Chế"
+  }
+}

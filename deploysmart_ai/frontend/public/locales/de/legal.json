@@ -1,0 +1,52 @@
+{
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "last_updated": "Stand: Januar 2026",
+      "intro": "Bei deploysmart_ai schätzen wir Ihre Privatsphäre und verpflichten uns zum Schutz Ihrer persönlichen Daten. Diese Richtlinie beschreibt, wie wir Informationen behandeln, wenn Sie unsere Simulationstools und Dienste nutzen.",
+      "sections": [
+        {
+          "title": "1. Informationen, die wir sammeln",
+          "content": "Wir sammeln Informationen, die Sie uns direkt zur Verfügung stellen, beispielsweise wenn Sie ein Konto erstellen, Simulationsparameter eingeben oder den Support kontaktieren. Dazu gehören grundlegende Kontaktdaten (Name, E-Mail) und operative Metriken, die in den Simulator eingegeben werden."
+        },
+        {
+          "title": "2. Wie wir Ihre Daten verwenden",
+          "content": "Wir verwenden Ihre Daten, um unsere Simulations-Engine bereitzustellen, zu warten und zu verbessern. Die in den Simulator eingegebenen Daten werden verarbeitet, um Prognosen zu erstellen, und nicht für Marketingzwecke an Dritte weitergegeben."
+        },
+        {
+          "title": "3. Datensicherheit",
+          "content": "Wir setzen branchenübliche Sicherheitsmaßnahmen ein, einschließlich AES-256-Verschlüsselung für ruhende und übertragene Daten, um Ihre Informationen vor unbefugtem Zugriff zu schützen."
+        },
+        {
+          "title": "4. Ihre Rechte (DSGVO)",
+          "content": "Abhängig von Ihrem Standort haben Sie das Recht, auf Ihre persönlichen Daten zuzugreifen, diese zu korrigieren oder zu löschen. Sie können der Verarbeitung nicht wesentlicher Daten über unsere Datenschutzeinstellungen widersprechen."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "last_updated": "Stand: Januar 2026",
+      "intro": "Bitte lesen Sie diese Nutzungsbedingungen sorgfältig durch, bevor Sie die deploysmart_ai-Plattform nutzen. Durch den Zugriff auf unsere Dienste stimmen Sie diesen Bedingungen zu.",
+      "sections": [
+        {
+          "title": "1. Zustimmung zu den Bedingungen",
+          "content": "Durch den Zugriff auf oder die Nutzung unserer Dienste stimmen Sie diesen Bedingungen und allen geltenden Gesetzen und Vorschriften zu. Wenn Sie mit einer dieser Bedingungen nicht einverstanden sind, ist Ihnen die Nutzung dieser Website untersagt."
+        },
+        {
+          "title": "2. Nutzungslizenz",
+          "content": "Es wird die Erlaubnis erteilt, vorübergehend auf die deploysmart_ai-Simulations-Engine für persönliche oder interne geschäftliche Bewertungen zuzugreifen. Dies ist die Gewährung einer Lizenz, keine Übertragung des Eigentumstitels."
+        },
+        {
+          "title": "3. Haftungsausschluss für Simulationsgenauigkeit",
+          "content": "Der 'KI-Kontrollsimulator' und die 'Prognose'-Tools sind Vorhersagemodelle, die auf wahrscheinlichkeitstheoretischen Algorithmen basieren. deploysmart_ai gibt keine Garantien hinsichtlich der Genauigkeit oder Zuverlässigkeit spezifischer Zukunftsprognosen."
+        },
+        {
+          "title": "4. Geistiges Eigentum",
+          "content": "Die zugrunde liegenden Algorithmen, das visuelle Design und die Softwarearchitektur bleiben das ausschließliche Eigentum von deploysmart_ai. Vom Benutzer generierte Eingaben bleiben Eigentum des Benutzers."
+        },
+        {
+          "title": "5. Haftungsbeschränkung",
+          "content": "deploysmart_ai haftet in keinem Fall für Schäden (einschließlich, ohne Einschränkung, Schäden durch Datenverlust oder entgangenen Gewinn), die aus der Nutzung oder der Unfähigkeit zur Nutzung der Materialien auf unserer Website entstehen."
+        }
+      ]
+    }
+  }

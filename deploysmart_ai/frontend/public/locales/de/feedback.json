@@ -1,0 +1,32 @@
+export const feedback = {
+  title: "Rückmeldung geben",
+  description:
+    "Wir schätzen Ihr Feedback! Teilen Sie uns gerne mit, wenn Sie Funktionswünsche haben, einen Fehler gefunden haben oder andere Vorschläge haben.",
+  "label.subject": "Betreff",
+  "placeholder.subject":
+    "z.B. Funktionswunsch: Dunkelmodus, Bug: Anmeldeproblem",
+  "label.yourFeedback": "Ihre Rückmeldung",
+  "placeholder.feedback":
+    "Beschreiben Sie Ihren Wunsch, Fehler oder Vorschlag im Detail...",
+  "label.includeUserInfo":
+    "Meine Benutzerinformationen (E-Mail, Benutzername) mit diesem Feedback teilen.",
+  "tooltip.includeUserInfo": `Wenn aktiviert, werden Ihre E-Mail-Adresse und Ihr Benutzername mit Ihrem Feedback gesendet, um uns beim Verständnis des Kontexts zu helfen.\nAndernfalls bleibt das Feedback anonym.`,
+  "label.requestResponse":
+    "Ich möchte eine Antwort auf mein Feedback erhalten.",
+  "tooltip.requestResponse": `Wir können nur antworten, wenn Sie Ihre Benutzerinformationen teilen.\nWenn aktiviert, kontaktieren wir Sie möglicherweise bezüglich Ihres Feedbacks.`,
+  "warning.cannotRespond":
+    "Eine Antwort kann nicht angefordert werden, wenn keine Benutzerinformationen geteilt werden.",
+  "button.sendFeedback": "Feedback senden",
+  "button.sending": "Wird gesendet...",
+  "error.missingFields": "Fehlende Felder",
+  "error.allFieldsRequired":
+    "Bitte füllen Sie sowohl den Betreff als auch Ihr Feedback aus.",
+  "error.configError": "Konfigurationsfehler",
+  "error.authServerUnknown":
+    "Der entsprechende Feedback-Endpunkt kann nicht ermittelt werden.\nBitte melden Sie sich an.",
+  "success.sent": "Feedback gesendet!",
+  "success.thanks": "Vielen Dank für Ihr wertvolles Feedback.",
+  "error.sendFailed": "Fehler beim Senden des Feedbacks",
+  "footer.poweredBy": "Powered by SmartTasks Cortex",
+  "footer.backToDashboard": "Zurück zum Dashboard",
+};

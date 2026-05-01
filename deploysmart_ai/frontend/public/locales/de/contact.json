@@ -1,0 +1,27 @@
+{
+  "subtitle": "Kontakt aufnehmen",
+  "title": "Gestalten wir die Zukunft",
+  "description": "Ob Sie Fragen zu unserer Technologie haben oder eine Beratung wünschen – unser Team hilft Ihnen, den Wandel zu meistern.",
+  "info": {
+    "email_label": "E-Mail schreiben",
+    "security_label": "Datenschutz Priorität",
+    "security_text": "Ihre Kommunikation ist verschlüsselt und vertraulich."
+  },
+  "form": {
+    "name": "Ihr Name",
+    "email": "E-Mail-Adresse",
+    "message": "Nachricht",
+    "placeholder_name": "Max Mustermann",
+    "placeholder_message": "Wie können wir Ihnen helfen?",
+    "sending": "Senden...",
+    "submit": "Nachricht senden"
+  },
+  "toast": {
+    "error_title": "Fehlende Informationen",
+    "error_desc": "Bitte füllen Sie alle Felder aus, um Ihre Nachricht zu senden.",
+    "success_title": "Nachricht gesendet",
+    "success_desc": "Vielen Dank. Unser Team wird sich in Kürze melden.",
+    "fail_title": "Fehler beim Senden",
+    "fail_desc": "Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt."
+  }
+}

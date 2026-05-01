@@ -1,0 +1,100 @@
+{
+  "environment": "development",
+
+  "users": [
+    {
+      "id": "user_dev_storyteller_001",
+      "email": "dev@test.airoadmap.local",
+      "role": "admin",
+      "status": "active",
+      "auth": {
+        "provider": "local",
+        "password_hash": "$2b$12$DEVONLYHASHEDPASSWORD",
+        "api_token": "dev-user-token-forecast-storytelling"
+      },
+      "profile": {
+        "name": "DEV Storyteller",
+        "organization": "AI Roadmap Project",
+        "persona_id": "persona_dev_executive"
+      }
+    }
+  ],
+
+  "ai_pods": [
+    {
+      "id": "pod_dev_forecast_storytelling",
+      "owner_user_id": "user_dev_storyteller_001",
+      "status": "active",
+      "tier": "developer",
+      "quotas": {
+        "llm_calls_total": 100,
+        "llm_calls_remaining": 100,
+        "tokens_total": 500000,
+        "tokens_remaining": 500000
+      },
+      "features": {
+        "forecast_llm": true,
+        "forecast_storytelling": true,
+        "llm_step_trace": true,
+        "persona_adaptive_tone": true,
+        "newsletter_generation": true,
+        "survey_realtime_feedback": true
+      },
+      "alerts": {
+        "warn_at_percent": 80,
+        "downgrade_at_percent": 100
+      }
+    }
+  ],
+
+  "persona_profiles": [
+    {
+      "id": "persona_dev_executive",
+      "label": "Executive Decision Maker",
+      "who": "C-suite executive responsible for strategic planning",
+      "why": "Needs clarity, risk framing, and narrative confidence",
+      "how": {
+        "tone": "confident",
+        "detail_level": "high-level",
+        "language_style": "strategic_storytelling"
+      },
+      "storytelling_preferences": {
+        "use_metaphors": true,
+        "use_timelines": true,
+        "emphasize_risk_tradeoffs": true
+      }
+    }
+  ],
+
+  "survey_templates": [
+    {
+      "id": "survey_forecast_storytelling_dev",
+      "type": "forecast_feedback",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Did the forecast narrative help you understand the future path?",
+          "scale": "1-5"
+        },
+        {
+          "id": "q2",
+          "prompt": "Which part of the story was most valuable?",
+          "type": "text"
+        },
+        {
+          "id": "q3",
+          "prompt": "Would you trust this forecast for decision making?",
+          "scale": "yes-no"
+        }
+      ],
+      "realtime": true
+    }
+  ],
+
+  "forecast_defaults": {
+    "enable_storytelling": true,
+    "enable_non_ai_storytelling": true,
+    "enable_ai_storytelling": true,
+    "fallback_mode": "non_ai_narrative"
+  }
+}

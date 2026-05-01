@@ -1,0 +1,6 @@
+export const readiness = {
+  intro:
+    "Démarrez votre évaluation pour trouver votre score de préparation à l'IA.",
+  q1_title: "Évaluation des Compétences Actuelles",
+  title: "Évaluation de la préparation à l'IA",
+};

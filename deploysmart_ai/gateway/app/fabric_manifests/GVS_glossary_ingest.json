@@ -1,0 +1,8 @@
+{
+  "glossary": {
+    "COIN_PUSHER": "The mathematical model of accumulating pressure + loss used in deploysmart_ai.",
+    "EDGE_BREACH": "A violation of a non-negotiable Layer 0 boundary.",
+    "DEAD_SYSTEM": "A state where unrecoverable invariant violations have locked the engine.",
+    "PRESSURE_RELEASE": "A lossy truncation event that purges context to maintain safety."
+  }
+}

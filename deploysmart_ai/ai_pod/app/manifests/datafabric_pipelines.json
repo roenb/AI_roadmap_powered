@@ -1,0 +1,44 @@
+{
+  "version": "1.1",
+  "pipelines": [
+    {
+      "id": "pipe_lead_ingest",
+      "target_system": "CRM_CORE",
+      "trigger_event": "user_signup_corporate",
+      "data_mapping": {
+        "source_field": "user.company_name",
+        "target_field": "account.name",
+        "priority": "high"
+      }
+    },
+    {
+      "id": "pipe_newsletter_sub",
+      "target_system": "MARKETING_CLOUD",
+      "trigger_event": "user_signup_base",
+      "data_mapping": {
+        "source_field": "user.email",
+        "target_field": "subscriber.email",
+        "segment": "automation_risk_watch"
+      }
+    },
+    {
+      "id": "pipe_user_unsubscribe",
+      "target_system": "CRM_CORE",
+      "trigger_event": "user_unsubscribe",
+      "data_mapping": {
+        "source_field": "user.email",
+        "target_field": "contact.opt_out",
+        "action": "set_true"
+      }
+    },
+    {
+      "id": "pipe_coach_session",
+      "target_system": "PRODUCT_ANALYTICS",
+      "trigger_event": "premium_feature_use",
+      "data_mapping": {
+        "source_field": "action_item.category",
+        "target_field": "event.properties.topic"
+      }
+    }
+  ]
+}

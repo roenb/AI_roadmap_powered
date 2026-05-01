@@ -1,0 +1,10 @@
+export const readiness = {
+  survey: {
+    q1: "Mechanical Alignment",
+    status_ready: "v5.0 Ready",
+    invariant_label: "Invariant L{{id}} Active",
+  blocks: {
+    tech_spec: "TECHNICAL SPECIFICATION",
+    invariants: "INVARIANTS",
+    raw_spec_fallback: "SYSTEM DATA LOAD..."
+  }

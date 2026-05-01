@@ -1,0 +1,15 @@
+{
+  "telemetry": {
+    "title": "ESTADO DEL SISTEMA",
+    "status_active": "CONTENCIÓN ACTIVA",
+    "status": {
+      "NOMINAL": "NOMINAL",
+      "UNSTABLE": "INESTABLE",
+      "CRITICAL": "CRÍTICO"
+    },
+    "teaser": {
+      "title": "Los modelos estáticos fallan en sistemas dinámicos.",
+      "cta": "INICIAR SIMULACIÓN"
+    }
+  }
+}

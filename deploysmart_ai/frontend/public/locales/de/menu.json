@@ -1,0 +1,22 @@
+export const menu = {
+  dashboard: "Dashboard",
+  publicForecastTool: "KI-Bereitschafts-Prognose",
+  gvsJourney: "Meine KI-Reise", // NEW
+  userProfile: "Benutzerprofil",
+  appSettings: "App-Einstellungen",
+  systemConfig: "Systemkonfiguration",
+  projects: "Projekte",
+  feedback: "Feedback",
+  logout: "Abmelden",
+  aiTools: "KI-Tools",
+  roadmap: {
+    title: "KI-Roadmap-Generator",
+  },
+  assistant: {
+    title: "Fragen Sie unseren Assistenten",
+  },
+  header: {
+    defaultUserName: "Benutzer",
+    toggleTheme: "Umschalten",
+    severitySelectorTitle: "Szenario-Schwere auswählen",
+  },

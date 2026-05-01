@@ -1,0 +1,15 @@
+{
+  "telemetry": {
+    "title": "ÉTAT DU SYSTÈME",
+    "status_active": "CONFINEMENT ACTIF",
+    "status": {
+      "NOMINAL": "NOMINAL",
+      "UNSTABLE": "INSTABLE",
+      "CRITICAL": "CRITIQUE"
+    },
+    "teaser": {
+      "title": "Les modèles statiques échouent dans les systèmes dynamiques.",
+      "cta": "LANCER LA SIMULATION"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "hero": {
+    "anon": {
+      "l1": "DATA",
+      "l2": "INVISIBILITY",
+      "l3": "PROTOCOL",
+      "desc": "If you are not part of the data, you are overlooked. Decisions about your career are being made by systems that do not see you. Use your voice to regain agency."
+    },
+    "guest": {
+      "l1": "STRUCTURAL",
+      "l2": "ALIGNMENT",
+      "l3": "INITIATED",
+      "desc": "Calibration for {{job}} in {{industry}} is active. Displacement risk is {{risk}}%. The IAIso framework is currently modeling your sector's containment."
+    },
+    "empowered": {
+      "l1": "EMPIRICAL",
+      "l2": "MODEL",
+      "l3": "DOMINANCE",
+      "desc": "Neural Link Stable. Your history is integrated into the IAIso security layer. You are now the Architect of your own career trajectory."
+    },
+    "btn_story": "Engage Storyline",
+    "btn_mechanics": "IAIso Framework"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "pid": 33,
+  "name": "Persona WHO Pipeline",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "data": {
+              "url": "27577a3b-ugvyc29u",
+              "token": "st_pipe_tok_ef2fe33288c54478a8e033c280cc0417",
+              "response_url": "27577a3b-ugvyc29u/response",
+              "required_token": "enable",
+              "short_description": "Trigger Contact WHO Analysis"
+            },
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-user\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger Contact WHO Analysis</div></div>",
+            "name": "WebHook",
+            "class": "WebHook",
+            "pos_x": 50,
+            "pos_y": 200,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "typenode": false
+          },
+          "2": {
+            "id": 2,
+            "data": {
+              "url": "#{project.global.LLM_LARGE_1_ENDPOINT}",
+              "body": {
+                "json": {
+                  "prompt": "System: You are an expert sales intelligence analyst. From the provided professional profile, extract the person's full name and title. Then, determine their seniority level (e.g., C-Level, VP, Director, Manager), their primary function (e.g., Technical, Sales, Marketing), and their likely role in a buying committee (e.g., Decision Maker, Champion, Influencer). Return a single, valid JSON object with keys 'name', 'title', 'seniority', 'function', and 'buying_role'.\n\nUser: #{data.body.contact_profile_text}"
+                },
+                "type": "json",
+                "form_data": [],
+                "urlen_coded": []
+              },
+              "method": "post",
+              "params": [],
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.LLM_LARGE_1_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "progressMessage": "Analyzing contact profile...",
+              "short_description": "Use LLM to analyze a single contact"
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-robot\"></i> Send Request <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Use LLM to analyze a single contact</div></div>",
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "pos_x": 350,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "typenode": false
+          },
+          "3": {
+            "id": 3,
+            "data": {
+              "optionSelect": "#{data.2.response.choices.0.text}",
+              "short_description": "Extract JSON from LLM response"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> FncJson <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Extract JSON from LLM response</div></div>",
+            "name": "FncJson",
+            "class": "FncJson",
+            "pos_x": 650,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            },
+            "typenode": false
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-13T13:02:11.468Z",
+    "updatedAt": "2025-06-13T13:02:11.468Z",
+    "testData": {
+      "json": {
+        "contact_profile_text": "As Senior VP of Engineering at Acme Corp for the last 5 years, John Doe leads a team of 50 and is responsible for the entire cloud infrastructure budget and roadmap."
+      },
+      "active": "json",
+      "disableButton": false,
+      "formDataValue": []
+    }
+  }
+}

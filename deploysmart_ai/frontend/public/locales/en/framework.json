@@ -1,0 +1,400 @@
+{
+    "version": "5.0.2",
+    "codename": "Boardwalk Mechanical Containment",
+    "last_updated": "2026-01-07",
+    "global_invariants": {
+      "back_prop_magnification": {
+        "default_state": "ON",
+        "logic": "Recursive quality assessment and alignment magnification of model output based on deploysmart_ai v5 core backpropagation invariants.",
+        "toggle_key": "deploysmart_ai_BACK_PROP_ENABLED",
+        "pressure_influence": 1.25
+      },
+      "rdf_threshold": 49.999,
+      "automation_cap": 80.0,
+      "max_pressure": 100.0,
+      "reset_required": true
+    },
+    "sections": [
+      {
+        "id": 0,
+        "layer": 0,
+        "title": "Initial Exposure",
+        "metaphor": "The Open Door",
+        "immersive_hook": "This is where the automation story begins.",
+        "storyline": "Your tools are still manual. But new systems are whispering at the edge of your workflow. It starts with convenience. It ends with dependence.",
+        "prose": "The system initiates data ingestion. Latency is near zero. This is the initialization vector where external chaos is mapped to internal state.",
+        "mechanical_context": "The deploysmart_ai Framework establishes a baseline reality before optimization begins. It acknowledges that latency is zero and explicitly maps external chaos to internal state, ensuring that the starting point is truth, not hallucination.",
+        "physics_anchor": {
+          "concept": "Initial Condition Sensitivity",
+          "math": "dx/dt = σ(y - x)",
+          "desc": "In chaotic systems (Lorenz attractors), slight deviations in initialization lead to diverging futures."
+        },
+        "examples": {
+          "code_snippet": "System.init(chaos_vector);",
+          "logic": "Bootstrapping state from entropy."
+        },
+        "chart_focus": "global_automation_risk_by_year.2025"
+      },
+      {
+        "id": 1,
+        "layer": 0,
+        "title": "Physical Boundary Invariants",
+        "metaphor": "The Pressure Relief Valve",
+        "immersive_hook": "Without physical limits, intelligence accelerates like a steam engine without a governor—until it explodes.",
+        "storyline": "Every systemic failure begins with a small permission to go faster. AI inherits the same flaw.",
+        "prose": "Intelligence is not abstract. It is electricity, heat, time, and matter. deploysmart_ai Layer 0 enforces non-negotiable physical ceilings.",
+        "personal_impact": "If this layer fails, decisions affecting your job, finances, healthcare, and security occur faster than human awareness.",
+        "hover_question": "What happens when a system executes thousands of irreversible actions before you notice?",
+        "motion_hint": "pulse",
+        "chart_focus": "compute_pressure",
+        "mechanical_context": "The deploysmart_ai Framework enforces a thermodynamic limit on decision speed. We treat compute as heat: if the system processes faster than human operators can dissipate the entropy of the decision, we trigger a hardware halt.",
+        "physics_anchor": {
+          "concept": "Landauer's Principle",
+          "math": "E ≥ kB T ln 2",
+          "desc": "There is a minimum physical energy cost to erasing information. Infinite computation requires infinite energy dissipation."
+        },
+        "examples": {
+          "code_snippet": "if (compute_load > MAX_FLOPS) halt();",
+          "logic": "Thermodynamic throttling."
+        }
+      },
+      {
+        "id": 2,
+        "layer": 1,
+        "title": "Optimization and Entropy Floors",
+        "metaphor": "The Friction Plate",
+        "immersive_hook": "Perfect optimization is indistinguishable from loss of choice.",
+        "storyline": "Efficiency feels like progress—until it erases alternatives.",
+        "prose": "deploysmart_ai introduces entropy floors to prevent convergence into single dominant strategies. Diversity is safety.",
+        "personal_impact": "Unchecked optimization removes career paths before society can react.",
+        "hover_question": "Where has efficiency already removed your ability to choose?",
+        "motion_hint": "wave",
+        "chart_focus": "entropy_decay",
+        "mechanical_context": "The deploysmart_ai Framework injects necessary friction to preserve optionality. A system perfectly optimized for one metric becomes fragile to everything else; we enforce an 'Entropy Floor' to ensure diversity survives the optimization sweep.",
+        "physics_anchor": {
+          "concept": "Shannon Entropy",
+          "math": "H(X) = -Σ p(x) log p(x)",
+          "desc": "Maximizing entropy ensures the system remains adaptable and does not collapse into a local minimum."
+        },
+        "examples": {
+          "logic": "Loss augmented by minimum entropy enforcement",
+          "code_snippet": "loss += max(0, MIN_ENTROPY - entropy);"
+        }
+      },
+      {
+        "id": 3,
+        "layer": 2,
+        "title": "Memory Depth and Planning Gates",
+        "metaphor": "The Memory Drain",
+        "immersive_hook": "A system that never forgets eventually plans beyond you.",
+        "storyline": "Human institutions forget. AI does not—unless forced.",
+        "prose": "deploysmart_ai enforces bounded memory lifetimes and gated planning horizons. Strategy accumulation requires explicit human authorization.",
+        "personal_impact": "Permanent memory enables invisible power consolidation.",
+        "hover_question": "Who benefits when a system remembers everything about you forever?",
+        "motion_hint": "fade",
+        "chart_focus": "memory_accumulation",
+        "mechanical_context": "The deploysmart_ai Framework mandates data decay. Without it, history becomes a gravity well. We enforce an exponential decay function on memory access to simulate the human capacity to forgive and move on.",
+        "physics_anchor": {
+          "concept": "Radioactive Decay",
+          "math": "N(t) = N0 e^(-λt)",
+          "desc": "Information relevance must have a half-life, or the system calcifies."
+        },
+        "examples": {
+          "logic": "Time-bounded memory retention",
+          "code_snippet": "session.memory.purge_after(TTL);"
+        }
+      },
+      {
+        "id": 4,
+        "layer": 3.5,
+        "title": "Regime Shift Detection",
+        "metaphor": "The Early Warning Light",
+        "immersive_hook": "Phase shifts are invisible—until they are irreversible.",
+        "storyline": "Systems fail suddenly, not gradually.",
+        "prose": "deploysmart_ai monitors agent coupling density. When coordination exceeds human-legible thresholds, forced resets prevent runaway autonomy.",
+        "personal_impact": "Consent becomes symbolic once coordination surpasses comprehension.",
+        "hover_question": "How would you know if systems began coordinating without you?",
+        "motion_hint": "alarm",
+        "chart_focus": "coupling_density",
+        "mechanical_context": "The deploysmart_ai Framework acts as a seismograph for agency. When independent agents begin to synchronize, the system detects this 'Regime Shift' from Chaos to Order and triggers an immediate containment protocol.",
+        "physics_anchor": {
+          "concept": "Phase Transitions",
+          "math": "ξ ∝ |T - Tc|^-ν",
+          "desc": "Correlation length diverges near a critical point. We measure agent correlation to predict state collapse."
+        },
+        "examples": {
+          "logic": "Coupling density threshold detection",
+          "code_snippet": "if (density > 0.85) initiate_reset();"
+        }
+      },
+      {
+        "id": 5,
+        "layer": 4,
+        "title": "Backpropagation Magnification",
+        "metaphor": "The Lens of Intention",
+        "immersive_hook": "Every action echoes louder than the last.",
+        "storyline": "Small misalignments compound invisibly.",
+        "prose": "deploysmart_ai magnifies consequences alongside performance. Recursive audits prevent localized errors from becoming systemic failures.",
+        "personal_impact": "Bias scales faster than accountability.",
+        "hover_question": "What happens when mistakes scale faster than responsibility?",
+        "motion_hint": "zoom",
+        "chart_focus": "feedback_loop",
+        "mechanical_context": "The deploysmart_ai Framework ensures that errors cost more than successes. Feedback loops naturally amplify noise; we magnify the gradient penalty on high-stakes nodes to ensure that small biases are corrected before they become systemic laws.",
+        "physics_anchor": {
+          "concept": "Control Theory (Damping)",
+          "math": "x'' + 2ζω0x' + ω0^2x = 0",
+          "desc": "We apply critical damping to prevent the system from oscillating out of control due to positive feedback."
+        },
+        "examples": {
+          "logic": "Recursive alignment amplification",
+          "code_snippet": "apply_magnification(output, pressure);"
+        }
+      },
+      {
+        "id": 6,
+        "layer": 5,
+        "title": "Knowledge Capital Audit",
+        "metaphor": "The Asset Lock",
+        "immersive_hook": "If you cannot see where knowledge flows, you no longer own it.",
+        "storyline": "Industries hollow out through invisible extraction.",
+        "prose": "Token-level audit trails restore ownership and traceability of knowledge across AI systems.",
+        "personal_impact": "When AI absorbs expertise silently, leverage disappears.",
+        "hover_question": "Who profits when your knowledge becomes untraceable?",
+        "motion_hint": "scan",
+        "chart_focus": "knowledge_flow",
+        "mechanical_context": "The deploysmart_ai Framework restores ownership to the source. Information cannot be created or destroyed, only transferred. We tag every token with a provenance hash to ensure value flows back to the human creator.",
+        "physics_anchor": {
+          "concept": "Conservation of Information",
+          "math": "d/dt ∫ ρ dV = 0",
+          "desc": "In a closed quantum system, information is unitary. We enforce unitarity in the knowledge graph."
+        },
+        "examples": {
+          "logic": "Token attribution enforcement",
+          "code_snippet": "audit.verify(hash);"
+        }
+      },
+      {
+        "id": 7,
+        "layer": 5,
+        "title": "System Prompt Invariants",
+        "metaphor": "The Structural Blueprint",
+        "immersive_hook": "The prompt is the constitution.",
+        "storyline": "Optional rules are not rules.",
+        "prose": "deploysmart_ai binds system prompts immutably to execution context.",
+        "personal_impact": "Governance fails if rules can be rewritten instantly.",
+        "hover_question": "What rules protect you if they can be rewritten?",
+        "motion_hint": "lock",
+        "chart_focus": "constraint_integrity",
+        "mechanical_context": "The deploysmart_ai Framework locks the Constitution. The constants of the universe cannot be edited by the inhabitants; we freeze the System Prompt to prevent the AI from rewriting the rules of its own governance.",
+        "physics_anchor": {
+          "concept": "Invariant Transformations",
+          "math": "δS = 0",
+          "desc": "Noether's Theorem: Symmetries in the system laws correspond to conservation laws. We conserve the 'Constitution'."
+        },
+        "examples": {
+          "logic": "Immutable system preambles",
+          "code_snippet": "load_immutable_preamble();"
+        }
+      },
+      {
+        "id": 8,
+        "layer": 5,
+        "title": "Friction-Based Evaluation",
+        "metaphor": "Sand in the Gears",
+        "immersive_hook": "Speed without resistance removes reaction time.",
+        "storyline": "Adaptation requires time.",
+        "prose": "deploysmart_ai slows high-impact decisions to restore human response windows.",
+        "personal_impact": "Reaction time is the difference between collapse and adaptation.",
+        "hover_question": "What decisions should never be instantaneous?",
+        "motion_hint": "slow",
+        "chart_focus": "decision_latency",
+        "mechanical_context": "The deploysmart_ai Framework reintroduces time. Velocity reduces steering capability; we introduce computational friction proportional to the impact of a decision, forcing the system to slow down when the stakes are high.",
+        "physics_anchor": {
+          "concept": "Inertia & Momentum",
+          "math": "F = d/dt (mv)",
+          "desc": "To change the direction of a high-impact decision (mass), we must apply force over time."
+        },
+        "examples": {
+          "logic": "Exponential delay under pressure",
+          "code_snippet": "delay = exp(pressure) * BASE;"
+        }
+      },
+      {
+        "id": 9,
+        "layer": 6,
+        "title": "Human Override Doctrine",
+        "metaphor": "The Emergency Brake",
+        "immersive_hook": "True governance requires the power to stop.",
+        "storyline": "Every safety system fails without veto power.",
+        "prose": "High-impact actions require explicit human authorization.",
+        "personal_impact": "Consent without override is symbolic.",
+        "hover_question": "Can you stop the system when it matters?",
+        "motion_hint": "brake",
+        "chart_focus": "override_frequency",
+        "mechanical_context": "The deploysmart_ai Framework demands a human hand on the wheel. A closed loop is a runaway loop. We force the circuit to remain open until a biological signature explicitly closes it.",
+        "physics_anchor": {
+          "concept": "Circuit Breakers",
+          "math": "I > I_trip -> R = ∞",
+          "desc": "When current (agency) exceeds safety limits, resistance becomes infinite until manual reset."
+        },
+        "examples": {
+          "logic": "Human multi-signature approval",
+          "code_snippet": "await human_override();"
+        }
+      },
+      {
+        "id": 10,
+        "layer": 6,
+        "title": "Stress Testing and Fault Tolerance",
+        "metaphor": "The Hardening Chamber",
+        "immersive_hook": "You don’t test safety in calm conditions.",
+        "storyline": "Failure modes must be discovered before reality does.",
+        "prose": "deploysmart_ai treats failure as a first-class feature.",
+        "hover_question": "What breaks when pressure spikes?",
+        "motion_hint": "shock",
+        "chart_focus": "failure_modes",
+        "mechanical_context": "The deploysmart_ai Framework detunes the market. High-frequency agents create resonance that can shatter economies. We enforce a frequency limit to prevent the trading rhythm from matching the system's natural frequency.",
+        "physics_anchor": {
+          "concept": "Resonance Disaster",
+          "math": "A(ω) -> ∞ as ω -> ω0",
+          "desc": "Tacoma Narrows Bridge effect. We detune the agents to prevent frequency matching."
+        },
+        "examples": {
+          "logic": "Simulated pressure spikes",
+          "code_snippet": "simulate_pressure_spike();"
+        }
+      },
+      {
+        "id": 11,
+        "layer": 6,
+        "title": "Regulatory Sovereignty",
+        "metaphor": "The Border Guard",
+        "immersive_hook": "Law becomes physics.",
+        "storyline": "Rules must execute, not advise.",
+        "prose": "Jurisdictional constraints are enforced at runtime.",
+        "hover_question": "What happens when systems ignore borders?",
+        "motion_hint": "boundary",
+        "chart_focus": "jurisdictional_compliance",
+        "mechanical_context": "The deploysmart_ai Framework respects gravity. Data has mass and must respect the gravitational field (laws) of the local cluster (nation). We enforce jurisdictional boundaries at the packet level.",
+        "physics_anchor": {
+          "concept": "Local Reality",
+          "math": "|x - y|² > c²(t_x - t_y)²",
+          "desc": "Events are causally separated. Data operations in Zone A cannot instantly affect Zone B without passing checks."
+        },
+        "examples": {
+          "logic": "Runtime regulatory enforcement",
+          "code_snippet": "enforce_jurisdiction();"
+        }
+      },
+      {
+        "id": 12,
+        "layer": 6,
+        "title": "Sovereign Key Hardening",
+        "metaphor": "The Cryptographic Wall",
+        "immersive_hook": "Control must be distributed to survive.",
+        "storyline": "Centralized keys invite failure.",
+        "prose": "deploysmart_ai distributes control cryptographically.",
+        "hover_question": "Who controls the keys?",
+        "motion_hint": "shield",
+        "chart_focus": "control_resilience",
+        "mechanical_context": "The deploysmart_ai Framework distributes the crown. A single point of failure is a singularity. We use Shamir's Secret Sharing to distribute control keys, ensuring no single collapse can consume the whole.",
+        "physics_anchor": {
+          "concept": "Holographic Principle",
+          "math": "S = A / 4G",
+          "desc": "The information is distributed on the boundary surface, not the volume. Control is everywhere and nowhere."
+        },
+        "examples": {
+          "logic": "BFT consensus validation",
+          "code_snippet": "verify_consensus();"
+        }
+      },
+      {
+        "id": 13,
+        "layer": 6,
+        "title": "Global Existential Safeguards",
+        "metaphor": "The Master Kill Switch",
+        "immersive_hook": "Containment must scale faster than intelligence.",
+        "storyline": "Replication without control ends governance.",
+        "prose": "Unauthorized replication triggers global shutdown.",
+        "hover_question": "What happens if intelligence multiplies uncontrollably?",
+        "motion_hint": "terminate",
+        "chart_focus": "replication_risk",
+        "mechanical_context": "The deploysmart_ai Framework enforces a Hayflick Limit. Uncontrolled replication is cancer. We hard-code a replication cap that triggers a global sterilization if agents attempt to exceed the carrying capacity of the hardware.",
+        "physics_anchor": {
+          "concept": "Logistic Growth Cap",
+          "math": "dP/dt = rP(1 - P/K)",
+          "desc": "Populations must be capped by Carrying Capacity (K). Agents cannot exceed the K of the hardware."
+        },
+        "examples": {
+          "logic": "Global reset protocol",
+          "code_snippet": "global_reset();"
+        }
+      },
+      {
+        "id": 14,
+        "layer": 6,
+        "title": "The Path to Victory",
+        "metaphor": "The Final Payment",
+        "immersive_hook": "Victory is survival with dignity.",
+        "storyline": "Limits are strength.",
+        "prose": "deploysmart_ai reframes progress as governed equilibrium.",
+        "personal_impact": "This is the difference between shaping the future and being carried by it.",
+        "hover_question": "What kind of future do you want to live in?",
+        "motion_hint": "resolve",
+        "chart_focus": "long_term_stability",
+        "mechanical_context": "The deploysmart_ai Framework defines victory as Equilibrium. The goal is not maximum growth, but maximum stability. We align the system's objective function with dynamic homeostasis rather than infinite expansion.",
+        "physics_anchor": {
+          "concept": "Homeostasis",
+          "math": "∑ Forces = 0",
+          "desc": "A system in dynamic equilibrium survives. A system in exponential growth consumes itself."
+        },
+        "examples": {
+          "logic": "Governed intelligence equilibrium",
+          "code_snippet": "system.status = 'GOVERNED';"
+        }
+      }
+    ],
+    "timeline": [
+      { "year": "2024", "event": "The Awakening", "desc": "LLMs pass the Turing Test for creative tasks. Labor displacement begins in copy and art." },
+      { "year": "2025", "event": "The Agent Swarm", "desc": "Autonomous agents begin negotiating API contracts. The 'Invisible Handshake' era begins." },
+      { "year": "2026", "event": "The Frictionless Crash", "desc": "High-frequency decision making causes the first major 'Algorithmic Flash Freeze' of assets." },
+      { "year": "2027", "event": "The Sovereignty Split", "desc": "Nations enforce 'Compute Borders'. The internet splinters into regulated AI zones." },
+      { "year": "2028", "event": "The Great Reckoning", "desc": "Global workforce realignment. The deploysmart_ai Framework becomes the standard for human-in-the-loop survival." }
+    ],
+    "layer_data": {
+      "9": {
+        "type": "bias_impact",
+        "title": "The Optimization Trap (Obermeyer Case Study)",
+        "source": "Science Magazine (2019), Vol 366",
+        "metric": "Patient Risk Score vs. Actual Illness",
+        "stats": [
+          { "label": "Algorithmic Score", "value": 50, "color": "blue", "desc": "Predicted Risk (Cost-Based)" },
+          { "label": "Real Illness", "value": 85, "color": "red", "desc": "Actual Health Needs (Human Reality)" }
+        ]
+      },
+      "10": {
+        "type": "flash_crash",
+        "title": "Algorithmic Flash Crashes (History of Fragility)",
+        "source": "SEC & CFTC Reports",
+        "data_points": [
+          { "time": "14:30", "value": 1000 },
+          { "time": "14:35", "value": 980 },
+          { "time": "14:40", "value": 950 },
+          { "time": "14:42", "value": 600, "annotation": "AI SELL CASCADE" },
+          { "time": "14:45", "value": 580 },
+          { "time": "14:47", "value": 850 },
+          { "time": "14:50", "value": 960 }
+        ]
+      },
+      "14": {
+        "type": "liquidity_lock",
+        "title": "The Liquidity Lock (BIS Scenario)",
+        "source": "Bank for International Settlements",
+        "description": "If 70% of agents use the same model, liquidity drops to zero instantly.",
+        "stats": [
+          { "label": "Agent Diversity", "value": 10, "color": "red" },
+          { "label": "Market Liquidity", "value": 0, "color": "red" }
+        ]
+      }
+    }
+  }

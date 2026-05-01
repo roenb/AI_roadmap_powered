@@ -1,0 +1,29 @@
+export const feedback = {
+  title: "Cung cấp phản hồi",
+  description:
+    "Chúng tôi rất trân trọng ý kiến đóng góp của bạn! Vui lòng cho chúng tôi biết nếu bạn có yêu cầu tính năng, tìm thấy lỗi hoặc có bất kỳ đề xuất nào khác.",
+  "label.subject": "Chủ đề",
+  "placeholder.subject":
+    "Ví dụ: Yêu cầu tính năng: Chế độ tối, Lỗi: Vấn đề đăng nhập",
+  "label.yourFeedback": "Phản hồi của bạn",
+  "placeholder.feedback": "Mô tả chi tiết yêu cầu, lỗi hoặc đề xuất của bạn...",
+  "label.includeUserInfo":
+    "Chia sẻ thông tin người dùng của tôi (email, tên người dùng) với phản hồi này.",
+  "tooltip.includeUserInfo": `Nếu được chọn, email và tên người dùng của bạn sẽ được gửi cùng với phản hồi để giúp chúng tôi hiểu ngữ cảnh.\nNếu không, phản hồi sẽ ẩn danh.`,
+  "label.requestResponse": "Tôi muốn nhận được phản hồi về phản hồi của mình.",
+  "tooltip.requestResponse": `Chúng tôi sẽ chỉ có thể phản hồi nếu bạn chọn chia sẻ thông tin người dùng của mình.\nNếu được chọn, chúng tôi có thể liên hệ với bạn về phản hồi của bạn.`,
+  "warning.cannotRespond":
+    "Không thể yêu cầu phản hồi nếu thông tin người dùng không được chia sẻ.",
+  "button.sendFeedback": "Gửi phản hồi",
+  "button.sending": "Đang gửi...",
+  "error.missingFields": "Thiếu trường",
+  "error.allFieldsRequired": "Vui lòng điền cả chủ đề và phản hồi của bạn.",
+  "error.configError": "Lỗi cấu hình",
+  "error.authServerUnknown":
+    "Không thể xác định điểm cuối phản hồi thích hợp.\nVui lòng đăng nhập.",
+  "success.sent": "Đã gửi phản hồi!",
+  "success.thanks": "Cảm ơn bạn đã gửi phản hồi quý giá.",
+  "error.sendFailed": "Gửi phản hồi thất bại",
+  "footer.poweredBy": "Được cung cấp bởi SmartTasks Cortex",
+  "footer.backToDashboard": "Quay lại bảng điều khiển",
+};

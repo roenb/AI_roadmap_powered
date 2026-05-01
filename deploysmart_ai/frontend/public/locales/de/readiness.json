@@ -1,0 +1,6 @@
+export const readiness = {
+  intro:
+    "Starten Sie Ihre Bewertung, um Ihren KI-Bereitschafts-Score zu ermitteln.",
+  q1_title: "Aktuelle Kompetenzbewertung",
+  title: "KI-Bereitschaftsbewertung",
+};

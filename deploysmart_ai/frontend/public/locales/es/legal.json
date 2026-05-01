@@ -1,0 +1,52 @@
+{
+    "privacy": {
+      "title": "Política de Privacidad",
+      "last_updated": "Última actualización: Enero 2026",
+      "intro": "En deploysmart_ai, valoramos su privacidad y nos comprometemos a proteger sus datos personales. Esta política describe cómo manejamos la información cuando utiliza nuestras herramientas de simulación y servicios.",
+      "sections": [
+        {
+          "title": "1. Información que recopilamos",
+          "content": "Recopilamos información que usted nos proporciona directamente, como cuando crea una cuenta, ingresa parámetros de simulación o contacta con soporte. Esto incluye datos básicos de contacto (nombre, correo electrónico) y métricas operativas ingresadas en el simulador."
+        },
+        {
+          "title": "2. Cómo usamos sus datos",
+          "content": "Utilizamos sus datos para proporcionar, mantener y mejorar nuestro motor de simulación. Los datos ingresados en el simulador se procesan para generar pronósticos y no se comparten con terceros con fines de marketing."
+        },
+        {
+          "title": "3. Seguridad de datos",
+          "content": "Implementamos medidas de seguridad estándar en la industria, incluida la encriptación AES-256 para datos en reposo y en tránsito, para proteger su información contra accesos no autorizados."
+        },
+        {
+          "title": "4. Sus derechos",
+          "content": "Dependiendo de su ubicación, tiene derecho a acceder, corregir o eliminar sus datos personales. También puede optar por no participar en el procesamiento de datos no esenciales a través de nuestra configuración de privacidad."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Términos de Servicio",
+      "last_updated": "Última actualización: Enero 2026",
+      "intro": "Lea atentamente estos Términos de Servicio antes de utilizar la plataforma deploysmart_ai. Al acceder a nuestros servicios, acepta estar sujeto a estos términos.",
+      "sections": [
+        {
+          "title": "1. Aceptación de los términos",
+          "content": "Al acceder o utilizar nuestros servicios, acepta estar sujeto a estos Términos y a todas las leyes y regulaciones aplicables. Si no está de acuerdo con alguno de estos términos, tiene prohibido utilizar este sitio."
+        },
+        {
+          "title": "2. Licencia de uso",
+          "content": "Se otorga permiso para acceder temporalmente al motor de simulación deploysmart_ai para evaluación personal o comercial interna. Esta es la concesión de una licencia, no una transferencia de título."
+        },
+        {
+          "title": "3. Descargo de responsabilidad de simulación",
+          "content": "El 'Simulador de Control de IA' y las herramientas de 'Pronóstico' son modelos predictivos basados en algoritmos probabilísticos. deploysmart_ai no ofrece garantías con respecto a la precisión o confiabilidad de predicciones futuras específicas."
+        },
+        {
+          "title": "4. Propiedad Intelectual",
+          "content": "Los algoritmos subyacentes, el diseño visual y la arquitectura del software siguen siendo propiedad exclusiva de deploysmart_ai. Las entradas generadas por el usuario siguen siendo propiedad del usuario."
+        },
+        {
+          "title": "5. Limitación de responsabilidad",
+          "content": "En ningún caso deploysmart_ai será responsable de ningún daño (incluidos, entre otros, daños por pérdida de datos o ganancias) que surjan del uso o la imposibilidad de utilizar los materiales en nuestro sitio web."
+        }
+      ]
+    }
+  }

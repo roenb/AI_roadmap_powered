@@ -1,0 +1,10 @@
+export const automation = {
+  "status.idle": "Automation Ready",
+  "status.in_progress": "Processing Automation",
+  "status.success": "Automation Success",
+  "status.warning": "Automation Warning",
+  "status.error": "Automation Failed",
+  "status.complete": "Automation Complete",
+  "status.details": "Details",
+  "status.log": "Automation Log",
+};

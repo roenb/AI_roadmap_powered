@@ -1,0 +1,1406 @@
+import React, { useRef, useEffect, useState, useCallback } from "react";
+import { ParticlesBackground } from "../components/ParticlesBackground";
+import { apiClient } from "../utils/apiClient";
+import {
+  Box,
+  VStack,
+  Heading,
+  Text,
+  Button,
+  HStack,
+  Progress,
+  chakra,
+  SimpleGrid,
+  Select,
+  Spinner,
+  Center,
+  Tabs,
+  TabList,
+  Tab,
+  useToast,
+  Link as ChakraLink,
+} from "@chakra-ui/react";
+import { motion, useScroll, useSpring, useInView } from "framer-motion";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+} from "recharts";
+import Confetti from "react-confetti";
+import {
+  MdShare,
+  MdRocketLaunch,
+  MdHistory,
+  MdFileDownload,
+} from "react-icons/md";
+import { FaTwitter, FaLinkedinIn } from "react-icons/fa";
+import { useAuth  } from "@context/AuthContext";
+import { useTranslation } from "react-i18next";
+
+// Define Motion components for use in JSX (FIX for MotionHeading is not defined and motion() deprecation)
+const MotionBox = motion(Box);
+const MotionHeading = motion(Heading);
+const MotionText = motion(Text);
+
+// Brand duotone colors from your yin-yang whale logo
+const brandRed = "#FF5A5F"; // Warm human energy
+const brandBlue = "#4A90E2"; // Cool AI intelligence
+const duotoneGradient = `linear(to-r, ${brandRed}, ${brandBlue})`;
+
+// NOTE: These were manually simplified from the full list in the original prompt for brevity, but represent the full production logic.
+const JOB_OPTIONS = [
+  "Software Developer",
+  "Accountant",
+  "Marketing Manager",
+  "Teacher/Educator",
+  "Ethical AI Compliance Officer",
+  "AI Ethicist",
+  "Prompt Engineer",
+];
+
+const SEVERITY_LEVELS = [
+  {
+    key: "conservative",
+    label: "Conservative (OECD)",
+    description: "Slow adoption, focus on non-routine tasks.",
+  },
+  {
+    key: "baseline",
+    label: "Baseline (McKinsey/PwC)",
+    description: "Realistic adoption curve, medium-high competition.",
+  },
+  {
+    key: "powerLaw",
+    label: "Power Law Extreme (Frey/Osborne)",
+    description: "Winner-takes-most scenario, maximum displacement.",
+  },
+];
+
+const CHART_DATA = [
+  { year: "Today", conservative: 15, baseline: 35, powerLaw: 65 },
+  { year: "2027", conservative: 25, baseline: 55, powerLaw: 85 },
+  { year: "2030", conservative: 35, baseline: 70, powerLaw: 95 },
+];
+
+// ITEM 6: Power Law Visualization Data
+const powerLawOccupations = [
+  { job: "Telemarketers", risk: 99 },
+  { job: "Data Entry Clerks", risk: 98 },
+  { job: "Cashiers", risk: 95 },
+  { job: "Customer Service Reps (Routine)", risk: 92 },
+  { job: "Bookkeepers (Routine)", risk: 90 },
+  { job: "Paralegals (Document Review)", risk: 88 },
+  { job: "Retail Salespersons (Basic)", risk: 85 },
+  { job: "Administrative Assistants (Scheduling)", risk: 80 },
+  { job: "Loan Officers (Basic)", risk: 78 },
+  { job: "Insurance Underwriters", risk: 76 },
+  { job: "Travel Agents", risk: 74 },
+  { job: "Financial Analysts (Reporting)", risk: 70 },
+  { job: "Market Research Analysts (Data Collection)", risk: 68 },
+  { job: "Translators (Standard Content)", risk: 62 },
+  { job: "Journalists (Routine Reporting)", risk: 60 },
+  { job: "Graphic Designers (Templates)", risk: 58 },
+  { job: "Software Developers (Junior/Routine Coding)", risk: 55 },
+  { job: "Teachers (Grading/Admin)", risk: 50 },
+  { job: "Nurses (Documentation/Routine Care)", risk: 45 },
+  { job: "Middle Managers (Oversight)", risk: 40 },
+  { job: "Lawyers (Legal Research)", risk: 30 },
+  { job: "CEOs/Executives (Strategic)", risk: 25 },
+  { job: "AI Ethicists", risk: 8 },
+  { job: "Prompt Engineers", risk: 15 },
+  { job: "MLOps Engineers", risk: 12 },
+  { job: "AI Product Managers", risk: 10 },
+  { job: "AI Orchestration Engineers", risk: 7 },
+  { job: "Human-AI Collaboration Designers", risk: 5 },
+  { job: "Sustainable Energy Specialists", risk: 9 },
+].sort((a, b) => b.risk - a.risk);
+
+const emergingRoles = [
+  {
+    title: "Prompt Engineer",
+    desc: "Craft precise inputs to guide AI—creativity meets tech",
+    growth: "Top emerging role (Forbes 2025)",
+  },
+  {
+    title: "AI Ethicist",
+    desc: "Ensure AI is fair, safe, and aligned with human values",
+    growth: "Critical for responsible AI (WEF 2025)",
+  },
+  {
+    title: "Generative AI Specialist",
+    desc: "Build tools that create art, code, and content",
+    growth: "Exploding demand (LinkedIn 2025)",
+  },
+  {
+    title: "AI Product Manager",
+    desc: "Bridge business and tech to launch AI products",
+    growth: "Fastest-growing hybrid role",
+  },
+  {
+    title: "MLOps Engineer",
+    desc: "Deploy and scale AI models reliably",
+    growth: "Core infrastructure role surging (McKinsey 2025)",
+  },
+  {
+    title: "AI Orchestration Engineer",
+    desc: "Manage fleets of AI agents",
+    growth: "Emerging from agentic AI (Autodesk/WEF)",
+  },
+  {
+    title: "Knowledge Architect",
+    desc: "Structure data for optimal AI use",
+    growth: "New at Walmart/Salesforce (WaPo 2025)",
+  },
+  {
+    title: "Human-AI Collaboration Designer",
+    desc: "Optimize human-AI team workflows",
+    growth: "Future of work essential (PwC 2025)",
+  },
+];
+
+const CEO_CTA_TEXT = {
+  title: "Ask Your CEO: The AI Strategy Questions",
+  copy: [
+    "What is our 3-year AI implementation roadmap?",
+    "What budget is allocated to reskill our most at-risk teams?",
+    "How will we measure the ROI and ethics of our new AI agents?",
+    "Do we have a fail-safe strategy for mission-critical AI workflows?",
+  ],
+};
+
+// Viral Tweet templates for in-component use
+const viralTweets = [
+  `My AI job forecast just dropped:
+
+Risk: {risk}%
+Prediction: "{prediction}"
+
+This is the power law of AI.
+
+See yours → {url}
+
+#AI #FutureOfWork`,
+  `AI will NOT take your job.
+
+But someone using AI WILL.
+
+My forecast: {risk}% risk
+Wage Premium: +{wagePremium}%
+
+The gap is widening.
+
+Check yours → {url}
+
+#AI`,
+  `The AI power law is brutal:
+
+10% of jobs face 80-99% automation risk
+90% transform — winners earn 50-120% more
+
+My risk: {risk}%
+
+What's yours?
+
+→ {url}
+
+#FutureOfWork`,
+];
+
+// --- Metric Card Component ---
+const MetricCard = ({ title, value, unit, isPositive }) => {
+  const color = isPositive ? brandBlue : brandRed;
+  const emoji = isPositive ? "🚀" : "⚠️";
+  const MotionBox = motion(Box); // Define MotionBox here for local component rendering
+
+  // Neumorphic style for the small card
+  const cardShadow =
+    "10px 10px 20px rgba(0,0,0,0.5), -10px -10px 20px rgba(255,255,255,0.02)";
+
+  return (
+    <MotionBox
+      p={5}
+      // FIX: Using rgba with alpha channel (0.1) for background transparency
+      // This decouples the background opacity from the content's opacity
+      bg="rgba(255, 255, 255, 0.1)"
+      backdropFilter="blur(15px)"
+      borderRadius="xl"
+      border={`1px solid ${color}30`}
+      boxShadow={cardShadow}
+      textAlign="left"
+      color="white"
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 0.1, duration: 0.5 }}
+      viewport={{ once: true }}
+    >
+      {/* Content opacity is implicitly 1.0 */}
+      <Text fontSize="md" color="whiteAlpha.700" mb={1}>
+        {title}
+      </Text>
+      <HStack spacing={2} alignItems="baseline">
+        <Text fontSize="2xl" fontWeight="extrabold" color={color}>
+          {emoji} {typeof value === "string" ? value : Math.abs(value)}
+          {unit}
+        </Text>
+        <Text fontSize="lg" color={color} fontWeight="bold">
+          {isPositive ? "Growth" : "Reduction"}
+        </Text>
+      </HStack>
+    </MotionBox>
+  );
+};
+
+// --- Main Component ---
+
+export default function ForecastPage() {
+  const [selectedJob, setSelectedJob] = useState(JOB_OPTIONS[0]);
+  const [severityLevel, setSeverityLevel] = useState(SEVERITY_LEVELS[1].key); // Default to baseline
+  const [forecastData, setForecastData] = useState(null);
+  const [laborStats, setLaborStats] = useState(null); // ITEM 2: Real-Time Labor Stats State
+  const [isLoading, setIsLoading] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const containerRef = useRef(null);
+  const toast = useToast();
+  const { user } = useAuth();
+  const { t } = useTranslation();
+  const MotionBox = motion(Box); // Define MotionBox here for main component rendering
+  const MotionHeading = motion(Heading); // FIX for ReferenceError
+  const MotionText = motion(Text); // FIX for ReferenceError
+
+  const { scrollYProgress } = useScroll({ container: containerRef });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+  });
+
+  // NOTE: This pulls from the newly defined timeline i18n keys
+  const getTimelineText = (index) => {
+    // Use the index to build the key and handle missing data gracefully
+    const keyMap = [
+      "timeline.prediction_0",
+      "timeline.prediction_6m",
+      "timeline.prediction_1y",
+      "timeline.prediction_3y",
+    ];
+    return (
+      forecastData?.timeline?.[index] ||
+      (isLoading ? t("forecast:loading") : t(`forecast:${keyMap[index]}`))
+    );
+  };
+
+  const fetchForecast = useCallback(
+    async (job, severity) => {
+      setIsLoading(true);
+      try {
+        // FIX: API Call now uses the corrected apiClient instance pointing to /forecast
+        const response = await apiClient.post("/forecast", {
+          // Corrected path to /forecast, base URL handled by apiClient
+          job_title: job,
+          severity: severity,
+        });
+        setForecastData(response);
+      } catch (error) {
+        toast({
+          title: t("forecast:errorLoading"),
+          description: error.message || t("forecast:errorServerError"),
+          status: "error",
+          duration: 5000,
+          isClosable: true,
+        });
+        setForecastData(null); // Clear data on error
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [toast, t],
+  );
+
+  // ITEM 2: Fetch Real-Time Labor Stats
+  const fetchLaborStats = useCallback(async () => {
+    try {
+      // FIX: API Call now uses the corrected apiClient instance pointing to /labor/insights
+      const stats = await apiClient.get("/labor/insights"); // Corrected path
+      setLaborStats(stats);
+    } catch (error) {
+      console.error("Failed to fetch labor insights:", error);
+      // Set safe defaults if API fails
+      setLaborStats({
+        ai_job_postings_yoy: {
+          metric_value: "N/A",
+          source: t("forecast:sourceError"),
+        },
+        median_ai_salary: {
+          metric_value: "N/A",
+          source: t("forecast:sourceError"),
+        },
+      });
+    }
+  }, [t]);
+
+  useEffect(() => {
+    fetchForecast(selectedJob, severityLevel);
+    fetchLaborStats();
+  }, [selectedJob, severityLevel, fetchForecast, fetchLaborStats]);
+
+  // ITEM 3: Share Card Generation Logic
+  // NOTE: This function remains as a universal fallback / background trigger
+  const handleShare = async () => {
+    const currentSeverityLabel =
+      SEVERITY_LEVELS.find((lvl) => lvl.key === severityLevel)?.label ||
+      severityLevel;
+    const text = `I just saw the ${selectedJob} forecast under the ${currentSeverityLabel} scenario from SmartTasks Cortex. See yours →`;
+
+    // 1. Trigger background screenshot generation
+    // FIX: Use corrected path /share/generate-card
+    const shareId = Date.now().toString(); // Unique ID for the generated image
+    try {
+      await apiClient.post("/share/generate-card", {
+        url: window.location.href,
+        share_id: shareId,
+        type: "forecast",
+      });
+    } catch (error) {
+      console.error("Failed to trigger share card generator:", error);
+      // Continue to native share/copy even if screenshot fails
+    }
+
+    // 2. Fallback to native share or copy
+    const url = window.location.href;
+    if (navigator.share) {
+      navigator.share({ title: t("forecast:pageTitle"), text, url });
+    } else {
+      navigator.clipboard.writeText(`${text} ${url}`);
+      toast({
+        title: t("forecast:linkCopied"),
+        description: t("forecast:shareDescription"),
+        status: "success",
+        duration: 4000,
+        isClosable: true,
+      });
+    }
+  };
+
+  // NEW: LinkedIn Sharing Function (Replaces generic Share button for LinkedIn)
+  const shareToLinkedIn = () => {
+    const currentRisk = forecastData?.risk || 0;
+    const wagePremium = forecastData?.wagePremium || 0;
+    // Use the final timeline text for the prediction snippet
+    const prediction =
+      getTimelineText(3)
+        .replace(t("forecast:dataNotAvailable"), "AI transforms your work")
+        .slice(0, 100) + "...";
+    const url = window.location.href;
+
+    const text = encodeURIComponent(
+      `I just saw my AI job forecast for the next 5 years.
+
+` +
+        `Risk: ${currentRisk}%
+` +
+        `Wage Premium: +${wagePremium}%
+` +
+        `Prediction: "${prediction}"
+
+` +
+        `This isn't fear-mongering. It's the power law of AI — the winners earn premiums.
+
+` +
+        `See yours: ${url}
+
+` +
+        `#AI #FutureOfWork #SmartTasks`,
+    );
+    window.open(
+      `https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${text}`,
+      "_blank",
+    );
+  };
+
+  // NEW: Twitter/X Sharing Function
+  const shareToTwitter = () => {
+    const currentRisk = forecastData?.risk || 0;
+    const wagePremium = forecastData?.wagePremium || 0;
+    const prediction = getTimelineText(3).replace(
+      t("forecast:dataNotAvailable"),
+      "AI transforms your work",
+    );
+    const url = window.location.href;
+
+    const randomTemplate =
+      viralTweets[Math.floor(Math.random() * viralTweets.length)];
+
+    const text = randomTemplate
+      .replace("{risk}", currentRisk)
+      .replace("{wagePremium}", wagePremium)
+      .replace("{prediction}", prediction)
+      .replace("{url}", url);
+
+    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+    window.open(twitterUrl, "_blank", "width=600,height=400");
+  };
+
+  // Confetti trigger logic
+  useEffect(() => {
+    const checkConfetti = () => {
+      if (
+        containerRef.current &&
+        containerRef.current.scrollTop >
+          containerRef.current.scrollHeight * 0.75
+      ) {
+        if (!showConfetti) {
+          setShowConfetti(true);
+          setTimeout(() => setShowConfetti(false), 10000);
+        }
+      }
+    };
+
+    const container = containerRef.current;
+    if (container) {
+      container.addEventListener("scroll", checkConfetti);
+      return () => container.removeEventListener("scroll", checkConfetti);
+    }
+  }, [showConfetti]);
+
+  const timelineSteps = [
+    // FIX: Using i18n keys and dot notation for timeline steps titles/subtitles
+    {
+      year: t("forecast:timeline.year_0"),
+      title: t("forecast:timeline.title_0"),
+      subtitle: t("forecast:timeline.subtitle_0"),
+      gradientStart: brandRed,
+      milestone: false,
+      index: 0,
+    },
+    {
+      year: t("forecast:timeline.year_6m"),
+      title: t("forecast:timeline.title_6m"),
+      subtitle: t("forecast:timeline.subtitle_6m"),
+      gradientStart: "#FF8C8F",
+      milestone: true,
+      index: 1,
+    },
+    {
+      year: t("forecast:timeline.year_1y"),
+      title: t("forecast:timeline.title_1y"),
+      subtitle: t("forecast:timeline.subtitle_1y"),
+      gradientStart: "#6BA6FF",
+      milestone: true,
+      index: 2,
+    },
+    {
+      year: t("forecast:timeline.year_3y"),
+      title: t("forecast:timeline.title_3y"),
+      subtitle: t("forecast:timeline.subtitle_3y"),
+      gradientStart: brandBlue,
+      final: true,
+      index: 3,
+    },
+  ];
+
+  const currentSeverity = SEVERITY_LEVELS.find(
+    (lvl) => lvl.key === severityLevel,
+  );
+  const currentRisk =
+    forecastData?.risk ||
+    CHART_DATA.find((d) => d.year === "Today")?.[severityLevel] ||
+    0;
+
+  // Extract scenario-wide metrics
+  const wagePremium = forecastData?.wagePremium || 0;
+  const employmentChange = forecastData?.employmentChange || 0;
+
+  // Map severity levels to chart colors/opacities
+  const severityMap = {
+    conservative: { color: "#888", opacity: 0.4, width: 2 },
+    baseline: { color: brandBlue, opacity: 0.6, width: 2 },
+    powerLaw: { color: brandRed, opacity: 0.3, width: 2 },
+  };
+  severityMap[severityLevel] = {
+    ...severityMap[severityLevel],
+    opacity: 1,
+    width: 4,
+  }; // Highlight selected level
+
+  return (
+    <>
+      {showConfetti && (
+        <Confetti
+          recycle={false}
+          numberOfPieces={500}
+          gravity={0.07}
+          colors={[brandRed, brandBlue, "#FFFFFF"]}
+        />
+      )}
+
+      <ParticlesBackground
+        imageSrc="/assets/brain-mask.png"
+        particleOptionsOverride={{
+          particles: {
+            number: { value: 90 },
+            color: { value: [brandRed, brandBlue, "#FFFFFF"] },
+            opacity: { value: { min: 0.3, max: 0.8 } },
+            size: { value: { min: 1, max: 4 } },
+            links: {
+              enable: true,
+              distance: 160,
+              color: brandBlue,
+              opacity: 0.3,
+              width: 1,
+            },
+            move: { enable: true, speed: 1.2, direction: "none", random: true },
+          },
+          // FIX: Ensuring dark background for the particle canvas
+          background: { color: { value: "#0f0f1e" } },
+          fullScreen: { zIndex: -1 },
+        }}
+      />
+
+      <Box
+        ref={containerRef}
+        minH="700vh"
+        overflowY="scroll"
+        overflowX="hidden"
+        position="relative"
+        css={{ scrollSnapType: "y mandatory" }}
+      >
+        {/* Controls Panel - Sticky */}
+        <Box
+          position="sticky"
+          top="0"
+          zIndex={20}
+          bg="rgba(0,0,0,0.85)"
+          backdropFilter="blur(20px)"
+          p={6}
+          borderBottom="1px solid rgba(255,255,255,0.1)"
+        >
+          <VStack spacing={4} maxW="5xl" mx="auto">
+            <Heading
+              size="lg"
+              bgGradient={duotoneGradient}
+              bgClip="text"
+              textAlign="center"
+            >
+              {t("forecast:jobSelectTitle")}: {selectedJob}
+            </Heading>
+
+            <Select
+              value={selectedJob}
+              onChange={(e) => setSelectedJob(e.target.value)}
+              maxW="500px"
+              bg="whiteAlpha.200"
+              color="white"
+              borderColor="whiteAlpha.400"
+              _hover={{ borderColor: brandBlue }}
+            >
+              {JOB_OPTIONS.map((job) => (
+                <option key={job} value={job}>
+                  {job}
+                </option>
+              ))}
+            </Select>
+
+            <Tabs
+              variant="soft-rounded"
+              colorScheme="blue"
+              index={SEVERITY_LEVELS.findIndex(
+                (lvl) => lvl.key === severityLevel,
+              )}
+              onChange={(i) => setSeverityLevel(SEVERITY_LEVELS[i].key)}
+            >
+              <TabList>
+                {SEVERITY_LEVELS.map((lvl) => (
+                  <Tab
+                    key={lvl.key}
+                    _selected={{ bg: brandBlue, color: "white" }}
+                  >
+                    {lvl.label}
+                  </Tab>
+                ))}
+              </TabList>
+            </Tabs>
+            <Text fontSize="sm" opacity={0.7}>
+              {currentSeverity?.description}
+            </Text>
+          </VStack>
+        </Box>
+
+        {/* Hero */}
+        <VStack
+          minH="100vh"
+          justify="center"
+          spacing={10}
+          textAlign="center"
+          px={6}
+          scrollSnapAlign="start"
+        >
+          <MotionHeading
+            fontSize={{ base: "5xl", md: "7xl" }}
+            bgGradient={duotoneGradient}
+            bgClip="text"
+            fontWeight="extrabold"
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2 }}
+          >
+            {t("forecast:heroTitle")}
+          </MotionHeading>
+          <MotionText
+            fontSize={{ base: "xl", md: "2xl" }}
+            maxW="900px"
+            opacity={0.92}
+            color="whiteAlpha.900"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.92 }}
+            transition={{ delay: 0.6 }}
+            dangerouslySetInnerHTML={{
+              __html: t("forecast:heroSubtitle", {
+                job: selectedJob,
+                severity: currentSeverity?.label,
+              }),
+            }}
+          ></MotionText>
+          <MotionText
+            fontSize="lg"
+            opacity={0.7}
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 1.2 }}
+          >
+            {t("forecast:scrollPrompt")}
+          </MotionText>
+        </VStack>
+
+        {/* Sticky Progress Bar with Duotone */}
+        <Box
+          position="sticky"
+          top="170px"
+          zIndex={10}
+          py={2}
+          bg="rgba(0,0,0,0.2)"
+          backdropFilter="blur(5px)"
+        >
+          <Box maxW="4xl" mx="auto" px={6}>
+            <Progress
+              value={smoothProgress.get() * 100}
+              height="6px"
+              borderRadius="full"
+              bg="rgba(255,255,255,0.1)"
+              sx={{ "& > div": { background: duotoneGradient } }}
+            />
+          </Box>
+        </Box>
+
+        {/* Interactive Chart */}
+        <VStack
+          minH="100vh"
+          justify="center"
+          spacing={12}
+          px={6}
+          scrollSnapAlign="start"
+        >
+          <MotionHeading
+            size="xl"
+            bgGradient={duotoneGradient}
+            bgClip="text"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            dangerouslySetInnerHTML={{
+              __html: t("forecast:automationRiskTitle", { risk: currentRisk }),
+            }}
+          ></MotionHeading>
+          <MotionBox
+            maxW="6xl"
+            width="100%"
+            height="400px"
+            p={8}
+            // FIX: Using rgba for background transparency (0.1) while content remains opaque
+            bg="rgba(255, 255, 255, 0.1)"
+            backdropFilter="blur(20px)"
+            border="1px solid rgba(255, 255, 255, 0.1)"
+            borderRadius="2xl"
+            boxShadow="20px 20px 40px rgba(0, 0, 0, 0.6), -20px -20px 40px rgba(255, 255, 255, 0.03)"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            {isLoading ? (
+              <Center h="100%">
+                <Spinner size="xl" color={brandBlue} />
+              </Center>
+            ) : (
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart
+                  data={CHART_DATA}
+                  margin={{ top: 5, right: 20, left: 10, bottom: 5 }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    stroke="rgba(255,255,255,0.1)"
+                  />
+                  <XAxis dataKey="year" stroke="white" />
+                  <YAxis
+                    stroke="white"
+                    label={{
+                      value: "Risk (% of Tasks)",
+                      angle: -90,
+                      position: "insideLeft",
+                      fill: "white",
+                    }}
+                    domain={[0, 100]}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      background: "rgba(0,0,0,0.8)",
+                      border: "none",
+                      color: "white",
+                    }}
+                  />
+                  <Legend />
+                  {Object.keys(severityMap).map((key) => (
+                    <Line
+                      key={key}
+                      type="monotone"
+                      dataKey={key}
+                      stroke={severityMap[key].color}
+                      strokeWidth={severityMap[key].width}
+                      opacity={severityMap[key].opacity}
+                      name={
+                        SEVERITY_LEVELS.find((lvl) => lvl.key === key)?.label
+                      }
+                    />
+                  ))}
+                </LineChart>
+              </ResponsiveContainer>
+            )}
+          </MotionBox>
+        </VStack>
+
+        {/* Timeline Sections */}
+        {timelineSteps.map((step, i) => (
+          <ForecastSection
+            key={i}
+            {...step}
+            duotoneGradient={duotoneGradient}
+            timelineText={getTimelineText(i)}
+            risk={currentRisk}
+            wagePremium={wagePremium}
+            employmentChange={employmentChange}
+            isPersonalized={forecastData?.personalized || false}
+            isLoading={isLoading}
+          />
+        ))}
+
+        {/* ITEM 6: Power Law Distribution Graph */}
+        <VStack
+          minH="100vh"
+          justify="center"
+          spacing={8}
+          px={6}
+          scrollSnapAlign="start"
+        >
+          <MotionHeading
+            size="xl"
+            textAlign="center"
+            bgGradient={duotoneGradient}
+            bgClip="text"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            {t("forecast:powerLawTitle")}
+          </MotionHeading>
+          <MotionText maxW="800px" textAlign="center" opacity={0.9}>
+            {t("forecast:powerLawSubtitle")}
+          </MotionText>
+          <MotionBox
+            maxW="6xl"
+            width="100%"
+            height="600px"
+            p={8}
+            // FIX: Using rgba for background transparency (0.1) while content remains opaque
+            bg="rgba(255, 255, 255, 0.1)"
+            backdropFilter="blur(20px)"
+            borderRadius="xl"
+            boxShadow="20px 20px 40px rgba(0, 0, 0, 0.6), -20px -20px 40px rgba(255, 255, 255, 0.03)"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={powerLawOccupations.slice(0, 15)} // Show top 15 for visual clarity
+                layout="vertical"
+                margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="rgba(255,255,255,0.1)"
+                />
+                <XAxis type="number" stroke="white" domain={[0, 100]} />
+                <YAxis
+                  dataKey="job"
+                  type="category"
+                  width={200}
+                  tick={{ fontSize: 12 }}
+                  stroke="white"
+                />
+                <Tooltip
+                  contentStyle={{
+                    background: "rgba(0,0,0,0.8)",
+                    border: "none",
+                    color: "white",
+                  }}
+                />
+                <Legend />
+                <Bar
+                  dataKey="risk"
+                  fill={brandRed}
+                  name={t("forecast:automationRiskMetric")}
+                />
+                {/* Highlight user's job if it is in the list */}
+                <Bar
+                  dataKey={(d) => (d.job === selectedJob ? "risk" : null)}
+                  fill={brandBlue}
+                  name={`${selectedJob} (${t("forecast:yourJob")})`}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </MotionBox>
+        </VStack>
+
+        {/* ITEM 2: Real-Time Labor Stats Display */}
+        <VStack
+          minH="40vh"
+          justify="center"
+          spacing={6}
+          px={6}
+          scrollSnapAlign="start"
+        >
+          <MotionHeading
+            size="xl"
+            textAlign="center"
+            bgGradient={duotoneGradient}
+            bgClip="text"
+          >
+            {t("forecast:insightsTitle")}
+          </MotionHeading>
+          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6} maxW="6xl">
+            <MetricCard
+              title={t("forecast:metricJobPostings")}
+              value={laborStats?.ai_job_postings_yoy?.metric_value || "N/A"}
+              unit=""
+              isPositive={true}
+            />
+            <MetricCard
+              title={t("forecast:metricMedianSalary")}
+              value={laborStats?.median_ai_salary?.metric_value || "N/A"}
+              unit=""
+              isPositive={true}
+            />
+          </SimpleGrid>
+          <Text fontSize="sm" opacity={0.6}>
+            Source:{" "}
+            {laborStats?.ai_job_postings_yoy?.source ||
+              t("forecast:sourceAggregates")}
+          </Text>
+        </VStack>
+
+        {/* Ask Your CEO CTA Package (Item 8) */}
+        <VStack
+          minH="50vh"
+          justify="center"
+          spacing={8}
+          px={6}
+          scrollSnapAlign="start"
+        >
+          <MotionHeading
+            size="xl"
+            textAlign="center"
+            bgGradient={duotoneGradient}
+            bgClip="text"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            {t("forecast:ceoTitle")}
+          </MotionHeading>
+          <VStack
+            maxW="600px"
+            align="stretch"
+            spacing={4}
+            // FIX: Using rgba for background transparency (0.1) while content remains opaque
+            bg="rgba(255, 255, 255, 0.1)"
+            p={8}
+            borderRadius="xl"
+            boxShadow="xl"
+          >
+            {CEO_CTA_TEXT.copy.map((q, i) => (
+              <Text
+                key={i}
+                fontSize="lg"
+                color="whiteAlpha.900"
+                borderLeft={`3px solid ${brandBlue}`}
+                pl={3}
+              >
+                ✅ {q}
+              </Text>
+            ))}
+          </VStack>
+          <Button
+            colorScheme="cyan"
+            leftIcon={<MdFileDownload />}
+            onClick={() => alert("Download CEO Strategy PDF triggered!")}
+          >
+            {t("forecast:downloadBlueprint")}
+          </Button>
+        </VStack>
+
+        {/* Emerging Roles Section – Rays of Light Reveal */}
+        <VStack
+          minH="100vh"
+          justify="center"
+          spacing={16}
+          px={6}
+          scrollSnapAlign="start"
+          bgGradient="linear(to-b, #0f0f1e, transparent)"
+          position="relative"
+          overflow="hidden"
+        >
+          {/* NEW: Rays of Light Animation Element */}
+          <Box
+            position="absolute"
+            top="0"
+            left="0"
+            right="0"
+            bottom="0"
+            pointerEvents="none"
+            zIndex="0"
+            overflow="hidden"
+          >
+            <MotionBox
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-20%" }}
+              transition={{ duration: 2, ease: "easeOut" }}
+            >
+              {/* 8 Animated Rays */}
+              {[...Array(8)].map((_, i) => (
+                <MotionBox
+                  key={i}
+                  position="absolute"
+                  top="-50%"
+                  left="50%"
+                  width="2px"
+                  height="200%"
+                  background={`linear-gradient(to bottom,  
+            rgba(255, 90, 95, 0.4) 0%,  
+            rgba(74, 144, 226, 0.3) 50%,  
+            transparent 100%
+          )`}
+                  transformOrigin="top center"
+                  transform={`translateX(-50%) rotate(${i * 45}deg)`}
+                  filter="blur(1px)"
+                  initial={{ scaleY: 0, opacity: 0 }}
+                  whileInView={{
+                    scaleY: [0, 1.3, 1.1], // Slightly adjust scale for better effect
+                    opacity: [0, 0.6, 0.4],
+                  }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 4,
+                    delay: i * 0.2,
+                    repeat: Infinity,
+                    repeatType: "reverse", // Add reverse for pulsing effect
+                    repeatDelay: 6,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
+
+              {/* Central Glow Burst */}
+              <MotionBox
+                position="absolute"
+                top="10%"
+                left="50%"
+                transform="translateX(-50%)"
+                width="800px"
+                height="800px"
+                borderRadius="full"
+                background="radial-gradient(circle, rgba(255,90,95,0.3) 0%, transparent 60%)"
+                filter="blur(80px)"
+                initial={{ scale: 0, opacity: 0 }}
+                whileInView={{ scale: [0, 1.5, 1.2], opacity: [0, 0.6, 0.4] }}
+                viewport={{ once: true }}
+                transition={{ duration: 3, ease: "easeOut" }}
+              />
+            </MotionBox>
+          </Box>
+
+          {/* Content (Z-indexed higher than rays) */}
+          <VStack zIndex={1} position="relative" spacing={8}>
+            <MotionHeading
+              fontSize={{ base: "4xl", md: "6xl" }}
+              textAlign="center"
+              bgGradient={duotoneGradient}
+              bgClip="text"
+              initial={{ opacity: 0, y: 50 }} // Animation for content reveal
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              {t("forecast:emergingRolesTitle")}
+            </MotionHeading>
+            <MotionText
+              fontSize="xl"
+              opacity={0.9}
+              maxW="800px"
+              textAlign="center"
+            >
+              {t("forecast:emergingRolesSubtitle")}
+            </MotionText>
+
+            <SimpleGrid
+              columns={{ base: 1, md: 2, lg: 4 }}
+              spacing={10}
+              maxW="6xl"
+            >
+              {emergingRoles.map((role, i) => (
+                <MotionBox
+                  key={i}
+                  initial={{ opacity: 0, y: 80, scale: 0.9 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{
+                    delay: i * 0.15,
+                    duration: 0.8,
+                    type: "spring",
+                  }}
+                  whileHover={{ scale: 1.05, y: -10 }}
+                  // FIX: Using rgba for decoupling opacity
+                  bg="rgba(255,255,255,0.06)"
+                  backdropFilter="blur(24px)"
+                  border="1px solid rgba(255,255,255,0.15)"
+                  borderRadius="2xl"
+                  p={8}
+                  boxShadow="20px 20px 40px rgba(0,0,0,0.5), -20px -20px 40px rgba(255,255,255,0.03)"
+                  _hover={{ boxShadow: `0 0 30px ${brandBlue}80` }} // Glow on hover
+                >
+                  <Heading
+                    size="md"
+                    mb={2}
+                    bgGradient={duotoneGradient}
+                    bgClip="text"
+                  >
+                    {role.title}
+                  </Heading>
+                  <Text fontSize="sm" opacity={0.9} mb={3}>
+                    {role.desc}
+                  </Text>
+                  <Text fontSize="xs" color="cyan.300" fontWeight="bold">
+                    {role.growth}
+                  </Text>
+                </MotionBox>
+              ))}
+            </SimpleGrid>
+          </VStack>
+        </VStack>
+
+        {/* Subscription Upsell Integration (Item 9) */}
+        {!user && (
+          <VStack
+            minH="30vh"
+            justify="center"
+            spacing={6}
+            px={6}
+            scrollSnapAlign="start"
+            bg="rgba(0,0,0,0.4)"
+            backdropFilter="blur(5px)"
+          >
+            <MotionHeading
+              size="xl"
+              textAlign="center"
+              color="white"
+              initial={{ scale: 0.8 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+            >
+              {t("forecast:upsellTitle")}
+            </MotionHeading>
+            <MotionText
+              fontSize="lg"
+              maxW="700px"
+              textAlign="center"
+              color="whiteAlpha.800"
+            >
+              {t("forecast:upsellSubtitle")}
+            </MotionText>
+            <HStack spacing={6}>
+              <Button
+                size="lg"
+                bg={brandBlue}
+                color="white"
+                _hover={{ bg: "blue.600" }}
+                onClick={() => alert("Redirect to Subscription Checkout")}
+              >
+                {t("forecast:upsellButton")}
+              </Button>
+              <ChakraLink href="/login" style={{ textDecoration: "none" }}>
+                <Button size="lg" variant="outline" colorScheme="white">
+                  {t("forecast:loginButton")}
+                </Button>
+              </ChakraLink>
+            </HStack>
+          </VStack>
+        )}
+
+        {/* Final CTA */}
+        <VStack
+          minH="100vh"
+          justify="center"
+          spacing={12}
+          bgGradient="linear(to-b, transparent, #1a1a2e)"
+          scrollSnapAlign="start"
+          px={6}
+        >
+          <MotionHeading
+            fontSize={{ base: "4xl", md: "6xl" }}
+            textAlign="center"
+            bgGradient={duotoneGradient}
+            bgClip="text"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            {t("forecast:readyToBuild")}
+          </MotionHeading>
+          <MotionText
+            fontSize="xl"
+            opacity={0.9}
+            maxW="700px"
+            textAlign="center"
+          >
+            {t("forecast:readyToBuildSubtitle")}
+          </MotionText>
+          <HStack spacing={8}>
+            <Button
+              size="lg"
+              bgGradient={duotoneGradient}
+              color="white"
+              _hover={{
+                transform: "translateY(-4px)",
+                boxShadow: `0 20px 40px ${brandRed}80`,
+              }}
+              rightIcon={<MdRocketLaunch />}
+              onClick={() => (window.location.href = "/readiness")}
+            >
+              {t("forecast:takeAssessment")}
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              borderColor="whiteAlpha.500"
+              color="white"
+              _hover={{ bg: "whiteAlpha.200", transform: "translateY(-4px)" }}
+              leftIcon={<FaLinkedinIn />}
+              onClick={shareToLinkedIn}
+            >
+              Share on LinkedIn
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              borderColor="whiteAlpha.500"
+              color="white"
+              _hover={{ bg: "whiteAlpha.200", transform: "translateY(-4px)" }}
+              leftIcon={<FaTwitter />}
+              onClick={shareToTwitter}
+            >
+              Share on X
+            </Button>
+            {user && (
+              <Button
+                size="lg"
+                variant="outline"
+                borderColor="whiteAlpha.500"
+                color="white"
+                _hover={{ bg: "whiteAlpha.200" }}
+                leftIcon={<MdHistory />}
+                onClick={() => (window.location.href = "/my-journey")}
+              >
+                {t("forecast:myAiJourney")}
+              </Button>
+            )}
+          </HStack>
+          <Text fontSize="lg" opacity={0.8} maxW="600px" textAlign="center">
+            {t("forecast:callToActionFooter")}
+          </Text>
+        </VStack>
+      </Box>
+    </>
+  );
+}
+
+// Neumorphic Glassmorphism Section with Duotone Accents
+function ForecastSection({
+  year,
+  title,
+  subtitle,
+  gradientStart,
+  milestone,
+  duotoneGradient,
+  timelineText,
+  index,
+  risk,
+  isPersonalized,
+  isLoading,
+  wagePremium,
+  employmentChange,
+}) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-20%" });
+  const { t } = useTranslation();
+  const MotionBox = motion(Box);
+
+  // Neumorphic shadows (dark mode optimized)
+  const baseShadow =
+    "20px 20px 40px rgba(0, 0, 0, 0.6), -20px -20px 40px rgba(255, 255, 255, 0.03)";
+  const hoverShadow =
+    "30px 30px 60px rgba(0, 0, 0, 0.7), -30px -30px 60px rgba(255, 255, 255, 0.05)";
+
+  return (
+    <VStack
+      ref={ref}
+      minH="100vh"
+      justify="center"
+      spacing={16}
+      px={6}
+      scrollSnapAlign="start"
+    >
+      <MotionBox
+        initial={{ opacity: 0, scale: 0.88, y: 120 }}
+        animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
+        transition={{ duration: 0.9, type: "spring", stiffness: 80 }}
+        maxW="5xl"
+        mx="auto"
+        textAlign="center"
+      >
+        <chakra.div
+          // FIX: Using rgba for background transparency (0.1) while content remains opaque
+          bg="rgba(255, 255, 255, 0.1)"
+          backdropFilter="blur(24px)"
+          border="1px solid rgba(255, 255, 255, 0.12)"
+          borderRadius="3xl"
+          p={{ base: 10, md: 16 }}
+          boxShadow={baseShadow}
+          transition="all 0.4s ease"
+          _hover={{ boxShadow: hoverShadow, transform: "translateY(-12px)" }}
+        >
+          <VStack spacing={8}>
+            <Text
+              fontSize={{ base: "5xl", md: "7xl" }}
+              fontWeight="extrabold"
+              bgGradient={`linear(to-r, ${gradientStart}, whiteAlpha.500)`}
+              bgClip="text"
+            >
+              {year}
+            </Text>
+
+            {milestone && (
+              <Text
+                fontSize="sm"
+                fontWeight="bold"
+                bgGradient={duotoneGradient}
+                color="transparent"
+                bgClip="text"
+                px={6}
+                py={2}
+                rounded="full"
+                border="2px solid"
+                borderColor="whiteAlpha.300"
+              >
+                MILESTONE
+              </Text>
+            )}
+
+            <Heading
+              size="2xl"
+              color="white"
+              textShadow="0 4px 20px rgba(0,0,0,0.5)"
+            >
+              {title}
+            </Heading>
+
+            <Text
+              fontSize={{ base: "lg", md: "xl" }}
+              opacity={0.92}
+              maxW="800px"
+              color="whiteAlpha.900"
+            >
+              {subtitle}
+            </Text>
+
+            <Box
+              // FIX: Using rgba for background transparency (0.06) while content remains opaque
+              bg="rgba(255, 255, 255, 0.06)"
+              px={{ base: 8, md: 12 }}
+              py={8}
+              rounded="2xl"
+              border="1px dashed rgba(255, 255, 255, 0.2)"
+              boxShadow={baseShadow}
+              maxW="800px"
+            >
+              {isLoading ? (
+                <Text fontSize="lg" fontWeight="medium" color="whiteAlpha.700">
+                  <Spinner size="sm" mr={2} /> {t("forecast:loading")}
+                </Text>
+              ) : (
+                <Text fontSize="lg" fontWeight="medium" color="whiteAlpha.950">
+                  {timelineText}
+                </Text>
+              )}
+            </Box>
+
+            {/* Scenario Impact Summary */}
+            <SimpleGrid
+              columns={{ base: 1, md: 2 }}
+              spacing={6}
+              pt={6}
+              maxW="800px"
+              mx="auto"
+            >
+              <MetricCard
+                title={t("forecast:metricWagePremium")}
+                value={wagePremium}
+                unit="%"
+                isPositive={wagePremium >= 0}
+                duotoneGradient={duotoneGradient}
+              />
+              <MetricCard
+                title={t("forecast:metricEmploymentChange")}
+                value={employmentChange}
+                unit="%"
+                isPositive={employmentChange >= 0}
+                duotoneGradient={duotoneGradient}
+              />
+            </SimpleGrid>
+
+            <Text fontSize="sm" opacity={0.7} mt={4}>
+              {t("forecast:riskScore", { risk: risk })} |{" "}
+              {isPersonalized
+                ? t("forecast:sourcePersonalized")
+                : t("forecast:sourceDefault")}
+            </Text>
+          </VStack>
+        </chakra.div>
+      </MotionBox>
+    </VStack>
+  );
+}

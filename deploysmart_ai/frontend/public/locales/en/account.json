@@ -1,0 +1,11 @@
+{
+  "title": "Account Calibration",
+  "tier_status": "Tier Status",
+  "persona": "LinkedIn Persona",
+  "sync_status": "Global Matrix Sync",
+  "email_label": "System Email",
+  "role_label": "System Role",
+  "upgrade_btn": "Upgrade to Pro ($4.99)",
+  "delete_btn": "Delete Account",
+  "persona_desc": "Persona derived from Ad Targeting & Position Matrix."
+}

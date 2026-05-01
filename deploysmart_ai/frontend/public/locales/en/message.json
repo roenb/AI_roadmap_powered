@@ -1,0 +1,13 @@
+export const message = {
+  "followUp.title": "Follow-up Generator",
+  "followUp.description":
+    "Generate a follow-up message based on previous interactions.",
+  "followUp.messageLabel": "Message Context",
+  "followUp.messagePlaceholder":
+    "Enter the context of your previous conversation...",
+  "followUp.generateButton": "Generate Follow-up Message",
+  "followUp.generating": "Generating...",
+  "followUp.success": "Follow-up message generated successfully!",
+  "followUp.error": "Failed to generate message.",
+  "followUp.resultTitle": "Generated Message",
+};

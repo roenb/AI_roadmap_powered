@@ -1,0 +1,9 @@
+{
+  "environment": "local",
+  "features": {
+    "forecast": true,
+    "labor": true,
+    "roadmap": true,
+    "newsletter": true
+  }
+}

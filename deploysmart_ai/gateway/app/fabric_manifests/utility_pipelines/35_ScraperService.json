@@ -1,0 +1,180 @@
+{
+  "pid": 66,
+  "name": "ScrapeAndSummarizeURL",
+  "config": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "WebHook",
+            "data": {
+              "url": "scrape-summarize-PLACEHOLDER",
+              "response_url": "scrape-summarize-PLACEHOLDER/response",
+              "short_description": "Trigger to Scrape & Summarize a URL",
+              "required_token": "disable"
+            },
+            "class": "WebHook",
+            "html": "<div class=\"WebHook\"><div class=\"title-box\"><i class=\"fas fa-file-alt\"></i> WebHook <span class=\"span_id\">ID:1</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Trigger to Scrape & Summarize a URL</div></div>",
+            "pos_x": 50,
+            "pos_y": 200,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "typenode": false
+          },
+          "2": {
+            "id": 2,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "short_description": "Scrape raw HTML from the target URL",
+              "progressMessage": "Scraping URL...",
+              "method": "get",
+              "url": "#{data.body.url}",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "User-Agent",
+                  "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {},
+                "form_data": [],
+                "urlen_coded": []
+              }
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-file-download\"></i> Scrape URL Content <span class=\"span_id\">ID:2</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Scrape raw HTML from the target URL</div></div>",
+            "pos_x": 300,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "typenode": false
+          },
+          "3": {
+            "id": 3,
+            "name": "SendRequest",
+            "class": "SendRequest",
+            "data": {
+              "short_description": "Send scraped content to LLM for summary",
+              "progressMessage": "Summarizing content...",
+              "method": "post",
+              "url": "#{project.global.LLM_LARGE_1_ENDPOINT}",
+              "headers": [
+                {
+                  "id": "h1",
+                  "key": "Authorization",
+                  "value": "Bearer #{project.global.LLM_LARGE_1_TOKEN}"
+                },
+                {
+                  "id": "h2",
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "params": [],
+              "body": {
+                "type": "json",
+                "json": {
+                  "prompt": "System: You are a text summarization engine. Please summarize the following web content into a concise overview, and provide a sanitized, clean text version.\n\nContent: #{data.2.response}",
+                  "max_tokens": 2000
+                },
+                "form_data": [],
+                "urlen_coded": []
+              }
+            },
+            "html": "<div class=\"SendRequest\"><div class=\"title-box\"><i class=\"fas fa-robot\"></i> Summarize with LLM <span class=\"span_id\">ID:3</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Send scraped content to LLM for summary</div></div>",
+            "pos_x": 550,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            },
+            "typenode": false
+          },
+          "4": {
+            "id": 4,
+            "name": "FncJson",
+            "class": "FncJson",
+            "data": {
+              "optionSelect": "#{data.3.response.choices.0.text}",
+              "short_description": "Parse the final summary JSON"
+            },
+            "html": "<div class=\"FncJson\"><div class=\"title-box\"><i class=\"fas fa-code-branch\"></i> FncJson <span class=\"span_id\">ID:4</span></div><div class=\"box\"><span event-click=\"openLightbox\">Configuration</span></div><div class=\"short_description\">Parse the final summary JSON</div></div>",
+            "pos_x": 800,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": []
+              }
+            },
+            "typenode": false
+          }
+        }
+      }
+    },
+    "status": false,
+    "zoom": 1,
+    "createdAt": "2025-06-15T10:40:38.000Z",
+    "updatedAt": "2025-06-15T10:40:38.000Z",
+    "testData": {
+      "json": {},
+      "active": "json"
+    }
+  }
+}

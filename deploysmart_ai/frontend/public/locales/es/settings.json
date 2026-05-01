@@ -1,0 +1,13 @@
+export const settings = {
+  title: "Configuración de la aplicación",
+  display: "Pantalla",
+  toggleTheme: "Alternar",
+  "theme.light": "Claro",
+  "theme.dark": "Oscuro",
+  mode: "Modo",
+  syncSystemTheme: "Sincronizar con el tema del sistema",
+  syncEnabledNote:
+    "Alternar manualmente deshabilitado mientras la sincronización del sistema está activa.",
+  notifications: "Notificaciones",
+  notificationsComingSoon: "Configuración de notificaciones próximamente.",
+};

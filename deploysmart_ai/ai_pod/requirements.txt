@@ -1,0 +1,35 @@
+fastapi==0.115.2
+uvicorn[standard]==0.32.0
+slowapi==0.1.9
+python-multipart==0.0.12
+python-jose==3.3.0
+passlib[bcrypt]==1.7.4
+apscheduler==3.10.4
+prometheus-client
+ollama
+WeasyPrint
+requests
+psutil
+# --- New Dependencies for Architecture ---
+redis[asyncio]
+boto3
+httpx
+jwt
+pydantic[email]
+
+# --- New Dependencies for Architecture ---
+sqlalchemy==2.0.20
+aiosqlite==0.18.0
+alembic==1.11.1 
+databases[sqlite]==0.9.0
+pytest-asyncio==0.21.0
+pytest==7.4.0
+tenacity==8.2.3
+# ADDED: New Dependencies for GDPR Audit Logging
+loguru==0.7.0
+# ADDED: New Dependencies for GDPR Audit Logging --- IGNORE ---
+sqlalchemy-utils==0.41.0
+# ADDED: New Dependencies for GDPR Audit Logging
+
+# ADDED: Function to save individual user consent actions (GDPR Audit) --- IGNORE ---
+

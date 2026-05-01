@@ -1,0 +1,899 @@
+import React, {
+  useRef,
+  useEffect,
+  useState,
+  useCallback,
+  useMemo,
+} from "react";
+import ParticlesBackground from "../components/ParticlesBackground";
+import { apiClient } from "../utils/apiClient";
+import {
+  Box,
+  VStack,
+  Heading,
+  Text,
+  Button,
+  HStack,
+  Progress,
+  SimpleGrid,
+  Select,
+  Spinner,
+  Center,
+  Tabs,
+  TabList,
+  Tab,
+  TabPanels,
+  TabPanel,
+  List,
+  ListItem,
+  ListIcon,
+  Image,
+  useToast,
+  Link as ChakraLink,
+  Tooltip,
+  Alert,
+  AlertIcon,
+} from "@chakra-ui/react";
+import { useScroll, useSpring, useInView, useTransform } from "framer-motion";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip as ChartTooltip,
+  Legend,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+} from "recharts";
+import Confetti from "react-confetti";
+import {
+  MdRocketLaunch,
+  MdHistory,
+  MdFileDownload,
+  MdThumbUp,
+  MdThumbDown,
+  MdSecurity,
+  MdVerifiedUser,
+} from "react-icons/md";
+import { FaTwitter, FaLinkedinIn } from "react-icons/fa";
+
+import { useTranslation } from "react-i18next";
+import {
+  getJobOptions,
+  getPowerLawChartData,
+  getEmergingRoles,
+  VOTE_SENTIMENTS,
+  getJobDataByName,
+} from "../utils/ForecastData";
+import LanguageSelect from "../components/LanguageSelect";
+import { chakra, shouldForwardProp } from "@chakra-ui/react";
+import { motion, isValidMotionProp } from "framer-motion";
+
+// --- GLOBAL DEDUPLICATION GUARD ---
+let currentForecastRequest: AbortController | null = null;
+
+const MotionBox = chakra(motion.div, {
+  shouldForwardProp: (prop) =>
+    isValidMotionProp(prop) || shouldForwardProp(prop),
+});
+const MotionHeading = chakra(motion.h2, {
+  shouldForwardProp: (prop) =>
+    isValidMotionProp(prop) || shouldForwardProp(prop),
+});
+const MotionText = chakra(motion.p, {
+  shouldForwardProp: (prop) =>
+    isValidMotionProp(prop) || shouldForwardProp(prop),
+});
+
+const brandRed = "#FF5A5F";
+const brandBlue = "#4A90E2";
+const duotoneGradient = `linear(to-r, ${brandRed}, ${brandBlue})`;
+const JOB_OPTIONS = getJobOptions();
+
+const SEVERITY_LEVELS = [
+  {
+    key: "conservative",
+    label: "Conservative (OECD)",
+    description: "Slow adoption, focus on non-routine tasks.",
+  },
+  {
+    key: "baseline",
+    label: "Baseline (McKinsey/PwC)",
+    description: "Realistic adoption curve, medium-high competition.",
+  },
+  {
+    key: "powerLaw",
+    label: "Power Law Extreme (Frey/Osborne)",
+    description: "Winner-takes-most scenario, maximum displacement.",
+  },
+];
+
+const CHART_DATA = [
+  { year: "Today", conservative: 15, baseline: 35, powerLaw: 65 },
+  { year: "2027", conservative: 25, baseline: 55, powerLaw: 85 },
+  { year: "2030", conservative: 35, baseline: 70, powerLaw: 95 },
+];
+
+const CEO_CTA_TEXT = {
+  title: "Ask Your CEO: The AI Strategy Questions",
+  copy: [
+    "What is our 3-year AI implementation roadmap?",
+    "What budget is allocated to reskill our most at-risk teams?",
+    "How will we measure the ROI and ethics of our new AI agents?",
+    "Do we have a fail-safe strategy for mission-critical AI workflows?",
+  ],
+};
+
+const FOUNDER_PROFILES = [
+  {
+    name: "Roen Branham",
+    title: "forecast:whoWeAre.founders.roenTitle",
+    avatar: "/assets/avatars/roen.jpg",
+    bioKey: "forecast:whoWeAre.founders.roenBio",
+    social: { linkedin: "https://www.linkedin.com/in/roenbranham/" },
+  },
+  {
+    name: "Le Vu Thanh",
+    title: "forecast:whoWeAre.founders.leTitle",
+    avatar: "/assets/avatars/le.jpg",
+    bioKey: "forecast:whoWeAre.founders.leBio",
+    social: { linkedin: "https://www.linkedin.com/in/levuthanh/" },
+  },
+];
+
+/* --- CONTEXT RESOLUTION --- */
+function resolveInviteContext() {
+  if (typeof window === "undefined") return {};
+  const params = new URLSearchParams(window.location.search);
+  return {
+    inviteCode: params.get("invite") || null,
+    personaHint: params.get("persona") || null,
+    confidenceHint: params.get("confidence")
+      ? Number(params.get("confidence"))
+      : null,
+  };
+}
+
+function resolvePersonaContext({ user, invite }: any) {
+  const source = user?.authenticated
+    ? "authenticated"
+    : invite?.inviteCode
+      ? "invite"
+      : "anonymous";
+  const confidence = invite?.confidenceHint ?? user?.persona_confidence ?? 0.3;
+  const jobTitle = invite?.personaHint ?? user?.job_title ?? "Unknown";
+  return { source, confidence, job_title: jobTitle };
+}
+
+/* --- SUB-COMPONENTS --- */
+const StorytellingSurvey = ({
+  keyName,
+  occupation,
+  metricKey,
+  prompt,
+  children,
+  ...props
+}: any) => {
+  const { t } = useTranslation();
+  const toast = useToast();
+  const STORAGE_KEY = `gvs_survey_lock_${keyName}`;
+  const [isLocked, setIsLocked] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const lastSubmission = localStorage.getItem(STORAGE_KEY);
+      if (lastSubmission && Date.now() - parseInt(lastSubmission) < 604800200)
+        setIsLocked(true);
+    }
+  }, [keyName]);
+
+  const handleSubmit = (val: string) => {
+    if (!isLocked && typeof window !== "undefined") {
+      localStorage.setItem(STORAGE_KEY, Date.now().toString());
+      setIsLocked(true);
+      toast({
+        title: t("forecast:survey.successToastTitle"),
+        status: "success",
+        duration: 3000,
+      });
+    }
+  };
+
+  return (
+    <VStack
+      mt={8}
+      p={6}
+      bg={isLocked ? "gray.800" : "rgba(15, 15, 30, 0.45)"}
+      backdropFilter="blur(14px)"
+      borderRadius="xl"
+      border="1px solid"
+      borderColor={isLocked ? "gray.700" : brandBlue}
+      spacing={4}
+      align="stretch"
+      {...props}
+    >
+      <Text
+        fontSize="lg"
+        fontWeight="bold"
+        color={isLocked ? "gray.500" : brandBlue}
+      >
+        {isLocked
+          ? t("forecast:survey.lockedTitle")
+          : t("forecast:survey.promptTitle")}
+      </Text>
+      <Text color={isLocked ? "gray.500" : "whiteAlpha.800"}>{prompt}</Text>
+      {children}
+      <Button
+        colorScheme={isLocked ? "gray" : "brand"}
+        isDisabled={isLocked}
+        onClick={() => handleSubmit("Affirmed")}
+        size="md"
+      >
+        {isLocked
+          ? t("forecast:survey.buttonLocked")
+          : t("forecast:survey.buttonAffirm")}
+      </Button>
+    </VStack>
+  );
+};
+
+const MetricCard = ({ title, value, unit, isPositive, tooltipText }: any) => {
+  const color = isPositive ? brandBlue : brandRed;
+  const emoji = isPositive ? "🚀" : "⚠️";
+  const content = (
+    <MotionBox
+      p={5}
+      bg="rgba(15, 15, 30, 0.45)"
+      backdropFilter="blur(14px)"
+      borderRadius="xl"
+      border={`1px solid ${color}30`}
+      boxShadow="2xl"
+      initial={{ y: 30 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true }}
+    >
+      <Text fontSize="md" color="whiteAlpha.700" mb={1}>
+        {title}
+      </Text>
+      <HStack spacing={2} alignItems="baseline">
+        <Text fontSize="2xl" fontWeight="extrabold" color={color}>
+          {emoji} {value}
+          {unit}
+        </Text>
+        <Text fontSize="lg" color={color} fontWeight="bold">
+          {isPositive ? "Growth" : "Reduction"}
+        </Text>
+      </HStack>
+    </MotionBox>
+  );
+  return tooltipText ? (
+    <Tooltip label={tooltipText} bg={brandBlue} p={3}>
+      {content}
+    </Tooltip>
+  ) : (
+    content
+  );
+};
+
+const FutureJobSentimentMeter = React.memo(({ jobName, initialVotes }: any) => {
+  const { t } = useTranslation();
+  const toast = useToast();
+  const [votes, setVotes] = useState(
+    initialVotes || { takeOff: 100, gimmick: 10 },
+  );
+  const [hasVoted, setHasVoted] = useState(false);
+  const handleVote = (type: string) => {
+    if (hasVoted) return;
+    setVotes((prev: any) => ({ ...prev, [type]: prev[type] + 1 }));
+    setHasVoted(true);
+    toast({
+      title: t("forecast:engagement.voteSuccessTitle"),
+      status: "success",
+      duration: 1500,
+    });
+  };
+  const takeOffPercent = Math.round(
+    (votes.takeOff / (votes.takeOff + votes.gimmick)) * 100,
+  );
+  return (
+    <VStack
+      align="stretch"
+      spacing={2}
+      p={4}
+      bg="rgba(255, 255, 255, 0.08)"
+      backdropFilter="blur(20px)"
+      borderRadius="lg"
+      border="1px solid rgba(255, 255, 255, 0.1)"
+    >
+      <Text fontWeight="bold" fontSize="lg" color={brandBlue}>
+        {jobName}
+      </Text>
+      <HStack justify="space-between" pt={2}>
+        <Button
+          size="xs"
+          colorScheme="green"
+          isDisabled={hasVoted}
+          onClick={() => handleVote("takeOff")}
+        >
+          Take-Off
+        </Button>
+        <Button
+          size="xs"
+          colorScheme="red"
+          isDisabled={hasVoted}
+          onClick={() => handleVote("gimmick")}
+        >
+          Gimmick
+        </Button>
+      </HStack>
+      <Box mt={2} h="8px" bg={brandRed} borderRadius="full" overflow="hidden">
+        <Box
+          w={`${takeOffPercent}%`}
+          h="full"
+          bg={brandBlue}
+          transition="width 0.5s"
+        />
+      </Box>
+    </VStack>
+  );
+});
+
+/* --- MAIN PAGE COMPONENT --- */
+export default function ForecastPage() {
+  const { user } = useAuth();
+  const toast = useToast();
+  const { t, i18n } = useTranslation();
+  const containerRef = useRef(null);
+
+  const inviteContext = useMemo(resolveInviteContext, []);
+  const personaContext = useMemo(
+    () => resolvePersonaContext({ user, invite: inviteContext }),
+    [user, inviteContext],
+  );
+
+  const [selectedJob, setSelectedJob] = useState(
+    personaContext.job_title !== "Unknown"
+      ? personaContext.job_title
+      : JOB_OPTIONS[0],
+  );
+  const [severityLevel, setSeverityLevel] = useState(SEVERITY_LEVELS[1].key);
+  const [forecastData, setForecastData] = useState<any>(null);
+  const [laborStats, setLaborStats] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
+
+  const { scrollYProgress } = useScroll({ container: containerRef });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+  });
+  const headerHeight = useTransform(
+    scrollYProgress,
+    [0, 0.03],
+    ["220px", "180px"],
+  );
+
+  const getTimelineText = (index: number) => {
+    const keyMap = [
+      "timeline.prediction_0",
+      "timeline.prediction_6m",
+      "timeline.prediction_1y",
+      "timeline.prediction_3y",
+    ];
+    return (
+      forecastData?.timeline?.[index] ||
+      (isLoading ? t("forecast:loading") : t(`forecast:${keyMap[index]}`))
+    );
+  };
+
+  const fetchForecast = useCallback(
+    async (job: string, severity: string, persona: any, invite: any) => {
+      if (hasError) return;
+      if (currentForecastRequest) currentForecastRequest.abort();
+      const controller = new AbortController();
+      currentForecastRequest = controller;
+      setIsLoading(true);
+      try {
+        const response = await apiClient.post(
+          "/forecast",
+          { job_title: job, severity, context: { persona, invite } },
+          { signal: controller.signal },
+        );
+        const jobDetails = getJobDataByName(job);
+        setForecastData({
+          ...response.data,
+          risk: jobDetails?.risk || response.data?.risk || 0,
+        });
+        setHasError(false);
+      } catch (error: any) {
+        if (error.name === "AbortError") return;
+        setHasError(true);
+        toast({
+          title: t("forecast:errorLoading"),
+          status: "error",
+          duration: 5000,
+        });
+      } finally {
+        setIsLoading(false);
+        if (currentForecastRequest === controller)
+          currentForecastRequest = null;
+      }
+    },
+    [toast, t, hasError],
+  );
+
+  const fetchLaborStats = useCallback(async () => {
+    if (hasError) return;
+    try {
+      const stats = await apiClient.get("/labor/insights");
+      setLaborStats(stats.data || stats);
+    } catch (e) {
+      console.error("Polling halted due to connectivity error.");
+      setHasError(true);
+    }
+  }, [hasError]);
+
+  useEffect(() => {
+    if (selectedJob && !hasError) {
+      fetchForecast(selectedJob, severityLevel, personaContext, inviteContext);
+      fetchLaborStats();
+    }
+    return () => currentForecastRequest?.abort();
+  }, [
+    selectedJob,
+    severityLevel,
+    fetchForecast,
+    fetchLaborStats,
+    hasError,
+    personaContext,
+    inviteContext,
+  ]);
+
+  const timelineSteps = [
+    {
+      year: t("forecast:timeline.year_0"),
+      title: t("forecast:timeline.title_0"),
+      subtitle: t("forecast:timeline.subtitle_0"),
+      gradientStart: brandRed,
+    },
+    {
+      year: t("forecast:timeline.year_6m"),
+      title: t("forecast:timeline.title_6m"),
+      subtitle: t("forecast:timeline.subtitle_6m"),
+      gradientStart: "#FF8C8F",
+      milestone: true,
+    },
+    {
+      year: t("forecast:timeline.year_1y"),
+      title: t("forecast:timeline.title_1y"),
+      subtitle: t("forecast:timeline.subtitle_1y"),
+      gradientStart: "#6BA6FF",
+      milestone: true,
+    },
+    {
+      year: t("forecast:timeline.year_3y"),
+      title: t("forecast:timeline.title_3y"),
+      subtitle: t("forecast:timeline.subtitle_3y"),
+      gradientStart: brandBlue,
+      final: true,
+    },
+  ];
+
+  return (
+    <Box bg="#0f0f1e" minH="100vh" color="white">
+      {showConfetti && (
+        <Confetti
+          recycle={false}
+          numberOfPieces={500}
+          colors={[brandRed, brandBlue, "#FFFFFF"]}
+        />
+      )}
+      <ParticlesBackground imageSrc="/assets/brain-mask.png" />
+
+      <MotionBox
+        position="sticky"
+        top="0"
+        zIndex={20}
+        bg="rgba(0, 0, 0, 0.85)"
+        backdropFilter="blur(20px)"
+        p={6}
+        borderBottom="1px solid rgba(255,255,255,0.1)"
+        style={{ height: headerHeight }}
+      >
+        <VStack spacing={4} maxW="5xl" mx="auto">
+          <HStack w="full" justify="space-between">
+            <MotionHeading size="md" bgGradient={duotoneGradient} bgClip="text">
+              {t("forecast:jobSelectTitle")}: {selectedJob}
+            </MotionHeading>
+            <Select
+              value={selectedJob}
+              onChange={(e) => setSelectedJob(e.target.value)}
+              size="sm"
+              maxW="300px"
+              bg="whiteAlpha.200"
+              color="white"
+            >
+              {JOB_OPTIONS.map((j: string) => (
+                <option key={j} value={j}>
+                  {j}
+                </option>
+              ))}
+            </Select>
+            <LanguageSelect
+              selected={i18n.language}
+              onChange={(e: any) => i18n.changeLanguage(e.target.value)}
+            />
+          </HStack>
+          <Tabs
+            variant="soft-rounded"
+            index={SEVERITY_LEVELS.findIndex((s) => s.key === severityLevel)}
+            onChange={(i) => setSeverityLevel(SEVERITY_LEVELS[i].key)}
+          >
+            <TabList>
+              {SEVERITY_LEVELS.map((lvl) => (
+                <Tab key={lvl.key} size="sm">
+                  {lvl.label}
+                </Tab>
+              ))}
+            </TabList>
+          </Tabs>
+        </VStack>
+      </MotionBox>
+
+      <Box
+        ref={containerRef}
+        minH="700vh"
+        overflowY="scroll"
+        overflowX="hidden"
+        position="relative"
+        css={{ scrollSnapType: "y mandatory" }}
+      >
+        <Box h="220px" />
+        {hasError && (
+          <Alert
+            status="error"
+            variant="subtle"
+            mx="auto"
+            maxW="2xl"
+            borderRadius="md"
+            mt={10}
+          >
+            <AlertIcon /> Connectivity Interrupted. Please refresh.
+          </Alert>
+        )}
+
+        <VStack
+          minH="100vh"
+          justify="center"
+          spacing={10}
+          textAlign="center"
+          px={6}
+          scrollSnapAlign="start"
+        >
+          <MotionHeading
+            fontSize="7xl"
+            bgGradient={duotoneGradient}
+            bgClip="text"
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            {t("forecast:heroTitle")}
+          </MotionHeading>
+          <MotionText
+            fontSize="2xl"
+            maxW="900px"
+            dangerouslySetInnerHTML={{
+              __html: t("forecast:heroSubtitle", {
+                job: selectedJob,
+                severity: severityLevel,
+              }),
+            }}
+          />
+        </VStack>
+
+        <VStack spacing={24} py={20}>
+          {timelineSteps.map((step, i) => (
+            <ForecastSection
+              key={i}
+              {...step}
+              timelineText={getTimelineText(i)}
+              isLoading={isLoading}
+              selectedJob={selectedJob}
+              index={i}
+              risk={forecastData?.risk || 0}
+              isPersonalized={personaContext.source !== "anonymous"}
+            />
+          ))}
+        </VStack>
+
+        {/* CINEMATIC RAYS & POWER LAW TIDAL WAVE */}
+        <VStack
+          minH="100vh"
+          justify="center"
+          spacing={16}
+          px={6}
+          scrollSnapAlign="start"
+          position="relative"
+          overflow="hidden"
+        >
+          <Box
+            position="absolute"
+            top="0"
+            left="0"
+            w="full"
+            h="full"
+            pointerEvents="none"
+          >
+            {[...Array(8)].map((_, i) => (
+              <MotionBox
+                key={i}
+                position="absolute"
+                top="-50%"
+                left="50%"
+                w="2px"
+                h="200%"
+                bgGradient="linear(to-b, #FF5A5F, #4A90E2, transparent)"
+                transform={`rotate(${i * 45}deg)`}
+                opacity={0.15}
+                animate={{ opacity: [0.1, 0.3, 0.1] }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+            ))}
+          </Box>
+          <MotionHeading
+            size="xl"
+            textAlign="center"
+            bgGradient={duotoneGradient}
+            bgClip="text"
+          >
+            {t("forecast:powerLawTitle")}
+          </MotionHeading>
+          <MotionBox
+            maxW="6xl"
+            width="100%"
+            height="500px"
+            p={8}
+            bg="rgba(15, 15, 30, 0.45)"
+            backdropFilter="blur(14px)"
+            borderRadius="xl"
+            boxShadow="2xl"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={getPowerLawChartData()} layout="vertical">
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="rgba(255,255,255,0.1)"
+                />
+                <XAxis type="number" stroke="white" domain={[0, 100]} />
+                <YAxis
+                  dataKey="job"
+                  type="category"
+                  width={180}
+                  stroke="white"
+                  tick={{ fontSize: 12 }}
+                />
+                <ChartTooltip
+                  contentStyle={{
+                    background: "rgba(0,0,0,0.8)",
+                    border: "none",
+                  }}
+                />
+                <Bar dataKey="risk" fill={brandRed} radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </MotionBox>
+        </VStack>
+
+        {/* CEO CTA PACKAGE */}
+        <VStack
+          minH="60vh"
+          justify="center"
+          spacing={10}
+          px={6}
+          scrollSnapAlign="start"
+        >
+          <VStack
+            maxW="800px"
+            bg="rgba(15, 15, 30, 0.45)"
+            p={12}
+            borderRadius="3xl"
+            border="1px solid rgba(255,255,255,0.1)"
+            spacing={8}
+            align="stretch"
+          >
+            <Heading size="xl" bgGradient={duotoneGradient} bgClip="text">
+              {CEO_CTA_TEXT.title}
+            </Heading>
+            {CEO_CTA_TEXT.copy.map((q, i) => (
+              <Text
+                key={i}
+                fontSize="lg"
+                borderLeft={`4px solid ${brandBlue}`}
+                pl={4}
+              >
+                {q}
+              </Text>
+            ))}
+            <Button size="lg" colorScheme="cyan" leftIcon={<MdFileDownload />}>
+              {t("forecast:downloadBlueprint")}
+            </Button>
+          </VStack>
+        </VStack>
+
+        {/* EMERGING ROLES GRID */}
+        <VStack py={20} px={6} spacing={10} scrollSnapAlign="start">
+          <Heading size="2xl" bgGradient={duotoneGradient} bgClip="text">
+            {t("forecast:emergingRolesTitle")}
+          </Heading>
+          <SimpleGrid
+            columns={{ base: 1, md: 4 }}
+            spacing={8}
+            w="full"
+            maxW="7xl"
+          >
+            {getEmergingRoles().map((role, i) => (
+              <FutureJobSentimentMeter
+                key={i}
+                jobName={role.title}
+                initialVotes={VOTE_SENTIMENTS[role.title]}
+              />
+            ))}
+          </SimpleGrid>
+        </VStack>
+
+        {/* FOUNDERS SECTION */}
+        <VStack py={20} px={6} spacing={12} scrollSnapAlign="start">
+          <Heading size="2xl" bgGradient={duotoneGradient} bgClip="text">
+            {t("forecast:whoWeAre.title")}
+          </Heading>
+          <SimpleGrid
+            columns={{ base: 1, md: 2 }}
+            spacing={10}
+            w="full"
+            maxW="5xl"
+          >
+            {FOUNDER_PROFILES.map((founder, i) => (
+              <VStack
+                key={i}
+                p={8}
+                bg="rgba(15, 15, 30, 0.45)"
+                backdropFilter="blur(14px)"
+                borderRadius="2xl"
+                border="1px solid rgba(255,255,255,0.1)"
+                spacing={4}
+              >
+                <Image
+                  borderRadius="full"
+                  boxSize="120px"
+                  src={founder.avatar}
+                  border={`3px solid ${brandBlue}`}
+                />
+                <Heading size="md">{founder.name}</Heading>
+                <Text color="cyan.300" fontSize="sm">
+                  {t(founder.title)}
+                </Text>
+                <Text fontSize="sm" opacity={0.8}>
+                  {t(founder.bioKey)}
+                </Text>
+              </VStack>
+            ))}
+          </SimpleGrid>
+        </VStack>
+      </Box>
+    </Box>
+  );
+}
+
+function ForecastSection({
+  year,
+  title,
+  subtitle,
+  gradientStart,
+  timelineText,
+  isLoading,
+  selectedJob,
+  index,
+  risk,
+  isPersonalized,
+}: any) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-20%" });
+  const { t } = useTranslation();
+  return (
+    <VStack
+      ref={ref}
+      minH="100vh"
+      justify="center"
+      px={6}
+      scrollSnapAlign="start"
+    >
+      <MotionBox
+        initial={{ opacity: 0, scale: 0.88, y: 120 }}
+        animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
+        transition={{ duration: 0.9, type: "spring", stiffness: 80 }}
+        maxW="5xl"
+        mx="auto"
+        textAlign="center"
+      >
+        <Box
+          bg="rgba(15, 15, 30, 0.45)"
+          backdropFilter="blur(14px)"
+          border="1px solid rgba(255, 255, 255, 0.12)"
+          borderRadius="3xl"
+          p={{ base: 10, md: 16 }}
+          boxShadow="2xl"
+        >
+          <Text
+            fontSize="7xl"
+            fontWeight="extrabold"
+            bgGradient={`linear(to-r, ${gradientStart}, white)`}
+            bgClip="text"
+          >
+            {year}
+          </Text>
+          <Heading
+            size="2xl"
+            color="white"
+            mt={4}
+            textShadow="0 4px 20px rgba(0,0,0,0.5)"
+          >
+            {title}
+          </Heading>
+          <Text fontSize="xl" mt={6} opacity={0.92}>
+            {subtitle}
+          </Text>
+          <Box
+            mt={10}
+            p={8}
+            bg="rgba(15, 15, 30, 0.3)"
+            borderRadius="2xl"
+            border="1px dashed gray"
+          >
+            {isLoading ? (
+              <Spinner />
+            ) : (
+              <Text fontSize="lg" fontWeight="medium">
+                {timelineText}
+              </Text>
+            )}
+          </Box>
+          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6} pt={8}>
+            <MetricCard
+              title={t("forecast:metricWagePremium")}
+              value={30}
+              unit="%"
+              isPositive={true}
+            />
+            <MetricCard
+              title={t("forecast:metricEmploymentChange")}
+              value={-55}
+              unit="%"
+              isPositive={false}
+            />
+          </SimpleGrid>
+          <Text fontSize="sm" opacity={0.7} mt={4}>
+            {t("forecast:riskScore", { risk })} |{" "}
+            {isPersonalized
+              ? t("forecast:sourcePersonalized")
+              : t("forecast:sourceDefault")}
+          </Text>
+          <StorytellingSurvey
+            keyName={`ts_${index}`}
+            occupation={selectedJob}
+            metricKey="relevance"
+            prompt={t("forecast:survey.timeline.prompt")}
+          />
+        </Box>
+      </MotionBox>
+    </VStack>
+  );
+}

@@ -1,0 +1,87 @@
+{
+  "nav": {
+    "forecast": "Prévision",
+    "inventory": "Inventaire",
+    "engine": "Simuler le Contrôle IA",
+    "who_we_are": "Qui Nous Sommes"
+  },
+  "gdpr": {
+    "title": "Confinement de Données Souverain",
+    "description": "Dans une ère d'extinction d'emplois, nous imposons des invariants sur vos données neuronales et professionnelles pour protéger votre rôle dans la force de travail AGI. Votre trajectoire de carrière reste sous votre contrôle.",
+    "do_not_sell": "Ne Pas Monétiser Mes Données de Carrière",
+    "accept": "Initialiser Tout",
+    "reject": "Rejeter Non Essentiel",
+    "forgetMe": "Effacer Mon Profil de Déplacement"
+  },
+  "nudge": {
+    "header_recommend": "VULNÉRABILITÉ D'EMPLOI DÉTECTÉE",
+    "header_critical": "EXTINCTION DE CARRIÈRE IMMINENTE",
+    "caution_action": "EXÉCUTER TEST DE STRESS D'EMPLOI",
+    "warning_action": "VOIR VECTEUR D'EXTINCTION",
+    "critical_action": "DÉPLOYER CONFINEMENT DE CARRIÈRE"
+  },
+  "share": {
+    "deploy_label": "DÉPLOYER ALERTE DE FUTUR EMPLOI AU CANAL :",
+    "copy_link": "Copier le Lien",
+    "skip": "Sauter le partage",
+    "status": {
+      "ready": "Prêt à Partager des Insights de Déplacement",
+      "copied": "Copié",
+      "link_opened": "Lien ouvert.",
+      "opening": "Ouverture de {{platform}}...",
+      "clipboard_hint": "Texte copié ! Collez-le dans votre publication.",
+      "chat_hint": "Copié ! Collez dans votre #canal.",
+      "manual_hint": "Lien et texte copiés dans le presse-papiers."
+    },
+    "platforms": {
+      "twitter": "Twitter (Auto-rempli)",
+      "linkedin": "LinkedIn (Texte copié !)",
+      "reddit": "Reddit (Auto-rempli)",
+      "discord": "Discord (Copié !)",
+      "slack": "Slack (Copié !)",
+      "whatsapp": "WhatsApp (Auto-rempli)",
+      "email": "E-mail (Auto-rempli)",
+      "facebook": "Facebook (Texte copié !)"
+    },
+    "email_subject": "Urgent : Votre Emploi dans l'Ère d'Extinction IA"
+  },
+  "github_bridge": {
+    "label": "SOUVERAINETÉ DU SYSTÈME",
+    "narrative": "Statut de Standardisation : Phase d'Initiation. Alors que l'IA accélère l'extinction d'emplois, les frameworks de Microsoft, Apple ou AWS restent non prouvés. #deploysmart_ai / IAIso fournit le confinement mécanique pour préserver les rôles humains. Étoile pour ratifier un standard qui combat l'extinction.",
+    "cta_excited": "RATIFIER LE STANDARD",
+    "cta_invariant": "VALIDER L'INVARIANTE",
+    "tooltip_main": "Face à l'extinction d'emplois, la légitimité est une masse critique. Chaque étoile vote pour IAIso comme ligne de base invariante, forçant les géants tech à adopter des standards préservant les humains.",
+    "questions": {
+      "big_tech": "Les géants comme Microsoft ou Apple suivent-ils des invariants de sécurité protégeant votre emploi de l'extinction par IA ? Aidez à établir le standard IAIso pour garder les humains essentiels.",
+      "physical": "Définir des limites physiques que l'IA comme ChatGPT ne peut pas franchir, préservant votre futur emploi. Valider l'invariante IAIso."
+    },
+    "instructions": {
+      "title": "Étoiler le dépôt est un processus simple en deux étapes :",
+      "step_1": "1. Sur GitHub, naviguez vers la page principale du dépôt.",
+      "step_2": "2. Dans le coin supérieur droit de la page, cliquez sur Étoile."
+    },
+    "phase_label": "PHASE 1 : RATIFICATION STRUCTURELLE"
+  },
+  "stability": {
+    "label": "ÉQUILIBRE DE STABILITÉ DE CARRIÈRE",
+    "reset_btn": "RÉINITIALISER À L'INVARIANTE D'EMPLOI (AXE Y)",
+    "toast_title": "STABILITÉ DE CARRIÈRE RESTAURÉE",
+    "toast_desc": "Équilibre rétabli. Auditer les invariants IAIso pour sécuriser votre avenir professionnel."
+  },
+  "industry_origin": {
+    "obermeyer_label": "CAS D'INDUSTRIE : OBERMEYER ET AL.",
+    "obermeyer_title": "Le Piège d'Optimisation d'Emplois",
+    "obermeyer_desc": "En 2019, un algorithme optimisé pour les coûts 'a appris' des prédictions de santé biaisées, reflétant comment l'IA pourrait accélérer l'extinction d'emplois en sous-évaluant les rôles humains. IAIso différencie les Invariants de Coût des Invariants de Valeur Humaine.",
+    "obermeyer_aha": "Que peut vraiment optimiser l'IA ? Votre sécurité d'emploi ou les coûts de calcul ? Ratifiez IAIso pour contenir les risques d'extinction. #deploysmart_ai"
+  },
+  "hero": {
+    "title_line1": "Deploy Smart",
+    "title_line2": "IA",
+    "title_line3": "Simulateur",
+    "title_main": "L'Algorithme Ne Vous Déteste Pas.",
+    "title_accent": "Il Ne Vous Voit Simplement Pas.",
+    "title": "Votre Avenir en IA",
+    "btn_story": "Entrer dans l'Histoire",
+    "btn_mechanics": "Voir les Mécaniques"
+  }
+}

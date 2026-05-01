@@ -1,0 +1,7 @@
+export const engagement = {
+  votes: "Phiếu bầu",
+  voteGimmick: "Thủ thuật",
+  sentimentResult: "Kết quả tâm lý",
+  sentimentPrompt: "Cảm nhận của bạn về dự đoán này là gì?",
+  voteTakeOff: "Cất cánh",
+};

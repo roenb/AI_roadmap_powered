@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AI Readiness Report</title>
+    <meta
+      property="og:title"
+      content="My company is {{ report.score }}% AI-ready"
+    />
+    <meta property="og:description" content="{{ report.message }}" />
+  </head>
+  <body style="font-family: Arial; margin: 40px">
+    <h1>AI Readiness Report</h1>
+    <p><strong>Score:</strong> {{ report.score }}%</p>
+    <p><strong>Ranking:</strong> {{ report.message }}</p>
+    <pre>{{ report | tojson_pretty }}</pre>
+    <hr />
+    <small>Shared via SmartTasks.AI</small>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+export const assistant = {
+  title: "AI Assistant",
+  description: "Ask me anything about your projects, features, or AI strategy.",
+  inputPlaceholder: "Type your message here...",
+  sendButton: "Send Message",
+  thinking: "Thinking...",
+  error: "An error occurred while processing your request.",
+};

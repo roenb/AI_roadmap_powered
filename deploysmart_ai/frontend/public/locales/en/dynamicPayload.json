@@ -1,0 +1,5 @@
+export const dynamicPayload = {
+  // Keys for content that is loaded asynchronously or based on user input (e.g., survey results)
+  ai_readiness_level: "AI Readiness Level",
+  score_description:
+    "Your organization scored {{score}} out of 100 on AI readiness.",
