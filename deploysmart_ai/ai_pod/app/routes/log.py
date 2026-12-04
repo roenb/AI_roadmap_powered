@@ -1,6 +1,6 @@
 # ai_pod/app/routes/log.py
 import logging
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 
 # Correct logger setup: use __name__ for module-specific logging
 logger = logging.getLogger(__name__)

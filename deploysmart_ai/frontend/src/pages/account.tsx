@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, VStack, Heading, Text, SimpleGrid, Icon, Badge } from '@chakra-ui/react';
 import { FaCrown, FaIdCard } from 'react-icons/fa';
 import MainLayout from '../components/Layout/MainLayout';
-import { useUserProfile } from '../context/UserProfileContext';
+import { useUserProfile } from '../components/context/UserProfileContext';
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 

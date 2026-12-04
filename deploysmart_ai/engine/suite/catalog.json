@@ -1,0 +1,1979 @@
+{
+ "schema": "deploysmart.catalog/1",
+ "bands": [
+  "micro",
+  "small",
+  "medium",
+  "large",
+  "enterprise"
+ ],
+ "cost_tiers": [
+  "free",
+  "low",
+  "mid",
+  "high",
+  "enterprise"
+ ],
+ "max_cost_by_band": {
+  "micro": "mid",
+  "small": "high",
+  "medium": "high",
+  "large": "enterprise",
+  "enterprise": "enterprise"
+ },
+ "groups": {
+  "business_apps": "Business software (ERP, accounting, HR)",
+  "crm": "CRM and marketing",
+  "collaboration": "Collaboration and productivity",
+  "ai_assistants": "AI assistants in use",
+  "ai_platforms": "AI models and platforms",
+  "cloud": "Cloud and hosting",
+  "security": "Security tools",
+  "identity": "Identity and sign-in",
+  "data": "Data and analytics"
+ },
+ "tools": [
+  {
+   "id": "sap_s4hana",
+   "name": "SAP S/4HANA",
+   "group": "business_apps",
+   "category": "ERP",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "enterprise",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.9,
+   "aliases": [
+    "sap",
+    "s4",
+    "s/4hana",
+    "sap erp"
+   ],
+   "tags": []
+  },
+  {
+   "id": "sap_business_one",
+   "name": "SAP Business One",
+   "group": "business_apps",
+   "category": "ERP",
+   "min_band": "small",
+   "max_band": "medium",
+   "cost_tier": "mid",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "sap b1",
+    "business one"
+   ],
+   "tags": []
+  },
+  {
+   "id": "oracle_fusion",
+   "name": "Oracle Fusion Cloud ERP",
+   "group": "business_apps",
+   "category": "ERP",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "enterprise",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "oracle erp",
+    "oracle fusion"
+   ],
+   "tags": []
+  },
+  {
+   "id": "netsuite",
+   "name": "Oracle NetSuite",
+   "group": "business_apps",
+   "category": "ERP",
+   "min_band": "small",
+   "max_band": "large",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "netsuite"
+   ],
+   "tags": []
+  },
+  {
+   "id": "dynamics_bc",
+   "name": "Microsoft Dynamics 365 Business Central",
+   "group": "business_apps",
+   "category": "ERP",
+   "min_band": "small",
+   "max_band": "medium",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "business central",
+    "navision",
+    "dynamics nav"
+   ],
+   "tags": []
+  },
+  {
+   "id": "dynamics_fo",
+   "name": "Microsoft Dynamics 365 Finance & Operations",
+   "group": "business_apps",
+   "category": "ERP",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "enterprise",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "dynamics 365 finance",
+    "dynamics ax",
+    "d365 f&o"
+   ],
+   "tags": []
+  },
+  {
+   "id": "odoo",
+   "name": "Odoo",
+   "group": "business_apps",
+   "category": "ERP",
+   "min_band": "micro",
+   "max_band": "medium",
+   "cost_tier": "low",
+   "hq": "BE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.6,
+   "aliases": [
+    "odoo erp",
+    "openerp"
+   ],
+   "tags": []
+  },
+  {
+   "id": "datev",
+   "name": "DATEV",
+   "group": "business_apps",
+   "category": "Accounting",
+   "min_band": "micro",
+   "max_band": "medium",
+   "cost_tier": "low",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "datev unternehmen online"
+   ],
+   "tags": []
+  },
+  {
+   "id": "lexware",
+   "name": "Lexware",
+   "group": "business_apps",
+   "category": "Accounting",
+   "min_band": "micro",
+   "max_band": "small",
+   "cost_tier": "low",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "lexoffice",
+    "lexware office"
+   ],
+   "tags": []
+  },
+  {
+   "id": "sevdesk",
+   "name": "sevDesk",
+   "group": "business_apps",
+   "category": "Accounting",
+   "min_band": "micro",
+   "max_band": "small",
+   "cost_tier": "low",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "sevdesk"
+   ],
+   "tags": []
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "group": "business_apps",
+   "category": "Accounting",
+   "min_band": "micro",
+   "max_band": "medium",
+   "cost_tier": "low",
+   "hq": "GB",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "sage 50",
+    "sage intacct",
+    "sage x3"
+   ],
+   "tags": []
+  },
+  {
+   "id": "xero",
+   "name": "Xero",
+   "group": "business_apps",
+   "category": "Accounting",
+   "min_band": "micro",
+   "max_band": "small",
+   "cost_tier": "low",
+   "hq": "NZ",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "xero accounting"
+   ],
+   "tags": []
+  },
+  {
+   "id": "quickbooks",
+   "name": "QuickBooks",
+   "group": "business_apps",
+   "category": "Accounting",
+   "min_band": "micro",
+   "max_band": "small",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "intuit quickbooks",
+    "qbo"
+   ],
+   "tags": []
+  },
+  {
+   "id": "exact",
+   "name": "Exact Online",
+   "group": "business_apps",
+   "category": "ERP",
+   "min_band": "micro",
+   "max_band": "medium",
+   "cost_tier": "low",
+   "hq": "NL",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "exact online"
+   ],
+   "tags": []
+  },
+  {
+   "id": "workday",
+   "name": "Workday",
+   "group": "business_apps",
+   "category": "HR/Finance",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "enterprise",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "workday hcm"
+   ],
+   "tags": []
+  },
+  {
+   "id": "personio",
+   "name": "Personio",
+   "group": "business_apps",
+   "category": "HR",
+   "min_band": "small",
+   "max_band": "medium",
+   "cost_tier": "mid",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "personio hr"
+   ],
+   "tags": []
+  },
+  {
+   "id": "sap_successfactors",
+   "name": "SAP SuccessFactors",
+   "group": "business_apps",
+   "category": "HR",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "enterprise",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "successfactors"
+   ],
+   "tags": []
+  },
+  {
+   "id": "salesforce",
+   "name": "Salesforce",
+   "group": "crm",
+   "category": "CRM",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.8,
+   "aliases": [
+    "sfdc",
+    "salesforce crm",
+    "sales cloud"
+   ],
+   "tags": []
+  },
+  {
+   "id": "hubspot",
+   "name": "HubSpot",
+   "group": "crm",
+   "category": "CRM",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.8,
+   "aliases": [
+    "hubspot crm"
+   ],
+   "tags": []
+  },
+  {
+   "id": "pipedrive",
+   "name": "Pipedrive",
+   "group": "crm",
+   "category": "CRM",
+   "min_band": "micro",
+   "max_band": "medium",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "pipedrive crm"
+   ],
+   "tags": []
+  },
+  {
+   "id": "zoho_crm",
+   "name": "Zoho CRM",
+   "group": "crm",
+   "category": "CRM",
+   "min_band": "micro",
+   "max_band": "medium",
+   "cost_tier": "low",
+   "hq": "IN",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "zoho"
+   ],
+   "tags": []
+  },
+  {
+   "id": "dynamics_sales",
+   "name": "Microsoft Dynamics 365 Sales",
+   "group": "crm",
+   "category": "CRM",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "dynamics crm",
+    "d365 sales"
+   ],
+   "tags": []
+  },
+  {
+   "id": "suitecrm",
+   "name": "SuiteCRM",
+   "group": "crm",
+   "category": "CRM",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "free",
+   "hq": "GB",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.3,
+   "aliases": [
+    "suite crm"
+   ],
+   "tags": []
+  },
+  {
+   "id": "brevo",
+   "name": "Brevo",
+   "group": "crm",
+   "category": "Marketing/CRM",
+   "min_band": "micro",
+   "max_band": "medium",
+   "cost_tier": "low",
+   "hq": "FR",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "sendinblue"
+   ],
+   "tags": []
+  },
+  {
+   "id": "m365",
+   "name": "Microsoft 365",
+   "group": "collaboration",
+   "category": "Productivity suite",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.95,
+   "aliases": [
+    "office 365",
+    "o365",
+    "microsoft office",
+    "teams",
+    "outlook",
+    "sharepoint",
+    "onedrive"
+   ],
+   "tags": [
+    "sso",
+    "suite"
+   ]
+  },
+  {
+   "id": "google_ws",
+   "name": "Google Workspace",
+   "group": "collaboration",
+   "category": "Productivity suite",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.8,
+   "aliases": [
+    "gsuite",
+    "g suite",
+    "gmail",
+    "google drive",
+    "google docs"
+   ],
+   "tags": [
+    "sso",
+    "suite"
+   ]
+  },
+  {
+   "id": "slack",
+   "name": "Slack",
+   "group": "collaboration",
+   "category": "Messaging",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "slack chat"
+   ],
+   "tags": []
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "group": "collaboration",
+   "category": "Video",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "zoom meetings"
+   ],
+   "tags": []
+  },
+  {
+   "id": "nextcloud",
+   "name": "Nextcloud",
+   "group": "collaboration",
+   "category": "Files & collaboration",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.4,
+   "aliases": [
+    "nextcloud hub"
+   ],
+   "tags": [
+    "suite"
+   ]
+  },
+  {
+   "id": "opendesk",
+   "name": "openDesk",
+   "group": "collaboration",
+   "category": "Sovereign workplace",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.2,
+   "aliases": [
+    "open desk",
+    "zendis"
+   ],
+   "tags": [
+    "suite"
+   ],
+   "industries": [
+    "Public sector"
+   ]
+  },
+  {
+   "id": "infomaniak",
+   "name": "Infomaniak kSuite",
+   "group": "collaboration",
+   "category": "Productivity suite",
+   "min_band": "micro",
+   "max_band": "medium",
+   "cost_tier": "low",
+   "hq": "CH",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.3,
+   "aliases": [
+    "ksuite",
+    "infomaniak"
+   ],
+   "tags": [
+    "suite"
+   ]
+  },
+  {
+   "id": "atlassian",
+   "name": "Atlassian Jira & Confluence",
+   "group": "collaboration",
+   "category": "Work management",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "AU",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "jira",
+    "confluence",
+    "atlassian"
+   ],
+   "tags": []
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "group": "collaboration",
+   "category": "Knowledge base",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "notion ai"
+   ],
+   "tags": []
+  },
+  {
+   "id": "miro",
+   "name": "Miro",
+   "group": "collaboration",
+   "category": "Whiteboard",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "miro board"
+   ],
+   "tags": []
+  },
+  {
+   "id": "m365_copilot",
+   "name": "Microsoft 365 Copilot",
+   "group": "ai_assistants",
+   "category": "AI assistant",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "copilot",
+    "microsoft copilot"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT (Team/Enterprise)",
+   "group": "ai_assistants",
+   "category": "AI assistant",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.9,
+   "aliases": [
+    "chatgpt",
+    "openai",
+    "gpt"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "claude",
+   "name": "Claude for Work",
+   "group": "ai_assistants",
+   "category": "AI assistant",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "claude",
+    "anthropic"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini for Google Workspace",
+   "group": "ai_assistants",
+   "category": "AI assistant",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "gemini",
+    "bard"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "le_chat",
+   "name": "Mistral Le Chat Pro/Enterprise",
+   "group": "ai_assistants",
+   "category": "AI assistant",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "FR",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "le chat",
+    "mistral chat"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "deepl",
+   "name": "DeepL",
+   "group": "ai_assistants",
+   "category": "Translation",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "deepl pro",
+    "deepl write"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "aleph_alpha",
+   "name": "Aleph Alpha PhariaAI",
+   "group": "ai_assistants",
+   "category": "Enterprise AI platform",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "enterprise",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": true,
+   "popularity": 0.2,
+   "aliases": [
+    "aleph alpha",
+    "pharia"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "group": "ai_assistants",
+   "category": "AI search",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "perplexity ai"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "github_copilot",
+   "name": "GitHub Copilot",
+   "group": "ai_assistants",
+   "category": "Coding assistant",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "copilot code",
+    "github copilot"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "azure_openai",
+   "name": "Azure OpenAI / Azure AI Foundry",
+   "group": "ai_platforms",
+   "category": "Model hosting",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "azure openai",
+    "azure ai"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "aws_bedrock",
+   "name": "AWS Bedrock",
+   "group": "ai_platforms",
+   "category": "Model hosting",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "bedrock",
+    "amazon bedrock"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "vertex_ai",
+   "name": "Google Vertex AI",
+   "group": "ai_platforms",
+   "category": "Model hosting",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "vertex"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "openai_api",
+   "name": "OpenAI API",
+   "group": "ai_platforms",
+   "category": "Model API",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "openai api",
+    "gpt-4o api"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "anthropic_api",
+   "name": "Anthropic API",
+   "group": "ai_platforms",
+   "category": "Model API",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "anthropic api",
+    "claude api"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "mistral_api",
+   "name": "Mistral AI La Plateforme",
+   "group": "ai_platforms",
+   "category": "Model API",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "FR",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "mistral api",
+    "la plateforme"
+   ],
+   "tags": [
+    "llm",
+    "eu_model"
+   ]
+  },
+  {
+   "id": "ovh_ai",
+   "name": "OVHcloud AI Endpoints",
+   "group": "ai_platforms",
+   "category": "Model hosting",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "FR",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.3,
+   "aliases": [
+    "ovh ai",
+    "ovh ai endpoints"
+   ],
+   "tags": [
+    "llm",
+    "eu_cloud"
+   ]
+  },
+  {
+   "id": "ionos_ai",
+   "name": "IONOS AI Model Hub",
+   "group": "ai_platforms",
+   "category": "Model hosting",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.3,
+   "aliases": [
+    "ionos ai"
+   ],
+   "tags": [
+    "llm",
+    "eu_cloud"
+   ]
+  },
+  {
+   "id": "stackit",
+   "name": "STACKIT AI Model Serving",
+   "group": "ai_platforms",
+   "category": "Model hosting",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.3,
+   "aliases": [
+    "stackit ai",
+    "schwarz digits"
+   ],
+   "tags": [
+    "llm",
+    "eu_cloud"
+   ]
+  },
+  {
+   "id": "scaleway",
+   "name": "Scaleway Generative APIs",
+   "group": "ai_platforms",
+   "category": "Model hosting",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "FR",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.3,
+   "aliases": [
+    "scaleway"
+   ],
+   "tags": [
+    "llm",
+    "eu_cloud"
+   ]
+  },
+  {
+   "id": "hf",
+   "name": "Hugging Face (Hub / Inference Endpoints)",
+   "group": "ai_platforms",
+   "category": "Model hub",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "hugging face",
+    "huggingface"
+   ],
+   "tags": [
+    "llm"
+   ]
+  },
+  {
+   "id": "selfhosted_llm",
+   "name": "Self-hosted open models (Ollama, llama.cpp, vLLM, LM Studio)",
+   "group": "ai_platforms",
+   "category": "Self-hosted LLM",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "SELF",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.5,
+   "aliases": [
+    "ollama",
+    "llama.cpp",
+    "vllm",
+    "lm studio",
+    "self hosted llm",
+    "gpt-oss",
+    "llama",
+    "qwen"
+   ],
+   "tags": [
+    "llm",
+    "self_hosted"
+   ]
+  },
+  {
+   "id": "azure",
+   "name": "Microsoft Azure",
+   "group": "cloud",
+   "category": "Hyperscaler",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "azure cloud"
+   ],
+   "tags": [
+    "iaas"
+   ]
+  },
+  {
+   "id": "aws",
+   "name": "Amazon Web Services",
+   "group": "cloud",
+   "category": "Hyperscaler",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "aws",
+    "amazon web services",
+    "ec2",
+    "s3"
+   ],
+   "tags": [
+    "iaas"
+   ]
+  },
+  {
+   "id": "gcp",
+   "name": "Google Cloud",
+   "group": "cloud",
+   "category": "Hyperscaler",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "gcp",
+    "google cloud platform"
+   ],
+   "tags": [
+    "iaas"
+   ]
+  },
+  {
+   "id": "aws_esc",
+   "name": "AWS European Sovereign Cloud",
+   "group": "cloud",
+   "category": "Sovereign cloud",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.2,
+   "aliases": [
+    "aws sovereign"
+   ],
+   "tags": [
+    "eu_cloud",
+    "iaas"
+   ]
+  },
+  {
+   "id": "delos",
+   "name": "Delos Cloud (Microsoft for German public sector)",
+   "group": "cloud",
+   "category": "Sovereign cloud",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.1,
+   "aliases": [
+    "delos"
+   ],
+   "tags": [
+    "eu_cloud",
+    "iaas"
+   ],
+   "industries": [
+    "Public sector"
+   ]
+  },
+  {
+   "id": "ovhcloud",
+   "name": "OVHcloud",
+   "group": "cloud",
+   "category": "EU cloud",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "FR",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "ovh cloud"
+   ],
+   "tags": [
+    "eu_cloud",
+    "iaas"
+   ]
+  },
+  {
+   "id": "hetzner",
+   "name": "Hetzner",
+   "group": "cloud",
+   "category": "EU hosting",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "hetzner cloud"
+   ],
+   "tags": [
+    "eu_cloud",
+    "iaas"
+   ]
+  },
+  {
+   "id": "ionos",
+   "name": "IONOS Cloud",
+   "group": "cloud",
+   "category": "EU cloud",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "ionos cloud",
+    "1&1"
+   ],
+   "tags": [
+    "eu_cloud",
+    "iaas"
+   ]
+  },
+  {
+   "id": "stackit_cloud",
+   "name": "STACKIT",
+   "group": "cloud",
+   "category": "EU cloud",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.3,
+   "aliases": [
+    "stackit cloud"
+   ],
+   "tags": [
+    "eu_cloud",
+    "iaas"
+   ]
+  },
+  {
+   "id": "open_telekom",
+   "name": "Open Telekom Cloud / T Cloud",
+   "group": "cloud",
+   "category": "EU cloud",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.3,
+   "aliases": [
+    "otc",
+    "telekom cloud"
+   ],
+   "tags": [
+    "eu_cloud",
+    "iaas"
+   ]
+  },
+  {
+   "id": "onprem",
+   "name": "Own data centre / on-premises servers",
+   "group": "cloud",
+   "category": "On-premises",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "SELF",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": true,
+   "popularity": 0.5,
+   "aliases": [
+    "on premises",
+    "on-prem",
+    "own servers",
+    "server room"
+   ],
+   "tags": [
+    "self_hosted"
+   ]
+  },
+  {
+   "id": "defender",
+   "name": "Microsoft Defender (XDR / for Business)",
+   "group": "security",
+   "category": "EDR/XDR",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.8,
+   "aliases": [
+    "defender",
+    "microsoft defender"
+   ],
+   "tags": [
+    "edr"
+   ]
+  },
+  {
+   "id": "crowdstrike",
+   "name": "CrowdStrike Falcon",
+   "group": "security",
+   "category": "EDR/XDR",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.6,
+   "aliases": [
+    "crowdstrike",
+    "falcon"
+   ],
+   "tags": [
+    "edr"
+   ]
+  },
+  {
+   "id": "sentinelone",
+   "name": "SentinelOne Singularity",
+   "group": "security",
+   "category": "EDR/XDR",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "sentinelone",
+    "s1"
+   ],
+   "tags": [
+    "edr"
+   ]
+  },
+  {
+   "id": "eset",
+   "name": "ESET PROTECT",
+   "group": "security",
+   "category": "Endpoint",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "SK",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "eset"
+   ],
+   "tags": [
+    "edr"
+   ]
+  },
+  {
+   "id": "sophos",
+   "name": "Sophos",
+   "group": "security",
+   "category": "Endpoint/Firewall",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "GB",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "sophos intercept x"
+   ],
+   "tags": [
+    "edr"
+   ]
+  },
+  {
+   "id": "splunk",
+   "name": "Splunk",
+   "group": "security",
+   "category": "SIEM",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "enterprise",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "splunk siem"
+   ],
+   "tags": [
+    "siem"
+   ]
+  },
+  {
+   "id": "sentinel",
+   "name": "Microsoft Sentinel",
+   "group": "security",
+   "category": "SIEM",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "azure sentinel"
+   ],
+   "tags": [
+    "siem"
+   ]
+  },
+  {
+   "id": "elastic",
+   "name": "Elastic Security",
+   "group": "security",
+   "category": "SIEM",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.4,
+   "aliases": [
+    "elastic",
+    "elk"
+   ],
+   "tags": [
+    "siem"
+   ]
+  },
+  {
+   "id": "wazuh",
+   "name": "Wazuh",
+   "group": "security",
+   "category": "SIEM/XDR",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "free",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.3,
+   "aliases": [
+    "wazuh"
+   ],
+   "tags": [
+    "siem"
+   ]
+  },
+  {
+   "id": "lakera",
+   "name": "Lakera Guard",
+   "group": "security",
+   "category": "LLM firewall",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "CH",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.2,
+   "aliases": [
+    "lakera"
+   ],
+   "tags": [
+    "llm_guard"
+   ]
+  },
+  {
+   "id": "promptfoo",
+   "name": "promptfoo / garak (LLM red teaming)",
+   "group": "security",
+   "category": "LLM testing",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "free",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.2,
+   "aliases": [
+    "promptfoo",
+    "garak"
+   ],
+   "tags": [
+    "llm_redteam"
+   ]
+  },
+  {
+   "id": "purview",
+   "name": "Microsoft Purview (DLP)",
+   "group": "security",
+   "category": "DLP",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "purview",
+    "microsoft dlp"
+   ],
+   "tags": [
+    "dlp"
+   ]
+  },
+  {
+   "id": "netskope",
+   "name": "Netskope",
+   "group": "security",
+   "category": "SSE/DLP",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.3,
+   "aliases": [
+    "netskope casb"
+   ],
+   "tags": [
+    "dlp"
+   ]
+  },
+  {
+   "id": "1password",
+   "name": "1Password / Bitwarden",
+   "group": "security",
+   "category": "Password manager",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "CA",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "1password",
+    "bitwarden",
+    "password manager"
+   ],
+   "tags": [
+    "secrets"
+   ]
+  },
+  {
+   "id": "entra",
+   "name": "Microsoft Entra ID",
+   "group": "identity",
+   "category": "Identity",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.8,
+   "aliases": [
+    "azure ad",
+    "entra",
+    "aad"
+   ],
+   "tags": [
+    "sso",
+    "mfa"
+   ]
+  },
+  {
+   "id": "okta",
+   "name": "Okta",
+   "group": "identity",
+   "category": "Identity",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "okta sso"
+   ],
+   "tags": [
+    "sso",
+    "mfa"
+   ]
+  },
+  {
+   "id": "google_id",
+   "name": "Google Cloud Identity",
+   "group": "identity",
+   "category": "Identity",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "google identity"
+   ],
+   "tags": [
+    "sso",
+    "mfa"
+   ]
+  },
+  {
+   "id": "keycloak",
+   "name": "Keycloak",
+   "group": "identity",
+   "category": "Identity",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "free",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.3,
+   "aliases": [
+    "keycloak sso"
+   ],
+   "tags": [
+    "sso",
+    "mfa"
+   ]
+  },
+  {
+   "id": "snowflake",
+   "name": "Snowflake",
+   "group": "data",
+   "category": "Data platform",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "snowflake"
+   ],
+   "tags": []
+  },
+  {
+   "id": "databricks",
+   "name": "Databricks",
+   "group": "data",
+   "category": "Data platform",
+   "min_band": "medium",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "databricks"
+   ],
+   "tags": []
+  },
+  {
+   "id": "fabric",
+   "name": "Microsoft Fabric / Power BI",
+   "group": "data",
+   "category": "Analytics",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.7,
+   "aliases": [
+    "power bi",
+    "fabric"
+   ],
+   "tags": []
+  },
+  {
+   "id": "bigquery",
+   "name": "Google BigQuery",
+   "group": "data",
+   "category": "Data warehouse",
+   "min_band": "small",
+   "max_band": "enterprise",
+   "cost_tier": "mid",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "bigquery"
+   ],
+   "tags": []
+  },
+  {
+   "id": "postgres",
+   "name": "PostgreSQL",
+   "group": "data",
+   "category": "Database",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "free",
+   "hq": "SELF",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": true,
+   "self_hostable": true,
+   "popularity": 0.6,
+   "aliases": [
+    "postgres",
+    "postgresql"
+   ],
+   "tags": []
+  },
+  {
+   "id": "exasol",
+   "name": "Exasol",
+   "group": "data",
+   "category": "Analytics DB",
+   "min_band": "large",
+   "max_band": "enterprise",
+   "cost_tier": "high",
+   "hq": "DE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.1,
+   "aliases": [
+    "exasol"
+   ],
+   "tags": []
+  },
+  {
+   "id": "excel",
+   "name": "Excel / spreadsheets",
+   "group": "data",
+   "category": "Spreadsheets",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.9,
+   "aliases": [
+    "excel",
+    "spreadsheets",
+    "google sheets"
+   ],
+   "tags": []
+  }
+ ]
+}

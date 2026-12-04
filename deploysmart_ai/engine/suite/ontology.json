@@ -1,0 +1,524 @@
+{
+ "schema": "deploysmart.ontology/1",
+ "classes": {
+  "Standard": "A law, standard or framework (id, name, edition)",
+  "Control": "A clause/requirement within a standard (id, standard, clause, title)",
+  "Assessment": "A questionnaire with dimensions",
+  "Dimension": "A capability area within an assessment",
+  "Question": "An observable practice; maps_to Control+; recommends Recommendation; visible per Rule",
+  "Recommendation": "An action with effort, impact and roadmap phase",
+  "Risk": "A rule over answers/signals with severity",
+  "Tool": "A catalog product/service with size range, cost tier, jurisdiction and sovereignty attributes",
+  "Signal": "A derived boolean over selected tools or answers",
+  "Rule": "A deterministic condition over profile, answers and signals"
+ },
+ "relations": [
+  "Question maps_to Control",
+  "Control part_of Standard",
+  "Question in Dimension",
+  "Dimension in Assessment",
+  "Question recommends Recommendation",
+  "Tool has_attribute",
+  "Signal derived_from Tool|Question",
+  "Rule gates Question|Tool"
+ ],
+ "standards": {
+  "EUAIA": {
+   "name": "EU AI Act (Regulation (EU) 2024/1689, as amended by the AI Omnibus in force 27 July 2026)",
+   "edition": "2024/2026"
+  },
+  "GDPR": {
+   "name": "General Data Protection Regulation (EU) 2016/679",
+   "edition": "2016"
+  },
+  "ISO42001": {
+   "name": "ISO/IEC 42001:2023 AI management system",
+   "edition": "2023"
+  },
+  "ISO23894": {
+   "name": "ISO/IEC 23894:2023 AI risk management",
+   "edition": "2023"
+  },
+  "ISO27001": {
+   "name": "ISO/IEC 27001:2022 information security management",
+   "edition": "2022"
+  },
+  "NISTRMF": {
+   "name": "NIST AI Risk Management Framework 1.0 + Generative AI Profile (AI 600-1)",
+   "edition": "2023/2024"
+  },
+  "NISTCSF": {
+   "name": "NIST Cybersecurity Framework 2.0",
+   "edition": "2024"
+  },
+  "OWASPLLM": {
+   "name": "OWASP Top 10 for LLM Applications",
+   "edition": "2025"
+  },
+  "ATLAS": {
+   "name": "MITRE ATLAS",
+   "edition": "living"
+  },
+  "NIS2": {
+   "name": "NIS2 Directive (EU) 2022/2555",
+   "edition": "2022"
+  },
+  "DORA": {
+   "name": "Digital Operational Resilience Act (EU) 2022/2554",
+   "edition": "applies 17 Jan 2025"
+  },
+  "DATAACT": {
+   "name": "EU Data Act (EU) 2023/2854",
+   "edition": "applies 12 Sep 2025"
+  },
+  "GAIAX": {
+   "name": "Gaia-X Trust Framework / labels",
+   "edition": "2024"
+  },
+  "EUCS": {
+   "name": "EU cloud certification (EUCS) / national schemes BSI C5, SecNumCloud",
+   "edition": "living"
+  },
+  "OECD": {
+   "name": "OECD AI Principles (2024 update)",
+   "edition": "2024"
+  },
+  "ISO38507": {
+   "name": "ISO/IEC 38507:2022 governance implications of AI",
+   "edition": "2022"
+  },
+  "ISO56002": {
+   "name": "ISO 56001:2024 / ISO 56002:2019 innovation management",
+   "edition": "2019/2024"
+  },
+  "BMC": {
+   "name": "Business Model Canvas (Osterwalder & Pigneur)",
+   "edition": "2010"
+  },
+  "PSYSAFE": {
+   "name": "Team psychological safety (Edmondson)",
+   "edition": "1999"
+  },
+  "WCAG": {
+   "name": "WCAG 2.2",
+   "edition": "2023"
+  }
+ },
+ "controls": {
+  "EUAIA-5": {
+   "standard": "EUAIA",
+   "clause": "Art. 5",
+   "title": "Prohibited AI practices"
+  },
+  "EUAIA-4": {
+   "standard": "EUAIA",
+   "clause": "Art. 4",
+   "title": "AI literacy of staff"
+  },
+  "EUAIA-6": {
+   "standard": "EUAIA",
+   "clause": "Art. 6 + Annex III",
+   "title": "Classification of high-risk AI systems"
+  },
+  "EUAIA-9": {
+   "standard": "EUAIA",
+   "clause": "Art. 9",
+   "title": "Risk management system (providers)"
+  },
+  "EUAIA-10": {
+   "standard": "EUAIA",
+   "clause": "Art. 10",
+   "title": "Data and data governance (providers)"
+  },
+  "EUAIA-11": {
+   "standard": "EUAIA",
+   "clause": "Art. 11-12",
+   "title": "Technical documentation and record keeping"
+  },
+  "EUAIA-14": {
+   "standard": "EUAIA",
+   "clause": "Art. 14",
+   "title": "Human oversight"
+  },
+  "EUAIA-15": {
+   "standard": "EUAIA",
+   "clause": "Art. 15",
+   "title": "Accuracy, robustness and cybersecurity"
+  },
+  "EUAIA-17": {
+   "standard": "EUAIA",
+   "clause": "Art. 17",
+   "title": "Quality management system (providers)"
+  },
+  "EUAIA-26": {
+   "standard": "EUAIA",
+   "clause": "Art. 26",
+   "title": "Obligations of deployers of high-risk AI"
+  },
+  "EUAIA-27": {
+   "standard": "EUAIA",
+   "clause": "Art. 27",
+   "title": "Fundamental rights impact assessment"
+  },
+  "EUAIA-50": {
+   "standard": "EUAIA",
+   "clause": "Art. 50",
+   "title": "Transparency obligations (chatbots, synthetic content, deepfakes)"
+  },
+  "EUAIA-73": {
+   "standard": "EUAIA",
+   "clause": "Art. 73",
+   "title": "Reporting of serious incidents"
+  },
+  "GDPR-5": {
+   "standard": "GDPR",
+   "clause": "Art. 5",
+   "title": "Principles incl. minimisation and purpose limitation"
+  },
+  "GDPR-6": {
+   "standard": "GDPR",
+   "clause": "Art. 6/9",
+   "title": "Lawful basis and special-category data"
+  },
+  "GDPR-13": {
+   "standard": "GDPR",
+   "clause": "Art. 13-14",
+   "title": "Transparency to data subjects"
+  },
+  "GDPR-22": {
+   "standard": "GDPR",
+   "clause": "Art. 22",
+   "title": "Automated individual decision-making"
+  },
+  "GDPR-25": {
+   "standard": "GDPR",
+   "clause": "Art. 25",
+   "title": "Data protection by design and by default"
+  },
+  "GDPR-28": {
+   "standard": "GDPR",
+   "clause": "Art. 28",
+   "title": "Processor contracts (DPA) with AI vendors"
+  },
+  "GDPR-30": {
+   "standard": "GDPR",
+   "clause": "Art. 30",
+   "title": "Records of processing activities"
+  },
+  "GDPR-32": {
+   "standard": "GDPR",
+   "clause": "Art. 32",
+   "title": "Security of processing"
+  },
+  "GDPR-33": {
+   "standard": "GDPR",
+   "clause": "Art. 33-34",
+   "title": "Personal data breach notification"
+  },
+  "GDPR-35": {
+   "standard": "GDPR",
+   "clause": "Art. 35",
+   "title": "Data protection impact assessment"
+  },
+  "GDPR-44": {
+   "standard": "GDPR",
+   "clause": "Art. 44-49",
+   "title": "International data transfers"
+  },
+  "ISO42001-5": {
+   "standard": "ISO42001",
+   "clause": "Clause 5",
+   "title": "Leadership and AI policy"
+  },
+  "ISO42001-6": {
+   "standard": "ISO42001",
+   "clause": "Clause 6.1",
+   "title": "AI risk assessment and treatment"
+  },
+  "ISO42001-6.1.4": {
+   "standard": "ISO42001",
+   "clause": "Clause 6.1.4",
+   "title": "AI system impact assessment"
+  },
+  "ISO42001-7": {
+   "standard": "ISO42001",
+   "clause": "Clause 7",
+   "title": "Competence, awareness and resources"
+  },
+  "ISO42001-9": {
+   "standard": "ISO42001",
+   "clause": "Clause 9",
+   "title": "Monitoring, internal audit, management review"
+  },
+  "ISO42001-A.4": {
+   "standard": "ISO42001",
+   "clause": "Annex A.4",
+   "title": "Resources for AI systems (inventory of data, tools, models)"
+  },
+  "ISO42001-A.6": {
+   "standard": "ISO42001",
+   "clause": "Annex A.6",
+   "title": "AI system life cycle"
+  },
+  "ISO42001-A.7": {
+   "standard": "ISO42001",
+   "clause": "Annex A.7",
+   "title": "Data for AI systems (quality, provenance)"
+  },
+  "ISO42001-A.10": {
+   "standard": "ISO42001",
+   "clause": "Annex A.10",
+   "title": "Third-party and customer relationships"
+  },
+  "ISO23894-6": {
+   "standard": "ISO23894",
+   "clause": "Clause 6",
+   "title": "AI risk management process"
+  },
+  "ISO27001-5.9": {
+   "standard": "ISO27001",
+   "clause": "A.5.9",
+   "title": "Inventory of information and assets"
+  },
+  "ISO27001-5.15": {
+   "standard": "ISO27001",
+   "clause": "A.5.15-5.18",
+   "title": "Access control and identity management"
+  },
+  "ISO27001-5.19": {
+   "standard": "ISO27001",
+   "clause": "A.5.19-5.22",
+   "title": "Supplier relationships and security"
+  },
+  "ISO27001-5.23": {
+   "standard": "ISO27001",
+   "clause": "A.5.23",
+   "title": "Information security for use of cloud services"
+  },
+  "ISO27001-5.24": {
+   "standard": "ISO27001",
+   "clause": "A.5.24-5.28",
+   "title": "Incident management"
+  },
+  "ISO27001-6.3": {
+   "standard": "ISO27001",
+   "clause": "A.6.3",
+   "title": "Security awareness, education and training"
+  },
+  "ISO27001-8.12": {
+   "standard": "ISO27001",
+   "clause": "A.8.12",
+   "title": "Data leakage prevention"
+  },
+  "ISO27001-8.16": {
+   "standard": "ISO27001",
+   "clause": "A.8.16",
+   "title": "Monitoring activities"
+  },
+  "ISO27001-8.25": {
+   "standard": "ISO27001",
+   "clause": "A.8.25-8.29",
+   "title": "Secure development and security testing"
+  },
+  "ISO27001-8.24": {
+   "standard": "ISO27001",
+   "clause": "A.8.24",
+   "title": "Use of cryptography and key management"
+  },
+  "NISTRMF-GOV": {
+   "standard": "NISTRMF",
+   "clause": "GOVERN",
+   "title": "Policies, accountability, culture, third-party risk"
+  },
+  "NISTRMF-MAP": {
+   "standard": "NISTRMF",
+   "clause": "MAP",
+   "title": "Context, purpose and categorisation"
+  },
+  "NISTRMF-MEA": {
+   "standard": "NISTRMF",
+   "clause": "MEASURE",
+   "title": "Testing, evaluation, verification, validation"
+  },
+  "NISTRMF-MAN": {
+   "standard": "NISTRMF",
+   "clause": "MANAGE",
+   "title": "Risk treatment, monitoring, incident response"
+  },
+  "NISTCSF-GV": {
+   "standard": "NISTCSF",
+   "clause": "GOVERN",
+   "title": "Cybersecurity governance"
+  },
+  "NISTCSF-DE": {
+   "standard": "NISTCSF",
+   "clause": "DETECT",
+   "title": "Continuous monitoring and anomaly detection"
+  },
+  "NISTCSF-RS": {
+   "standard": "NISTCSF",
+   "clause": "RESPOND",
+   "title": "Incident response"
+  },
+  "LLM01": {
+   "standard": "OWASPLLM",
+   "clause": "LLM01",
+   "title": "Prompt injection"
+  },
+  "LLM02": {
+   "standard": "OWASPLLM",
+   "clause": "LLM02",
+   "title": "Sensitive information disclosure"
+  },
+  "LLM03": {
+   "standard": "OWASPLLM",
+   "clause": "LLM03",
+   "title": "Supply chain"
+  },
+  "LLM04": {
+   "standard": "OWASPLLM",
+   "clause": "LLM04",
+   "title": "Data and model poisoning"
+  },
+  "LLM05": {
+   "standard": "OWASPLLM",
+   "clause": "LLM05",
+   "title": "Improper output handling"
+  },
+  "LLM06": {
+   "standard": "OWASPLLM",
+   "clause": "LLM06",
+   "title": "Excessive agency"
+  },
+  "LLM07": {
+   "standard": "OWASPLLM",
+   "clause": "LLM07",
+   "title": "System prompt leakage"
+  },
+  "LLM10": {
+   "standard": "OWASPLLM",
+   "clause": "LLM10",
+   "title": "Unbounded consumption"
+  },
+  "ATLAS-RT": {
+   "standard": "ATLAS",
+   "clause": "Adversarial testing",
+   "title": "Red teaming against ML/LLM techniques"
+  },
+  "NIS2-21": {
+   "standard": "NIS2",
+   "clause": "Art. 21",
+   "title": "Cybersecurity risk-management measures"
+  },
+  "NIS2-23": {
+   "standard": "NIS2",
+   "clause": "Art. 23",
+   "title": "Incident reporting (24h/72h/1 month)"
+  },
+  "NIS2-20": {
+   "standard": "NIS2",
+   "clause": "Art. 20",
+   "title": "Management body accountability and training"
+  },
+  "DORA-ICT": {
+   "standard": "DORA",
+   "clause": "Art. 5-16",
+   "title": "ICT risk management framework"
+  },
+  "DORA-3P": {
+   "standard": "DORA",
+   "clause": "Art. 28-30",
+   "title": "ICT third-party risk and register of information"
+  },
+  "DORA-TEST": {
+   "standard": "DORA",
+   "clause": "Art. 24-27",
+   "title": "Digital operational resilience testing"
+  },
+  "DATAACT-23": {
+   "standard": "DATAACT",
+   "clause": "Art. 23-31",
+   "title": "Switching between data processing services"
+  },
+  "DATAACT-32": {
+   "standard": "DATAACT",
+   "clause": "Art. 32",
+   "title": "Safeguards against unlawful third-country access"
+  },
+  "GAIAX-L": {
+   "standard": "GAIAX",
+   "clause": "Labels 1-3",
+   "title": "Sovereignty, transparency and controllability labels"
+  },
+  "EUCS-H": {
+   "standard": "EUCS",
+   "clause": "High / C5 / SecNumCloud",
+   "title": "Certified cloud with sovereignty requirements"
+  },
+  "OECD-1": {
+   "standard": "OECD",
+   "clause": "Principles 1.1-1.5",
+   "title": "Trustworthy AI principles"
+  },
+  "ISO38507-G": {
+   "standard": "ISO38507",
+   "clause": "Clauses 4-6",
+   "title": "Board accountability for AI"
+  },
+  "ISO56002-5": {
+   "standard": "ISO56002",
+   "clause": "Clause 5",
+   "title": "Leadership and innovation strategy"
+  },
+  "ISO56002-7": {
+   "standard": "ISO56002",
+   "clause": "Clause 7",
+   "title": "Support: resources, competence, tools, IP"
+  },
+  "ISO56002-8": {
+   "standard": "ISO56002",
+   "clause": "Clause 8",
+   "title": "Innovation processes (identify, create, validate, develop, deploy)"
+  },
+  "ISO56002-9": {
+   "standard": "ISO56002",
+   "clause": "Clause 9",
+   "title": "Performance evaluation of innovation"
+  },
+  "ISO56002-CULT": {
+   "standard": "ISO56002",
+   "clause": "Clause 4.1/5.1",
+   "title": "Culture supporting innovation"
+  },
+  "BMC-VP": {
+   "standard": "BMC",
+   "clause": "Value propositions",
+   "title": "Value propositions"
+  },
+  "BMC-KR": {
+   "standard": "BMC",
+   "clause": "Key resources",
+   "title": "Key resources (data, models, talent)"
+  },
+  "BMC-KP": {
+   "standard": "BMC",
+   "clause": "Key partnerships",
+   "title": "Key partnerships"
+  },
+  "BMC-CS": {
+   "standard": "BMC",
+   "clause": "Cost structure",
+   "title": "Cost structure"
+  },
+  "BMC-RS": {
+   "standard": "BMC",
+   "clause": "Revenue streams",
+   "title": "Revenue streams"
+  },
+  "PSYSAFE-1": {
+   "standard": "PSYSAFE",
+   "clause": "Team learning",
+   "title": "Psychological safety and learning behaviour"
+  }
+ }
+}

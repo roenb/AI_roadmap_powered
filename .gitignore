@@ -42,3 +42,16 @@ aws-access-key.md
 /patches-venv
 /PATCHES
 /patch_context_manually_generated
+/deploysmart_ai/.stappkit
+/deploysmart_ai/_backup_suite_20261203-071803
+/deploysmart_ai/_backup_v121_20261203-091839
+/deploysmart_ai/_backup_v12_20261203-080929
+/deploysmart_ai/_backup_v130_20261203-113908
+/deploysmart_ai/_backup_v131_20261203-130709
+/deploysmart_ai/engine/.venv
+/deploysmart_ai/gateway/app/routes/__pycache__
+/deploysmart_ai/stapps
+/deploysmart_ai_backup_20261203-032552
+/dev-source-zips
+deploysmart_ai.zip
+deploysmart_ai/deply_smart_new_code.zip

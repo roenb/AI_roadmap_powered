@@ -1,0 +1,542 @@
+{
+ "ui": {
+  "hub_kicker": "Assessment-Suite",
+  "hub_title": "Wählen Sie das passende Assessment",
+  "hub_lead": "Fünf kurze, geführte Assessments. Jedes passt sich an Unternehmensgröße, Branche und Ihre Tools an und endet mit einem individuellen PDF-Bericht und einem optionalen Besprechungstermin.",
+  "start": "Starten",
+  "minutes": "{n} Min.",
+  "questions": "{n} Fragen",
+  "standards_label": "Abgebildet auf",
+  "readiness_title": "KI-Reife",
+  "readiness_sub": "Ihr Stand bei Strategie, Daten, Technologie, Menschen, Governance und Wertbeitrag.",
+  "profile_title": "Über Ihre Organisation",
+  "profile_lead": "Diese Angaben passen Fragen, Tool-Vorschläge und Bericht an.",
+  "employees_label": "Anzahl Mitarbeitende",
+  "size_label": "Unternehmensgröße",
+  "industry_label": "Branche",
+  "region_label": "Hauptregion",
+  "role_label": "Ihre Rolle bei KI",
+  "residency_label": "Wo dürfen Ihre Daten verarbeitet werden?",
+  "uses_label": "Wofür nutzen (oder planen) Sie KI?",
+  "tools_title": "Ihre Tools",
+  "tools_lead": "Antippen zum Auswählen. Vorschläge passen zu Größe und Budget; Fehlendes einfach eintippen.",
+  "add_custom": "Hinzufügen",
+  "custom_placeholder": "Produktname eingeben...",
+  "match_hint": "Meinten Sie:",
+  "above_size": "meist von größeren Organisationen genutzt",
+  "below_size": "meist von kleineren Organisationen genutzt",
+  "cost_flag": "in Ihrer Größe oft über Budget",
+  "badge_us": "US-Anbieter",
+  "badge_eu": "EU",
+  "badge_europe": "Europa",
+  "badge_self": "selbst hostbar",
+  "badge_oss": "Open Source",
+  "skipped_title": "Für Sie übersprungen",
+  "skipped_lead": "{n} Frage(n) treffen auf Ihr Profil nicht zu.",
+  "na": "Nicht zutreffend",
+  "followups_title": "Ein paar kurze Nachfragen",
+  "followups_lead": "Anhand Ihrer bisherigen Antworten ausgewählt. Optional.",
+  "ranker_on": "Vorschläge vom Modell auf Ihrem Gerät sortiert",
+  "ranker_off": "Vorschläge nach Verbreitung in Ihrer Größe sortiert",
+  "ranker_loading": "Modell auf dem Gerät wird geladen...",
+  "ranker_enable": "KI auf dem Gerät zum Sortieren nutzen",
+  "content_en_notice": "Die Fragen dieses Assessments werden auf Englisch angezeigt; die Übersetzung folgt.",
+  "next": "Weiter",
+  "back": "Zurück",
+  "submit": "Meinen Bericht erstellen",
+  "progress": "{a} von {b} beantwortet",
+  "all_assessments": "Alle Assessments",
+  "selected": "ausgewählt",
+  "remove": "Entfernen",
+  "custom_tag": "eingetippt",
+  "profile_hint_micro": "Für Ihre Unternehmensgröße überspringen wir reine Konzernfragen und schlagen budgetgerechte Tools vor.",
+  "details_title": "Ihre Kontaktdaten",
+  "ranker_unverified": "Nicht verifiziertes Demo-Modell: Es hat die Sortierung nach Verbreitung auf unserem Testset nicht übertroffen.",
+  "why_title": "Warum wir fragen",
+  "why_lead": "Diese Frage liefert Nachweise für:",
+  "levels_title": "Was die Antwortstufen bedeuten",
+  "autosave": "Wird laufend auf diesem Gerät gespeichert. Sie können die Seite schließen und später weitermachen.",
+  "time_left": "Noch etwa {n} Min.",
+  "kbd_hint": "Tipp: Mit den Pfeiltasten wechseln Sie zwischen den Antworten.",
+  "info": "Weitere Informationen",
+  "help_size": "Anhand der Größenklasse überspringen wir Fragen, die nur für größere Organisationen relevant sind, und schlagen budgetgerechte Tools vor.",
+  "help_role": "Betreiber: Sie nutzen KI-Systeme anderer. Anbieter: Sie entwickeln KI oder bringen sie unter Ihrem Namen in Verkehr (EU AI Act). Viele Unternehmen sind beides.",
+  "help_residency": "Wo KI Ihre Daten verarbeiten darf. „Nur EU“ und „nur eigene Systeme“ ändern die Tool-Vorschläge und die Souveränitätsfragen.",
+  "help_uses": "Mit ▲ markierte Bereiche sind nach Anhang III des EU AI Act Hochrisiko; sie ergänzen Fragen zu Folgenabschätzung und menschlicher Aufsicht.",
+  "help_tools": "Ihre Tools bestimmen die Fragen (US-Anbieter ergänzen z. B. eine Frage zum CLOUD Act) und die Alternativen im Bericht. Nichts, was Sie eintippen, wird an ein KI-Modell gesendet.",
+  "help_na": "Nur wählen, wenn die Praxis in Ihrer Organisation nicht vorkommen kann – nicht, wenn sie einfach fehlt.",
+  "help_followups": "Diese Fragen ändern Ihren Wert nicht; sie ergänzen den Bericht und das Gespräch um Kontext.",
+  "tip_us": "Anbieter mit Sitz in den USA: Ihre Daten können dem US CLOUD Act unterliegen.",
+  "tip_eu": "Anbieter mit Sitz in der EU.",
+  "tip_europe": "Europäischer Anbieter außerhalb der EU (z. B. Schweiz, Vereinigtes Königreich).",
+  "tip_self": "Kann auf eigenen Servern oder in einer Cloud Ihrer Wahl betrieben werden.",
+  "tip_oss": "Der Quellcode ist offen lizenziert.",
+  "tip_size": "Wird meist von Organisationen anderer Größe gewählt; trotzdem in Ordnung, wenn Sie es nutzen.",
+  "tour_title": "So funktioniert's",
+  "tour_1": "Über Ihre Organisation – 1 Minute",
+  "tour_2": "Ihre Tools antippen",
+  "tour_3": "Fragen nach Bereichen beantworten – Unpassendes überspringen wir",
+  "tour_4": "Bericht, Fahrplan und optionales Gespräch erhalten",
+  "glossary": "Glossar",
+  "selection_title": "Ihre Auswahl ({n})",
+  "selection_empty": "Noch nichts ausgewählt – tippen Sie unten auf die Chips oder geben Sie ein Produkt ein.",
+  "size_chosen": "Gewählte Größe: {band}",
+  "ranker_server": "Vorschläge sortiert vom Servermodell"
+ },
+ "options": {
+  "bands": {
+   "micro": "1-9 Personen",
+   "small": "10-49",
+   "medium": "50-249",
+   "large": "250-999",
+   "enterprise": "1.000+"
+  },
+  "roles": {
+   "none": "Wir nutzen noch keine KI",
+   "deployer": "Wir nutzen KI von anderen",
+   "provider": "Wir entwickeln KI-Produkte für andere",
+   "both": "Beides: nutzen und entwickeln"
+  },
+  "residency": {
+   "cloud_ok": "Jede vertrauenswürdige Cloud",
+   "eu_only": "Nur EU-/europäische Anbieter",
+   "local_only": "Nur auf eigenen Systemen"
+  },
+  "regions": {
+   "EU": "Europäische Union",
+   "UK": "Vereinigtes Königreich",
+   "CH": "Schweiz",
+   "US": "Vereinigte Staaten",
+   "APAC": "Asien-Pazifik",
+   "MEA": "Nahost & Afrika",
+   "LATAM": "Lateinamerika",
+   "Other": "Andere"
+  },
+  "uses": {
+   "productivity": "Texte & Produktivität",
+   "coding": "Softwareentwicklung",
+   "analytics": "Analysen & Prognosen",
+   "content": "Marketing-Inhalte",
+   "chatbot": "Kunden-Chatbot",
+   "hr": "Recruiting / HR",
+   "credit": "Kredit- oder Versicherungsentscheidungen",
+   "education": "Bildung / Prüfungen",
+   "biometrics": "Biometrie",
+   "essential": "Zugang zu wesentlichen Diensten",
+   "safety": "Sicherheitskomponenten"
+  },
+  "groups": {
+   "business_apps": "Unternehmenssoftware (ERP, Buchhaltung, HR)",
+   "crm": "CRM und Marketing",
+   "collaboration": "Zusammenarbeit und Produktivität",
+   "ai_assistants": "KI-Assistenten",
+   "ai_platforms": "KI-Modelle und Plattformen",
+   "cloud": "Cloud und Hosting",
+   "security": "Sicherheitstools",
+   "identity": "Identität und Anmeldung",
+   "data": "Daten und Analytics"
+  },
+  "reasons": {
+   "size": "bei Ihrer Unternehmensgröße nicht relevant",
+   "builds": "nur relevant, wenn Sie KI selbst entwickeln oder betreiben",
+   "us": "nur relevant bei Anbietern mit Sitz außerhalb der EU",
+   "people": "nur relevant für KI mit Personenbezug oder in Hochrisikobereichen",
+   "regulated": "nur relevant für regulierte oder NIS2-Sektoren",
+   "residency": "für Ihre Datenresidenz nicht relevant",
+   "genai": "nur relevant bei Nutzung generativer KI",
+   "profile": "für Ihr Profil nicht relevant"
+  },
+  "fu_options": {
+   "yes": "Ja",
+   "no": "Nein",
+   "unknown": "Weiß nicht",
+   "planned": "Geplant",
+   "unsure": "Unsicher"
+  }
+ },
+ "report": {
+  "std_kicker": "Standards",
+  "std_title": "Wie Ihre Antworten auf die Standards abbilden",
+  "std_lead": "Jede Frage ist mit Kontrollen der folgenden Standards verknüpft. Der Status beruht auf Ihren Antworten; dies ist eine Selbsteinschätzung, keine Prüfung und keine Rechtsberatung.",
+  "th_standard": "Standard",
+  "th_control": "Kontrolle",
+  "th_status": "Status",
+  "th_gaps_n": "Lücken",
+  "th_partial_n": "Teilweise",
+  "th_inplace_n": "Umgesetzt",
+  "st_gap": "Lücke",
+  "st_partial": "Teilweise",
+  "st_in place": "Umgesetzt",
+  "st_n/a": "k. A.",
+  "tools_kicker": "Ihre Tool-Landschaft",
+  "tools_title": "Von Ihnen genannte Tools",
+  "th_tool": "Tool",
+  "th_category": "Kategorie",
+  "th_jurisdiction": "Rechtsraum",
+  "th_note": "Hinweis",
+  "j_us": "USA (CLOUD Act)",
+  "j_eu": "EU",
+  "j_europe": "Europa (Nicht-EU)",
+  "j_self": "Selbst gehostet",
+  "j_other": "Andere",
+  "alt_title": "Europäische und selbst gehostete Alternativen",
+  "alt_lead": "Optionen derselben Kategorie, die zu Größe und Budget passen. Zum Vergleich, keine Empfehlung.",
+  "skipped_title": "Herausgefilterte Fragen",
+  "fu_title": "Ihre Antworten auf Nachfragen",
+  "disclaimer": "Dieser Bericht ist eine strukturierte Selbsteinschätzung auf Basis Ihrer Antworten. Er ist keine Rechtsberatung und bescheinigt keine Konformität mit Gesetzen oder Standards. Fristen entsprechen dem EU AI Act in der Fassung des AI-Omnibus (in Kraft seit 27. Juli 2026).",
+  "typed": "von Ihnen eingegeben",
+  "core": {
+   "header": "{title} · {company}",
+   "exec_title": "{company} steht auf der Stufe {level}",
+   "m_where": "Gesamt {level}; {n} von {total} Bereichen erreichen die vierte Stufe oder höher.",
+   "m_gap": "{dim} bei {score}/100 – {n} Praxis(en) noch nicht umgesetzt.",
+   "sc_title": "Reifegrad nach Bereich",
+   "sc_lead": "Jeder Bereich wird aus seinen Praktiken auf einer Skala von 0-4 bewertet und in 0-100 umgerechnet. Nicht zutreffende Fragen entfallen, die übrigen Gewichte werden neu normiert.",
+   "rm_lead": "Geordnet nach Wirkung, Aufwand und den Abhängigkeiten zwischen Kontrollen.",
+   "a_method": "Die Werte ergeben sich aus Ihren Antworten über ein festes, veröffentlichtes Modell. Welche Fragen erscheinen, hängt nur von Ihrem Profil ab (Größe, Branche, Rolle, Tools), nie von einem Modell. Jede Frage ist Kontrollen der genannten Standards zugeordnet; die Zuordnungen sind Orientierung, keine Rechtsauslegung."
+  },
+  "recs_en": "Empfehlungen, Risiken und Kennzahlen in diesem Bericht sind auf Englisch verfasst."
+ },
+ "assessments": {
+  "security": {
+   "title": "KI-Sicherheitsreife",
+   "subtitle": "Wie gut Sie Daten, Modelle und Anwendungen hinter Ihrer KI-Nutzung schützen.",
+   "story": "Angreifer zielen heute auf Prompts, Plugins und Trainingsdaten. Dieses Assessment prüft die Kontrollen, die verhindern, dass KI Ihr leichtestes Einfallstor wird.",
+   "cover": [
+    "KI-Sicherheit",
+    "Reifegrad-Assessment"
+   ],
+   "dims": {
+    "inventory": "Governance & Inventar",
+    "data": "Daten- & Zugriffsschutz",
+    "appsec": "Sicherheit von LLM-Anwendungen",
+    "ops": "Erkennung, Tests & Reaktion"
+   },
+   "levels": [
+    [
+     "Initial",
+     "KI wird ohne dafür ausgelegte Sicherheitskontrollen genutzt."
+    ],
+    [
+     "Bewusst",
+     "Risiken sind erkannt; Kontrollen sind ad hoc und personenabhängig."
+    ],
+    [
+     "Definiert",
+     "Zentrale KI-Sicherheitskontrollen sind dokumentiert und teilweise umgesetzt."
+    ],
+    [
+     "Gesteuert",
+     "Kontrollen gelten für alle KI-Systeme, mit Verantwortlichen und Überwachung."
+    ],
+    [
+     "Resilient",
+     "KI-Sicherheit wird adversarial getestet, gemessen und laufend verbessert."
+    ]
+   ]
+  },
+  "sovereignty": {
+   "title": "Souveräne KI – Business Fit",
+   "subtitle": "Wie viel Kontrolle darüber Sie brauchen, wo und von wem Ihre KI betrieben wird – und wie viel Sie haben.",
+   "story": "Souveränität ist eine Geschäftsentscheidung, kein Slogan. Wir wägen Daten, Kunden, Aufsicht und Budget gegen Ihre heutige Anbieterabhängigkeit ab.",
+   "cover": [
+    "Souveräne KI",
+    "Business-Fit-Assessment"
+   ],
+   "dims": {
+    "jurisdiction": "Datenresidenz & Rechtsraum",
+    "autonomy": "Technische Autonomie",
+    "dependence": "Anbieterabhängigkeit & Exit",
+    "fit": "Geschäftlicher Nutzen"
+   },
+   "levels": [
+    [
+     "Abhängig",
+     "KI läuft, wo Anbieter sie betreiben; Souveränität spielt keine Rolle."
+    ],
+    [
+     "Bewusst",
+     "Rechts- und Abhängigkeitsrisiken sind bekannt, aber nicht gesteuert."
+    ],
+    [
+     "Selektiv",
+     "Sensible Workloads haben souveräne Optionen; der Rest ist ad hoc."
+    ],
+    [
+     "Kontrolliert",
+     "Sie entscheiden nach Datenklasse, wo KI läuft, mit getesteten Exit-Pfaden."
+    ],
+    [
+     "Souverän",
+     "Souveränität ist eine gestaltete Fähigkeit und Teil Ihres Kundennutzens."
+    ]
+   ]
+  },
+  "governance": {
+   "title": "KI-Governance-Reife",
+   "subtitle": "Regeln, Rollen und Nachweise für verantwortungsvolle KI, abgebildet auf EU AI Act, DSGVO, ISO/IEC 42001 und NIST AI RMF.",
+   "story": "Aufsicht und Kunden verlangen Nachweise statt Prinzipien. Dieses Assessment zeigt, wie weit Sie von nachweisbarer Governance entfernt sind.",
+   "cover": [
+    "KI-Governance",
+    "Reifegrad-Assessment"
+   ],
+   "dims": {
+    "accountability": "Verantwortung & Richtlinie",
+    "risk": "Risikoklassifizierung & Compliance",
+    "lifecycle": "Lebenszyklus-Kontrollen",
+    "assurance": "Überwachung & Prüfung"
+   },
+   "levels": [
+    [
+     "Ungesteuert",
+     "KI wird ohne Regeln, Rollen oder Aufzeichnungen eingeführt."
+    ],
+    [
+     "Initial",
+     "Einige Regeln existieren; Verantwortung und Aufzeichnungen sind lückenhaft."
+    ],
+    [
+     "Definiert",
+     "Richtlinie, Rollen und Register existieren; Kontrollen sind ungleich umgesetzt."
+    ],
+    [
+     "Gesteuert",
+     "KI wird über ein funktionierendes Managementsystem mit Nachweisen gesteuert."
+    ],
+    [
+     "Abgesichert",
+     "Governance wird geprüft, gemessen und ist zertifizierungsreif (z. B. ISO/IEC 42001)."
+    ]
+   ]
+  },
+  "innovation": {
+   "title": "Innovationskultur",
+   "subtitle": "Ob Menschen, Führung und Prozesse KI-Ideen in Wert verwandeln – auf Basis von ISO 56002 und Forschung zu psychologischer Sicherheit.",
+   "story": "Tools innovieren nicht, Menschen schon. Dieses Assessment betrachtet Führung, Sicherheit zum Experimentieren, Prozesse und Lernen.",
+   "cover": [
+    "Innovationskultur",
+    "Assessment"
+   ],
+   "dims": {
+    "leadership": "Führung & Absicht",
+    "safety": "Menschen & psychologische Sicherheit",
+    "process": "Prozess & Experimente",
+    "learning": "Lernen & Messen"
+   },
+   "levels": [
+    [
+     "Statisch",
+     "Neue Ideen kommen selten auf oder überleben selten."
+    ],
+    [
+     "Neugierig",
+     "Einzelne experimentieren; die Organisation lernt noch nicht daraus."
+    ],
+    [
+     "Experimentierend",
+     "Experimente laufen mit etwas Struktur und Rückhalt der Führung."
+    ],
+    [
+     "Systematisch",
+     "Innovation wird als Prozess mit Zeit, Budget und Kennzahlen gesteuert."
+    ],
+    [
+     "Adaptiv",
+     "Schnelles Lernen gehört zur Arbeitsweise; KI verstärkt es."
+    ]
+   ]
+  }
+ },
+ "phases": {
+  "1": [
+   "Grundlagen",
+   "Tag 0-90"
+  ],
+  "2": [
+   "Aufbau",
+   "Monat 3-6"
+  ],
+  "3": [
+   "Verankern",
+   "Monat 6-12"
+  ],
+  "4": [
+   "Absichern",
+   "Monat 12-18"
+  ]
+ },
+ "email": {
+  "subject": "Ihr Bericht: {title} - {company}",
+  "thanks": "Vielen Dank, dass Sie das Assessment „{title}“ für {company} abgeschlossen haben.",
+  "attached": "Vielen Dank für Ihre Teilnahme am Assessment „{title}“. Ihr vollständiger Bericht ist angehängt.",
+  "ics_summary": "Besprechung {title} - {company}",
+  "ics_desc": "Durchsprache Ihres Berichts „{title}“ für {company}: Ergebnisse, Befunde und Ihre ersten 90 Tage."
+ },
+ "notes": {
+  "unanswered": "{n} Frage(n) wurden nicht beantwortet und mit der niedrigsten Stufe bewertet.",
+  "tailored": "{n} Frage(n) wurden übersprungen, weil sie auf Ihr Profil nicht zutreffen; die Gewichte wurden neu normiert.",
+  "na": "{n} Frage(n) wurden als nicht zutreffend markiert.",
+  "regulated": "{industry} ist ein regulierter Sektor: Risiko- und Datendimensionen werden stärker gewichtet."
+ },
+ "glossary": {
+  "prompt_injection": {
+   "term": "Prompt Injection",
+   "def": "Versteckte oder bösartige Anweisungen in Eingaben oder in Dokumenten, die eine KI liest, sodass sie ihre Regeln missachtet oder Daten preisgibt.",
+   "aliases": [
+    "Prompt Injection",
+    "Injection"
+   ]
+  },
+  "rag": {
+   "term": "RAG",
+   "def": "Retrieval-Augmented Generation: Die KI sucht in Ihren Dokumenten und antwortet daraus.",
+   "aliases": [
+    "RAG"
+   ]
+  },
+  "sso": {
+   "term": "Single Sign-on (SSO)",
+   "def": "Eine zentral verwaltete Firmenanmeldung für viele Tools.",
+   "aliases": [
+    "Single Sign-on"
+   ]
+  },
+  "mfa": {
+   "term": "MFA",
+   "def": "Mehr-Faktor-Authentifizierung: ein zweiter Nachweis wie App-Code oder Schlüssel zusätzlich zum Passwort.",
+   "aliases": [
+    "MFA"
+   ]
+  },
+  "secrets_manager": {
+   "term": "Secrets-Manager",
+   "def": "Ein Tresor, der API-Schlüssel und Passwörter verschlüsselt speichert, Zugriffe steuert und sie rotiert.",
+   "aliases": [
+    "Secrets-Manager"
+   ]
+  },
+  "red_team": {
+   "term": "Red Teaming",
+   "def": "Das eigene System gezielt wie ein Angreifer attackieren, um Schwachstellen zu finden, bevor andere es tun.",
+   "aliases": [
+    "Red Teaming",
+    "adversarial getestet"
+   ]
+  },
+  "dpia": {
+   "term": "DSFA",
+   "def": "Datenschutz-Folgenabschätzung nach Art. 35 DSGVO, erforderlich bei risikoreicher Verarbeitung personenbezogener Daten.",
+   "aliases": [
+    "DSFA"
+   ]
+  },
+  "fria": {
+   "term": "FRIA",
+   "def": "Grundrechte-Folgenabschätzung nach Art. 27 EU AI Act für bestimmte Betreiber von Hochrisiko-KI.",
+   "aliases": [
+    "FRIA"
+   ]
+  },
+  "cloud_act": {
+   "term": "CLOUD Act",
+   "def": "US-Gesetz, nach dem US-Behörden von US-Anbietern Daten verlangen können, auch wenn sie im Ausland gespeichert sind.",
+   "aliases": [
+    "CLOUD Act"
+   ]
+  },
+  "open_weight": {
+   "term": "Open-Weight-Modell",
+   "def": "Ein Modell mit veröffentlichten Gewichten, das Sie auf eigener Infrastruktur betreiben können.",
+   "aliases": [
+    "Open-Weight"
+   ]
+  },
+  "qms": {
+   "term": "Qualitätsmanagementsystem",
+   "def": "Dokumentierte Abläufe, die sicherstellen, dass ein KI-System kontrolliert entwickelt, getestet und geändert wird (Art. 17 EU AI Act).",
+   "aliases": [
+    "Qualitätsmanagementsystem"
+   ]
+  },
+  "high_risk": {
+   "term": "Hochrisiko-KI",
+   "def": "KI in vom EU AI Act gelisteten Bereichen (z. B. Recruiting, Kredit, Bildung, kritische Infrastruktur) mit strengen Pflichten.",
+   "aliases": [
+    "Hochrisiko"
+   ]
+  },
+  "ai_agent": {
+   "term": "KI-Agent",
+   "def": "Ein KI-System, das selbstständig handelt, z. B. E-Mails sendet oder Datensätze ändert.",
+   "aliases": [
+    "KI-Agenten"
+   ]
+  },
+  "drift": {
+   "term": "Drift",
+   "def": "Wenn die Ergebnisse eines KI-Systems mit der Zeit schlechter werden, weil sich Daten oder Nutzung ändern.",
+   "aliases": [
+    "Drift"
+   ]
+  },
+  "ai_literacy": {
+   "term": "KI-Kompetenz",
+   "def": "Genug Wissen, um KI sicher zu nutzen und ihre Ergebnisse zu beurteilen; Pflicht nach Art. 4 EU AI Act.",
+   "aliases": [
+    "KI-Kompetenz"
+   ]
+  },
+  "subprocessor": {
+   "term": "Unterauftragsverarbeiter",
+   "def": "Ein Unternehmen, das Ihr Anbieter zur Verarbeitung Ihrer Daten einsetzt, etwa sein Cloud-Hoster.",
+   "aliases": [
+    "Unterauftragsverarbeitern",
+    "Unterauftragsverarbeiter"
+   ]
+  },
+  "customer_keys": {
+   "term": "Kundenverwaltete Schlüssel",
+   "def": "Schlüssel, die Sie kontrollieren, sodass der Anbieter Ihre Daten nicht ohne Sie lesen kann.",
+   "aliases": [
+    "kundenverwaltete"
+   ]
+  },
+  "poisoning": {
+   "term": "Poisoning",
+   "def": "Manipulation von Trainings- oder Referenzdaten, damit die KI falsches oder schädliches Verhalten lernt.",
+   "aliases": [
+    "Poisoning"
+   ]
+  }
+ },
+ "standards_short": {
+  "EUAIA": "EU AI Act",
+  "GDPR": "DSGVO",
+  "ISO42001": "ISO/IEC 42001",
+  "ISO23894": "ISO/IEC 23894",
+  "ISO27001": "ISO/IEC 27001",
+  "NISTRMF": "NIST AI RMF",
+  "NISTCSF": "NIST CSF 2.0",
+  "OWASPLLM": "OWASP LLM Top 10",
+  "ATLAS": "MITRE ATLAS",
+  "NIS2": "NIS2",
+  "DORA": "DORA",
+  "DATAACT": "EU-Datenverordnung (Data Act)",
+  "GAIAX": "Gaia-X",
+  "EUCS": "EUCS / C5 / SecNumCloud",
+  "OECD": "OECD-KI-Grundsätze",
+  "ISO38507": "ISO/IEC 38507",
+  "ISO56002": "ISO 56001/56002",
+  "BMC": "Business Model Canvas",
+  "PSYSAFE": "Psychologische Sicherheit",
+  "WCAG": "WCAG 2.2"
+ },
+ "clause_words": {
+  "Art.": "Art.",
+  "Annex": "Anhang",
+  "Clauses": "Abschnitte",
+  "Clause": "Abschnitt",
+  "Labels": "Labels",
+  "Principles": "Grundsätze"
+ }
+}

@@ -1,0 +1,534 @@
+{
+ "ui": {
+  "hub_kicker": "Assessment suite",
+  "hub_title": "Choose the assessment you need",
+  "hub_lead": "Five short, guided assessments. Each adapts to your company size, sector and the tools you use, and ends with a tailored PDF report and an optional review call.",
+  "start": "Start",
+  "minutes": "{n} min",
+  "questions": "{n} questions",
+  "standards_label": "Mapped to",
+  "readiness_title": "AI Readiness",
+  "readiness_sub": "Where you stand on strategy, data, technology, people, governance and value.",
+  "profile_title": "About your organisation",
+  "profile_lead": "These answers tailor the questions, the tool suggestions and the report.",
+  "employees_label": "Number of employees",
+  "size_label": "Company size",
+  "industry_label": "Industry",
+  "region_label": "Main region",
+  "role_label": "Your role with AI",
+  "residency_label": "Where may your data be processed?",
+  "uses_label": "What do you use AI for (or plan to)?",
+  "tools_title": "Tools you use",
+  "tools_lead": "Tap to select. Suggestions match your company size and budget; type anything that is missing.",
+  "add_custom": "Add",
+  "custom_placeholder": "Type a product name...",
+  "match_hint": "Did you mean:",
+  "above_size": "usually used by larger organisations",
+  "below_size": "usually used by smaller organisations",
+  "cost_flag": "often above budget at your size",
+  "badge_us": "US provider",
+  "badge_eu": "EU",
+  "badge_europe": "Europe",
+  "badge_self": "self-hostable",
+  "badge_oss": "open source",
+  "skipped_title": "Skipped for you",
+  "skipped_lead": "{n} question(s) do not apply to your profile.",
+  "na": "Not applicable",
+  "followups_title": "A few quick follow-ups",
+  "followups_lead": "Picked for you from your answers so far. Optional.",
+  "ranker_on": "Suggestions ordered by on-device model",
+  "ranker_off": "Suggestions ordered by popularity at your size",
+  "ranker_loading": "Loading on-device model...",
+  "ranker_enable": "Use on-device AI to order suggestions",
+  "content_en_notice": "Questions in this assessment are shown in English; translation is in progress.",
+  "next": "Next",
+  "back": "Back",
+  "submit": "Create my report",
+  "progress": "{a} of {b} answered",
+  "all_assessments": "All assessments",
+  "selected": "selected",
+  "remove": "Remove",
+  "custom_tag": "typed",
+  "profile_hint_micro": "For a company of your size we skip enterprise-only questions and suggest tools that fit your budget.",
+  "details_title": "Your details",
+  "ranker_unverified": "Unverified demo model: it has not beaten the popularity order on our test set.",
+  "why_title": "Why we ask",
+  "why_lead": "This question gives evidence for:",
+  "levels_title": "What the answer levels mean",
+  "autosave": "Saved on this device as you go. You can close the page and continue later.",
+  "time_left": "About {n} min left",
+  "kbd_hint": "Tip: use the arrow keys to move between answers.",
+  "info": "More information",
+  "help_size": "We use the size band to skip questions that only matter for larger organisations and to suggest tools that fit your budget.",
+  "help_role": "Deployer: you use AI systems made by others. Provider: you develop AI or place it on the market under your name (EU AI Act). Many companies are both.",
+  "help_residency": "Where AI may process your data. \"EU only\" and \"own systems\" change the tool suggestions and the sovereignty questions.",
+  "help_uses": "Areas marked ▲ are high-risk under Annex III of the EU AI Act; they add impact-assessment and human-oversight questions.",
+  "help_tools": "Your tools shape the questions (for example, US providers add a CLOUD Act question) and the alternatives in your report. Nothing you type is sent to an AI model.",
+  "help_na": "Choose this only if the practice cannot exist in your organisation, not if it is simply missing.",
+  "help_followups": "These do not change your score; they add context to your report and the review call.",
+  "tip_us": "Provider headquartered in the US: your data may be reachable under the US CLOUD Act.",
+  "tip_eu": "Provider headquartered in the EU.",
+  "tip_europe": "European provider outside the EU (e.g. Switzerland, UK).",
+  "tip_self": "Can run on your own servers or a cloud of your choice.",
+  "tip_oss": "Source code is openly licensed.",
+  "tip_size": "Usually chosen by organisations of a different size; still fine if it is what you use.",
+  "tour_title": "How it works",
+  "tour_1": "About your organisation - 1 minute",
+  "tour_2": "Tap the tools you use",
+  "tour_3": "Answer questions by area - we skip what does not apply",
+  "tour_4": "Get your report, roadmap and an optional review call",
+  "glossary": "Glossary",
+  "selection_title": "Your selection ({n})",
+  "selection_empty": "Nothing selected yet - tap the chips below or type a product.",
+  "size_chosen": "Chosen size: {band}",
+  "ranker_server": "Suggestions ordered by the server model"
+ },
+ "options": {
+  "bands": {
+   "micro": "1-9 people",
+   "small": "10-49",
+   "medium": "50-249",
+   "large": "250-999",
+   "enterprise": "1,000+"
+  },
+  "roles": {
+   "none": "We don't use AI yet",
+   "deployer": "We use AI made by others",
+   "provider": "We build AI products for others",
+   "both": "Both: we use and build AI"
+  },
+  "residency": {
+   "cloud_ok": "Any trusted cloud",
+   "eu_only": "EU / European providers only",
+   "local_only": "Only on our own systems"
+  },
+  "regions": {
+   "EU": "European Union",
+   "UK": "United Kingdom",
+   "CH": "Switzerland",
+   "US": "United States",
+   "APAC": "Asia-Pacific",
+   "MEA": "Middle East & Africa",
+   "LATAM": "Latin America",
+   "Other": "Other"
+  },
+  "uses": {
+   "productivity": "Writing & productivity",
+   "coding": "Software development",
+   "analytics": "Analytics & forecasting",
+   "content": "Marketing content",
+   "chatbot": "Customer chatbot",
+   "hr": "Recruitment / HR",
+   "credit": "Credit or insurance decisions",
+   "education": "Education / exams",
+   "biometrics": "Biometrics",
+   "essential": "Access to essential services",
+   "safety": "Safety components"
+  },
+  "groups": {
+   "business_apps": "Business software (ERP, accounting, HR)",
+   "crm": "CRM and marketing",
+   "collaboration": "Collaboration and productivity",
+   "ai_assistants": "AI assistants",
+   "ai_platforms": "AI models and platforms",
+   "cloud": "Cloud and hosting",
+   "security": "Security tools",
+   "identity": "Identity and sign-in",
+   "data": "Data and analytics"
+  },
+  "reasons": {
+   "size": "not relevant at your company size",
+   "builds": "applies only if you build or host AI yourselves",
+   "us": "applies only if you use providers headquartered outside the EU",
+   "people": "applies only to AI uses involving people or high-risk areas",
+   "regulated": "applies only to regulated or NIS2 sectors",
+   "residency": "not relevant to your data-residency choice",
+   "genai": "applies only if you use generative AI",
+   "profile": "not relevant to your profile"
+  },
+  "fu_options": {
+   "yes": "Yes",
+   "no": "No",
+   "unknown": "Don't know",
+   "planned": "Planned",
+   "unsure": "Unsure"
+  }
+ },
+ "report": {
+  "std_kicker": "STANDARDS",
+  "std_title": "How your answers map to the standards",
+  "std_lead": "Each question is linked to controls in the standards below. Status is based on your answers; this is a self-assessment, not an audit or legal advice.",
+  "th_standard": "Standard",
+  "th_control": "Control",
+  "th_status": "Status",
+  "th_gaps_n": "Gaps",
+  "th_partial_n": "Partial",
+  "th_inplace_n": "In place",
+  "st_gap": "Gap",
+  "st_partial": "Partial",
+  "st_in place": "In place",
+  "st_n/a": "N/A",
+  "tools_kicker": "YOUR TOOL LANDSCAPE",
+  "tools_title": "Tools you told us about",
+  "th_tool": "Tool",
+  "th_category": "Category",
+  "th_jurisdiction": "Jurisdiction",
+  "th_note": "Note",
+  "j_us": "US (CLOUD Act)",
+  "j_eu": "EU",
+  "j_europe": "Europe (non-EU)",
+  "j_self": "Self-hosted",
+  "j_other": "Other",
+  "alt_title": "European and self-hosted alternatives",
+  "alt_lead": "Options in the same category that fit your size and budget. Listed for comparison, not as endorsements.",
+  "skipped_title": "Questions tailored out",
+  "fu_title": "Your follow-up answers",
+  "disclaimer": "This report is a structured self-assessment based on your answers. It is not legal advice and does not certify compliance with any law or standard. Regulatory dates reflect the EU AI Act as amended by the AI Omnibus (in force 27 July 2026).",
+  "typed": "typed by you",
+  "core": {
+   "header": "{title} · {company}",
+   "exec_title": "{company} is at the {level} level",
+   "m_where": "{level} overall; {n} of {total} areas are at the fourth level or above.",
+   "m_gap": "{dim} at {score}/100 - {n} practice(s) not yet in place.",
+   "sc_title": "Maturity by area",
+   "sc_lead": "Each area is scored from its practices on a 0-4 scale and converted to 0-100. Questions that do not apply to your profile are left out and the remaining weights renormalised.",
+   "rm_lead": "Sequenced by impact, effort and the order controls depend on each other.",
+   "a_method": "Scores come from your answers through a fixed, published model. The questions shown depend only on your profile (size, sector, role, tools), never on a model. Each question maps to controls in the standards listed; mappings are indicative, not legal interpretations."
+  },
+  "recs_en": "Recommendations, risks and KPIs in this report are written in English."
+ },
+ "assessments": {
+  "security": {
+   "title": "AI Security Maturity",
+   "subtitle": "How well you protect the data, models and applications behind your AI use.",
+   "story": "Attackers now target prompts, plugins and training data. This assessment checks the controls that stop AI from becoming your easiest way in.",
+   "cover": [
+    "AI Security",
+    "Maturity Assessment"
+   ],
+   "dims": {
+    "inventory": "Governance & inventory",
+    "data": "Data & access protection",
+    "appsec": "LLM application security",
+    "ops": "Detection, testing & response"
+   },
+   "levels": [
+    [
+     "Initial",
+     "AI is used without security controls designed for it."
+    ],
+    [
+     "Aware",
+     "Risks are recognised; controls are ad hoc and depend on individuals."
+    ],
+    [
+     "Defined",
+     "Core AI security controls are written down and partly applied."
+    ],
+    [
+     "Managed",
+     "Controls are applied across AI systems, owned and monitored."
+    ],
+    [
+     "Resilient",
+     "AI security is tested adversarially, measured and continuously improved."
+    ]
+   ]
+  },
+  "sovereignty": {
+   "title": "Sovereign AI Business Fit",
+   "subtitle": "How much control you need over where and by whom your AI runs, and how much you have.",
+   "story": "Sovereignty is a business decision, not a slogan. We weigh your data, customers, regulators and budget against your current dependence on providers.",
+   "cover": [
+    "Sovereign AI",
+    "Business Fit Assessment"
+   ],
+   "dims": {
+    "jurisdiction": "Data residency & jurisdiction",
+    "autonomy": "Technical autonomy",
+    "dependence": "Supplier dependence & exit",
+    "fit": "Business fit"
+   },
+   "levels": [
+    [
+     "Dependent",
+     "AI runs wherever vendors put it; sovereignty is not considered."
+    ],
+    [
+     "Aware",
+     "Jurisdiction and dependency risks are known but not managed."
+    ],
+    [
+     "Selective",
+     "Sensitive workloads have sovereign options; the rest is ad hoc."
+    ],
+    [
+     "Controlled",
+     "You choose where AI runs by data class, with tested exit paths."
+    ],
+    [
+     "Sovereign",
+     "Sovereignty is a designed capability and part of your value to customers."
+    ]
+   ]
+  },
+  "governance": {
+   "title": "AI Governance Maturity",
+   "subtitle": "Rules, roles and evidence for responsible AI, mapped to the EU AI Act, GDPR, ISO/IEC 42001 and NIST AI RMF.",
+   "story": "Regulators and customers now ask for proof, not principles. This assessment shows how far you are from governance you can evidence.",
+   "cover": [
+    "AI Governance",
+    "Maturity Assessment"
+   ],
+   "dims": {
+    "accountability": "Accountability & policy",
+    "risk": "Risk classification & compliance",
+    "lifecycle": "Lifecycle controls",
+    "assurance": "Monitoring & assurance"
+   },
+   "levels": [
+    [
+     "Unmanaged",
+     "AI is adopted without rules, roles or records."
+    ],
+    [
+     "Initial",
+     "Some rules exist; accountability and records are patchy."
+    ],
+    [
+     "Defined",
+     "Policy, roles and a register exist; controls are applied unevenly."
+    ],
+    [
+     "Managed",
+     "AI is governed through a working management system with evidence."
+    ],
+    [
+     "Assured",
+     "Governance is audited, measured and ready for certification (e.g. ISO/IEC 42001)."
+    ]
+   ]
+  },
+  "innovation": {
+   "title": "Innovation Culture",
+   "subtitle": "Whether your people, leaders and processes turn AI ideas into value, based on ISO 56002 and psychological-safety research.",
+   "story": "Tools do not innovate; people do. This assessment looks at leadership, safety to experiment, process and learning.",
+   "cover": [
+    "Innovation Culture",
+    "Assessment"
+   ],
+   "dims": {
+    "leadership": "Leadership & intent",
+    "safety": "People & psychological safety",
+    "process": "Process & experimentation",
+    "learning": "Learning & measurement"
+   },
+   "levels": [
+    [
+     "Static",
+     "New ideas rarely surface or survive."
+    ],
+    [
+     "Curious",
+     "Individuals experiment; the organisation does not yet learn from it."
+    ],
+    [
+     "Experimenting",
+     "Experiments happen with some structure and leadership support."
+    ],
+    [
+     "Systematic",
+     "Innovation is managed as a process with time, money and metrics."
+    ],
+    [
+     "Adaptive",
+     "Learning fast is part of how you work; AI amplifies it."
+    ]
+   ]
+  }
+ },
+ "phases": {
+  "1": [
+   "Foundations",
+   "Days 0-90"
+  ],
+  "2": [
+   "Build",
+   "Months 3-6"
+  ],
+  "3": [
+   "Embed",
+   "Months 6-12"
+  ],
+  "4": [
+   "Assure",
+   "Months 12-18"
+  ]
+ },
+ "email": {
+  "subject": "Your {title} report - {company}",
+  "thanks": "Thank you for completing the {title} assessment for {company}.",
+  "attached": "Thank you for completing the {title} assessment. Your full report is attached.",
+  "ics_summary": "{title} review - {company}",
+  "ics_desc": "Walk-through of your {title} report for {company}: scores, findings and your first 90 days."
+ },
+ "notes": {
+  "unanswered": "{n} question(s) were not answered and were scored as the lowest level.",
+  "tailored": "{n} question(s) were skipped because they do not apply to your profile; weights were renormalised.",
+  "na": "{n} question(s) were marked not applicable.",
+  "regulated": "{industry} is a regulated sector: risk and data dimensions carry extra weight."
+ },
+ "glossary": {
+  "prompt_injection": {
+   "term": "Prompt injection",
+   "def": "Hidden or malicious instructions in input or in documents an AI reads, which make it ignore its rules or leak data.",
+   "aliases": [
+    "prompt injection",
+    "injection"
+   ]
+  },
+  "rag": {
+   "term": "RAG",
+   "def": "Retrieval-augmented generation: the AI looks up your documents and answers from them.",
+   "aliases": [
+    "RAG"
+   ]
+  },
+  "sso": {
+   "term": "Single sign-on (SSO)",
+   "def": "One company login for many tools, managed centrally.",
+   "aliases": [
+    "single sign-on"
+   ]
+  },
+  "mfa": {
+   "term": "MFA",
+   "def": "Multi-factor authentication: a second proof such as an app code or key, besides the password.",
+   "aliases": [
+    "MFA"
+   ]
+  },
+  "secrets_manager": {
+   "term": "Secrets manager",
+   "def": "A vault that stores API keys and passwords encrypted, controls access and rotates them.",
+   "aliases": [
+    "secrets manager"
+   ]
+  },
+  "red_team": {
+   "term": "Red teaming",
+   "def": "Deliberately attacking your own system, as an adversary would, to find weaknesses before others do.",
+   "aliases": [
+    "red-teamed",
+    "tested adversarially"
+   ]
+  },
+  "dpia": {
+   "term": "DPIA",
+   "def": "Data protection impact assessment under GDPR Art. 35, required for high-risk processing of personal data.",
+   "aliases": [
+    "DPIA"
+   ]
+  },
+  "fria": {
+   "term": "FRIA",
+   "def": "Fundamental rights impact assessment under EU AI Act Art. 27 for certain deployers of high-risk AI.",
+   "aliases": [
+    "FRIA"
+   ]
+  },
+  "cloud_act": {
+   "term": "CLOUD Act",
+   "def": "US law that lets US authorities require US providers to hand over data, even if it is stored abroad.",
+   "aliases": [
+    "CLOUD Act"
+   ]
+  },
+  "open_weight": {
+   "term": "Open-weight model",
+   "def": "A model whose trained weights are published, so you can run it on your own infrastructure.",
+   "aliases": [
+    "open-weight"
+   ]
+  },
+  "qms": {
+   "term": "Quality management system",
+   "def": "Documented processes that ensure an AI system is designed, tested and changed in a controlled way (EU AI Act Art. 17).",
+   "aliases": [
+    "quality management system"
+   ]
+  },
+  "high_risk": {
+   "term": "High-risk AI",
+   "def": "AI used in areas listed by the EU AI Act (e.g. hiring, credit, education, critical infrastructure), with strict obligations.",
+   "aliases": [
+    "high-risk"
+   ]
+  },
+  "ai_agent": {
+   "term": "AI agent",
+   "def": "An AI system that can take actions on its own, such as sending e-mails or changing records.",
+   "aliases": [
+    "AI agents"
+   ]
+  },
+  "drift": {
+   "term": "Drift",
+   "def": "When an AI system's results get worse over time because data or usage changes.",
+   "aliases": [
+    "drift"
+   ]
+  },
+  "ai_literacy": {
+   "term": "AI literacy",
+   "def": "Enough knowledge to use AI safely and judge its output; required by EU AI Act Art. 4.",
+   "aliases": [
+    "AI literacy"
+   ]
+  },
+  "subprocessor": {
+   "term": "Subprocessor",
+   "def": "A company your provider uses to process your data, such as its cloud host.",
+   "aliases": [
+    "subprocessors"
+   ]
+  },
+  "customer_keys": {
+   "term": "Customer-managed keys",
+   "def": "Encryption keys you control, so the provider cannot read your data without you.",
+   "aliases": [
+    "customer-managed"
+   ]
+  },
+  "poisoning": {
+   "term": "Data poisoning",
+   "def": "Manipulating training or reference data so the AI learns wrong or harmful behaviour.",
+   "aliases": [
+    "poisoning"
+   ]
+  }
+ },
+ "standards_short": {
+  "EUAIA": "EU AI Act",
+  "GDPR": "GDPR",
+  "ISO42001": "ISO/IEC 42001",
+  "ISO23894": "ISO/IEC 23894",
+  "ISO27001": "ISO/IEC 27001",
+  "NISTRMF": "NIST AI RMF",
+  "NISTCSF": "NIST CSF 2.0",
+  "OWASPLLM": "OWASP LLM Top 10",
+  "ATLAS": "MITRE ATLAS",
+  "NIS2": "NIS2",
+  "DORA": "DORA",
+  "DATAACT": "EU Data Act",
+  "GAIAX": "Gaia-X",
+  "EUCS": "EUCS / C5 / SecNumCloud",
+  "OECD": "OECD AI Principles",
+  "ISO38507": "ISO/IEC 38507",
+  "ISO56002": "ISO 56001/56002",
+  "BMC": "Business Model Canvas",
+  "PSYSAFE": "Psychological safety",
+  "WCAG": "WCAG 2.2"
+ },
+ "clause_words": {}
+}

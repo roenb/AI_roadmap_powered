@@ -1,0 +1,200 @@
+/* Corporate identity layer.
+   1. Defaults used by scripts (both themes).
+   2. data-theme="jv": DeploySmart x tok ai joint venture - warm sand/beige base, cocoa ink, DeploySmart teal,
+      bronze/gold accent. Text colours meet WCAG 2.2 AA (>= 4.5:1) on their backgrounds (engine/tests check the pairs).
+   2b. data-theme="st": SmartTasks x tok ai - SmartTasks desktop UI on tok ai's warm canvas, logo coral + blue accents.
+   3. data-flow="rtl": mirrored layout flow (navigation, rails, progress, card order, roadmap) for the JV CI, also
+      when the text itself is left-to-right. Text direction always follows the language (dir attribute). */
+
+.logo .mark-st{display:none}
+:root{--viz-a:#5EEAD4;--viz-b:#818CF8;--viz-c:#6366F1;--viz-fill:rgba(20,184,166,.22);--ph1:#6366F1;--ph2:#0EA5E9;--ph3:#14B8A6;--ph4:#22C55E;--track:rgba(255,255,255,.1);--ink-strong:#fff;--line-strong:#334a70;--field-line:94,234,212;--field-dot:165,180,252;--field-alpha:.22;
+  --tip-bg:#0F2547;--tip-ink:#E6EDF7;--on-accent:#04211d}
+select option,select optgroup{background:var(--navy);color:var(--ink)}
+select option:checked{background:#12345F;color:#fff}
+::placeholder{color:var(--ink2);opacity:1}
+
+/* ------------------------------------------------------------------ 2. joint-venture palette */
+[data-theme="jv"]{
+  --navy:#3B2F22;--navy2:#4A3B2B;--deep:#F4ECDF;--ink:#2A241C;--ink2:#5E5446;--muted:#6E6250;
+  --teal:#0F766E;--teal2:#0B5F58;--indigo:#7A5C30;--amber:#9A6A12;--red:#B42318;--green:#2F7D46;--gold:#A8742A;--gold-text:#8A5E1E;
+  --card:rgba(255,253,248,.82);--card2:#F1E7D6;--line:#E2D5BF;--shadow:0 18px 50px rgba(74,59,43,.14);
+  --track:#E6DAC6;--ink-strong:#2A241C;--line-strong:#CDBB9C;--field-line:168,116,42;--field-dot:15,118,110;--field-alpha:.16;
+  --tip-bg:#3B2F22;--tip-ink:#F6EFE3;--on-accent:#fff;color-scheme:light}
+[data-theme="jv"] body{background:radial-gradient(1100px 650px at 85% -10%,#E9DCC6 0%,transparent 60%),
+  radial-gradient(900px 600px at -10% 35%,#EFE3CF 0%,transparent 55%),var(--deep);color:var(--ink)}
+[data-theme="jv"] header.top{background:rgba(244,236,223,.86);border-bottom:1px solid var(--line)}
+[data-theme="jv"] .logo svg rect{fill:#3B2F22;stroke:#3B2F22}
+[data-theme="jv"] .logo svg path{stroke:#E8D3A9}
+[data-theme="jv"] #brand{color:var(--ink)}
+#brand .x{margin-inline:8px;color:var(--muted);font-weight:400}
+#brand .partner{font-weight:800;letter-spacing:.2px}
+[data-theme="jv"] #brand .partner{color:var(--gold-text)}   /* 4.84:1 on the header; bronze #A8742A only for non-text accents */
+[data-theme="jv"] .btn{color:#fff;background:linear-gradient(135deg,#0F766E,#0B5F58);box-shadow:0 10px 26px rgba(15,118,110,.25)}
+[data-theme="jv"] .btn-sm{color:#fff!important}
+[data-theme="jv"] .btn-ghost{color:var(--ink);background:transparent;border:1px solid var(--line-strong);box-shadow:none}
+[data-theme="jv"] .grad{background:linear-gradient(100deg,#3B2F22 10%,#0F766E 55%,#A8742A 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="jv"][dir="rtl"] .grad{background:linear-gradient(260deg,#3B2F22 10%,#0F766E 55%,#A8742A 95%);-webkit-background-clip:text;background-clip:text}
+[data-theme="jv"] .card{backdrop-filter:none;box-shadow:0 1px 0 rgba(74,59,43,.04)}
+[data-theme="jv"] .kicker{color:var(--teal)}
+[data-theme="jv"] input,[data-theme="jv"] select,[data-theme="jv"] textarea{background:#FFFDF8;color:var(--ink);border-color:var(--line-strong)}
+[data-theme="jv"] input:focus,[data-theme="jv"] select:focus,[data-theme="jv"] textarea:focus{background:#fff;border-color:var(--teal)}
+[data-theme="jv"] .rail li.on .dot,[data-theme="jv"] .stage.done .bullet{color:#fff}
+[data-theme="jv"] .slots button.sel{color:var(--ink)}
+[data-theme="jv"] .gauge .val{fill:var(--ink)}
+[data-theme="jv"] .bars .track{background:var(--track)}
+[data-theme="jv"] .spinner{border-top-color:#fff}
+[data-theme="jv"] .lang select{background:#FFFDF8}
+/* native option lists inherit app.css "select option{background:var(--navy)}" (cocoa in JV) with dark ink -> unreadable.
+   Every field surface is set explicitly; all pairs are checked in Chrome (run_theme_ui.py, field contrast >= 4.5:1). */
+[data-theme="jv"] select option,[data-theme="jv"] select optgroup{background:#FFFDF8;color:var(--ink)}
+[data-theme="jv"] select option:checked{background:#E3F1EE;color:var(--ink)}
+[data-theme="jv"] select option:disabled{color:var(--muted)}
+[data-theme="jv"] ::placeholder{color:var(--muted);opacity:1}
+[data-theme="jv"] input:disabled,[data-theme="jv"] select:disabled,[data-theme="jv"] textarea:disabled{background:#F1E7D6;color:var(--ink2)}
+[data-theme="jv"] .dim:hover{border-color:var(--line-strong)}
+[data-theme="jv"] .avatar.lit{color:#fff}
+[data-theme="jv"] .chip{background:#FFFDF8;color:var(--ink)}
+[data-theme="jv"] .chip.on{background:#E3F1EE;border-color:var(--teal)}
+[data-theme="jv"] .token{background:#E3F1EE;border-color:var(--teal);color:var(--ink)}
+[data-theme="jv"] .tray{background:#FFFDF8}
+[data-theme="jv"] .chip.on::before{color:var(--teal)}
+[data-theme="jv"] .bd{background:#EFE6D6;color:#4A3B2B}
+[data-theme="jv"] .bd.us{background:#F8E1DD;color:#8A1C12}
+[data-theme="jv"] .bd.eu{background:#E4E3F1;color:#3B3576}
+[data-theme="jv"] .bd.self{background:#DCEFEB;color:#0B5F58}
+[data-theme="jv"] .bd.oss{background:#E0EFE3;color:#245F36}
+[data-theme="jv"] .bd.warn,[data-theme="jv"] .bd.hr{background:#F6E7C8;color:#6B4A0C}
+[data-theme="jv"] .notice{background:#F6E7C8;color:#4A3B2B}
+[data-theme="jv"] .tip{background:#FFFDF8;color:var(--ink2)}
+[data-theme="jv"] .whybtn{color:var(--teal);border-color:var(--teal)}
+[data-theme="jv"] .tour li span{background:var(--teal);color:#fff}
+[data-theme="jv"] .badge.done{background:#E0EFE3;color:#245F36}
+[data-theme="jv"] .badge.failed{background:#F8E1DD;color:#8A1C12}
+[data-theme="jv"] .badge.running,[data-theme="jv"] .badge.queued{background:#E4E3F1;color:#3B3576}
+[data-theme="jv"] .badge.review{background:#F6E7C8;color:#6B4A0C}
+[data-theme="jv"] pre.code{background:#EFE6D6}
+[data-theme="jv"] .hub-card::after{opacity:.1}
+[data-theme="jv"] .rail-note.saved{color:var(--teal)}
+[data-theme="jv"] .gl:focus-visible,[data-theme="jv"] .chip:focus-visible,[data-theme="jv"] .hub-card:focus-visible,
+[data-theme="jv"] .scale button:focus-visible,[data-theme="jv"] .whybtn:focus-visible{outline-color:#A8742A}
+
+/* ------------------------------------------------------------------ 2b. SmartTasks x tok ai palette ("st") */
+[data-theme="st"]{
+  --navy:#1F2433;--navy2:#374151;--deep:#F7F4EF;--ink:#1F2433;--ink2:#4B5263;--muted:#5F6472;
+  --teal:#2563EB;--teal2:#1D4ED8;--indigo:#4F46E5;--amber:#B45309;--red:#C2334A;--green:#15803D;--gold:#E5484D;--gold-text:#8A5E1E;
+  --card:#FFFFFF;--card2:#F1EEE8;--line:#E8E2D8;--shadow:0 18px 50px rgba(31,36,51,.08);
+  --track:#E8E2D8;--ink-strong:#1F2433;--line-strong:#D6D0C4;--field-line:229,72,77;--field-dot:37,99,235;--field-alpha:.16;
+  --tip-bg:#1F2433;--tip-ink:#F7F4EF;--on-accent:#fff;color-scheme:light}
+[data-theme="st"] body{background:radial-gradient(1100px 650px at 85% -10%,#FBE6E8 0%,transparent 60%),
+  radial-gradient(900px 600px at -10% 35%,#E8EEFD 0%,transparent 55%),var(--deep);color:var(--ink)}
+[data-theme="st"] header.top{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+[data-theme="st"] .logo .mark-ds rect{fill:#1F2433;stroke:#1F2433}
+[data-theme="st"] .logo .mark-ds path{stroke:#FFFFFF}
+[data-theme="st"] #brand{color:var(--ink)}
+#brand .x{margin-inline:8px;color:var(--muted);font-weight:400}
+#brand .partner{font-weight:800;letter-spacing:.2px}
+[data-theme="st"] #brand .partner{color:var(--gold-text)}   /* 4.84:1 on the header; bronze #E5484D only for non-text accents */
+[data-theme="st"] .btn{color:#fff;background:linear-gradient(135deg,#2563EB,#1D4ED8);box-shadow:0 10px 26px rgba(37,99,235,.22)}
+[data-theme="st"] .btn-sm{color:#fff!important}
+[data-theme="st"] .btn-ghost{color:var(--ink);background:transparent;border:1px solid var(--line-strong);box-shadow:none}
+[data-theme="st"] .grad{background:linear-gradient(100deg,#1F2433 10%,#2563EB 55%,#E5484D 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="st"][dir="rtl"] .grad{background:linear-gradient(260deg,#1F2433 10%,#2563EB 55%,#E5484D 95%);-webkit-background-clip:text;background-clip:text}
+[data-theme="st"] .card{backdrop-filter:none;box-shadow:0 1px 0 rgba(31,36,51,.05)}
+[data-theme="st"] .kicker{color:var(--teal)}
+[data-theme="st"] input,[data-theme="st"] select,[data-theme="st"] textarea{background:#FFFFFF;color:var(--ink);border-color:var(--line-strong)}
+[data-theme="st"] input:focus,[data-theme="st"] select:focus,[data-theme="st"] textarea:focus{background:#fff;border-color:var(--teal)}
+[data-theme="st"] .rail li.on .dot,[data-theme="st"] .stage.done .bullet{color:#fff}
+[data-theme="st"] .slots button.sel{color:var(--ink)}
+[data-theme="st"] .gauge .val{fill:var(--ink)}
+[data-theme="st"] .bars .track{background:var(--track)}
+[data-theme="st"] .spinner{border-top-color:#fff}
+[data-theme="st"] .lang select{background:#FFFFFF}
+/* native option lists inherit app.css "select option{background:var(--navy)}" (cocoa in JV) with dark ink -> unreadable.
+   Every field surface is set explicitly; all pairs are checked in Chrome (run_theme_ui.py, field contrast >= 4.5:1). */
+[data-theme="st"] select option,[data-theme="st"] select optgroup{background:#FFFFFF;color:var(--ink)}
+[data-theme="st"] select option:checked{background:#E7EEFE;color:var(--ink)}
+[data-theme="st"] select option:disabled{color:var(--muted)}
+[data-theme="st"] ::placeholder{color:var(--muted);opacity:1}
+[data-theme="st"] input:disabled,[data-theme="st"] select:disabled,[data-theme="st"] textarea:disabled{background:#F1EEE8;color:var(--ink2)}
+[data-theme="st"] .dim:hover{border-color:var(--line-strong)}
+[data-theme="st"] .avatar.lit{color:#fff}
+[data-theme="st"] .chip{background:#FFFFFF;color:var(--ink)}
+[data-theme="st"] .chip.on{background:#E7EEFE;border-color:var(--teal)}
+[data-theme="st"] .token{background:#E7EEFE;border-color:var(--teal);color:var(--ink)}
+[data-theme="st"] .tray{background:#FFFFFF}
+[data-theme="st"] .chip.on::before{color:var(--teal)}
+[data-theme="st"] .bd{background:#F3F0EA;color:#374151}
+[data-theme="st"] .bd.us{background:#FDE7E9;color:#A3192E}
+[data-theme="st"] .bd.eu{background:#E8E8FB;color:#3730A3}
+[data-theme="st"] .bd.self{background:#E3ECFD;color:#1D4ED8}
+[data-theme="st"] .bd.oss{background:#E3F4E8;color:#166534}
+[data-theme="st"] .bd.warn,[data-theme="st"] .bd.hr{background:#FDF1DC;color:#7A4A05}
+[data-theme="st"] .notice{background:#FDF1DC;color:#374151}
+[data-theme="st"] .tip{background:#FFFFFF;color:var(--ink2)}
+[data-theme="st"] .whybtn{color:var(--teal);border-color:var(--teal)}
+[data-theme="st"] .tour li span{background:var(--teal);color:#fff}
+[data-theme="st"] .badge.done{background:#E3F4E8;color:#166534}
+[data-theme="st"] .badge.failed{background:#FDE7E9;color:#A3192E}
+[data-theme="st"] .badge.running,[data-theme="st"] .badge.queued{background:#E8E8FB;color:#3730A3}
+[data-theme="st"] .badge.review{background:#FDF1DC;color:#7A4A05}
+[data-theme="st"] pre.code{background:#F3F0EA}
+[data-theme="st"] .hub-card::after{opacity:.1}
+[data-theme="st"] .rail-note.saved{color:var(--teal)}
+[data-theme="st"] .gl:focus-visible,[data-theme="st"] .chip:focus-visible,[data-theme="st"] .hub-card:focus-visible,
+[data-theme="st"] .scale button:focus-visible,[data-theme="st"] .whybtn:focus-visible{outline-color:#E5484D}
+
+/* SmartTasks x tok ai: the SmartTasks desktop UI (white header and cards, indigo pills, blue primary actions) on tok ai's
+   warm canvas, with the SmartTasks logo colours - coral #E5484D and blue #2563EB - as the brand accents. */
+[data-theme="st"] #brand .partner{color:#8A5E1E}
+[data-theme="st"]{--viz-a:#2563EB;--viz-b:#E5484D;--viz-c:#4F46E5;--viz-fill:rgba(37,99,235,.13);--ph1:#E5484D;--ph2:#4F46E5;--ph3:#2563EB;--ph4:#15803D}
+[data-theme="jv"]{--viz-a:#0F766E;--viz-b:#A8742A;--viz-c:#7A5C30;--viz-fill:rgba(15,118,110,.16);--ph1:#7A5C30;--ph2:#0F766E;--ph3:#9A6A12;--ph4:#2F7D46}
+[data-theme="st"] .logo .mark-ds{display:none}
+[data-theme="st"] .logo .mark-st{display:block}
+[data-theme="st"] .card{background:#FFFFFF;border:1px solid var(--line);box-shadow:0 1px 2px rgba(31,36,51,.05),0 8px 24px rgba(31,36,51,.04)}
+[data-theme="st"] .grad{background:linear-gradient(100deg,#E5484D 5%,#4F46E5 50%,#2563EB 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="st"][dir="rtl"] .grad{background:linear-gradient(260deg,#E5484D 5%,#4F46E5 50%,#2563EB 95%);-webkit-background-clip:text;background-clip:text}
+[data-theme="st"] .kicker{color:#4F46E5}
+[data-theme="st"] .btn-sm{background:#4F46E5;box-shadow:none;border-radius:10px}
+[data-theme="st"] header.top{box-shadow:0 1px 0 rgba(31,36,51,.04)}
+[data-theme="st"] .hub-card::before,[data-theme="st"] .brandbar{background:linear-gradient(90deg,#E5484D,#2563EB)}
+[data-theme="st"] .chip.on::before{color:#2563EB}
+[data-theme="st"] .gl:focus-visible,[data-theme="st"] .chip:focus-visible,[data-theme="st"] .hub-card:focus-visible,
+[data-theme="st"] .scale button:focus-visible,[data-theme="st"] .whybtn:focus-visible{outline-color:#E5484D}
+
+/* ------------------------------------------------------------------ 3. mirrored layout flow */
+/* Structural containers flow right-to-left; their text blocks keep the language's own direction. */
+[data-flow="rtl"] header.top,[data-flow="rtl"] header.top nav{flex-direction:row-reverse}
+[data-flow="rtl"][dir="ltr"] .wrap.wiz,[data-flow="rtl"][dir="ltr"] .hero,[data-flow="rtl"][dir="ltr"] .grid2,
+[data-flow="rtl"][dir="ltr"] .hub-grid,[data-flow="rtl"][dir="ltr"] .dims,[data-flow="rtl"][dir="ltr"] .steps,
+[data-flow="rtl"][dir="ltr"] .stat-row,[data-flow="rtl"][dir="ltr"] .timeline,[data-flow="rtl"][dir="ltr"] .tour,
+[data-flow="rtl"][dir="ltr"] .private,[data-flow="rtl"][dir="ltr"] .res-hero{direction:rtl}
+[data-flow="rtl"][dir="ltr"] .wrap.wiz>*,[data-flow="rtl"][dir="ltr"] .hero>*,[data-flow="rtl"][dir="ltr"] .grid2>*,
+[data-flow="rtl"][dir="ltr"] .hub-grid>*,[data-flow="rtl"][dir="ltr"] .dims>*,[data-flow="rtl"][dir="ltr"] .steps>*,
+[data-flow="rtl"][dir="ltr"] .stat-row>*,[data-flow="rtl"][dir="ltr"] .timeline>*,[data-flow="rtl"][dir="ltr"] .tour>*,
+[data-flow="rtl"][dir="ltr"] .private>*,[data-flow="rtl"][dir="ltr"] .res-hero>*{direction:ltr}
+/* the answer scale, chips and navigation read from the right: first option at the right edge, "Next" on the left */
+[data-flow="rtl"][dir="ltr"] .scale,[data-flow="rtl"][dir="ltr"] .choice{direction:rtl}
+[data-flow="rtl"][dir="ltr"] .scale>*,[data-flow="rtl"][dir="ltr"] .choice>*{direction:ltr}
+[data-flow="rtl"][dir="ltr"] .chips,[data-flow="rtl"][dir="ltr"] .navrow,
+[data-flow="rtl"][dir="ltr"] .cta,[data-flow="rtl"][dir="ltr"] .cta-bar,[data-flow="rtl"][dir="ltr"] .tags,
+[data-flow="rtl"][dir="ltr"] .legend-bd,[data-flow="rtl"][dir="ltr"] .q .std,[data-flow="rtl"][dir="ltr"] .hub-meta,[data-flow="rtl"][dir="ltr"] .hub-std{flex-direction:row-reverse}
+[data-flow="rtl"][dir="ltr"] .navrow{justify-content:space-between}
+[data-flow="rtl"][dir="ltr"] .chips{justify-content:flex-start}
+/* progress and bars grow from the right; rings fill anticlockwise */
+[data-flow="rtl"][dir="ltr"] .bars .row,[data-flow="rtl"][dir="ltr"] .stdrow{direction:rtl}
+[data-flow="rtl"][dir="ltr"] .bars .row>span,[data-flow="rtl"][dir="ltr"] .stdrow>span{direction:ltr;text-align:right}
+[data-flow="rtl"][dir="ltr"] .stack{flex-direction:row-reverse}
+[data-flow="rtl"] .ringbox svg circle+circle,[data-flow="rtl"] #garc{transform-box:fill-box;transform-origin:center;transform:scaleX(-1) rotate(-90deg)}
+/* accents sit on the leading edge of the mirrored flow */
+[data-flow="rtl"][dir="ltr"] .risk{border-inline-start:0;border-inline-end:4px solid var(--c)}
+[data-flow="rtl"][dir="ltr"] .notice{border-left:0;border-right:3px solid var(--amber)}
+[data-flow="rtl"][dir="ltr"] .rail{text-align:right}
+[data-flow="rtl"][dir="ltr"] .rail li{flex-direction:row-reverse}
+[data-flow="rtl"][dir="ltr"] .ringbox{flex-direction:row-reverse}
+[data-flow="rtl"][dir="ltr"] .kicker,[data-flow="rtl"][dir="ltr"] .panel>h2,[data-flow="rtl"][dir="ltr"] .chapter h2,
+[data-flow="rtl"][dir="ltr"] .hub h2{text-align:right}
+[data-flow="rtl"][dir="ltr"] .tipbox{inset-inline-start:auto;inset-inline-end:-8px}
+
+/* DS_SCALE_FLOW=reading: keep answer scales, choices and chips in reading order inside a mirrored frame */
+[data-flow="rtl"][data-scale="reading"][dir="ltr"] .scale,[data-flow="rtl"][data-scale="reading"][dir="ltr"] .choice{direction:ltr}
+[data-flow="rtl"][data-scale="reading"][dir="ltr"] .chips{flex-direction:row}

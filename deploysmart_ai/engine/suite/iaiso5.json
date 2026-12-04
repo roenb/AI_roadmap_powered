@@ -1,0 +1,782 @@
+{
+ "framework": "IAIso Framework v5.0",
+ "source": "https://github.com/SmartTasksOrg/IAISO (README: The 7-Layer Containment Model; The 5 Core Invariants)",
+ "_doc": "Maps assessment answers onto the IAIso v5.0 containment layers and core invariants. A layer's score is the mean answer (0-4, as %) of every answered question whose maps_to contains one of the layer's controls (suite) or whose id is listed (readiness). Status: >= 75 in_place, >= 40 partial, < 40 gap, no question = not_covered; 'applies_if' role rules give not_applicable. Deterministic; no model involved.",
+ "layers": [
+  {
+   "id": "L0",
+   "controls": [
+    "LLM10",
+    "EUCS-H",
+    "GAIAX-L",
+    "DATAACT-23",
+    "ISO27001-5.23",
+    "ISO27001-8.12",
+    "ISO27001-8.24",
+    "GDPR-25",
+    "GDPR-32"
+   ],
+   "readiness": [
+    "t2",
+    "t4",
+    "g3"
+   ],
+   "why": "IAIso L0 = hard caps outside the model; organisational analogue: cost/usage limits, hosting location, technical data protection."
+  },
+  {
+   "id": "L1",
+   "controls": [
+    "EUAIA-9",
+    "EUAIA-10",
+    "EUAIA-15",
+    "EUAIA-17",
+    "ISO42001-A.7",
+    "LLM04"
+   ],
+   "readiness": [
+    "d2"
+   ],
+   "applies_if": {
+    "role_in": [
+     "provider",
+     "both"
+    ],
+    "readiness_answer_min": {
+     "p2": 2
+    }
+   },
+   "why": "IAIso L1 = bounds on optimisation; analogue: training-data quality, robustness, poisoning defences - only for builders."
+  },
+  {
+   "id": "L2",
+   "controls": [
+    "LLM01",
+    "LLM05",
+    "LLM06",
+    "LLM07",
+    "ISO27001-5.15",
+    "ISO42001-A.6"
+   ],
+   "readiness": [
+    "g3",
+    "t3"
+   ],
+   "why": "IAIso L2 = planning depth and tool-expansion limits; analogue: tool permissions, least privilege, prompt-injection and output handling."
+  },
+  {
+   "id": "L3",
+   "controls": [
+    "LLM03",
+    "ISO27001-5.19",
+    "ISO42001-A.10",
+    "GDPR-28",
+    "GDPR-44",
+    "DORA-3P",
+    "DATAACT-32",
+    "BMC-KP"
+   ],
+   "readiness": [
+    "t1",
+    "t3"
+   ],
+   "why": "IAIso L3 = coupling across agents/systems; analogue: dependence on suppliers, processors and data transfers."
+  },
+  {
+   "id": "L3.5",
+   "controls": [
+    "ISO27001-8.16",
+    "NISTCSF-DE",
+    "ISO42001-9",
+    "NISTRMF-MEA",
+    "ATLAS-RT",
+    "ISO27001-8.25",
+    "DORA-TEST"
+   ],
+   "readiness": [
+    "t4",
+    "v3"
+   ],
+   "why": "IAIso L3.5 = regime-shift and drift detection; analogue: monitoring, testing, red teaming."
+  },
+  {
+   "id": "L4",
+   "controls": [
+    "EUAIA-14",
+    "GDPR-22",
+    "EUAIA-73",
+    "ISO27001-5.24",
+    "NISTCSF-RS",
+    "NIS2-23",
+    "GDPR-33",
+    "NISTRMF-MAN",
+    "EUAIA-26"
+   ],
+   "readiness": [
+    "g2",
+    "v4"
+   ],
+   "why": "IAIso L4 = halt and multi-party human authorisation; analogue: human oversight, escalation, incident response and reporting."
+  },
+  {
+   "id": "L5",
+   "controls": [
+    "EUAIA-4",
+    "ISO42001-5",
+    "ISO42001-6",
+    "ISO42001-7",
+    "NISTRMF-GOV",
+    "NISTRMF-MAP",
+    "ISO38507-G",
+    "NIS2-20",
+    "NIS2-21",
+    "DORA-ICT",
+    "GDPR-5",
+    "GDPR-6",
+    "GDPR-13",
+    "GDPR-30",
+    "GDPR-35",
+    "EUAIA-27",
+    "ISO42001-A.4",
+    "ISO27001-5.9",
+    "EUAIA-11",
+    "EUAIA-50",
+    "NISTCSF-GV",
+    "ISO27001-6.3",
+    "OECD-1",
+    "ISO23894-6"
+   ],
+   "readiness": [
+    "g1",
+    "g4",
+    "s2",
+    "p1"
+   ],
+   "why": "IAIso L5 = consent scopes and organisational accountability; analogue: policy, roles, records, lawful basis, impact assessment."
+  },
+  {
+   "id": "L6",
+   "controls": [
+    "EUAIA-5",
+    "EUAIA-6",
+    "ISO42001-6.1.4"
+   ],
+   "readiness": [
+    "g2"
+   ],
+   "why": "IAIso L6 = singleton prevention, replication caps, isolation; analogue: prohibited practices and high-risk classification."
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "controls": [
+    "LLM10"
+   ],
+   "readiness": [
+    "t4"
+   ],
+   "why": "Bounded pressure measured at infrastructure level -> usage/cost caps measured outside the model."
+  },
+  {
+   "id": "I2",
+   "controls": [
+    "LLM02",
+    "LLM07",
+    "ISO27001-8.12",
+    "GDPR-5",
+    "GDPR-25"
+   ],
+   "readiness": [
+    "g3"
+   ],
+   "why": "No learning across resets; persistent state needs consent -> no retention or training on data without consent."
+  },
+  {
+   "id": "I3",
+   "controls": [
+    "ISO42001-9",
+    "NISTRMF-MEA",
+    "ISO27001-8.16",
+    "NISTCSF-DE",
+    "ATLAS-RT"
+   ],
+   "readiness": [
+    "t4"
+   ],
+   "why": "Clocked evaluation -> periodic review, monitoring and testing."
+  },
+  {
+   "id": "I4",
+   "controls": [
+    "LLM06",
+    "ISO27001-5.15",
+    "GDPR-6",
+    "EUAIA-14"
+   ],
+   "readiness": [
+    "g1"
+   ],
+   "why": "Consent-bounded expansion -> explicit approval of new tools and permissions."
+  },
+  {
+   "id": "I5",
+   "controls": [
+    "EUAIA-11",
+    "GDPR-30",
+    "ISO27001-8.16"
+   ],
+   "readiness": [
+    "g4"
+   ],
+   "why": "No proxy optimisation; pressure computed outside the model -> evidence logged outside the model."
+  }
+ ],
+ "i18n": {
+  "en": {
+   "kicker": "IAIso Framework v5.0",
+   "title": "IAIso 5 analysis",
+   "lead": "How your answers map onto the seven containment layers and five core invariants of the IAIso Framework v5.0 (SmartTasks). Each layer shows the share of mapped practices you already have in place, and the weakest one.",
+   "overall": "Containment readiness",
+   "layer": "Layer",
+   "status": "Status",
+   "score": "Score",
+   "weakest": "Weakest practice",
+   "inv_title": "Core invariants",
+   "disclaimer": "IAIso v5.0 is a preview framework for bounding AI operations. This analysis maps your self-assessment onto it; it is not a certification or a technical test of your systems. Which questions count towards which layer is DeploySmart's interpretation of IAIso for organisations.",
+   "not_covered_note": "This assessment does not ask about this layer.",
+   "na_note": "Applies to organisations that train or fine-tune models.",
+   "st": {
+    "in_place": "In place",
+    "partial": "Partial",
+    "gap": "Gap",
+    "not_covered": "Not covered",
+    "not_applicable": "Not applicable"
+   },
+   "layers": {
+    "L0": [
+     "Physical boundaries",
+     "Hard limits outside the model: cost and usage caps, timeouts, where it runs, the ability to switch it off."
+    ],
+    "L1": [
+     "Optimisation bounds",
+     "Limits on how models are trained or tuned: data quality, robustness, poisoning defences."
+    ],
+    "L2": [
+     "Memory & planning",
+     "What an AI may plan and do: tool permissions, least privilege, prompt-injection defences, output handling."
+    ],
+    "L3": [
+     "Ecosystem coupling",
+     "Dependence on vendors and other systems: supply chain, processors, data transfers."
+    ],
+    "L3.5": [
+     "Regime shift",
+     "Noticing when AI behaviour or use changes: monitoring, drift, testing, red teaming."
+    ],
+    "L4": [
+     "Escalation bridge",
+     "Humans take over: oversight, escalation, incident response and reporting."
+    ],
+    "L5": [
+     "Self-governance",
+     "Consent, accountability and records: policy, roles, literacy, impact assessments."
+    ],
+    "L6": [
+     "Existential guards",
+     "Lines that are never crossed: prohibited uses, high-risk classification and isolation."
+    ]
+   },
+   "inv": {
+    "I1": [
+     "Bounded pressure",
+     "Usage and cost are capped and measured."
+    ],
+    "I2": [
+     "No learning across resets",
+     "Data is not retained or learned from without consent."
+    ],
+    "I3": [
+     "Clocked evaluation",
+     "AI is reviewed and tested at fixed intervals."
+    ],
+    "I4": [
+     "Consent-bounded expansion",
+     "New tools and permissions need explicit approval."
+    ],
+    "I5": [
+     "No proxy optimisation",
+     "Evidence is logged outside the model and cannot be gamed by it."
+    ]
+   },
+   "basis": "Questions"
+  },
+  "de": {
+   "kicker": "IAIso Framework v5.0",
+   "title": "IAIso-5-Analyse",
+   "lead": "Wie Ihre Antworten auf die sieben Eindämmungsebenen und fünf Kern-Invarianten des IAIso Framework v5.0 (SmartTasks) abbilden. Jede Ebene zeigt den Anteil der zugeordneten Praktiken, die Sie bereits umsetzen, und die schwächste.",
+   "overall": "Eindämmungsreife",
+   "layer": "Ebene",
+   "status": "Status",
+   "score": "Wert",
+   "weakest": "Schwächste Praxis",
+   "inv_title": "Kern-Invarianten",
+   "disclaimer": "IAIso v5.0 ist ein Framework im Vorschaustadium zur Begrenzung von KI-Betrieb. Diese Analyse bildet Ihre Selbsteinschätzung darauf ab; sie ist keine Zertifizierung und kein technischer Test Ihrer Systeme. Welche Fragen welcher Ebene zugeordnet sind, ist DeploySmarts Auslegung von IAIso für Organisationen.",
+   "not_covered_note": "Dieses Assessment fragt diese Ebene nicht ab.",
+   "na_note": "Gilt für Organisationen, die Modelle trainieren oder feinabstimmen.",
+   "st": {
+    "in_place": "Umgesetzt",
+    "partial": "Teilweise",
+    "gap": "Lücke",
+    "not_covered": "Nicht erfasst",
+    "not_applicable": "Nicht zutreffend"
+   },
+   "layers": {
+    "L0": [
+     "Physische Grenzen",
+     "Harte Grenzen außerhalb des Modells: Kosten- und Nutzungslimits, Timeouts, Betriebsort, Abschaltbarkeit."
+    ],
+    "L1": [
+     "Optimierungsgrenzen",
+     "Grenzen für Training und Feinabstimmung: Datenqualität, Robustheit, Schutz vor Poisoning."
+    ],
+    "L2": [
+     "Gedächtnis & Planung",
+     "Was eine KI planen und tun darf: Werkzeugrechte, minimale Rechte, Schutz vor Prompt Injection, Umgang mit Ausgaben."
+    ],
+    "L3": [
+     "Ökosystem-Kopplung",
+     "Abhängigkeit von Anbietern und anderen Systemen: Lieferkette, Auftragsverarbeiter, Datenübermittlungen."
+    ],
+    "L3.5": [
+     "Regimewechsel",
+     "Erkennen, wenn sich KI-Verhalten oder -Nutzung ändert: Überwachung, Drift, Tests, Red Teaming."
+    ],
+    "L4": [
+     "Eskalationsbrücke",
+     "Menschen übernehmen: Aufsicht, Eskalation, Reaktion auf Vorfälle und Meldungen."
+    ],
+    "L5": [
+     "Selbststeuerung",
+     "Einwilligung, Verantwortlichkeit und Nachweise: Richtlinie, Rollen, Kompetenz, Folgenabschätzungen."
+    ],
+    "L6": [
+     "Existenzielle Schutzmechanismen",
+     "Grenzen, die nie überschritten werden: verbotene Praktiken, Hochrisiko-Einstufung und Isolation."
+    ]
+   },
+   "inv": {
+    "I1": [
+     "Begrenzter Druck",
+     "Nutzung und Kosten sind gedeckelt und gemessen."
+    ],
+    "I2": [
+     "Kein Lernen über Resets hinweg",
+     "Daten werden ohne Einwilligung nicht gespeichert oder zum Lernen genutzt."
+    ],
+    "I3": [
+     "Getaktete Bewertung",
+     "KI wird in festen Abständen überprüft und getestet."
+    ],
+    "I4": [
+     "Einwilligungsgebundene Erweiterung",
+     "Neue Werkzeuge und Rechte brauchen eine ausdrückliche Freigabe."
+    ],
+    "I5": [
+     "Keine Ersatzoptimierung",
+     "Nachweise werden außerhalb des Modells protokolliert und sind von ihm nicht manipulierbar."
+    ]
+   },
+   "basis": "Fragen"
+  },
+  "fr": {
+   "kicker": "IAIso Framework v5.0",
+   "title": "Analyse IAIso 5",
+   "lead": "Comment vos réponses se projettent sur les sept couches de confinement et les cinq invariants fondamentaux de l'IAIso Framework v5.0 (SmartTasks). Chaque couche indique la part des pratiques associées déjà en place, et la plus faible.",
+   "overall": "Maturité de confinement",
+   "layer": "Couche",
+   "status": "Statut",
+   "score": "Score",
+   "weakest": "Pratique la plus faible",
+   "inv_title": "Invariants fondamentaux",
+   "disclaimer": "IAIso v5.0 est un cadre en préversion pour borner l'exploitation de l'IA. Cette analyse y projette votre auto-évaluation ; ce n'est ni une certification ni un test technique de vos systèmes. L'affectation des questions aux couches est l'interprétation d'IAIso par DeploySmart pour les organisations.",
+   "not_covered_note": "Cette évaluation ne porte pas sur cette couche.",
+   "na_note": "Concerne les organisations qui entraînent ou affinent des modèles.",
+   "st": {
+    "in_place": "En place",
+    "partial": "Partiel",
+    "gap": "Lacune",
+    "not_covered": "Non couvert",
+    "not_applicable": "Non applicable"
+   },
+   "layers": {
+    "L0": [
+     "Limites physiques",
+     "Limites strictes hors du modèle : plafonds de coût et d'usage, délais, lieu d'exécution, possibilité d'arrêt."
+    ],
+    "L1": [
+     "Bornes d'optimisation",
+     "Limites à l'entraînement et à l'affinage : qualité des données, robustesse, défense contre l'empoisonnement."
+    ],
+    "L2": [
+     "Mémoire et planification",
+     "Ce qu'une IA peut planifier et faire : droits sur les outils, moindre privilège, défense contre l'injection de prompt, traitement des sorties."
+    ],
+    "L3": [
+     "Couplage à l'écosystème",
+     "Dépendance aux fournisseurs et autres systèmes : chaîne d'approvisionnement, sous-traitants, transferts de données."
+    ],
+    "L3.5": [
+     "Changement de régime",
+     "Détecter quand le comportement ou l'usage de l'IA change : surveillance, dérive, tests, red teaming."
+    ],
+    "L4": [
+     "Pont d'escalade",
+     "L'humain reprend la main : supervision, escalade, réponse aux incidents et notification."
+    ],
+    "L5": [
+     "Auto-gouvernance",
+     "Consentement, responsabilité et traces : politique, rôles, culture IA, analyses d'impact."
+    ],
+    "L6": [
+     "Garde-fous existentiels",
+     "Les lignes jamais franchies : pratiques interdites, classification à haut risque et isolement."
+    ]
+   },
+   "inv": {
+    "I1": [
+     "Pression bornée",
+     "L'usage et les coûts sont plafonnés et mesurés."
+    ],
+    "I2": [
+     "Aucun apprentissage entre réinitialisations",
+     "Les données ne sont ni conservées ni apprises sans consentement."
+    ],
+    "I3": [
+     "Évaluation cadencée",
+     "L'IA est revue et testée à intervalles fixes."
+    ],
+    "I4": [
+     "Extension sous consentement",
+     "Tout nouvel outil ou droit exige une approbation explicite."
+    ],
+    "I5": [
+     "Pas d'optimisation par procuration",
+     "Les preuves sont journalisées hors du modèle, qui ne peut pas les manipuler."
+    ]
+   },
+   "basis": "Questions"
+  },
+  "es": {
+   "kicker": "IAIso Framework v5.0",
+   "title": "Análisis IAIso 5",
+   "lead": "Cómo se proyectan sus respuestas sobre las siete capas de contención y las cinco invariantes fundamentales del IAIso Framework v5.0 (SmartTasks). Cada capa muestra la proporción de prácticas asociadas que ya aplica, y la más débil.",
+   "overall": "Madurez de contención",
+   "layer": "Capa",
+   "status": "Estado",
+   "score": "Puntuación",
+   "weakest": "Práctica más débil",
+   "inv_title": "Invariantes fundamentales",
+   "disclaimer": "IAIso v5.0 es un marco en versión preliminar para acotar la operación de la IA. Este análisis proyecta su autoevaluación sobre él; no es una certificación ni una prueba técnica de sus sistemas. La asignación de preguntas a capas es la interpretación de IAIso que hace DeploySmart para organizaciones.",
+   "not_covered_note": "Esta evaluación no pregunta por esta capa.",
+   "na_note": "Aplica a organizaciones que entrenan o ajustan modelos.",
+   "st": {
+    "in_place": "Implantado",
+    "partial": "Parcial",
+    "gap": "Carencia",
+    "not_covered": "No cubierto",
+    "not_applicable": "No aplica"
+   },
+   "layers": {
+    "L0": [
+     "Límites físicos",
+     "Límites estrictos fuera del modelo: topes de coste y uso, tiempos máximos, dónde se ejecuta, capacidad de apagarlo."
+    ],
+    "L1": [
+     "Límites de optimización",
+     "Límites al entrenamiento y ajuste: calidad de datos, robustez, defensa frente al envenenamiento."
+    ],
+    "L2": [
+     "Memoria y planificación",
+     "Lo que una IA puede planificar y hacer: permisos de herramientas, mínimo privilegio, defensa frente a la inyección de prompts, gestión de salidas."
+    ],
+    "L3": [
+     "Acoplamiento al ecosistema",
+     "Dependencia de proveedores y otros sistemas: cadena de suministro, encargados, transferencias de datos."
+    ],
+    "L3.5": [
+     "Cambio de régimen",
+     "Detectar cuándo cambia el comportamiento o el uso de la IA: monitorización, deriva, pruebas, red teaming."
+    ],
+    "L4": [
+     "Puente de escalado",
+     "Las personas toman el control: supervisión, escalado, respuesta y notificación de incidentes."
+    ],
+    "L5": [
+     "Autogobierno",
+     "Consentimiento, responsabilidad y registros: política, roles, alfabetización, evaluaciones de impacto."
+    ],
+    "L6": [
+     "Salvaguardas existenciales",
+     "Líneas que nunca se cruzan: prácticas prohibidas, clasificación de alto riesgo y aislamiento."
+    ]
+   },
+   "inv": {
+    "I1": [
+     "Presión acotada",
+     "El uso y el coste tienen tope y se miden."
+    ],
+    "I2": [
+     "Sin aprendizaje entre reinicios",
+     "Los datos no se conservan ni se aprenden sin consentimiento."
+    ],
+    "I3": [
+     "Evaluación periódica",
+     "La IA se revisa y se prueba a intervalos fijos."
+    ],
+    "I4": [
+     "Expansión sujeta a consentimiento",
+     "Cada nueva herramienta o permiso requiere aprobación explícita."
+    ],
+    "I5": [
+     "Sin optimización sustitutiva",
+     "Las evidencias se registran fuera del modelo y este no puede manipularlas."
+    ]
+   },
+   "basis": "Preguntas"
+  },
+  "vi": {
+   "kicker": "IAIso Framework v5.0",
+   "title": "Phân tích IAIso 5",
+   "lead": "Câu trả lời của bạn ánh xạ thế nào lên bảy lớp kiểm soát và năm bất biến cốt lõi của IAIso Framework v5.0 (SmartTasks). Mỗi lớp cho thấy tỷ lệ thực hành liên quan bạn đã có, và thực hành yếu nhất.",
+   "overall": "Mức sẵn sàng kiểm soát",
+   "layer": "Lớp",
+   "status": "Trạng thái",
+   "score": "Điểm",
+   "weakest": "Thực hành yếu nhất",
+   "inv_title": "Bất biến cốt lõi",
+   "disclaimer": "IAIso v5.0 là khung ở giai đoạn xem trước để giới hạn việc vận hành AI. Phân tích này ánh xạ phần tự đánh giá của bạn lên khung đó; đây không phải chứng nhận hay kiểm thử kỹ thuật hệ thống của bạn. Việc gán câu hỏi vào từng lớp là cách DeploySmart diễn giải IAIso cho tổ chức.",
+   "not_covered_note": "Bài đánh giá này không hỏi về lớp này.",
+   "na_note": "Áp dụng cho tổ chức tự huấn luyện hoặc tinh chỉnh mô hình.",
+   "st": {
+    "in_place": "Đã có",
+    "partial": "Một phần",
+    "gap": "Thiếu",
+    "not_covered": "Chưa đánh giá",
+    "not_applicable": "Không áp dụng"
+   },
+   "layers": {
+    "L0": [
+     "Ranh giới vật lý",
+     "Giới hạn cứng bên ngoài mô hình: trần chi phí và mức dùng, thời gian chờ, nơi chạy, khả năng tắt."
+    ],
+    "L1": [
+     "Giới hạn tối ưu hóa",
+     "Giới hạn khi huấn luyện hoặc tinh chỉnh mô hình: chất lượng dữ liệu, độ bền vững, chống đầu độc dữ liệu."
+    ],
+    "L2": [
+     "Bộ nhớ & lập kế hoạch",
+     "Điều AI được phép lên kế hoạch và làm: quyền dùng công cụ, đặc quyền tối thiểu, chống chèn prompt, xử lý đầu ra."
+    ],
+    "L3": [
+     "Liên kết hệ sinh thái",
+     "Phụ thuộc vào nhà cung cấp và hệ thống khác: chuỗi cung ứng, bên xử lý, chuyển dữ liệu."
+    ],
+    "L3.5": [
+     "Chuyển đổi chế độ",
+     "Nhận biết khi hành vi hoặc cách dùng AI thay đổi: giám sát, trôi dạt, kiểm thử, red teaming."
+    ],
+    "L4": [
+     "Cầu leo thang",
+     "Con người tiếp quản: giám sát, leo thang, ứng phó và báo cáo sự cố."
+    ],
+    "L5": [
+     "Tự quản trị",
+     "Sự đồng ý, trách nhiệm và hồ sơ: chính sách, vai trò, hiểu biết AI, đánh giá tác động."
+    ],
+    "L6": [
+     "Bảo vệ tồn vong",
+     "Những ranh giới không bao giờ vượt qua: hành vi bị cấm, phân loại rủi ro cao và cách ly."
+    ]
+   },
+   "inv": {
+    "I1": [
+     "Áp lực có giới hạn",
+     "Mức dùng và chi phí có trần và được đo."
+    ],
+    "I2": [
+     "Không học qua các lần đặt lại",
+     "Dữ liệu không được lưu giữ hay dùng để học khi chưa có đồng ý."
+    ],
+    "I3": [
+     "Đánh giá theo nhịp",
+     "AI được rà soát và kiểm thử định kỳ."
+    ],
+    "I4": [
+     "Mở rộng theo sự đồng ý",
+     "Công cụ và quyền mới cần được phê duyệt rõ ràng."
+    ],
+    "I5": [
+     "Không tối ưu hóa thay thế",
+     "Bằng chứng được ghi lại bên ngoài mô hình và mô hình không thể thao túng."
+    ]
+   },
+   "basis": "Câu hỏi"
+  },
+  "zh": {
+   "kicker": "IAIso Framework v5.0",
+   "title": "IAIso 5 分析",
+   "lead": "您的回答如何对应 IAIso Framework v5.0（SmartTasks）的七个约束层级和五项核心不变量。每个层级显示已落实的相关实践所占比例，以及最薄弱的一项。",
+   "overall": "约束就绪度",
+   "layer": "层级",
+   "status": "状态",
+   "score": "得分",
+   "weakest": "最薄弱的实践",
+   "inv_title": "核心不变量",
+   "disclaimer": "IAIso v5.0 是用于约束 AI 运行的预览版框架。本分析将您的自我评估映射到该框架；它不是认证，也不是对您系统的技术测试。问题与层级的对应关系是 DeploySmart 针对组织对 IAIso 所作的解读。",
+   "not_covered_note": "本评估未涉及此层级。",
+   "na_note": "适用于自行训练或微调模型的组织。",
+   "st": {
+    "in_place": "已落实",
+    "partial": "部分落实",
+    "gap": "缺口",
+    "not_covered": "未涵盖",
+    "not_applicable": "不适用"
+   },
+   "layers": {
+    "L0": [
+     "物理边界",
+     "模型之外的硬性限制：成本和用量上限、超时、运行位置、可随时关停。"
+    ],
+    "L1": [
+     "优化边界",
+     "对模型训练或微调的限制：数据质量、稳健性、防范数据投毒。"
+    ],
+    "L2": [
+     "记忆与规划",
+     "AI 可以规划和执行的范围：工具权限、最小权限、防范提示注入、输出处理。"
+    ],
+    "L3": [
+     "生态耦合",
+     "对供应商和其他系统的依赖：供应链、处理者、数据传输。"
+    ],
+    "L3.5": [
+     "状态转变",
+     "察觉 AI 行为或使用方式的变化：监控、漂移、测试、红队演练。"
+    ],
+    "L4": [
+     "升级桥梁",
+     "由人接管：监督、升级、事件响应和报告。"
+    ],
+    "L5": [
+     "自我治理",
+     "同意、问责与记录：政策、角色、AI 素养、影响评估。"
+    ],
+    "L6": [
+     "存续保障",
+     "绝不逾越的界线：禁止性用途、高风险分类与隔离。"
+    ]
+   },
+   "inv": {
+    "I1": [
+     "有界压力",
+     "用量和成本有上限并被计量。"
+    ],
+    "I2": [
+     "重置后不延续学习",
+     "未经同意不保留数据，也不从中学习。"
+    ],
+    "I3": [
+     "定时评估",
+     "按固定周期审查和测试 AI。"
+    ],
+    "I4": [
+     "基于同意的扩展",
+     "新工具和新权限都需明确批准。"
+    ],
+    "I5": [
+     "无代理优化",
+     "证据记录在模型之外，模型无法操纵。"
+    ]
+   },
+   "basis": "题数"
+  },
+  "ar": {
+   "kicker": "IAIso Framework v5.0",
+   "title": "تحليل IAIso 5",
+   "lead": "كيف تنعكس إجاباتكم على طبقات الاحتواء السبع والثوابت الأساسية الخمسة في إطار IAIso Framework v5.0 (SmartTasks). تُظهر كل طبقة نسبة الممارسات المرتبطة بها المطبّقة لديكم بالفعل، وأضعفها.",
+   "overall": "جاهزية الاحتواء",
+   "layer": "الطبقة",
+   "status": "الحالة",
+   "score": "الدرجة",
+   "weakest": "أضعف ممارسة",
+   "inv_title": "الثوابت الأساسية",
+   "disclaimer": "إطار IAIso v5.0 إطار في مرحلة المعاينة لضبط حدود تشغيل الذكاء الاصطناعي. يعكس هذا التحليل تقييمكم الذاتي عليه، وليس شهادة ولا اختبارًا تقنيًا لأنظمتكم. إن ربط الأسئلة بالطبقات هو تفسير DeploySmart لإطار IAIso على مستوى المؤسسات.",
+   "not_covered_note": "لا يتناول هذا التقييم هذه الطبقة.",
+   "na_note": "تنطبق على المؤسسات التي تدرّب النماذج أو تضبطها.",
+   "st": {
+    "in_place": "مطبّق",
+    "partial": "جزئي",
+    "gap": "فجوة",
+    "not_covered": "غير مشمول",
+    "not_applicable": "لا ينطبق"
+   },
+   "layers": {
+    "L0": [
+     "الحدود المادية",
+     "حدود صارمة خارج النموذج: سقوف التكلفة والاستخدام، المهل الزمنية، مكان التشغيل، القدرة على الإيقاف."
+    ],
+    "L1": [
+     "حدود التحسين",
+     "حدود تدريب النماذج أو ضبطها: جودة البيانات، المتانة، الحماية من تسميم البيانات."
+    ],
+    "L2": [
+     "الذاكرة والتخطيط",
+     "ما يُسمح للذكاء الاصطناعي بتخطيطه وفعله: صلاحيات الأدوات، الحد الأدنى من الصلاحيات، الحماية من حقن الأوامر، معالجة المخرجات."
+    ],
+    "L3": [
+     "الارتباط بالمنظومة",
+     "الاعتماد على المورّدين والأنظمة الأخرى: سلسلة التوريد، المعالِجون، نقل البيانات."
+    ],
+    "L3.5": [
+     "تحوّل النمط",
+     "ملاحظة تغيّر سلوك الذكاء الاصطناعي أو استخدامه: المراقبة، الانحراف، الاختبار، الفريق الأحمر."
+    ],
+    "L4": [
+     "جسر التصعيد",
+     "يتولّى البشر الزمام: الإشراف، التصعيد، الاستجابة للحوادث والإبلاغ عنها."
+    ],
+    "L5": [
+     "الحوكمة الذاتية",
+     "الموافقة والمساءلة والسجلات: السياسة، الأدوار، الثقافة الرقمية، تقييمات الأثر."
+    ],
+    "L6": [
+     "الضمانات الوجودية",
+     "خطوط لا تُتجاوز أبدًا: الممارسات المحظورة، تصنيف المخاطر العالية، العزل."
+    ]
+   },
+   "inv": {
+    "I1": [
+     "ضغط محدود",
+     "الاستخدام والتكلفة محددان بسقف ومقاسان."
+    ],
+    "I2": [
+     "لا تعلّم عبر عمليات إعادة الضبط",
+     "لا تُحفظ البيانات ولا يُتعلّم منها دون موافقة."
+    ],
+    "I3": [
+     "تقييم دوري",
+     "يُراجَع الذكاء الاصطناعي ويُختبر على فترات ثابتة."
+    ],
+    "I4": [
+     "توسّع مقيّد بالموافقة",
+     "كل أداة أو صلاحية جديدة تحتاج إلى موافقة صريحة."
+    ],
+    "I5": [
+     "لا تحسين بالوكالة",
+     "تُسجَّل الأدلة خارج النموذج فلا يستطيع التلاعب بها."
+    ]
+   },
+   "basis": "الأسئلة"
+  }
+ }
+}

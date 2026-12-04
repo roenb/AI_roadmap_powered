@@ -1,0 +1,29 @@
+# Public dependencies of the readiness engine (pinned ranges). Install with: python -m pip install -r engine/requirements.txt
+# PRIVATE packages are NOT listed here and must come from local wheels with --no-deps (runbook rule 4):
+#   sprintcouncil 1.0.1, atlasforge 2.1.0, gravitywell 1.3.1, stappkit 1.1.0  (claritywell_0.2.0_release/wheels/)
+#   -> set PRIVATE_WHEELS to those four paths (';' separated on Windows, space separated on Linux/macOS)
+fastapi>=0.115,<0.120
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9,<1.0
+httpx>=0.27,<1.0
+reportlab>=4.2,<5
+pypdf>=4.0,<6
+openpyxl>=3.1,<4
+arabic-reshaper>=3.0,<4
+python-bidi>=0.5,<1
+tzdata>=2024.1
+# SmartTasksOrg packages on PyPI (exact pins, ownership checked in Create-ENV/requirements-smarttasks.txt)
+iaiso==0.4.1
+sf-smartgate==0.1.0
+sf-smartroute==3.1.0
+sf-smartprompt==3.0.0
+sf-smartllmcost==0.1.0
+sf-smartpangolin==3.0.0
+sf-smartsavant==0.1.0
+numpy>=1.26
+# optional: server-side (CPU) chip ranker of the assessment suite - see engine/suite/README.md
+onnxruntime>=1.18
+tokenizers>=0.19
+# test-only
+pytest>=8.0
+aiosmtpd>=1.4,<2

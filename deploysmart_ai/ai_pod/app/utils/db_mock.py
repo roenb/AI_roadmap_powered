@@ -1,5 +1,6 @@
 # A simple in-memory database for demonstration purposes.
 # This would be replaced with a real database like PostgreSQL or a cache like Redis.
+from typing import Optional
 
 db = {
     "readiness_scores": {},

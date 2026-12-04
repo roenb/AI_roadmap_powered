@@ -1,0 +1,603 @@
+{
+ "schema": "deploysmart.assessment/1",
+ "id": "governance",
+ "version": "1.0.0",
+ "icon": "shield",
+ "color": "#6366F1",
+ "title": "AI Governance Maturity",
+ "cover": [
+  "AI Governance",
+  "Maturity Assessment"
+ ],
+ "subtitle": "Rules, roles and evidence for responsible AI, mapped to the EU AI Act, GDPR, ISO/IEC 42001 and NIST AI RMF.",
+ "story": "Regulators and customers now ask for proof, not principles. This assessment shows how far you are from governance you can evidence.",
+ "minutes": 14,
+ "standards": [
+  "EUAIA",
+  "GDPR",
+  "ISO42001",
+  "ISO23894",
+  "NISTRMF",
+  "ISO38507",
+  "OECD",
+  "NIS2",
+  "ISO27001"
+ ],
+ "tool_groups": [
+  "ai_assistants",
+  "ai_platforms",
+  "business_apps"
+ ],
+ "levels": [
+  [
+   0,
+   "Unmanaged",
+   "AI is adopted without rules, roles or records."
+  ],
+  [
+   20,
+   "Initial",
+   "Some rules exist; accountability and records are patchy."
+  ],
+  [
+   40,
+   "Defined",
+   "Policy, roles and a register exist; controls are applied unevenly."
+  ],
+  [
+   60,
+   "Managed",
+   "AI is governed through a working management system with evidence."
+  ],
+  [
+   80,
+   "Assured",
+   "Governance is audited, measured and ready for certification (e.g. ISO/IEC 42001)."
+  ]
+ ],
+ "dimensions": [
+  {
+   "id": "accountability",
+   "name": "Accountability & policy",
+   "color": "#6366F1",
+   "story": "Somebody must own AI decisions.",
+   "questions": [
+    {
+     "id": "gov_p1",
+     "text": "An AI policy approved by leadership sets principles, scope and responsibilities.",
+     "maps_to": [
+      "ISO42001-5",
+      "ISO38507-G",
+      "OECD-1"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Adopt an AI policy",
+      "action": "A two-page policy: purpose, principles, scope, roles, approval route for new AI uses; approved by leadership.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1,
+      "variants": {
+       "micro": [
+        "Write down your AI rules",
+        "Half a page: what AI may be used for, what never goes in, who decides on new tools."
+       ]
+      }
+     },
+     "variants": {
+      "micro": "The owners have agreed and written down how the company uses AI."
+     }
+    },
+    {
+     "id": "gov_p2",
+     "text": "Named people are accountable for AI risk, compliance and each AI system in use.",
+     "maps_to": [
+      "ISO42001-5",
+      "NISTRMF-GOV",
+      "EUAIA-26"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Assign AI accountability",
+      "action": "Name an overall AI risk owner and a business owner per AI system; record it in the AI register.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "gov_p3",
+     "text": "The board or leadership team reviews AI risks and performance at least twice a year.",
+     "maps_to": [
+      "ISO38507-G",
+      "ISO42001-9",
+      "NISTRMF-GOV",
+      "NIS2-20"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Put AI on the leadership agenda",
+      "action": "A half-yearly AI review: register changes, incidents, risk status, value delivered.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     },
+     "show_if": {
+      "not": {
+       "size_in": [
+        "micro"
+       ]
+      }
+     },
+     "na_if": {
+      "size_in": [
+       "micro"
+      ]
+     }
+    },
+    {
+     "id": "gov_p4",
+     "text": "Staff who use or operate AI have AI literacy appropriate to their role (EU AI Act Art. 4).",
+     "maps_to": [
+      "EUAIA-4"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Deliver role-based AI literacy",
+      "action": "Basic training for all users, deeper training for operators and approvers; keep attendance records as evidence.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    }
+   ],
+   "kpi": "AI systems with a named accountable owner (target 100%)"
+  },
+  {
+   "id": "risk",
+   "name": "Risk classification & compliance",
+   "color": "#EF4444",
+   "story": "Know which rules apply before you build or buy.",
+   "questions": [
+    {
+     "id": "gov_r1",
+     "text": "We keep a register of AI systems and use cases, including AI inside purchased software.",
+     "maps_to": [
+      "ISO42001-A.4",
+      "NISTRMF-MAP",
+      "GDPR-30"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Create an AI register",
+      "action": "Record each AI system: purpose, owner, provider, data, users affected, risk class, status.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "gov_r2",
+     "text": "Each AI use case is screened for prohibited practices and classified under the EU AI Act risk tiers.",
+     "maps_to": [
+      "EUAIA-5",
+      "EUAIA-6",
+      "EUAIA-50",
+      "ISO23894-6"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Screen and classify every AI use",
+      "action": "Use a one-page screening: prohibited practice check, high-risk (Annex I/III) check, transparency duties, minimal risk.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     },
+     "help": "Under the AI Omnibus, high-risk obligations for Annex III systems apply from 2 December 2027 and for Annex I systems from 2 August 2028; prohibitions and AI literacy already apply."
+    },
+    {
+     "id": "gov_r3",
+     "text": "Impact assessments are done where required: DPIA for personal data at high risk, and FRIA for high-risk AI where we are in scope.",
+     "maps_to": [
+      "GDPR-35",
+      "EUAIA-27",
+      "ISO42001-6.1.4"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Run impact assessments",
+      "action": "Combine a DPIA and, where required, a fundamental-rights impact assessment in one template for high-risk AI uses.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 1
+     },
+     "show_if": {
+      "any": [
+       {
+        "signal": "high_risk_use"
+       },
+       {
+        "signal": "personal_data_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "signal": "high_risk_use"
+        },
+        {
+         "signal": "personal_data_ai"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "gov_r4",
+     "text": "AI suppliers are checked for compliance (AI Act role, documentation, GDPR terms) before contracting.",
+     "maps_to": [
+      "ISO42001-A.10",
+      "GDPR-28"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Add AI clauses to procurement",
+      "action": "Require supplier AI Act role, instructions for use, DPA, no-training terms and incident notice in every AI purchase.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 2
+     }
+    }
+   ],
+   "kpi": "AI uses screened and classified before go-live (target 100%)"
+  },
+  {
+   "id": "lifecycle",
+   "name": "Lifecycle controls",
+   "color": "#14B8A6",
+   "story": "Controls that make AI trustworthy in practice.",
+   "questions": [
+    {
+     "id": "gov_l1",
+     "text": "People are told when they interact with AI or receive AI-generated content, and AI decisions about people can be explained.",
+     "maps_to": [
+      "EUAIA-50",
+      "GDPR-13",
+      "GDPR-22"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Be transparent about AI",
+      "action": "Label chatbots and AI-generated content; explain the logic of AI-supported decisions about individuals on request.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     },
+     "help": "Article 50 transparency duties apply from 2 August 2026; machine-readable marking of generated content by providers follows in December 2026."
+    },
+    {
+     "id": "gov_l2",
+     "text": "Meaningful human oversight is designed in: people can review, override or stop AI outputs that affect individuals.",
+     "maps_to": [
+      "EUAIA-14",
+      "GDPR-22"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Design human oversight",
+      "action": "For each AI use that affects people define who reviews, when they can override, and how they stop the system.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     },
+     "show_if": {
+      "any": [
+       {
+        "signal": "high_risk_use"
+       },
+       {
+        "signal": "personal_data_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "signal": "high_risk_use"
+        },
+        {
+         "signal": "personal_data_ai"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "gov_l3",
+     "text": "Data used by AI is governed for quality, relevance, bias and lawful basis.",
+     "maps_to": [
+      "EUAIA-10",
+      "ISO42001-A.7",
+      "GDPR-5",
+      "GDPR-6"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Govern AI data",
+      "action": "Document data sources, lawful basis, quality checks and bias tests for each AI system's data.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     }
+    },
+    {
+     "id": "gov_l4",
+     "text": "AI systems are tested for accuracy, robustness and fairness before release and when changed.",
+     "maps_to": [
+      "EUAIA-15",
+      "NISTRMF-MEA",
+      "ISO42001-A.6"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Test AI before release",
+      "action": "Keep an evaluation set per AI system and a release checklist covering accuracy, robustness and fairness.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     }
+    },
+    {
+     "id": "gov_l5",
+     "text": "As a provider we maintain technical documentation and a quality management system for our AI systems.",
+     "maps_to": [
+      "EUAIA-11",
+      "EUAIA-17",
+      "ISO42001-7",
+      "EUAIA-9"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Build provider documentation",
+      "action": "Set up technical documentation and QMS procedures aligned with ISO/IEC 42001 for AI you place on the market.",
+      "effort": 3,
+      "impact": 3,
+      "phase": 2
+     },
+     "show_if": {
+      "role_in": [
+       "provider",
+       "both"
+      ]
+     },
+     "na_if": {
+      "not": {
+       "role_in": [
+        "provider",
+        "both"
+       ]
+      }
+     }
+    }
+   ],
+   "kpi": "AI releases with a completed test record (target 100%)"
+  },
+  {
+   "id": "assurance",
+   "name": "Monitoring & assurance",
+   "color": "#F59E0B",
+   "story": "Governance you cannot evidence does not exist.",
+   "questions": [
+    {
+     "id": "gov_m1",
+     "text": "AI systems in use are monitored for performance, drift and misuse after deployment.",
+     "maps_to": [
+      "NISTRMF-MAN",
+      "ISO42001-9",
+      "EUAIA-26"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Monitor AI in production",
+      "action": "Track quality, complaints and usage per AI system; review monthly with the owner.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     }
+    },
+    {
+     "id": "gov_m2",
+     "text": "AI incidents and complaints are recorded, investigated and, where required, reported to authorities.",
+     "maps_to": [
+      "EUAIA-73",
+      "GDPR-33",
+      "ISO27001-5.24"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Handle AI incidents",
+      "action": "Add an AI incident category, an owner, and reporting criteria for serious incidents and personal-data breaches.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "gov_m3",
+     "text": "AI governance is audited internally or externally, and findings are tracked to closure.",
+     "maps_to": [
+      "ISO42001-9",
+      "NISTRMF-GOV"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Audit your AI governance",
+      "action": "Run an internal audit against ISO/IEC 42001 clauses 4-10 once a year; decide whether certification adds value.",
+      "effort": 2,
+      "impact": 2,
+      "phase": 3
+     },
+     "show_if": {
+      "not": {
+       "size_in": [
+        "micro"
+       ]
+      }
+     },
+     "na_if": {
+      "size_in": [
+       "micro"
+      ]
+     }
+    }
+   ],
+   "kpi": "AI incidents closed within agreed time (target 90%)"
+  }
+ ],
+ "risks": [
+  {
+   "id": "prohibited",
+   "severity": "high",
+   "title": "Unscreened prohibited or high-risk AI",
+   "detail": "AI uses are not screened against the AI Act; a prohibited practice or unmanaged high-risk system could already be in use.",
+   "when": {
+    "answer": {
+     "q": "gov_r2",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "highrisk_gap",
+   "severity": "high",
+   "title": "High-risk AI without impact assessment",
+   "detail": "You use AI in a high-risk area (e.g. recruitment, credit, education, essential services) without DPIA/FRIA and human oversight.",
+   "when": {
+    "all": [
+     {
+      "signal": "high_risk_use"
+     },
+     {
+      "any": [
+       {
+        "answer": {
+         "q": "gov_r3",
+         "lte": 1
+        }
+       },
+       {
+        "answer": {
+         "q": "gov_l2",
+         "lte": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "literacy",
+   "severity": "medium",
+   "title": "AI literacy duty not evidenced",
+   "detail": "AI literacy obligations already apply; without training records you cannot show compliance.",
+   "when": {
+    "answer": {
+     "q": "gov_p4",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "transparency",
+   "severity": "medium",
+   "title": "Undisclosed AI interactions",
+   "detail": "Customers may interact with AI or receive AI content without being told, breaching transparency duties.",
+   "when": {
+    "answer": {
+     "q": "gov_l1",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "provider_docs",
+   "severity": "high",
+   "title": "Provider obligations without documentation",
+   "detail": "You place AI on the market but lack technical documentation and a QMS.",
+   "when": {
+    "all": [
+     {
+      "role_in": [
+       "provider",
+       "both"
+      ]
+     },
+     {
+      "answer": {
+       "q": "gov_l5",
+       "lte": 1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "followups": [
+  {
+   "id": "fu_iso42001",
+   "text": "Are you considering ISO/IEC 42001 certification?",
+   "options": [
+    "yes",
+    "no",
+    "unsure"
+   ],
+   "show_if": {
+    "not": {
+     "size_in": [
+      "micro"
+     ]
+    }
+   },
+   "tags": [
+    "assurance"
+   ]
+  },
+  {
+   "id": "fu_customers_ask",
+   "text": "Do customers or partners send you AI governance questionnaires?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "tags": [
+    "accountability"
+   ]
+  },
+  {
+   "id": "fu_dpo",
+   "text": "Do you have a data protection officer (internal or external)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "tags": [
+    "risk"
+   ]
+  },
+  {
+   "id": "fu_genai_content",
+   "text": "Do you publish AI-generated text, images or video to customers?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "tags": [
+    "lifecycle"
+   ]
+  }
+ ]
+}

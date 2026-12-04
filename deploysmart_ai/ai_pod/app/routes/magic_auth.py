@@ -60,7 +60,7 @@ async def create_unverified_user_session(email: str, region: str, consents: Dict
 
 async def trigger_crm_contact_request(body: ContactRequestBody) -> None:
     """Triggers CRM pipeline for non-business leads."""
-      logger.info(f"[CRM_HUB] Contact request queued: {body.email} from {body.company}")
+    logger.info(f"[CRM_HUB] Contact request queued: {body.email} from {body.company}")
     pass
 
 
@@ -117,7 +117,7 @@ async def register_email(
 @limiter.limit("1/minute") # Apply Rate Limiting
 async def contact_request(body: ContactRequestBody):
     """Lead capture endpoint for users with non-business emails."""
-      if not body.name or not body.company:
+    if not body.name or not body.company:
         raise HTTPException(status_code=400, detail="Name and Company are required fields.")
 
     await trigger_crm_contact_request(body)

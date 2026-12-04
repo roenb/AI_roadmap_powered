@@ -1,0 +1,463 @@
+{
+ "schema": "deploysmart.assessment/1",
+ "id": "innovation",
+ "version": "1.0.0",
+ "icon": "spark",
+ "color": "#F59E0B",
+ "title": "Innovation Culture",
+ "cover": [
+  "Innovation Culture",
+  "Assessment"
+ ],
+ "subtitle": "Whether your people, leaders and processes turn AI ideas into value, based on ISO 56002 and psychological-safety research.",
+ "story": "Tools do not innovate; people do. This assessment looks at leadership, safety to experiment, process and learning.",
+ "minutes": 10,
+ "standards": [
+  "ISO56002",
+  "PSYSAFE",
+  "BMC",
+  "EUAIA",
+  "OECD",
+  "ISO42001"
+ ],
+ "tool_groups": [
+  "collaboration",
+  "ai_assistants"
+ ],
+ "levels": [
+  [
+   0,
+   "Static",
+   "New ideas rarely surface or survive."
+  ],
+  [
+   20,
+   "Curious",
+   "Individuals experiment; the organisation does not yet learn from it."
+  ],
+  [
+   40,
+   "Experimenting",
+   "Experiments happen with some structure and leadership support."
+  ],
+  [
+   60,
+   "Systematic",
+   "Innovation is managed as a process with time, money and metrics."
+  ],
+  [
+   80,
+   "Adaptive",
+   "Learning fast is part of how you work; AI amplifies it."
+  ]
+ ],
+ "dimensions": [
+  {
+   "id": "leadership",
+   "name": "Leadership & intent",
+   "color": "#F59E0B",
+   "story": "People take cues from what leaders reward.",
+   "questions": [
+    {
+     "id": "inn_l1",
+     "text": "Leaders have communicated where innovation and AI should create value for us.",
+     "maps_to": [
+      "ISO56002-5",
+      "BMC-VP"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "State your innovation intent",
+      "action": "Name three areas where you want new value from AI (customers, operations, new offers) and share them with everyone.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     },
+     "variants": {
+      "micro": "The owners have said where they want new ideas and AI to help the business."
+     }
+    },
+    {
+     "id": "inn_l2",
+     "text": "People have protected time or budget to explore new ideas, including AI.",
+     "maps_to": [
+      "ISO56002-7"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Protect time to explore",
+      "action": "Give teams a fixed slot (e.g. half a day a month) and a small budget for AI experiments.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1,
+      "variants": {
+       "micro": [
+        "Book an AI afternoon",
+        "Once a month, spend an afternoon trying AI on one real task; share what worked."
+       ]
+      }
+     }
+    },
+    {
+     "id": "inn_l3",
+     "text": "Leaders take part in experiments themselves and talk openly about what did not work.",
+     "maps_to": [
+      "PSYSAFE-1",
+      "ISO56002-CULT"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Lead by experimenting",
+      "action": "Each leader runs one visible AI experiment per quarter and shares the result, including failures.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     }
+    },
+    {
+     "id": "inn_l4",
+     "text": "Ideas are prioritised against strategy with clear criteria and a decision owner.",
+     "maps_to": [
+      "ISO56002-8",
+      "BMC-VP"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Create an idea funnel",
+      "action": "A simple board: idea, customer/problem, expected value, next experiment, decision date.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     },
+     "show_if": {
+      "not": {
+       "size_in": [
+        "micro"
+       ]
+      }
+     },
+     "na_if": {
+      "size_in": [
+       "micro"
+      ]
+     }
+    }
+   ],
+   "kpi": "Share of staff who say leaders encourage experimentation (target 75%)"
+  },
+  {
+   "id": "safety",
+   "name": "People & psychological safety",
+   "color": "#EF4444",
+   "story": "Ideas need a safe place to be wrong.",
+   "questions": [
+    {
+     "id": "inn_s1",
+     "text": "People can raise ideas, concerns and mistakes without fear of blame.",
+     "maps_to": [
+      "PSYSAFE-1",
+      "ISO56002-CULT"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Make it safe to speak up",
+      "action": "Run blameless reviews, thank people for raised concerns, and measure psychological safety twice a year.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "inn_s2",
+     "text": "People from different teams work together on new ideas.",
+     "maps_to": [
+      "ISO56002-CULT"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Mix teams on problems",
+      "action": "Form short cross-functional squads (business + tech + customer-facing) for each experiment.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     },
+     "show_if": {
+      "not": {
+       "size_in": [
+        "micro"
+       ]
+      }
+     },
+     "na_if": {
+      "size_in": [
+       "micro"
+      ]
+     }
+    },
+    {
+     "id": "inn_s3",
+     "text": "Staff are learning to use AI in their own work and share tips with each other.",
+     "maps_to": [
+      "EUAIA-4",
+      "ISO56002-7"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Start an AI champions network",
+      "action": "One champion per team, a shared prompt library and a monthly show-and-tell.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "inn_s4",
+     "text": "Contributions to innovation are recognised in reviews, rewards or promotions.",
+     "maps_to": [
+      "ISO56002-CULT"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Recognise innovators",
+      "action": "Include experimentation and learning in reviews; celebrate useful failures, not just wins.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     }
+    }
+   ],
+   "kpi": "Psychological safety score (target +10 points in 12 months)"
+  },
+  {
+   "id": "process",
+   "name": "Process & experimentation",
+   "color": "#14B8A6",
+   "story": "Turn ideas into evidence quickly.",
+   "questions": [
+    {
+     "id": "inn_p1",
+     "text": "New ideas are tested with small, time-boxed experiments with success criteria set in advance.",
+     "maps_to": [
+      "ISO56002-8"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Run time-boxed experiments",
+      "action": "Two-week experiments with a hypothesis, a metric and a stop/scale decision at the end.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "inn_p2",
+     "text": "Customer insight and feedback shape which ideas we pursue.",
+     "maps_to": [
+      "BMC-CS",
+      "ISO56002-8"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Bring customers in early",
+      "action": "Test each idea with five customers or users before building more than a prototype.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "inn_p3",
+     "text": "Successful pilots have a defined path to scale (budget, owner, IT and governance sign-off).",
+     "maps_to": [
+      "ISO56002-8",
+      "ISO42001-6"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Define the path from pilot to production",
+      "action": "A one-page gate: value proven, owner named, risk screened, run cost agreed, then scale.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     }
+    },
+    {
+     "id": "inn_p4",
+     "text": "We work with partners, start-ups, universities or communities to bring in outside ideas.",
+     "maps_to": [
+      "BMC-KP",
+      "ISO56002-7"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Open up to outside ideas",
+      "action": "Join one industry AI network or partner with a university/start-up on a challenge per year.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 3
+     }
+    }
+   ],
+   "kpi": "Experiments decided (scale/stop) within 6 weeks (target 80%)"
+  },
+  {
+   "id": "learning",
+   "name": "Learning & measurement",
+   "color": "#6366F1",
+   "story": "What gets measured and shared gets better.",
+   "questions": [
+    {
+     "id": "inn_m1",
+     "text": "We measure innovation outcomes (experiments run, ideas scaled, value created).",
+     "maps_to": [
+      "ISO56002-9"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Measure innovation",
+      "action": "Track three numbers monthly: experiments started, decisions made, value from scaled ideas.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     }
+    },
+    {
+     "id": "inn_m2",
+     "text": "Lessons from experiments, including failures, are written down and shared.",
+     "maps_to": [
+      "ISO56002-9",
+      "PSYSAFE-1"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Keep a learning log",
+      "action": "A shared page per experiment: what we tried, what we learned, what we'd do next.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 1
+     }
+    },
+    {
+     "id": "inn_m3",
+     "text": "Responsible-AI checks are built into experiments so good ideas are not blocked late.",
+     "maps_to": [
+      "OECD-1",
+      "EUAIA-5",
+      "ISO42001-6"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Make responsible AI part of experimenting",
+      "action": "A five-question screen at experiment start (data, people affected, prohibited uses, transparency, owner).",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    }
+   ],
+   "kpi": "Share of experiments with a written learning (target 100%)"
+  }
+ ],
+ "risks": [
+  {
+   "id": "fear",
+   "severity": "high",
+   "title": "Fear of failure blocks adoption",
+   "detail": "Without psychological safety people will hide AI use or avoid it; you lose both value and visibility.",
+   "when": {
+    "answer": {
+     "q": "inn_s1",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "pilot_purgatory",
+   "severity": "medium",
+   "title": "Pilot purgatory",
+   "detail": "Experiments run but have no path to scale, so value never reaches the business.",
+   "when": {
+    "all": [
+     {
+      "answer": {
+       "q": "inn_p1",
+       "gte": 2
+      }
+     },
+     {
+      "answer": {
+       "q": "inn_p3",
+       "lte": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "no_time",
+   "severity": "medium",
+   "title": "Innovation without capacity",
+   "detail": "Ideas are welcome in principle but nobody has time to explore them.",
+   "when": {
+    "answer": {
+     "q": "inn_l2",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "late_compliance",
+   "severity": "medium",
+   "title": "Good ideas stopped late by compliance",
+   "detail": "Responsible-AI checks come at the end, so projects are reworked or cancelled after investment.",
+   "when": {
+    "answer": {
+     "q": "inn_m3",
+     "lte": 1
+    }
+   }
+  }
+ ],
+ "followups": [
+  {
+   "id": "fu_survey",
+   "text": "Do you run an employee engagement or culture survey?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "tags": [
+    "safety"
+   ]
+  },
+  {
+   "id": "fu_hackathon",
+   "text": "Have you held a hackathon or AI challenge in the last year?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "show_if": {
+    "not": {
+     "size_in": [
+      "micro"
+     ]
+    }
+   },
+   "tags": [
+    "process"
+   ]
+  },
+  {
+   "id": "fu_champion",
+   "text": "Is there someone people go to with AI questions?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "tags": [
+    "safety"
+   ]
+  }
+ ]
+}

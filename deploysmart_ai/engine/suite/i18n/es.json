@@ -1,0 +1,541 @@
+{
+ "ui": {
+  "hub_kicker": "Conjunto de evaluaciones",
+  "hub_title": "Elija la evaluación que necesita",
+  "hub_lead": "Cinco evaluaciones breves y guiadas. Cada una se adapta al tamaño, sector y herramientas de su empresa, y termina con un informe PDF personalizado y una llamada de revisión opcional.",
+  "start": "Empezar",
+  "minutes": "{n} min",
+  "questions": "{n} preguntas",
+  "standards_label": "Alineado con",
+  "readiness_title": "Preparación para la IA",
+  "readiness_sub": "Dónde está en estrategia, datos, tecnología, personas, gobernanza y valor.",
+  "profile_title": "Sobre su organización",
+  "profile_lead": "Estas respuestas adaptan las preguntas, las sugerencias de herramientas y el informe.",
+  "employees_label": "Número de empleados",
+  "size_label": "Tamaño de la empresa",
+  "industry_label": "Sector",
+  "region_label": "Región principal",
+  "role_label": "Su papel con la IA",
+  "residency_label": "¿Dónde pueden procesarse sus datos?",
+  "uses_label": "¿Para qué usa (o planea usar) la IA?",
+  "tools_title": "Herramientas que usa",
+  "tools_lead": "Toque para seleccionar. Las sugerencias se ajustan a su tamaño y presupuesto; escriba lo que falte.",
+  "add_custom": "Añadir",
+  "custom_placeholder": "Escriba un nombre de producto...",
+  "match_hint": "¿Quiso decir?:",
+  "above_size": "suele usarse en organizaciones más grandes",
+  "below_size": "suele usarse en organizaciones más pequeñas",
+  "cost_flag": "a menudo fuera de presupuesto para su tamaño",
+  "badge_us": "Proveedor de EE. UU.",
+  "badge_eu": "UE",
+  "badge_europe": "Europa",
+  "badge_self": "autoalojable",
+  "badge_oss": "código abierto",
+  "skipped_title": "Omitidas para usted",
+  "skipped_lead": "{n} pregunta(s) no se aplican a su perfil.",
+  "na": "No aplica",
+  "followups_title": "Unas preguntas rápidas más",
+  "followups_lead": "Elegidas según sus respuestas. Opcional.",
+  "ranker_on": "Sugerencias ordenadas por el modelo en su dispositivo",
+  "ranker_off": "Sugerencias ordenadas por popularidad en su tamaño",
+  "ranker_loading": "Cargando el modelo local...",
+  "ranker_enable": "Usar IA local para ordenar sugerencias",
+  "content_en_notice": "Las preguntas de esta evaluación se muestran en inglés; la traducción está en curso.",
+  "next": "Siguiente",
+  "back": "Atrás",
+  "submit": "Crear mi informe",
+  "progress": "{a} de {b} respondidas",
+  "all_assessments": "Todas las evaluaciones",
+  "selected": "seleccionado",
+  "remove": "Quitar",
+  "custom_tag": "escrito",
+  "profile_hint_micro": "Para una empresa de su tamaño omitimos preguntas propias de grandes corporaciones y sugerimos herramientas acordes a su presupuesto.",
+  "details_title": "Sus datos",
+  "ranker_unverified": "Modelo de demostración no verificado: no ha superado el orden por popularidad en nuestro conjunto de prueba.",
+  "why_title": "Por qué preguntamos",
+  "why_lead": "Esta pregunta aporta evidencia para:",
+  "levels_title": "Qué significan los niveles de respuesta",
+  "autosave": "Se guarda en este dispositivo sobre la marcha. Puede cerrar la página y continuar más tarde.",
+  "time_left": "Quedan unos {n} min",
+  "kbd_hint": "Consejo: use las flechas para moverse entre respuestas.",
+  "info": "Más información",
+  "help_size": "Con el tamaño omitimos preguntas que solo importan a organizaciones grandes y sugerimos herramientas acordes a su presupuesto.",
+  "help_role": "Responsable del despliegue: usa sistemas de IA de otros. Proveedor: desarrolla IA o la comercializa con su nombre (Reglamento de IA). Muchas empresas son ambas cosas.",
+  "help_residency": "Dónde puede la IA procesar sus datos. «Solo UE» y «solo sistemas propios» cambian las sugerencias de herramientas y las preguntas de soberanía.",
+  "help_uses": "Las áreas marcadas con ▲ son de alto riesgo según el anexo III del Reglamento de IA; añaden preguntas de evaluación de impacto y supervisión humana.",
+  "help_tools": "Sus herramientas orientan las preguntas (un proveedor de EE. UU. añade, por ejemplo, una pregunta sobre la CLOUD Act) y las alternativas del informe. Nada de lo que escribe se envía a un modelo de IA.",
+  "help_na": "Elíjalo solo si la práctica no puede existir en su organización, no si simplemente falta.",
+  "help_followups": "No cambian su puntuación; añaden contexto al informe y a la llamada de revisión.",
+  "tip_us": "Proveedor con sede en EE. UU.: sus datos pueden quedar sujetos a la CLOUD Act.",
+  "tip_eu": "Proveedor con sede en la UE.",
+  "tip_europe": "Proveedor europeo fuera de la UE (p. ej., Suiza, Reino Unido).",
+  "tip_self": "Puede funcionar en sus propios servidores o en la nube que elija.",
+  "tip_oss": "El código fuente tiene licencia abierta.",
+  "tip_size": "Suele elegirlo una organización de otro tamaño; igualmente válido si es lo que usa.",
+  "tour_title": "Cómo funciona",
+  "tour_1": "Su organización – 1 minuto",
+  "tour_2": "Toque las herramientas que usa",
+  "tour_3": "Responda por áreas – omitimos lo que no aplica",
+  "tour_4": "Reciba su informe, hoja de ruta y una llamada opcional",
+  "glossary": "Glosario",
+  "selection_title": "Su selección ({n})",
+  "selection_empty": "Aún no hay nada seleccionado: toque las opciones de abajo o escriba un producto.",
+  "size_chosen": "Tamaño elegido: {band}",
+  "ranker_server": "Sugerencias ordenadas por el modelo del servidor"
+ },
+ "options": {
+  "bands": {
+   "micro": "1-9 personas",
+   "small": "10-49",
+   "medium": "50-249",
+   "large": "250-999",
+   "enterprise": "1.000+"
+  },
+  "roles": {
+   "none": "Aún no usamos IA",
+   "deployer": "Usamos IA de terceros",
+   "provider": "Creamos productos de IA para otros",
+   "both": "Ambos: usamos y creamos IA"
+  },
+  "residency": {
+   "cloud_ok": "Cualquier nube de confianza",
+   "eu_only": "Solo proveedores de la UE / europeos",
+   "local_only": "Solo en nuestros propios sistemas"
+  },
+  "regions": {
+   "EU": "Unión Europea",
+   "UK": "Reino Unido",
+   "CH": "Suiza",
+   "US": "Estados Unidos",
+   "APAC": "Asia-Pacífico",
+   "MEA": "Oriente Medio y África",
+   "LATAM": "América Latina",
+   "Other": "Otra"
+  },
+  "uses": {
+   "productivity": "Redacción y productividad",
+   "coding": "Desarrollo de software",
+   "analytics": "Analítica y previsiones",
+   "content": "Contenido de marketing",
+   "chatbot": "Chatbot de clientes",
+   "hr": "Selección / RR. HH.",
+   "credit": "Decisiones de crédito o seguros",
+   "education": "Educación / exámenes",
+   "biometrics": "Biometría",
+   "essential": "Acceso a servicios esenciales",
+   "safety": "Componentes de seguridad"
+  },
+  "groups": {
+   "business_apps": "Software de gestión (ERP, contabilidad, RR. HH.)",
+   "crm": "CRM y marketing",
+   "collaboration": "Colaboración y productividad",
+   "ai_assistants": "Asistentes de IA",
+   "ai_platforms": "Modelos y plataformas de IA",
+   "cloud": "Nube y alojamiento",
+   "security": "Herramientas de seguridad",
+   "identity": "Identidad e inicio de sesión",
+   "data": "Datos y analítica"
+  },
+  "reasons": {
+   "size": "no relevante para su tamaño",
+   "builds": "solo aplica si desarrolla o aloja IA usted mismo",
+   "us": "solo aplica a proveedores con sede fuera de la UE",
+   "people": "solo aplica a usos de IA que afectan a personas o de alto riesgo",
+   "regulated": "solo aplica a sectores regulados o NIS2",
+   "residency": "no relevante para su elección de residencia de datos",
+   "genai": "solo aplica si usa IA generativa",
+   "profile": "no relevante para su perfil"
+  },
+  "fu_options": {
+   "yes": "Sí",
+   "no": "No",
+   "unknown": "No lo sé",
+   "planned": "Previsto",
+   "unsure": "No estoy seguro"
+  }
+ },
+ "report": {
+  "std_kicker": "Estándares",
+  "std_title": "Cómo se relacionan sus respuestas con los estándares",
+  "std_lead": "Cada pregunta está vinculada a controles de los estándares siguientes. El estado se basa en sus respuestas; es una autoevaluación, no una auditoría ni asesoramiento jurídico.",
+  "th_standard": "Estándar",
+  "th_control": "Control",
+  "th_status": "Estado",
+  "th_gaps_n": "Brechas",
+  "th_partial_n": "Parcial",
+  "th_inplace_n": "Implantado",
+  "st_gap": "Brecha",
+  "st_partial": "Parcial",
+  "st_in place": "Implantado",
+  "st_n/a": "N/A",
+  "tools_kicker": "Su panorama de herramientas",
+  "tools_title": "Herramientas que nos indicó",
+  "th_tool": "Herramienta",
+  "th_category": "Categoría",
+  "th_jurisdiction": "Jurisdicción",
+  "th_note": "Nota",
+  "j_us": "EE. UU. (CLOUD Act)",
+  "j_eu": "UE",
+  "j_europe": "Europa (no UE)",
+  "j_self": "Autoalojado",
+  "j_other": "Otra",
+  "alt_title": "Alternativas europeas y autoalojadas",
+  "alt_lead": "Opciones de la misma categoría que encajan con su tamaño y presupuesto. Para comparar, no como recomendación.",
+  "skipped_title": "Preguntas descartadas por adaptación",
+  "fu_title": "Sus respuestas complementarias",
+  "disclaimer": "Este informe es una autoevaluación estructurada basada en sus respuestas. No constituye asesoramiento jurídico ni certifica el cumplimiento de ninguna ley o norma. Los plazos reflejan el Reglamento de IA de la UE modificado por el Ómnibus de IA (en vigor desde el 27 de julio de 2026).",
+  "typed": "escrito por usted",
+  "core": {
+   "header": "{title} · {company}",
+   "exec_title": "{company} está en el nivel {level}",
+   "m_where": "{level} en conjunto; {n} de {total} áreas están en el cuarto nivel o superior.",
+   "m_gap": "{dim} con {score}/100: {n} práctica(s) aún no implantada(s).",
+   "sc_title": "Madurez por área",
+   "sc_lead": "Cada área se puntúa a partir de sus prácticas en una escala de 0 a 4, convertida a 0-100. Las preguntas que no aplican a su perfil se excluyen y los pesos restantes se renormalizan.",
+   "rm_lead": "Ordenado por impacto, esfuerzo y la dependencia entre controles.",
+   "a_method": "Las puntuaciones se obtienen de sus respuestas mediante un modelo fijo y publicado. Las preguntas mostradas dependen solo de su perfil (tamaño, sector, función, herramientas), nunca de un modelo. Cada pregunta se vincula a controles de los estándares indicados; las correspondencias son orientativas, no interpretaciones jurídicas."
+  },
+  "recs_en": "Las recomendaciones, riesgos e indicadores de este informe están redactados en inglés."
+ },
+ "assessments": {
+  "security": {
+   "title": "Madurez en seguridad de la IA",
+   "subtitle": "Qué tan bien protege los datos, modelos y aplicaciones detrás de su uso de la IA.",
+   "story": "Los atacantes ya apuntan a prompts, plugins y datos de entrenamiento. Esta evaluación revisa los controles que evitan que la IA sea su puerta de entrada más fácil.",
+   "cover": [
+    "Seguridad de la IA",
+    "Evaluación de madurez"
+   ],
+   "dims": {
+    "inventory": "Gobernanza e inventario",
+    "data": "Protección de datos y accesos",
+    "appsec": "Seguridad de aplicaciones LLM",
+    "ops": "Detección, pruebas y respuesta"
+   },
+   "levels": [
+    [
+     "Inicial",
+     "La IA se usa sin controles de seguridad diseñados para ella."
+    ],
+    [
+     "Consciente",
+     "Los riesgos se reconocen; los controles son puntuales y dependen de personas."
+    ],
+    [
+     "Definido",
+     "Los controles clave están documentados y parcialmente aplicados."
+    ],
+    [
+     "Gestionado",
+     "Los controles cubren todos los sistemas de IA, con responsables y supervisión."
+    ],
+    [
+     "Resiliente",
+     "La seguridad de la IA se prueba de forma adversarial, se mide y mejora continuamente."
+    ]
+   ]
+  },
+  "sovereignty": {
+   "title": "Encaje de la IA soberana",
+   "subtitle": "Cuánto control necesita sobre dónde y quién ejecuta su IA, y cuánto tiene.",
+   "story": "La soberanía es una decisión de negocio, no un eslogan. Sopesamos sus datos, clientes, reguladores y presupuesto frente a su dependencia actual de proveedores.",
+   "cover": [
+    "IA soberana",
+    "Evaluación de encaje"
+   ],
+   "dims": {
+    "jurisdiction": "Residencia de datos y jurisdicción",
+    "autonomy": "Autonomía técnica",
+    "dependence": "Dependencia de proveedores y salida",
+    "fit": "Encaje de negocio"
+   },
+   "levels": [
+    [
+     "Dependiente",
+     "La IA se ejecuta donde la ponen los proveedores; no se considera la soberanía."
+    ],
+    [
+     "Consciente",
+     "Se conocen los riesgos de jurisdicción y dependencia, pero no se gestionan."
+    ],
+    [
+     "Selectivo",
+     "Las cargas sensibles tienen opciones soberanas; el resto es puntual."
+    ],
+    [
+     "Controlado",
+     "Usted decide dónde se ejecuta la IA según la clase de datos, con salidas probadas."
+    ],
+    [
+     "Soberano",
+     "La soberanía es una capacidad diseñada y forma parte de su valor para el cliente."
+    ]
+   ]
+  },
+  "governance": {
+   "title": "Madurez de la gobernanza de la IA",
+   "subtitle": "Normas, funciones y evidencias para una IA responsable, alineadas con el Reglamento de IA, el RGPD, ISO/IEC 42001 y NIST AI RMF.",
+   "story": "Reguladores y clientes ya piden pruebas, no principios. Esta evaluación muestra cuán lejos está de una gobernanza demostrable.",
+   "cover": [
+    "Gobernanza de la IA",
+    "Evaluación de madurez"
+   ],
+   "dims": {
+    "accountability": "Responsabilidad y política",
+    "risk": "Clasificación de riesgos y cumplimiento",
+    "lifecycle": "Controles del ciclo de vida",
+    "assurance": "Supervisión y aseguramiento"
+   },
+   "levels": [
+    [
+     "Sin gestión",
+     "La IA se adopta sin normas, funciones ni registros."
+    ],
+    [
+     "Inicial",
+     "Existen algunas normas; responsabilidades y registros son incompletos."
+    ],
+    [
+     "Definido",
+     "Existen política, funciones y registro; los controles se aplican de forma desigual."
+    ],
+    [
+     "Gestionado",
+     "La IA se gobierna mediante un sistema de gestión operativo y con evidencias."
+    ],
+    [
+     "Asegurado",
+     "La gobernanza se audita, se mide y está lista para certificación (p. ej., ISO/IEC 42001)."
+    ]
+   ]
+  },
+  "innovation": {
+   "title": "Cultura de innovación",
+   "subtitle": "Si sus personas, líderes y procesos convierten las ideas de IA en valor, según ISO 56002 y la investigación sobre seguridad psicológica.",
+   "story": "Las herramientas no innovan; las personas sí. Esta evaluación examina liderazgo, seguridad para experimentar, procesos y aprendizaje.",
+   "cover": [
+    "Cultura de innovación",
+    "Evaluación"
+   ],
+   "dims": {
+    "leadership": "Liderazgo e intención",
+    "safety": "Personas y seguridad psicológica",
+    "process": "Proceso y experimentación",
+    "learning": "Aprendizaje y medición"
+   },
+   "levels": [
+    [
+     "Estático",
+     "Las nuevas ideas rara vez surgen o sobreviven."
+    ],
+    [
+     "Curioso",
+     "Algunas personas experimentan; la organización aún no aprende de ello."
+    ],
+    [
+     "Experimentador",
+     "Los experimentos tienen cierta estructura y apoyo de la dirección."
+    ],
+    [
+     "Sistemático",
+     "La innovación se gestiona como un proceso con tiempo, dinero y métricas."
+    ],
+    [
+     "Adaptativo",
+     "Aprender rápido es parte de su forma de trabajar; la IA lo amplifica."
+    ]
+   ]
+  }
+ },
+ "phases": {
+  "1": [
+   "Fundamentos",
+   "Días 0-90"
+  ],
+  "2": [
+   "Construir",
+   "Meses 3-6"
+  ],
+  "3": [
+   "Consolidar",
+   "Meses 6-12"
+  ],
+  "4": [
+   "Asegurar",
+   "Meses 12-18"
+  ]
+ },
+ "email": {
+  "subject": "Su informe de {title} - {company}",
+  "thanks": "Gracias por completar la evaluación «{title}» para {company}.",
+  "attached": "Gracias por completar la evaluación «{title}». Su informe completo va adjunto.",
+  "ics_summary": "Revisión de {title} - {company}",
+  "ics_desc": "Repaso de su informe «{title}» para {company}: puntuaciones, hallazgos y sus primeros 90 días."
+ },
+ "notes": {
+  "unanswered": "{n} pregunta(s) sin responder se puntuaron con el nivel más bajo.",
+  "tailored": "{n} pregunta(s) se omitieron porque no aplican a su perfil; los pesos se renormalizaron.",
+  "na": "{n} pregunta(s) se marcaron como no aplicables.",
+  "regulated": "{industry} es un sector regulado: las dimensiones de riesgo y datos pesan más."
+ },
+ "glossary": {
+  "prompt_injection": {
+   "term": "Inyección de prompts",
+   "def": "Instrucciones ocultas o maliciosas en la entrada o en documentos que lee la IA, que le hacen ignorar sus reglas o filtrar datos.",
+   "aliases": [
+    "inyección de prompts",
+    "inyección"
+   ]
+  },
+  "rag": {
+   "term": "RAG",
+   "def": "Generación aumentada por recuperación: la IA consulta sus documentos y responde a partir de ellos.",
+   "aliases": [
+    "RAG"
+   ]
+  },
+  "sso": {
+   "term": "SSO",
+   "def": "Inicio de sesión único: un acceso corporativo para muchas herramientas, gestionado de forma central.",
+   "aliases": [
+    "SSO"
+   ]
+  },
+  "mfa": {
+   "term": "MFA",
+   "def": "Autenticación multifactor: una segunda prueba (código de app, llave) además de la contraseña.",
+   "aliases": [
+    "MFA"
+   ]
+  },
+  "secrets_manager": {
+   "term": "Gestor de secretos",
+   "def": "Bóveda que guarda cifradas claves de API y contraseñas, controla el acceso y las rota.",
+   "aliases": [
+    "gestor de secretos"
+   ]
+  },
+  "red_team": {
+   "term": "Red teaming",
+   "def": "Atacar deliberadamente su propio sistema como lo haría un adversario para encontrar debilidades antes que otros.",
+   "aliases": [
+    "red teaming",
+    "pruebas adversariales"
+   ]
+  },
+  "dpia": {
+   "term": "EIPD",
+   "def": "Evaluación de impacto relativa a la protección de datos (RGPD, art. 35), obligatoria para tratamientos de alto riesgo.",
+   "aliases": [
+    "EIPD"
+   ]
+  },
+  "fria": {
+   "term": "FRIA",
+   "def": "Evaluación de impacto en los derechos fundamentales (Reglamento de IA, art. 27) para ciertos responsables del despliegue de IA de alto riesgo.",
+   "aliases": [
+    "FRIA"
+   ]
+  },
+  "cloud_act": {
+   "term": "CLOUD Act",
+   "def": "Ley de EE. UU. que permite a sus autoridades exigir datos a proveedores estadounidenses, aunque estén almacenados en el extranjero.",
+   "aliases": [
+    "CLOUD Act"
+   ]
+  },
+  "open_weight": {
+   "term": "Modelo de pesos abiertos",
+   "def": "Modelo cuyos pesos entrenados se publican, de modo que puede ejecutarlo en su propia infraestructura.",
+   "aliases": [
+    "pesos abiertos"
+   ]
+  },
+  "qms": {
+   "term": "Sistema de gestión de calidad",
+   "def": "Procesos documentados que garantizan que un sistema de IA se diseña, prueba y modifica de forma controlada (Reglamento de IA, art. 17).",
+   "aliases": [
+    "sistema de gestión de calidad"
+   ]
+  },
+  "high_risk": {
+   "term": "IA de alto riesgo",
+   "def": "IA usada en ámbitos listados por el Reglamento de IA (selección, crédito, educación, infraestructuras críticas) con obligaciones estrictas.",
+   "aliases": [
+    "alto riesgo"
+   ]
+  },
+  "ai_agent": {
+   "term": "Agente de IA",
+   "def": "Sistema de IA que actúa por sí mismo, por ejemplo enviando correos o modificando registros.",
+   "aliases": [
+    "agentes"
+   ]
+  },
+  "drift": {
+   "term": "Deriva",
+   "def": "Empeoramiento de los resultados de un sistema de IA con el tiempo porque cambian los datos o el uso.",
+   "aliases": [
+    "deriva"
+   ]
+  },
+  "ai_literacy": {
+   "term": "Alfabetización en IA",
+   "def": "Conocimiento suficiente para usar la IA con seguridad y valorar sus resultados; exigida por el Reglamento de IA, art. 4.",
+   "aliases": [
+    "alfabetización en IA"
+   ]
+  },
+  "subprocessor": {
+   "term": "Subencargado",
+   "def": "Empresa que su proveedor usa para tratar sus datos, como su alojamiento en la nube.",
+   "aliases": [
+    "subencargados"
+   ]
+  },
+  "customer_keys": {
+   "term": "Claves gestionadas por el cliente",
+   "def": "Claves de cifrado que usted controla, de modo que el proveedor no puede leer sus datos sin usted.",
+   "aliases": [
+    "gestionadas por el cliente"
+   ]
+  },
+  "poisoning": {
+   "term": "Envenenamiento de datos",
+   "def": "Manipular los datos de entrenamiento o de referencia para que la IA aprenda un comportamiento erróneo o dañino.",
+   "aliases": [
+    "envenenamiento"
+   ]
+  }
+ },
+ "standards_short": {
+  "EUAIA": "Reglamento de IA (UE)",
+  "GDPR": "RGPD",
+  "ISO42001": "ISO/IEC 42001",
+  "ISO23894": "ISO/IEC 23894",
+  "ISO27001": "ISO/IEC 27001",
+  "NISTRMF": "NIST AI RMF",
+  "NISTCSF": "NIST CSF 2.0",
+  "OWASPLLM": "OWASP LLM Top 10",
+  "ATLAS": "MITRE ATLAS",
+  "NIS2": "NIS2",
+  "DORA": "DORA",
+  "DATAACT": "Reglamento de Datos (Data Act)",
+  "GAIAX": "Gaia-X",
+  "EUCS": "EUCS / C5 / SecNumCloud",
+  "OECD": "Principios de IA de la OCDE",
+  "ISO38507": "ISO/IEC 38507",
+  "ISO56002": "ISO 56001/56002",
+  "BMC": "Business Model Canvas",
+  "PSYSAFE": "Seguridad psicológica",
+  "WCAG": "WCAG 2.2"
+ },
+ "clause_words": {
+  "Art.": "art.",
+  "Annex": "anexo",
+  "Clauses": "cláusulas",
+  "Clause": "cláusula",
+  "Labels": "etiquetas",
+  "Principles": "principios"
+ }
+}

@@ -1,0 +1,591 @@
+{
+ "meta": {
+  "name": "Español",
+  "dir": "ltr",
+  "council": "Spanish",
+  "date_fmt": "%d/%m/%Y, %H:%M",
+  "short_date": "%d/%m/%Y"
+ },
+ "ui": {
+  "nav_why": "Por qué la preparación",
+  "nav_how": "Cómo funciona",
+  "nav_start": "Iniciar evaluación",
+  "lang_label": "Idioma",
+  "hero_kicker": "Evaluación de preparación para la IA",
+  "hero_title_1": "Todo el mundo habla de IA.",
+  "hero_title_2": "¿Está preparada su organización?",
+  "hero_lead": "Responda 24 preguntas en unos diez minutos. Nuestro motor de análisis le evalúa en seis dimensiones, redacta un informe listo para la dirección con una hoja de ruta de 18 meses y reserva una llamada de revisión con un experto.",
+  "hero_cta": "Iniciar la evaluación",
+  "hero_how": "Ver cómo funciona",
+  "meta_min": "10 min",
+  "meta_min_l": "para completarla",
+  "meta_dims_l": "dimensiones de preparación",
+  "meta_pdf_l": "informe + hoja de ruta",
+  "ch1_kicker": "Capítulo 1 · La brecha",
+  "ch1_title": "La mayoría de los proyectos de IA se estancan antes de llegar a producción. Rara vez por el modelo.",
+  "ch1_body": "Se estancan por falta de responsables, por datos que no se encuentran o no son fiables, por la ausencia de reglas sobre qué puede entrar en un modelo y por personas a las que nunca se involucró. La preparación es el trabajo previo a la demo impresionante.",
+  "ch1_s1_t": "Datos",
+  "ch1_s1": "¿Encuentran sus equipos los datos que necesita la IA, y pueden confiar en ellos?",
+  "ch1_s2_t": "Confianza",
+  "ch1_s2": "¿Sabe qué puede entrar en un modelo y puede demostrar lo que salió?",
+  "ch1_s3_t": "Personas",
+  "ch1_s3": "¿La adoptarán quienes hacen el trabajo, o la esquivarán?",
+  "ch2_kicker": "Capítulo 2 · Qué medimos",
+  "ch2_title": "Seis dimensiones. Cuatro prácticas cada una. Una imagen honesta.",
+  "ch3_kicker": "Capítulo 3 · Cómo funciona",
+  "ch3_title": "De las preguntas a la hoja de ruta en una sola sesión.",
+  "st1_t": "Responder",
+  "st1": "24 preguntas sobre cómo trabaja hoy. No requiere preparación.",
+  "st2_t": "Compartir (opcional)",
+  "st2": "Añada un inventario de sistemas, una nota estratégica o una lista de datos. Los valores sensibles se ocultan automáticamente.",
+  "st3_t": "Analizar",
+  "st3": "Un consejo asesor supervisado, con perspectivas especializadas, revisa su perfil y cuestiona el plan.",
+  "st4_t": "Revisar",
+  "st4": "Su informe llega por correo con la llamada de revisión ya en el calendario.",
+  "ch4_kicker": "Capítulo 4 · Sus datos son suyos",
+  "ch4_title": "Analizados en infraestructura privada cuando lo necesite.",
+  "ch4_body": "Elija «solo en las instalaciones» y sus respuestas y documentos se analizan con un modelo que se ejecuta dentro de nuestra red privada. Nunca pasan por un servicio de IA público. Cada llamada al modelo está supervisada, registrada en una auditoría a prueba de manipulaciones y costeada.",
+  "flow1": "Sus respuestas + documentos",
+  "flow2": "Secretos y datos personales ocultados",
+  "flow3": "El control de confianza elige un modelo privado o en la nube",
+  "flow4": "El consejo supervisado redacta el análisis",
+  "flow5": "Informe + llamada de revisión, para usted",
+  "final_kicker": "¿Preparado?",
+  "final_title": "Sepa dónde está. Sepa qué hacer después.",
+  "final_cta": "Iniciar la evaluación",
+  "wiz_answered": "{n} de {total}",
+  "wiz_answered_l": "preguntas respondidas",
+  "step_about": "Sobre usted",
+  "step_data": "Compartir datos",
+  "step_call": "Llamada de revisión",
+  "p_kicker": "Paso 1 · Sobre usted",
+  "p_title": "Empecemos por su organización.",
+  "p_lead": "Lo usamos para ajustar la puntuación (en sectores regulados la gobernanza pesa más) y para enviarle el informe.",
+  "f_name": "Su nombre",
+  "f_email": "Correo profesional *",
+  "f_company": "Empresa *",
+  "f_role": "Su cargo",
+  "f_role_ph": "p. ej. COO, director de TI",
+  "f_industry": "Sector",
+  "f_size": "Empleados",
+  "f_select": "Seleccione…",
+  "f_goals": "¿En qué quiere que más le ayude la IA?",
+  "f_goals_ph": "p. ej. atención al cliente más rápida, automatizar procesos con mucha documentación…",
+  "f_where": "¿Dónde pueden procesarse sus datos?",
+  "res_cloud_t": "Privado o nube",
+  "res_cloud": "Lo más rápido. Primero el modelo privado; un modelo en la nube aprobado como respaldo.",
+  "res_local_t": "Solo en las instalaciones",
+  "res_local": "Sus datos nunca salen de nuestra red privada.",
+  "dim_lead": "¿En qué medida se cumple hoy cada afirmación en su organización?",
+  "data_kicker": "Opcional · Compartir datos",
+  "data_title": "Dé más material al análisis.",
+  "data_lead": "Un inventario de sistemas, una lista de fuentes de datos, una nota estratégica o una hoja de ruta de TI ayudan. CSV, Excel, JSON, texto, Markdown o PDF, hasta {max_files} archivos de {max_mb} MB cada uno. Los secretos y datos personales se ocultan antes de que ningún modelo los vea.",
+  "drop_t": "Suelte los archivos aquí",
+  "drop_s": "o haga clic para buscarlos",
+  "drop_aria": "Añadir archivos",
+  "remove": "Quitar",
+  "call_kicker": "Último paso · Llamada de revisión",
+  "call_title": "Elija un momento para repasar su informe.",
+  "call_lead": "{minutes} minutos con un asesor. Horarios en su zona horaria ({tz}). La invitación llega con su informe.",
+  "slots_loading": "Cargando horarios disponibles…",
+  "slot_skip": "Más tarde",
+  "slots_none": "No hay horarios disponibles: le propondremos uno por correo.",
+  "slots_err": "No se pudieron cargar los horarios: le propondremos uno por correo.",
+  "consent": "Acepto que DeploySmart AI trate mis respuestas y documentos para preparar mi informe de preparación y me contacte sobre la llamada de revisión. *",
+  "btn_back": "← Atrás",
+  "btn_continue": "Continuar →",
+  "btn_submit": "Obtener mi informe →",
+  "btn_sending": "Enviando…",
+  "t_need_profile": "Indique primero su correo profesional y su empresa.",
+  "t_email": "Introduzca un correo profesional válido.",
+  "t_company": "Introduzca el nombre de su empresa.",
+  "t_unanswered": "Las preguntas sin responder cuentan como «Sin iniciar»; puede volver en cualquier momento.",
+  "t_max_files": "Como máximo {n} archivos.",
+  "t_too_big": "{name} supera los {mb} MB.",
+  "t_consent": "Marque la casilla de consentimiento para que podamos preparar su informe.",
+  "t_pick_slot": "Elija un horario para la llamada o «Más tarde».",
+  "live_kicker": "Análisis en curso",
+  "live_title_1": "Estamos preparando su",
+  "live_title_2": "informe de preparación",
+  "live_lead": "Suele tardar menos de un minuto; con el consejo asesor completo, unos minutos. Puede cerrar esta página: el informe llegará por correo.",
+  "live_label": "En directo",
+  "stage_ingest": "Leyendo sus documentos",
+  "stage_ingest_s": "Ocultando valores sensibles",
+  "stage_score": "Puntuando seis dimensiones",
+  "stage_score_s": "Ponderación según su sector",
+  "stage_route": "Eligiendo dónde analizar",
+  "stage_route_s": "El control de confianza verifica su elección de ubicación de datos",
+  "stage_council": "Consejo asesor trabajando",
+  "stage_council_s": "Los especialistas revisan, cuestionan y acuerdan",
+  "stage_report": "Diseñando su informe",
+  "stage_report_s": "Hoja de ruta, riesgos, victorias rápidas",
+  "stage_email": "Entrega",
+  "stage_email_s": "Informe + invitación a la llamada",
+  "r_loading": "Cargando sus resultados…",
+  "r_notfound": "No encontramos ese informe.",
+  "r_kicker": "{company} · preparación para la IA",
+  "r_title": "Está en la etapa {level}.",
+  "r_lead": "{desc} Su mayor palanca es {dim}.",
+  "r_out_of": "DE 100",
+  "r_aria": "Puntuación global {score} de 100",
+  "tag_lan": "Analizado con un modelo privado",
+  "tag_cloud": "Analizado con un modelo en la nube",
+  "tag_offline": "Análisis basado en reglas",
+  "tag_council": "Revisado por el consejo asesor",
+  "tag_emailed": "Enviado a {to}",
+  "tag_review": "En revisión antes del envío",
+  "tag_saved": "Guardado para su envío",
+  "tag_call": "Llamada de revisión: {when}",
+  "r_download": "Descargar el informe en PDF",
+  "r_see_roadmap": "Ver la hoja de ruta ↓",
+  "r_scorecard": "Cuadro de mando",
+  "r_shape": "Perfil de su preparación",
+  "r_qw_kicker": "Empiece este mes",
+  "r_qw": "Victorias rápidas",
+  "r_rm_kicker": "Su camino",
+  "r_rm": "Hoja de ruta a 18 meses",
+  "r_rm_lead": "Ordenada por impacto, esfuerzo y dependencias.",
+  "r_keep": "Mantenga lo que funciona y mídalo.",
+  "r_risk_kicker": "Atención",
+  "r_risk": "Riesgos que gestionar ya",
+  "r_council_kicker": "Consejo asesor · {model}",
+  "r_council": "Conclusiones del consejo",
+  "r_see_you": "Nos vemos en la llamada.",
+  "r_talk": "¿Quiere comentarlo?",
+  "r_call_line": "{display} · {minutes} minutos. La invitación está en su bandeja de entrada.",
+  "r_no_call": "Responda al correo del informe y buscaremos un momento.",
+  "r_download_pdf": "Descargar el PDF",
+  "svc_unavail": "Servicio no disponible",
+  "svc_retry": "Inténtelo de nuevo en un momento."
+ },
+ "content": {
+  "dims": {
+   "strategy": {
+    "name": "Estrategia y liderazgo",
+    "story": "¿Sabe por qué hace IA y quién es responsable?"
+   },
+   "data": {
+    "name": "Fundamentos de datos",
+    "story": "La IA solo es tan buena como los datos que puede encontrar, creer y usar."
+   },
+   "tech": {
+    "name": "Tecnología e infraestructura",
+    "story": "¿Puede ejecutar IA de forma segura, al coste adecuado y donde están sus datos?"
+   },
+   "talent": {
+    "name": "Talento y cultura",
+    "story": "Las personas adoptan lo que entienden y en lo que confían."
+   },
+   "governance": {
+    "name": "Gobernanza, riesgo y cumplimiento",
+    "story": "La confianza es la licencia para operar con IA."
+   },
+   "value": {
+    "name": "Casos de uso y valor",
+    "story": "La preparación solo importa cuando se convierte en resultados."
+   }
+  },
+  "q": {
+   "s1": {
+    "text": "Existe una estrategia de IA escrita vinculada a los objetivos de negocio.",
+    "rec_title": "Escribir una estrategia de IA de una página",
+    "rec_action": "Vincule 3 objetivos de negocio a resultados de IA medibles y que la dirección la apruebe."
+   },
+   "s2": {
+    "text": "Un patrocinador ejecutivo es responsable de los resultados y del presupuesto de IA.",
+    "rec_title": "Nombrar un patrocinador ejecutivo de IA",
+    "rec_action": "Designe a un directivo responsable con presupuesto propio y revisión trimestral."
+   },
+   "s3": {
+    "text": "Las iniciativas de IA se priorizan con un marco de valor/esfuerzo.",
+    "rec_title": "Crear una cartera de casos de uso",
+    "rec_action": "Puntúe cada caso de uso por valor, viabilidad y riesgo; financie los tres mejores."
+   },
+   "s4": {
+    "text": "La inversión en IA se mide frente al valor de negocio obtenido.",
+    "rec_title": "Medir el valor de la IA como cualquier inversión",
+    "rec_action": "Fije una línea base antes de cada lanzamiento e informe mensualmente del valor obtenido."
+   },
+   "d1": {
+    "text": "Los datos clave del negocio están catalogados y tienen responsables claros.",
+    "rec_title": "Catalogar los dominios de datos críticos",
+    "rec_action": "Liste los 10 conjuntos de datos que necesitan sus principales casos de uso, con responsable, ubicación y vía de acceso."
+   },
+   "d2": {
+    "text": "La calidad de los datos se mide y los problemas se corrigen en origen.",
+    "rec_title": "Introducir controles de calidad de datos",
+    "rec_action": "Automatice controles de completitud y actualidad en los datos de sus primeros casos de uso."
+   },
+   "d3": {
+    "text": "Los equipos acceden a los datos que necesitan en horas, no en semanas.",
+    "rec_title": "Acortar el acceso a los datos",
+    "rec_action": "Cree una vía de autoservicio supervisada (solicitar, aprobar, provisionar) con un objetivo de 48 horas."
+   },
+   "d4": {
+    "text": "El conocimiento no estructurado (documentos, incidencias, correos) se puede buscar.",
+    "rec_title": "Indexar el conocimiento no estructurado",
+    "rec_action": "Haga que una base de conocimiento sea consultable con control de acceso: la base de la IA aumentada con búsqueda."
+   },
+   "t1": {
+    "text": "Tenemos una plataforma aprobada para desarrollar y operar IA.",
+    "rec_title": "Elegir una plataforma de IA aprobada",
+    "rec_action": "Seleccione una pila en la nube o local para experimentación y producción, con aprobación de seguridad."
+   },
+   "t2": {
+    "text": "Podemos ejecutar modelos en nuestras instalaciones o en un entorno privado cuando los datos lo exigen.",
+    "rec_title": "Habilitar el alojamiento privado de modelos",
+    "rec_action": "Implante un punto de acceso LLM local (p. ej. gpt-oss en un servidor GPU) para los datos que no deben salir de su red."
+   },
+   "t3": {
+    "text": "Los sistemas principales ofrecen API que los servicios de IA pueden integrar.",
+    "rec_title": "Abrir vías de integración",
+    "rec_action": "Exponga los dos sistemas que necesita su primer caso de uso mediante API documentadas y autenticadas."
+   },
+   "t4": {
+    "text": "Los sistemas de IA en producción se supervisan en coste, latencia y calidad.",
+    "rec_title": "Añadir observabilidad de IA",
+    "rec_action": "Registre cada llamada al modelo con coste, latencia y resultado; alerte de desviaciones y gasto."
+   },
+   "p1": {
+    "text": "El personal ha recibido formación práctica sobre el uso seguro de herramientas de IA.",
+    "rec_title": "Impartir alfabetización en IA",
+    "rec_action": "Sesiones prácticas de dos horas para toda la plantilla sobre el uso seguro y eficaz de las herramientas aprobadas."
+   },
+   "p2": {
+    "text": "Contamos (o podemos contar) con personas que construyen y mantienen soluciones de IA.",
+    "rec_title": "Asegurar capacidad de desarrollo de IA",
+    "rec_action": "Combine un pequeño núcleo interno (2–3 personas) con un socio para los picos de trabajo."
+   },
+   "p3": {
+    "text": "Las áreas de negocio codiseñan las soluciones de IA con los equipos técnicos.",
+    "rec_title": "Formar equipos mixtos",
+    "rec_action": "Asigne a cada caso de uso un responsable de negocio y un desarrollador que compartan la métrica de éxito."
+   },
+   "p4": {
+    "text": "Los líderes comunican activamente cómo la IA cambia los roles y el trabajo.",
+    "rec_title": "Liderar el relato del cambio",
+    "rec_action": "Explique cómo evolucionan los roles con la IA, qué está protegido y cómo se apoyará a las personas."
+   },
+   "g1": {
+    "text": "Existe una política de uso de IA sobre usos aceptables y tratamiento de datos.",
+    "rec_title": "Publicar una política de uso aceptable de IA",
+    "rec_action": "Defina qué datos pueden ir a qué herramientas, qué herramientas están aprobadas y cómo informar de incidencias."
+   },
+   "g2": {
+    "text": "Los casos de uso de IA se evalúan en riesgo antes del lanzamiento (incl. la clase según el AI Act).",
+    "rec_title": "Introducir una evaluación de riesgos de IA",
+    "rec_action": "Una revisión ligera previa al lanzamiento: clase de riesgo, datos, supervisión humana, plan alternativo. Documéntela."
+   },
+   "g3": {
+    "text": "Los datos sensibles se protegen antes de llegar a cualquier modelo (ocultación, ubicación).",
+    "rec_title": "Proteger los datos antes de que lleguen a los modelos",
+    "rec_action": "Oculte automáticamente secretos y datos personales y dirija el trabajo sensible a modelos privados."
+   },
+   "g4": {
+    "text": "Las decisiones de IA y las llamadas a modelos se registran y son auditables.",
+    "rec_title": "Hacer la IA auditable",
+    "rec_action": "Mantenga registros a prueba de manipulaciones de prompts, salidas, aprobaciones y versiones de modelo en cada proceso de IA."
+   },
+   "v1": {
+    "text": "Hemos identificado casos de uso de IA concretos y de alto valor.",
+    "rec_title": "Celebrar un taller de descubrimiento de casos de uso",
+    "rec_action": "Medio día por área para identificar y dimensionar 10–15 casos de uso candidatos."
+   },
+   "v2": {
+    "text": "Al menos un caso de uso de IA está en producción.",
+    "rec_title": "Poner en producción un primer caso de uso",
+    "rec_action": "Lleve el caso de uso mejor puntuado de piloto a producción en 90 días, con un responsable designado."
+   },
+   "v3": {
+    "text": "Los pilotos con éxito se escalan con un proceso repetible.",
+    "rec_title": "Crear un manual de piloto a escala",
+    "rec_action": "Defina las puertas (valor, riesgo, preparación operativa) que debe superar cada piloto para escalar."
+   },
+   "v4": {
+    "text": "La IA está integrada en productos o servicios para clientes.",
+    "rec_title": "Llevar la IA a los clientes",
+    "rec_action": "Diseñe una funcionalidad de IA para clientes con información clara y una vía de escalado a una persona."
+   }
+  },
+  "levels": [
+   {
+    "name": "Explorando",
+    "description": "La IA es una idea, aún no una capacidad."
+   },
+   {
+    "name": "Emergente",
+    "description": "Experimentos aislados sin fundamentos comunes."
+   },
+   {
+    "name": "En desarrollo",
+    "description": "Los fundamentos se están formando; el valor aún no es repetible."
+   },
+   {
+    "name": "Escalando",
+    "description": "La IA aporta valor y la organización aprende a repetirlo."
+   },
+   {
+    "name": "Líder",
+    "description": "La IA es una capacidad gestionada, medida y diferenciadora."
+   }
+  ],
+  "phases": {
+   "1": {
+    "name": "Fundamentos",
+    "window": "Días 0–90",
+    "goal": "Responsables, política, acceso a datos y una plataforma segura."
+   },
+   "2": {
+    "name": "Demostrar valor",
+    "window": "Meses 3–6",
+    "goal": "Primer caso de uso en producción con valor medido."
+   },
+   "3": {
+    "name": "Escalar",
+    "window": "Meses 6–12",
+    "goal": "Un camino repetible del piloto a la producción."
+   },
+   "4": {
+    "name": "Diferenciarse",
+    "window": "Meses 12–18",
+    "goal": "IA integrada en productos, operaciones y decisiones."
+   }
+  },
+  "scale": [
+   {
+    "label": "Sin iniciar",
+    "hint": "Nada implantado, o no lo sabemos"
+   },
+   {
+    "label": "Puntual",
+    "hint": "Algunas personas lo hacen de manera informal"
+   },
+   {
+    "label": "Definido",
+    "hint": "Enfoque acordado en partes de la empresa"
+   },
+   {
+    "label": "Gestionado",
+    "hint": "En toda la empresa, con responsable y recursos"
+   },
+   {
+    "label": "Optimizado",
+    "hint": "Medido y mejorado de forma continua"
+   }
+  ],
+  "industries": [
+   "Servicios financieros",
+   "Salud y ciencias de la vida",
+   "Industria",
+   "Comercio y e-commerce",
+   "Servicios profesionales",
+   "Tecnología y software",
+   "Sector público",
+   "Energía y servicios públicos",
+   "Logística y transporte",
+   "Otro"
+  ],
+  "risks": {
+   "uncontrolled": {
+    "title": "Uso descontrolado de la IA",
+    "detail": "Los casos de uso avanzan más rápido que las reglas que los rigen: es probable una fuga de datos o un incidente de cumplimiento antes de que lleguen los controles."
+   },
+   "leak": {
+    "title": "Datos sensibles en modelos públicos",
+    "detail": "Sin ocultación ni control de ubicación, el personal puede pegar datos de clientes o personales en herramientas de IA externas."
+   },
+   "quality": {
+    "title": "Resultados de baja calidad",
+    "detail": "Unos fundamentos de datos débiles generan resultados inconsistentes; los primeros pilotos pueden fracasar por los datos y minar la confianza."
+   },
+   "scatter": {
+    "title": "Inversión dispersa",
+    "detail": "Sin patrocinador ni cartera, el gasto se reparte en pequeños experimentos sin camino hacia el valor."
+   },
+   "adoption": {
+    "title": "Brecha de adopción",
+    "detail": "Las herramientas se despliegan pero no se usan: las personas necesitan formación y un relato claro del cambio."
+   },
+   "regulatory": {
+    "title": "Exposición regulatoria",
+    "detail": "Los sectores regulados necesitan una clasificación de riesgos documentada (p. ej. AI Act de la UE) antes de desplegar IA que afecte a clientes."
+   },
+   "nohost": {
+    "title": "Ningún lugar conforme para ejecutar IA",
+    "detail": "Los datos deben quedarse en las instalaciones, pero aún no hay alojamiento privado de modelos: el trabajo de IA se estancará o eludirá las reglas."
+   }
+  },
+  "kpis": {
+   "strategy": "Iniciativas de IA con responsable y línea base (objetivo 100 %)",
+   "data": "Días desde la solicitud de datos hasta el acceso (objetivo < 2)",
+   "tech": "Cargas de IA en plataformas aprobadas (objetivo 100 %)",
+   "talent": "Personal formado en uso seguro de la IA (objetivo 80 % en 6 meses)",
+   "governance": "Casos de uso con evaluación de riesgos documentada (objetivo 100 %)",
+   "value": "Casos de uso en producción con valor medido (objetivo 3 en 12 meses)"
+  },
+  "notes": {
+   "unanswered": "{n} pregunta(s) no se respondieron y se puntuaron como «Sin iniciar».",
+   "regulated": "{industry} es un sector regulado: la gobernanza pondera ×1,5 y los datos ×1,2 en la puntuación global."
+  },
+  "rec_deferred": "espera a los fundamentos de gobernanza y datos",
+  "rec_note_t2": "Sus datos deben quedarse en las instalaciones: el alojamiento privado de modelos es un requisito previo.",
+  "council": {
+   "AI Strategy Partner": "Socio de estrategia de IA",
+   "Data & Platform Architect": "Arquitecto de datos y plataforma",
+   "Risk & Compliance Lead": "Responsable de riesgo y cumplimiento",
+   "Value & Finance Analyst": "Analista de valor y finanzas",
+   "Change & Talent Lead": "Responsable de cambio y talento"
+  },
+  "council_steps": {
+   "diagnose": "Diagnóstico – lo que realmente dicen las puntuaciones y los datos",
+   "prioritise": "Priorizar – los pocos pasos que más desbloquean",
+   "roadmap": "Hoja de ruta – los primeros 90 días y el camino a 18 meses"
+  }
+ },
+ "report": {
+  "cover_1": "Informe de preparación",
+  "cover_2": "para la IA",
+  "prepared_for": "Preparado para {name}",
+  "of100": "DE 100",
+  "leadership": "el equipo directivo",
+  "your_org": "Su organización",
+  "cover_conf": "Confidencial – preparado para {company}. Referencia {ref}.",
+  "header": "Informe de preparación para la IA · {company}",
+  "footer": "Confidencial · {ref} · {date}",
+  "page": "Página {n}",
+  "exec_kicker": "RESUMEN EJECUTIVO",
+  "exec_title": "{company} está en la etapa {level} de preparación para la IA",
+  "exec_lead": "Puntuación global {score}/100. {desc} El fundamento más sólido es {strong} ({ss}); el área que más frena el avance es {weak} ({ws}).",
+  "m_where_t": "Dónde está",
+  "m_where": "{level} en conjunto; {n} de {total} dimensiones están al menos en «Escalando».",
+  "m_gap_t": "Mayor brecha",
+  "m_gap": "{dim} con {score}/100: {n} de sus 4 prácticas aún no existen.",
+  "m_first_t": "Primeros pasos",
+  "council_view": "OPINIÓN DEL CONSEJO ASESOR",
+  "sc_kicker": "CUADRO DE MANDO",
+  "sc_title": "Preparación por dimensión",
+  "sc_lead": "Cada dimensión se puntúa a partir de cuatro prácticas en una escala de 0 a 4 (de Sin iniciar a Optimizado), convertida a 0–100. Etapas: Explorando <20, Emergente 20–39, En desarrollo 40–59, Escalando 60–79, Líder 80+.",
+  "th_dim": "Dimensión",
+  "th_score": "Puntuación",
+  "th_level": "Etapa",
+  "th_inplace": "Implantado",
+  "th_gaps": "Brechas",
+  "f_kicker": "HALLAZGOS",
+  "f_title": "Qué le frena y qué funciona",
+  "gaps": "Brechas",
+  "strengths": "Fortalezas",
+  "not_started": "sin iniciar",
+  "ad_hoc": "puntual",
+  "partial_all": "Parcialmente implantado en todos los frentes: la hoja de ruta lleva estas prácticas a un nivel gestionado.",
+  "risks_kicker": "RIESGOS",
+  "risks_title": "Riesgos que gestionar ya",
+  "sev_high": "ALTO",
+  "sev_medium": "MEDIO",
+  "rm_kicker": "HOJA DE RUTA",
+  "rm_title": "Su hoja de ruta de IA a 18 meses",
+  "rm_lead": "Ordenada por impacto, esfuerzo y dependencias: la gobernanza y los datos van antes de escalar.",
+  "qw_title": "VICTORIAS RÁPIDAS – POCO ESFUERZO, ALTO IMPACTO",
+  "phase": "Fase {n}",
+  "th_action": "Acción",
+  "th_what": "Qué hacer",
+  "th_effort": "Esfuerzo",
+  "th_impact": "Impacto",
+  "low": "Bajo",
+  "medium": "Medio",
+  "high": "Alto",
+  "overflow": "+{n} acción(es) adicional(es), tratadas en la llamada de revisión",
+  "phase_empty": "No hay brechas en esta fase: mantenga las prácticas y mídalas.",
+  "c_kicker": "CONSEJO ASESOR",
+  "c_title": "Conclusiones del consejo asesor",
+  "c_lead": "Un consejo supervisado de perspectivas especializadas revisó sus puntuaciones y documentos. Modelo: {model} a través de {where}. Cada afirmación la redacta un modelo a partir de sus datos; verifíquela antes de actuar.",
+  "via_lan": "su red privada",
+  "via_cloud": "un proveedor en la nube",
+  "next_steps": "Próximos pasos",
+  "c_questions": "Preguntas para su llamada de revisión",
+  "d_kicker": "DATOS REVISADOS",
+  "d_title": "Lo que nos compartió",
+  "th_file": "Archivo",
+  "th_type": "Tipo",
+  "th_read": "Lo que leímos",
+  "rows_cols": "{rows} filas, {cols} columnas",
+  "pages": "{n} páginas",
+  "words": "{n} palabras",
+  "redacted": "{n} valor(es) sensible(s) ocultado(s) antes del análisis",
+  "n_kicker": "PRÓXIMOS PASOS",
+  "n_title": "Medir el progreso y su llamada de revisión",
+  "kpis_title": "Tres indicadores a seguir desde el primer día",
+  "call_kicker": "SU LLAMADA DE REVISIÓN",
+  "call_body": "{minutes} minutos con {org}. Repasaremos este informe, responderemos sus preguntas y acordaremos sus primeros 90 días.",
+  "join": "Unirse: {url}",
+  "a_kicker": "ANEXO",
+  "a_title": "Método y procedencia",
+  "a_method": "Las puntuaciones salen de sus respuestas mediante un modelo de puntuación fijo y publicado (cuatro prácticas por dimensión, ponderación sectorial para sectores regulados). Los hallazgos, riesgos y la hoja de ruta se derivan por reglas de esas respuestas. Cuando se reunió un consejo asesor, su texto lo redactó un modelo y se indica como tal.",
+  "th_item": "Elemento",
+  "th_value": "Valor",
+  "prov_engine": "Motor",
+  "prov_generated": "Generado",
+  "prov_route": "Vía de análisis",
+  "prov_residency": "Ubicación de los datos",
+  "prov_answered": "Preguntas respondidas",
+  "prov_model": "Modelo del consejo",
+  "prov_run": "Sesión del consejo",
+  "prov_quality": "Calidad del consejo",
+  "prov_gov": "Gobernanza",
+  "prov_audit": "Registro de auditoría",
+  "prov_cost": "Coste del modelo",
+  "prov_redacted": "Valores sensibles ocultados",
+  "prov_language": "Idioma del informe",
+  "res_local": "solo en las instalaciones",
+  "res_cloud": "nube permitida",
+  "answered_of": "{a} de {b}",
+  "prov_translation": "Traducción",
+  "prov_translation_machine": "Traducción automática (Claude); revisión nativa y jurídica pendiente"
+ },
+ "email": {
+  "subject": "Su informe de preparación para la IA – {company}",
+  "hi": "Hola {name}:",
+  "thanks": "Gracias por completar la evaluación de preparación para la IA de {company}.",
+  "score_line": "Su puntuación global es {score}/100 ({level}). El informe completo va adjunto en PDF.",
+  "qw_line": "Tres victorias rápidas que puede empezar este mes:",
+  "call_line": "Su llamada de revisión está reservada para el {when}. La invitación de calendario va adjunta.",
+  "view_online": "También puede ver sus resultados en línea: {url}",
+  "regards": "Saludos cordiales,",
+  "html_title": "Su informe de preparación para la IA",
+  "attached": "Gracias por completar la evaluación de preparación para la IA. Su informe completo va adjunto.",
+  "out_of": "de 100",
+  "qw_html": "Victorias rápidas para este mes",
+  "call_html": "Su llamada de revisión",
+  "invite_att": "Invitación de calendario adjunta.",
+  "view_btn": "Ver sus resultados en línea",
+  "ics_summary": "Revisión de preparación para la IA – {company}",
+  "ics_desc": "Repaso del informe de preparación para la IA de {company}: puntuaciones, hallazgos y sus primeros 90 días.",
+  "ics_location": "Videollamada – enlace a continuación",
+  "file": "Informe-Preparacion-IA",
+  "hi_noname": "Hola:"
+ },
+ "ev": {
+  "received": "Evaluación recibida",
+  "reading": "Leyendo sus documentos",
+  "read": "{file} leído",
+  "nodocs": "No se compartieron documentos: puntuación a partir de sus respuestas",
+  "score": "Preparación {score}/100 – {level}",
+  "route_lan": "Usando su modelo privado (LAN)",
+  "route_cloud": "Usando el modelo en la nube",
+  "route_offline": "Ningún modelo disponible: solo análisis basado en reglas",
+  "council_start": "Consejo asesor convocado",
+  "view": "{who} ha opinado",
+  "juror": "El consejo acordó: {step}",
+  "council_done": "Consejo finalizado",
+  "council_unavail": "Consejo no disponible: se usó el análisis basado en reglas",
+  "designing": "Diseñando su informe",
+  "ready": "Informe listo",
+  "review": "Informe listo, en revisión antes del envío",
+  "emailed": "Informe enviado a {to}",
+  "outbox": "Informe guardado para su envío",
+  "done": "Listo",
+  "failed": "Algo salió mal al crear su informe. Sus respuestas están guardadas y se pueden volver a procesar.",
+  "skipped_type": "{name} omitido (tipo no admitido)",
+  "skipped_big": "{name} omitido (más de {mb} MB)",
+  "rerun": "Nueva ejecución solicitada"
+ }
+}

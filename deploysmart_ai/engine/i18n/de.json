@@ -1,0 +1,591 @@
+{
+ "meta": {
+  "name": "Deutsch",
+  "dir": "ltr",
+  "council": "German",
+  "date_fmt": "%d.%m.%Y, %H:%M Uhr",
+  "short_date": "%d.%m.%Y"
+ },
+ "ui": {
+  "nav_why": "Warum Readiness",
+  "nav_how": "So funktioniert's",
+  "nav_start": "Assessment starten",
+  "lang_label": "Sprache",
+  "hero_kicker": "KI-Readiness-Assessment",
+  "hero_title_1": "Alle reden über KI.",
+  "hero_title_2": "Ist Ihr Unternehmen bereit?",
+  "hero_lead": "Beantworten Sie 24 Fragen in rund zehn Minuten. Unsere Analyse bewertet Sie in sechs Dimensionen, erstellt einen vorstandsreifen Bericht mit einer 18-Monats-Roadmap und bucht ein Auswertungsgespräch mit einem Experten.",
+  "hero_cta": "Assessment starten",
+  "hero_how": "So funktioniert's",
+  "meta_min": "10 Min.",
+  "meta_min_l": "Bearbeitungszeit",
+  "meta_dims_l": "Readiness-Dimensionen",
+  "meta_pdf_l": "Bericht + Roadmap",
+  "ch1_kicker": "Kapitel 1 · Die Lücke",
+  "ch1_title": "Die meisten KI-Projekte scheitern vor dem Produktivbetrieb. Selten am Modell.",
+  "ch1_body": "Sie scheitern an unklarer Verantwortung, an Daten, die man nicht findet oder denen man nicht traut, an fehlenden Regeln dafür, was in ein Modell darf, und an Menschen, die nie mitgenommen wurden. Readiness ist die Arbeit vor der beeindruckenden Demo.",
+  "ch1_s1_t": "Daten",
+  "ch1_s1": "Finden Ihre Teams die Daten, die KI braucht, und können sie ihnen vertrauen?",
+  "ch1_s2_t": "Vertrauen",
+  "ch1_s2": "Wissen Sie, was in ein Modell darf – und können Sie belegen, was herauskam?",
+  "ch1_s3_t": "Menschen",
+  "ch1_s3": "Werden Ihre Mitarbeitenden KI nutzen – oder um sie herum arbeiten?",
+  "ch2_kicker": "Kapitel 2 · Was wir messen",
+  "ch2_title": "Sechs Dimensionen. Je vier Praktiken. Ein ehrliches Bild.",
+  "ch3_kicker": "Kapitel 3 · So funktioniert's",
+  "ch3_title": "Von den Fragen zur Roadmap in einer Sitzung.",
+  "st1_t": "Antworten",
+  "st1": "24 Fragen dazu, wie Sie heute arbeiten. Keine Vorbereitung nötig.",
+  "st2_t": "Teilen (optional)",
+  "st2": "Fügen Sie eine Systemübersicht, ein Strategiepapier oder eine Datenliste hinzu. Sensible Werte werden automatisch geschwärzt.",
+  "st3_t": "Analysieren",
+  "st3": "Ein kontrollierter Expertenrat aus verschiedenen Fachperspektiven prüft Ihr Profil und hinterfragt den Plan.",
+  "st4_t": "Besprechen",
+  "st4": "Ihr Bericht kommt per E-Mail – das Auswertungsgespräch steht bereits im Kalender.",
+  "ch4_kicker": "Kapitel 4 · Ihre Daten bleiben Ihre Daten",
+  "ch4_title": "Auf Wunsch auf privater Infrastruktur analysiert.",
+  "ch4_body": "Wählen Sie „nur On-Premises“, dann werden Ihre Antworten und Dokumente mit einem Modell in unserem privaten Netzwerk analysiert. Sie gelangen nie zu einem öffentlichen KI-Dienst. Jeder Modellaufruf wird kontrolliert, in einem manipulationssicheren Audit-Log protokolliert und bepreist.",
+  "flow1": "Ihre Antworten + Dokumente",
+  "flow2": "Geheimnisse & personenbezogene Daten geschwärzt",
+  "flow3": "Trust-Gate wählt privates oder Cloud-Modell",
+  "flow4": "Kontrollierter Expertenrat erstellt die Analyse",
+  "flow5": "Bericht + Gesprächstermin, direkt an Sie",
+  "final_kicker": "Bereit?",
+  "final_title": "Wissen, wo Sie stehen. Wissen, was als Nächstes zu tun ist.",
+  "final_cta": "Assessment starten",
+  "wiz_answered": "{n} von {total}",
+  "wiz_answered_l": "Fragen beantwortet",
+  "step_about": "Über Sie",
+  "step_data": "Daten teilen",
+  "step_call": "Gesprächstermin",
+  "p_kicker": "Schritt 1 · Über Sie",
+  "p_title": "Beginnen wir mit Ihrem Unternehmen.",
+  "p_lead": "Damit passen wir die Bewertung an (in regulierten Branchen zählt Governance stärker) und senden Ihnen den Bericht.",
+  "f_name": "Ihr Name",
+  "f_email": "Geschäftliche E-Mail *",
+  "f_company": "Unternehmen *",
+  "f_role": "Ihre Rolle",
+  "f_role_ph": "z. B. COO, IT-Leitung",
+  "f_industry": "Branche",
+  "f_size": "Mitarbeitende",
+  "f_select": "Bitte wählen…",
+  "f_goals": "Wobei soll KI Ihnen am meisten helfen?",
+  "f_goals_ph": "z. B. schnellerer Kundenservice, Automatisierung dokumentenlastiger Prozesse…",
+  "f_where": "Wo dürfen Ihre Daten verarbeitet werden?",
+  "res_cloud_t": "Privat oder Cloud",
+  "res_cloud": "Am schnellsten. Zuerst privates Modell, freigegebenes Cloud-Modell als Fallback.",
+  "res_local_t": "Nur On-Premises",
+  "res_local": "Ihre Daten verlassen nie unser privates Netzwerk.",
+  "dim_lead": "Wie sehr trifft jede Aussage heute auf Ihr Unternehmen zu?",
+  "data_kicker": "Optional · Daten teilen",
+  "data_title": "Geben Sie der Analyse mehr Substanz.",
+  "data_lead": "Eine Systemübersicht, eine Liste von Datenquellen, ein Strategiepapier oder eine IT-Roadmap helfen. CSV, Excel, JSON, Text, Markdown oder PDF, bis zu {max_files} Dateien mit je {max_mb} MB. Geheimnisse und personenbezogene Daten werden geschwärzt, bevor ein Modell sie sieht.",
+  "drop_t": "Dateien hier ablegen",
+  "drop_s": "oder klicken zum Auswählen",
+  "drop_aria": "Dateien hinzufügen",
+  "remove": "Entfernen",
+  "call_kicker": "Letzter Schritt · Gesprächstermin",
+  "call_title": "Wählen Sie einen Termin zur Besprechung Ihres Berichts.",
+  "call_lead": "{minutes} Minuten mit einer Beraterin oder einem Berater. Zeiten in Ihrer Zeitzone ({tz}). Die Einladung kommt mit Ihrem Bericht.",
+  "slots_loading": "Verfügbare Termine werden geladen…",
+  "slot_skip": "Jetzt überspringen",
+  "slots_none": "Keine Termine frei – wir schlagen Ihnen per E-Mail einen vor.",
+  "slots_err": "Termine konnten nicht geladen werden – wir schlagen Ihnen per E-Mail einen vor.",
+  "consent": "Ich stimme zu, dass DeploySmart AI meine Antworten und Dokumente zur Erstellung meines Readiness-Berichts verarbeitet und mich wegen des Gesprächstermins kontaktiert. *",
+  "btn_back": "← Zurück",
+  "btn_continue": "Weiter →",
+  "btn_submit": "Meinen Bericht erhalten →",
+  "btn_sending": "Wird gesendet…",
+  "t_need_profile": "Bitte geben Sie zuerst Ihre geschäftliche E-Mail und Ihr Unternehmen an.",
+  "t_email": "Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse ein.",
+  "t_company": "Bitte geben Sie Ihren Unternehmensnamen ein.",
+  "t_unanswered": "Unbeantwortete Fragen zählen als „Nicht begonnen“ – Sie können jederzeit zurückkehren.",
+  "t_max_files": "Höchstens {n} Dateien.",
+  "t_too_big": "{name} ist größer als {mb} MB.",
+  "t_consent": "Bitte setzen Sie das Häkchen bei der Einwilligung, damit wir Ihren Bericht erstellen können.",
+  "t_pick_slot": "Wählen Sie einen Gesprächstermin oder „Jetzt überspringen“.",
+  "live_kicker": "Analyse läuft",
+  "live_title_1": "Wir erstellen Ihren",
+  "live_title_2": "Readiness-Bericht",
+  "live_lead": "Das dauert meist unter einer Minute; mit dem vollständigen Expertenrat einige Minuten. Sie können diese Seite schließen – der Bericht kommt per E-Mail.",
+  "live_label": "Live",
+  "stage_ingest": "Dokumente werden gelesen",
+  "stage_ingest_s": "Sensible Werte werden geschwärzt",
+  "stage_score": "Sechs Dimensionen werden bewertet",
+  "stage_score_s": "Gewichtung für Ihre Branche",
+  "stage_route": "Analyseort wird gewählt",
+  "stage_route_s": "Trust-Gate prüft Ihre Vorgabe zum Datenstandort",
+  "stage_council": "Expertenrat bei der Arbeit",
+  "stage_council_s": "Fachleute prüfen, hinterfragen und einigen sich",
+  "stage_report": "Ihr Bericht wird gestaltet",
+  "stage_report_s": "Roadmap, Risiken, Quick Wins",
+  "stage_email": "Zustellung",
+  "stage_email_s": "Bericht + Termineinladung",
+  "r_loading": "Ihre Ergebnisse werden geladen…",
+  "r_notfound": "Dieser Bericht wurde nicht gefunden.",
+  "r_kicker": "{company} · KI-Readiness",
+  "r_title": "Sie befinden sich in der Phase {level}.",
+  "r_lead": "{desc} Ihr größter Hebel ist {dim}.",
+  "r_out_of": "VON 100",
+  "r_aria": "Gesamtwert {score} von 100",
+  "tag_lan": "Mit privatem Modell analysiert",
+  "tag_cloud": "Mit Cloud-Modell analysiert",
+  "tag_offline": "Regelbasierte Analyse",
+  "tag_council": "Vom Expertenrat geprüft",
+  "tag_emailed": "Per E-Mail an {to} gesendet",
+  "tag_review": "Wird vor dem Versand geprüft",
+  "tag_saved": "Zur Zustellung gespeichert",
+  "tag_call": "Gesprächstermin: {when}",
+  "r_download": "PDF-Bericht herunterladen",
+  "r_see_roadmap": "Zur Roadmap ↓",
+  "r_scorecard": "Scorecard",
+  "r_shape": "Ihr Readiness-Profil",
+  "r_qw_kicker": "Diesen Monat starten",
+  "r_qw": "Quick Wins",
+  "r_rm_kicker": "Ihr Weg",
+  "r_rm": "18-Monats-Roadmap",
+  "r_rm_lead": "Priorisiert nach Wirkung, Aufwand und Abhängigkeiten.",
+  "r_keep": "Bewährtes beibehalten – und messen.",
+  "r_risk_kicker": "Achtung",
+  "r_risk": "Jetzt zu steuernde Risiken",
+  "r_council_kicker": "Expertenrat · {model}",
+  "r_council": "Was der Expertenrat empfiehlt",
+  "r_see_you": "Bis zum Gespräch.",
+  "r_talk": "Möchten Sie es durchsprechen?",
+  "r_call_line": "{display} · {minutes} Minuten. Die Einladung liegt in Ihrem Posteingang.",
+  "r_no_call": "Antworten Sie auf die Berichts-E-Mail, und wir finden einen Termin.",
+  "r_download_pdf": "PDF herunterladen",
+  "svc_unavail": "Dienst nicht verfügbar",
+  "svc_retry": "Bitte versuchen Sie es gleich noch einmal."
+ },
+ "content": {
+  "dims": {
+   "strategy": {
+    "name": "Strategie & Führung",
+    "story": "Wissen Sie, warum Sie KI einsetzen – und wer dafür verantwortlich ist?"
+   },
+   "data": {
+    "name": "Datengrundlagen",
+    "story": "KI ist nur so gut wie die Daten, die Sie finden, denen Sie trauen und die Sie nutzen können."
+   },
+   "tech": {
+    "name": "Technologie & Infrastruktur",
+    "story": "Können Sie KI sicher, kosteneffizient und dort betreiben, wo Ihre Daten liegen?"
+   },
+   "talent": {
+    "name": "Talente & Kultur",
+    "story": "Menschen nutzen, was sie verstehen und dem sie vertrauen."
+   },
+   "governance": {
+    "name": "Governance, Risiko & Compliance",
+    "story": "Vertrauen ist die Betriebserlaubnis für KI."
+   },
+   "value": {
+    "name": "Anwendungsfälle & Wertbeitrag",
+    "story": "Readiness zählt erst, wenn daraus Ergebnisse werden."
+   }
+  },
+  "q": {
+   "s1": {
+    "text": "Es gibt eine schriftliche KI-Strategie, die mit den Geschäftszielen verknüpft ist.",
+    "rec_title": "Einseitige KI-Strategie schreiben",
+    "rec_action": "Verknüpfen Sie 3 Geschäftsziele mit messbaren KI-Ergebnissen und lassen Sie das von der Geschäftsleitung freigeben."
+   },
+   "s2": {
+    "text": "Eine Führungskraft verantwortet KI-Ergebnisse und -Budget.",
+    "rec_title": "KI-Sponsor in der Geschäftsleitung benennen",
+    "rec_action": "Benennen Sie eine verantwortliche Führungskraft mit festem Budget und quartalsweisem Review."
+   },
+   "s3": {
+    "text": "KI-Initiativen werden anhand eines Nutzen/Aufwand-Rahmens priorisiert.",
+    "rec_title": "Use-Case-Portfolio aufbauen",
+    "rec_action": "Bewerten Sie jeden Use Case nach Nutzen, Machbarkeit und Risiko; finanzieren Sie die besten drei."
+   },
+   "s4": {
+    "text": "KI-Investitionen werden gegen den realisierten Geschäftswert gemessen.",
+    "rec_title": "KI-Wert wie jede Investition messen",
+    "rec_action": "Erheben Sie vor dem Start eine Baseline je Use Case und berichten Sie den realisierten Wert monatlich."
+   },
+   "d1": {
+    "text": "Zentrale Geschäftsdaten sind katalogisiert und haben klare Verantwortliche.",
+    "rec_title": "Kritische Datendomänen katalogisieren",
+    "rec_action": "Listen Sie die 10 Datensätze, die Ihre wichtigsten Use Cases brauchen – mit Verantwortlichem, Speicherort und Zugangsweg."
+   },
+   "d2": {
+    "text": "Datenqualität wird gemessen, Probleme werden an der Quelle behoben.",
+    "rec_title": "Datenqualitätsprüfungen einführen",
+    "rec_action": "Automatisieren Sie Prüfungen auf Vollständigkeit und Aktualität für die Daten Ihrer ersten Use Cases."
+   },
+   "d3": {
+    "text": "Teams erhalten benötigte Daten in Stunden, nicht in Wochen.",
+    "rec_title": "Datenzugang beschleunigen",
+    "rec_action": "Schaffen Sie einen kontrollierten Self-Service-Weg (beantragen, genehmigen, bereitstellen) mit 48-Stunden-Ziel."
+   },
+   "d4": {
+    "text": "Unstrukturiertes Wissen (Dokumente, Tickets, E-Mails) ist durchsuchbar.",
+    "rec_title": "Unstrukturiertes Wissen indexieren",
+    "rec_action": "Machen Sie eine Wissensbasis mit Zugriffskontrollen durchsuchbar – die Grundlage für Retrieval-gestützte KI."
+   },
+   "t1": {
+    "text": "Es gibt eine freigegebene Plattform für Entwicklung und Betrieb von KI.",
+    "rec_title": "Freigegebene KI-Plattform wählen",
+    "rec_action": "Wählen Sie einen Cloud- oder On-Premises-Stack für Experimente und Produktion – mit Security-Freigabe."
+   },
+   "t2": {
+    "text": "Wir können Modelle On-Premises oder in einer privaten Umgebung betreiben, wenn die Daten es erfordern.",
+    "rec_title": "Privates Modell-Hosting ermöglichen",
+    "rec_action": "Richten Sie einen lokalen LLM-Endpunkt ein (z. B. gpt-oss auf einem GPU-Server) für Daten, die Ihr Netzwerk nicht verlassen dürfen."
+   },
+   "t3": {
+    "text": "Kernsysteme bieten APIs, an die KI-Dienste andocken können.",
+    "rec_title": "Integrationswege öffnen",
+    "rec_action": "Stellen Sie die zwei Systeme, die Ihr erster Use Case braucht, über dokumentierte, authentifizierte APIs bereit."
+   },
+   "t4": {
+    "text": "KI-Systeme werden im Betrieb auf Kosten, Latenz und Qualität überwacht.",
+    "rec_title": "KI-Observability einführen",
+    "rec_action": "Protokollieren Sie jeden Modellaufruf mit Kosten, Latenz und Ergebnis; alarmieren Sie bei Drift und Ausgaben."
+   },
+   "p1": {
+    "text": "Mitarbeitende wurden praktisch im sicheren Umgang mit KI-Tools geschult.",
+    "rec_title": "KI-Grundlagenschulung durchführen",
+    "rec_action": "Zweistündige Praxis-Sessions für alle zum sicheren, wirksamen Einsatz freigegebener KI-Tools."
+   },
+   "p2": {
+    "text": "Wir haben (oder erreichen) Menschen, die KI-Lösungen bauen und betreuen.",
+    "rec_title": "KI-Umsetzungskapazität sichern",
+    "rec_action": "Kombinieren Sie ein kleines internes Kernteam (2–3 Personen) mit einem Partner für Lastspitzen."
+   },
+   "p3": {
+    "text": "Fachbereiche gestalten KI-Lösungen gemeinsam mit der Technik.",
+    "rec_title": "Fusion-Teams bilden",
+    "rec_action": "Stellen Sie jedem Use Case eine fachliche Verantwortung und einen Umsetzer zur Seite – mit gemeinsamer Erfolgskennzahl."
+   },
+   "p4": {
+    "text": "Führungskräfte kommunizieren aktiv, wie KI Rollen und Arbeit verändert.",
+    "rec_title": "Die Veränderung erzählen",
+    "rec_action": "Veröffentlichen Sie, wie sich Rollen mit KI entwickeln, was geschützt ist und wie Menschen unterstützt werden."
+   },
+   "g1": {
+    "text": "Es gibt eine KI-Nutzungsrichtlinie zu zulässigem Einsatz und Datenumgang.",
+    "rec_title": "KI-Nutzungsrichtlinie veröffentlichen",
+    "rec_action": "Legen Sie fest, welche Daten in welche KI-Tools dürfen, welche Tools freigegeben sind und wie Probleme gemeldet werden."
+   },
+   "g2": {
+    "text": "KI-Use-Cases werden vor dem Start risikobewertet (inkl. Klasse nach EU AI Act).",
+    "rec_title": "KI-Risikobewertung einführen",
+    "rec_action": "Ein schlankes Pre-Launch-Review: Risikoklasse, Daten, menschliche Aufsicht, Fallback. Dokumentieren Sie es."
+   },
+   "g3": {
+    "text": "Sensible Daten werden geschützt, bevor sie ein Modell erreichen (Schwärzung, Datenstandort).",
+    "rec_title": "Daten schützen, bevor sie Modelle erreichen",
+    "rec_action": "Schwärzen Sie Geheimnisse und personenbezogene Daten automatisch und leiten Sie sensible Arbeit an private Modelle."
+   },
+   "g4": {
+    "text": "KI-Entscheidungen und Modellaufrufe werden protokolliert und sind prüfbar.",
+    "rec_title": "KI prüfbar machen",
+    "rec_action": "Führen Sie manipulationssichere Protokolle zu Prompts, Ausgaben, Freigaben und Modellversionen für jeden KI-Prozess."
+   },
+   "v1": {
+    "text": "Wir haben konkrete, wertvolle KI-Anwendungsfälle identifiziert.",
+    "rec_title": "Use-Case-Discovery-Workshop durchführen",
+    "rec_action": "Halbtägiger Workshop je Funktion, um 10–15 Use-Case-Kandidaten zu finden und zu bewerten."
+   },
+   "v2": {
+    "text": "Mindestens ein KI-Anwendungsfall ist produktiv im Einsatz.",
+    "rec_title": "Ersten Use Case produktiv setzen",
+    "rec_action": "Bringen Sie den am besten bewerteten Use Case innerhalb von 90 Tagen vom Pilot in Produktion – mit klarer Verantwortung."
+   },
+   "v3": {
+    "text": "Erfolgreiche Piloten werden mit einem wiederholbaren Prozess skaliert.",
+    "rec_title": "Playbook vom Pilot zur Skalierung erstellen",
+    "rec_action": "Definieren Sie die Gates (Wert, Risiko, Betriebsreife), die jeder Pilot vor der Skalierung passiert."
+   },
+   "v4": {
+    "text": "KI ist in kundennahe Produkte oder Services eingebettet.",
+    "rec_title": "KI zu den Kunden bringen",
+    "rec_action": "Gestalten Sie eine kundennahe KI-Funktion mit klarer Kennzeichnung und menschlichem Eskalationsweg."
+   }
+  },
+  "levels": [
+   {
+    "name": "Erkunden",
+    "description": "KI ist eine Idee, noch keine Fähigkeit."
+   },
+   {
+    "name": "Aufkeimend",
+    "description": "Einzelne Experimente ohne gemeinsame Grundlagen."
+   },
+   {
+    "name": "Im Aufbau",
+    "description": "Die Grundlagen entstehen; der Nutzen ist noch nicht wiederholbar."
+   },
+   {
+    "name": "Skalierend",
+    "description": "KI liefert Wert, und das Unternehmen lernt, ihn zu wiederholen."
+   },
+   {
+    "name": "Führend",
+    "description": "KI ist eine gesteuerte, gemessene, differenzierende Fähigkeit."
+   }
+  ],
+  "phases": {
+   "1": {
+    "name": "Grundlagen",
+    "window": "Tag 0–90",
+    "goal": "Verantwortung, Richtlinie, Datenzugang und eine sichere Plattform."
+   },
+   "2": {
+    "name": "Wert belegen",
+    "window": "Monat 3–6",
+    "goal": "Erster Use Case produktiv – mit gemessenem Nutzen."
+   },
+   "3": {
+    "name": "Skalieren",
+    "window": "Monat 6–12",
+    "goal": "Ein wiederholbarer Weg vom Pilot in die Produktion."
+   },
+   "4": {
+    "name": "Differenzieren",
+    "window": "Monat 12–18",
+    "goal": "KI eingebettet in Produkte, Betrieb und Entscheidungen."
+   }
+  },
+  "scale": [
+   {
+    "label": "Nicht begonnen",
+    "hint": "Nichts vorhanden oder unbekannt"
+   },
+   {
+    "label": "Ad hoc",
+    "hint": "Einzelne machen es informell"
+   },
+   {
+    "label": "Definiert",
+    "hint": "Abgestimmtes Vorgehen in Teilen des Unternehmens"
+   },
+   {
+    "label": "Gesteuert",
+    "hint": "Unternehmensweit, verantwortet und ausgestattet"
+   },
+   {
+    "label": "Optimiert",
+    "hint": "Gemessen und laufend verbessert"
+   }
+  ],
+  "industries": [
+   "Finanzdienstleistungen",
+   "Gesundheit & Life Sciences",
+   "Industrie & Fertigung",
+   "Handel & E-Commerce",
+   "Professionelle Dienstleistungen",
+   "Technologie & Software",
+   "Öffentlicher Sektor",
+   "Energie & Versorgung",
+   "Logistik & Transport",
+   "Sonstige"
+  ],
+  "risks": {
+   "uncontrolled": {
+    "title": "Unkontrollierter KI-Einsatz",
+    "detail": "Use Cases entwickeln sich schneller als die Regeln dafür: Ein Datenabfluss oder Compliance-Vorfall ist wahrscheinlich, bevor die Kontrollen greifen."
+   },
+   "leak": {
+    "title": "Sensible Daten in öffentlichen Modellen",
+    "detail": "Ohne Schwärzung oder Standortkontrollen können Mitarbeitende Kunden- oder personenbezogene Daten in externe KI-Tools kopieren."
+   },
+   "quality": {
+    "title": "Ergebnisse geringer Qualität",
+    "detail": "Schwache Datengrundlagen führen zu inkonsistenten KI-Ergebnissen; frühe Piloten können an den Daten scheitern und Vertrauen kosten."
+   },
+   "scatter": {
+    "title": "Verzettelte Investitionen",
+    "detail": "Ohne Sponsor und Portfolio verteilt sich das Budget auf viele kleine Experimente ohne Weg zum Nutzen."
+   },
+   "adoption": {
+    "title": "Akzeptanzlücke",
+    "detail": "Tools werden eingeführt, aber nicht genutzt: Menschen brauchen Schulung und eine klare Veränderungsgeschichte."
+   },
+   "regulatory": {
+    "title": "Regulatorisches Risiko",
+    "detail": "Regulierte Branchen brauchen eine dokumentierte Risikoklassifizierung (z. B. EU AI Act), bevor KI mit Kundenwirkung eingesetzt wird."
+   },
+   "nohost": {
+    "title": "Kein konformer Ort für KI",
+    "detail": "Daten müssen On-Premises bleiben, aber es gibt noch kein privates Modell-Hosting – KI-Arbeit stockt oder umgeht die Regeln."
+   }
+  },
+  "kpis": {
+   "strategy": "KI-Initiativen mit benannter Verantwortung und Baseline (Ziel 100 %)",
+   "data": "Tage vom Datenantrag bis zum Zugang (Ziel < 2)",
+   "tech": "KI-Workloads auf freigegebenen Plattformen (Ziel 100 %)",
+   "talent": "Im sicheren KI-Einsatz geschulte Mitarbeitende (Ziel 80 % in 6 Monaten)",
+   "governance": "KI-Use-Cases mit dokumentierter Risikobewertung (Ziel 100 %)",
+   "value": "Produktive Use Cases mit gemessenem Nutzen (Ziel 3 in 12 Monaten)"
+  },
+  "notes": {
+   "unanswered": "{n} Frage(n) wurden nicht beantwortet und als „Nicht begonnen“ gewertet.",
+   "regulated": "{industry} ist eine regulierte Branche: Governance wird im Gesamtwert mit 1,5 und Daten mit 1,2 gewichtet."
+  },
+  "rec_deferred": "wartet auf Governance-/Datengrundlagen",
+  "rec_note_t2": "Ihre Daten müssen On-Premises bleiben: privates Modell-Hosting ist Voraussetzung.",
+  "council": {
+   "AI Strategy Partner": "KI-Strategiepartner",
+   "Data & Platform Architect": "Daten- & Plattformarchitekt",
+   "Risk & Compliance Lead": "Leitung Risiko & Compliance",
+   "Value & Finance Analyst": "Wert- & Finanzanalyst",
+   "Change & Talent Lead": "Leitung Wandel & Talente"
+  },
+  "council_steps": {
+   "diagnose": "Diagnose – was Werte und Daten wirklich sagen",
+   "prioritise": "Priorisieren – die wenigen Schritte mit der größten Wirkung",
+   "roadmap": "Roadmap – die ersten 90 Tage und der 18-Monats-Weg"
+  }
+ },
+ "report": {
+  "cover_1": "KI-Readiness",
+  "cover_2": "Bericht",
+  "prepared_for": "Erstellt für {name}",
+  "of100": "VON 100",
+  "leadership": "die Geschäftsleitung",
+  "your_org": "Ihr Unternehmen",
+  "cover_conf": "Vertraulich – erstellt für {company}. Referenz {ref}.",
+  "header": "KI-Readiness-Bericht · {company}",
+  "footer": "Vertraulich · {ref} · {date}",
+  "page": "Seite {n}",
+  "exec_kicker": "MANAGEMENT SUMMARY",
+  "exec_title": "{company} befindet sich in der KI-Readiness-Phase {level}",
+  "exec_lead": "Gesamtwert {score}/100. {desc} Die stärkste Grundlage ist {strong} ({ss}); am stärksten bremst {weak} ({ws}).",
+  "m_where_t": "Wo Sie stehen",
+  "m_where": "Insgesamt {level}; {n} von {total} Dimensionen sind mindestens skalierend.",
+  "m_gap_t": "Größte Lücke",
+  "m_gap": "{dim} mit {score}/100 – {n} der 4 Praktiken sind noch nicht vorhanden.",
+  "m_first_t": "Erste Schritte",
+  "council_view": "SICHT DES EXPERTENRATS",
+  "sc_kicker": "SCORECARD",
+  "sc_title": "Readiness nach Dimension",
+  "sc_lead": "Jede Dimension wird aus vier Praktiken auf einer Skala von 0–4 (Nicht begonnen bis Optimiert) bewertet und auf 0–100 umgerechnet. Phasen: Erkunden <20, Aufkeimend 20–39, Im Aufbau 40–59, Skalierend 60–79, Führend 80+.",
+  "th_dim": "Dimension",
+  "th_score": "Wert",
+  "th_level": "Phase",
+  "th_inplace": "Vorhanden",
+  "th_gaps": "Lücken",
+  "f_kicker": "BEFUNDE",
+  "f_title": "Was Sie bremst – und was funktioniert",
+  "gaps": "Lücken",
+  "strengths": "Stärken",
+  "not_started": "nicht begonnen",
+  "ad_hoc": "ad hoc",
+  "partial_all": "Überall teilweise vorhanden: Die Roadmap hebt diese Praktiken auf ein gesteuertes Niveau.",
+  "risks_kicker": "RISIKEN",
+  "risks_title": "Jetzt zu steuernde Risiken",
+  "sev_high": "HOCH",
+  "sev_medium": "MITTEL",
+  "rm_kicker": "ROADMAP",
+  "rm_title": "Ihre 18-Monats-KI-Roadmap",
+  "rm_lead": "Priorisiert nach Wirkung, Aufwand und Abhängigkeiten: Governance- und Datengrundlagen kommen vor der Skalierung.",
+  "qw_title": "QUICK WINS – GERINGER AUFWAND, HOHE WIRKUNG",
+  "phase": "Phase {n}",
+  "th_action": "Maßnahme",
+  "th_what": "Was zu tun ist",
+  "th_effort": "Aufwand",
+  "th_impact": "Wirkung",
+  "low": "Gering",
+  "medium": "Mittel",
+  "high": "Hoch",
+  "overflow": "+{n} weitere Maßnahme(n), besprochen im Auswertungsgespräch",
+  "phase_empty": "In dieser Phase gibt es keine Lücken: Praktiken beibehalten und messen.",
+  "c_kicker": "EXPERTENRAT",
+  "c_title": "Was der Expertenrat empfiehlt",
+  "c_lead": "Ein kontrollierter Rat aus Fachperspektiven hat Ihre Werte und Dokumente geprüft. Modell: {model} über {where}. Jede Aussage wurde von einem Modell aus Ihren Daten verfasst; bitte vor dem Handeln prüfen.",
+  "via_lan": "Ihr privates Netzwerk",
+  "via_cloud": "einen Cloud-Anbieter",
+  "next_steps": "Nächste Schritte",
+  "c_questions": "Fragen für Ihr Auswertungsgespräch",
+  "d_kicker": "GEPRÜFTE DATEN",
+  "d_title": "Was Sie mit uns geteilt haben",
+  "th_file": "Datei",
+  "th_type": "Typ",
+  "th_read": "Was wir gelesen haben",
+  "rows_cols": "{rows} Zeilen, {cols} Spalten",
+  "pages": "{n} Seiten",
+  "words": "{n} Wörter",
+  "redacted": "{n} sensible(r) Wert(e) vor der Analyse geschwärzt",
+  "n_kicker": "NÄCHSTE SCHRITTE",
+  "n_title": "Fortschritt messen und Ihr Auswertungsgespräch",
+  "kpis_title": "Drei KPIs ab dem ersten Tag",
+  "call_kicker": "IHR AUSWERTUNGSGESPRÄCH",
+  "call_body": "{minutes} Minuten mit {org}. Wir gehen diesen Bericht durch, beantworten Fragen und vereinbaren Ihre ersten 90 Tage.",
+  "join": "Teilnehmen: {url}",
+  "a_kicker": "ANHANG",
+  "a_title": "Methode und Herkunft",
+  "a_method": "Die Werte ergeben sich aus Ihren Antworten über ein festes, veröffentlichtes Bewertungsmodell (vier Praktiken je Dimension, Branchengewichtung für regulierte Sektoren). Befunde, Risiken und Roadmap werden regelbasiert aus diesen Antworten abgeleitet. Wo ein Expertenrat lief, ist dessen Text modellgeneriert und als solcher gekennzeichnet.",
+  "th_item": "Punkt",
+  "th_value": "Wert",
+  "prov_engine": "Engine",
+  "prov_generated": "Erstellt",
+  "prov_route": "Analyseweg",
+  "prov_residency": "Datenstandort",
+  "prov_answered": "Beantwortete Fragen",
+  "prov_model": "Modell des Expertenrats",
+  "prov_run": "Ratslauf",
+  "prov_quality": "Qualität des Rats",
+  "prov_gov": "Governance",
+  "prov_audit": "Audit-Log",
+  "prov_cost": "Modellkosten",
+  "prov_redacted": "Geschwärzte sensible Werte",
+  "prov_language": "Berichtssprache",
+  "res_local": "nur On-Premises",
+  "res_cloud": "Cloud erlaubt",
+  "answered_of": "{a} von {b}",
+  "prov_translation": "Übersetzung",
+  "prov_translation_machine": "Maschinelle Übersetzung (Claude); Prüfung durch Muttersprachler und Juristen ausstehend"
+ },
+ "email": {
+  "subject": "Ihr KI-Readiness-Bericht – {company}",
+  "hi": "Hallo {name},",
+  "thanks": "vielen Dank, dass Sie das KI-Readiness-Assessment für {company} ausgefüllt haben.",
+  "score_line": "Ihr Gesamtwert liegt bei {score}/100 ({level}). Den vollständigen Bericht finden Sie als PDF im Anhang.",
+  "qw_line": "Drei Quick Wins, die Sie diesen Monat starten können:",
+  "call_line": "Ihr Auswertungsgespräch ist für {when} gebucht. Die Kalendereinladung liegt bei.",
+  "view_online": "Ihre Ergebnisse finden Sie auch online: {url}",
+  "regards": "Viele Grüße",
+  "html_title": "Ihr KI-Readiness-Bericht",
+  "attached": "vielen Dank für Ihre Teilnahme am KI-Readiness-Assessment. Ihr vollständiger Bericht liegt bei.",
+  "out_of": "von 100",
+  "qw_html": "Quick Wins für diesen Monat",
+  "call_html": "Ihr Auswertungsgespräch",
+  "invite_att": "Kalendereinladung im Anhang.",
+  "view_btn": "Ergebnisse online ansehen",
+  "ics_summary": "KI-Readiness-Gespräch – {company}",
+  "ics_desc": "Besprechung des KI-Readiness-Berichts für {company}: Werte, Befunde und Ihre ersten 90 Tage.",
+  "ics_location": "Videocall – Link folgt",
+  "file": "KI-Readiness-Bericht",
+  "hi_noname": "Guten Tag,"
+ },
+ "ev": {
+  "received": "Assessment eingegangen",
+  "reading": "Ihre Dokumente werden gelesen",
+  "read": "{file} gelesen",
+  "nodocs": "Keine Dokumente geteilt – Bewertung aus Ihren Antworten",
+  "score": "Readiness {score}/100 – {level}",
+  "route_lan": "Ihr privates (LAN-)Modell wird genutzt",
+  "route_cloud": "Cloud-Modell wird genutzt",
+  "route_offline": "Kein Modell erreichbar – nur regelbasierte Analyse",
+  "council_start": "Expertenrat einberufen",
+  "view": "{who} hat Stellung genommen",
+  "juror": "Rat hat sich geeinigt: {step}",
+  "council_done": "Expertenrat abgeschlossen",
+  "council_unavail": "Expertenrat nicht verfügbar – regelbasierte Analyse verwendet",
+  "designing": "Ihr Bericht wird gestaltet",
+  "ready": "Bericht fertig",
+  "review": "Bericht fertig – wird vor dem Versand geprüft",
+  "emailed": "Bericht per E-Mail an {to} gesendet",
+  "outbox": "Bericht zur Zustellung gespeichert",
+  "done": "Fertig",
+  "failed": "Beim Erstellen Ihres Berichts ist ein Fehler aufgetreten. Ihre Antworten sind gespeichert und können erneut verarbeitet werden.",
+  "skipped_type": "{name} übersprungen (Dateityp nicht unterstützt)",
+  "skipped_big": "{name} übersprungen (größer als {mb} MB)",
+  "rerun": "Erneute Verarbeitung angefordert"
+ }
+}

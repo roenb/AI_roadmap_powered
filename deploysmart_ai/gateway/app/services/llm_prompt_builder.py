@@ -7,6 +7,4 @@ def build_prompt(base_prompt: str, persona: dict):
         "Use balanced professional tone."
     )
 
-    return f"{modifier}
-
-{base_prompt}"
+    return f"{modifier}\n\n{base_prompt}"

@@ -1,0 +1,937 @@
+{
+ "schema": "deploysmart.assessment/1",
+ "id": "security",
+ "version": "1.0.0",
+ "icon": "lock",
+ "color": "#EF4444",
+ "title": "AI Security Maturity",
+ "cover": [
+  "AI Security",
+  "Maturity Assessment"
+ ],
+ "subtitle": "How well you protect the data, models and applications behind your AI use.",
+ "story": "Attackers now target prompts, plugins and training data. This assessment checks the controls that stop AI from becoming your easiest way in.",
+ "minutes": 12,
+ "standards": [
+  "OWASPLLM",
+  "ATLAS",
+  "ISO27001",
+  "ISO42001",
+  "NISTCSF",
+  "EUAIA",
+  "GDPR",
+  "NIS2",
+  "DORA",
+  "NISTRMF",
+  "ISO23894"
+ ],
+ "tool_groups": [
+  "ai_assistants",
+  "ai_platforms",
+  "security",
+  "identity",
+  "cloud"
+ ],
+ "levels": [
+  [
+   0,
+   "Initial",
+   "AI is used without security controls designed for it."
+  ],
+  [
+   20,
+   "Aware",
+   "Risks are recognised; controls are ad hoc and depend on individuals."
+  ],
+  [
+   40,
+   "Defined",
+   "Core AI security controls are written down and partly applied."
+  ],
+  [
+   60,
+   "Managed",
+   "Controls are applied across AI systems, owned and monitored."
+  ],
+  [
+   80,
+   "Resilient",
+   "AI security is tested adversarially, measured and continuously improved."
+  ]
+ ],
+ "dimensions": [
+  {
+   "id": "inventory",
+   "name": "Governance & inventory",
+   "color": "#6366F1",
+   "story": "You cannot protect AI you do not know about.",
+   "questions": [
+    {
+     "id": "sec_g1",
+     "text": "We keep an up-to-date inventory of the AI tools, models and AI features in use, including those inside SaaS products.",
+     "maps_to": [
+      "ISO27001-5.9",
+      "NISTRMF-MAP",
+      "ISO42001-A.4"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Build an AI asset inventory",
+      "action": "List every AI tool, model, API key and AI feature in SaaS you use, with owner and data it touches; review quarterly.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1,
+      "variants": {
+       "micro": [
+        "List the AI tools you use",
+        "One shared sheet: tool, who uses it, what data goes in. Fifteen minutes, update when you add a tool."
+       ]
+      }
+     },
+     "variants": {
+      "micro": "We know which AI tools and AI features each person uses for work."
+     }
+    },
+    {
+     "id": "sec_g2",
+     "text": "There is an AI acceptable-use rule that says which tools are approved and what data may be entered.",
+     "maps_to": [
+      "ISO42001-5",
+      "ISO27001-5.15",
+      "EUAIA-4",
+      "NISTCSF-GV"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Publish an AI acceptable-use rule",
+      "action": "One page: approved tools, forbidden data classes (customer personal data, secrets, source code), how to request a new tool.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "sec_g3",
+     "text": "AI vendors and AI features are security-assessed before use (data use for training, retention, location, certifications).",
+     "maps_to": [
+      "ISO27001-5.19",
+      "ISO27001-5.23",
+      "GDPR-28",
+      "DORA-3P"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Add an AI vendor checklist",
+      "action": "Before adopting an AI service check: training-on-your-data off, retention, region, subprocessors, SOC 2/ISO 27001, DPA signed.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "sec_g4",
+     "text": "Each AI system has a documented security risk assessment covering AI-specific threats (prompt injection, data leakage, poisoning).",
+     "maps_to": [
+      "ISO23894-6",
+      "NISTRMF-MAP",
+      "ISO42001-6.1.4"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Threat-model your AI systems",
+      "action": "Use OWASP Top 10 for LLM Applications and MITRE ATLAS as the checklist for a 1-hour threat model per AI system.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     },
+     "show_if": {
+      "any": [
+       {
+        "signal": "uses_genai"
+       },
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "signal": "uses_genai"
+        },
+        {
+         "role_in": [
+          "provider",
+          "both"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "kpi": "AI tools in the inventory with a named owner (target 100%)"
+  },
+  {
+   "id": "data",
+   "name": "Data & access protection",
+   "color": "#0EA5E9",
+   "story": "Most AI incidents are data incidents.",
+   "questions": [
+    {
+     "id": "sec_d1",
+     "text": "Controls stop sensitive data (personal data, secrets, confidential documents) from being sent to external AI services.",
+     "maps_to": [
+      "ISO27001-8.12",
+      "LLM02",
+      "GDPR-32",
+      "GDPR-25"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Stop sensitive data reaching external AI",
+      "action": "Enable DLP rules for AI sites or use an AI gateway that redacts personal data and secrets before prompts leave.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 1,
+      "variants": {
+       "micro": [
+        "Turn on the privacy settings you already pay for",
+        "Use business plans with training disabled; forbid pasting customer data; use your suite's built-in sensitivity labels."
+       ]
+      }
+     }
+    },
+    {
+     "id": "sec_d2",
+     "text": "Staff sign in to AI tools with company accounts protected by single sign-on and MFA; personal accounts are not used for work.",
+     "maps_to": [
+      "ISO27001-5.15",
+      "ISO27001-5.24"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Bring AI tools under company sign-in",
+      "action": "Connect approved AI tools to your identity provider with MFA; block personal-account use for work data.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "sec_d3",
+     "text": "API keys and model credentials are stored in a secrets manager, rotated, and scoped to least privilege.",
+     "maps_to": [
+      "ISO27001-8.24",
+      "LLM06",
+      "LLM07"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Move AI keys into a secrets manager",
+      "action": "Inventory API keys, move them to a vault, set budgets and rotation, and remove keys from code and chats.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     },
+     "show_if": {
+      "any": [
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       },
+       {
+        "signal": "uses_ai_platform"
+       },
+       {
+        "signal": "self_hosted_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "role_in": [
+          "provider",
+          "both"
+         ]
+        },
+        {
+         "signal": "uses_ai_platform"
+        },
+        {
+         "signal": "self_hosted_ai"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "sec_d4",
+     "text": "Data used for retrieval (RAG), fine-tuning or training has known provenance, access controls and checks against poisoning.",
+     "maps_to": [
+      "LLM04",
+      "EUAIA-10",
+      "ISO42001-A.7"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Control what your AI learns from",
+      "action": "Restrict who can write to RAG sources, keep provenance, and respect document permissions at retrieval time.",
+      "effort": 2,
+      "impact": 2,
+      "phase": 2
+     },
+     "show_if": {
+      "any": [
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       },
+       {
+        "signal": "uses_ai_platform"
+       },
+       {
+        "signal": "self_hosted_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "role_in": [
+          "provider",
+          "both"
+         ]
+        },
+        {
+         "signal": "uses_ai_platform"
+        },
+        {
+         "signal": "self_hosted_ai"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "kpi": "AI services covered by data-loss controls (target 100%)"
+  },
+  {
+   "id": "appsec",
+   "name": "LLM application security",
+   "color": "#14B8A6",
+   "story": "Applications built on models need new defences.",
+   "questions": [
+    {
+     "id": "sec_a1",
+     "text": "Our AI applications defend against prompt injection, including indirect injection through documents, email and web content.",
+     "maps_to": [
+      "LLM01",
+      "ATLAS-RT"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Defend against prompt injection",
+      "action": "Separate instructions from data, treat retrieved content as untrusted, add an input/output guard and test with known attack sets.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     },
+     "show_if": {
+      "any": [
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       },
+       {
+        "signal": "uses_ai_platform"
+       },
+       {
+        "signal": "self_hosted_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "role_in": [
+          "provider",
+          "both"
+         ]
+        },
+        {
+         "signal": "uses_ai_platform"
+        },
+        {
+         "signal": "self_hosted_ai"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "sec_a2",
+     "text": "Model output is validated before it is shown to users, executed, or passed to other systems.",
+     "maps_to": [
+      "LLM05",
+      "ISO27001-8.25"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Validate model output",
+      "action": "Encode output for its destination, validate against schemas, and never execute generated code or queries without checks.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     },
+     "show_if": {
+      "any": [
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       },
+       {
+        "signal": "uses_ai_platform"
+       },
+       {
+        "signal": "self_hosted_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "role_in": [
+          "provider",
+          "both"
+         ]
+        },
+        {
+         "signal": "uses_ai_platform"
+        },
+        {
+         "signal": "self_hosted_ai"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "sec_a3",
+     "text": "AI agents and plugins have least-privilege permissions, and high-impact actions need human approval.",
+     "maps_to": [
+      "LLM06",
+      "EUAIA-14"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Limit what AI agents can do",
+      "action": "Give agents read-only access by default, scope tools per task, and require approval for payments, deletions and external messages.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     },
+     "show_if": {
+      "any": [
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       },
+       {
+        "signal": "uses_ai_platform"
+       },
+       {
+        "signal": "self_hosted_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "role_in": [
+          "provider",
+          "both"
+         ]
+        },
+        {
+         "signal": "uses_ai_platform"
+        },
+        {
+         "signal": "self_hosted_ai"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "sec_a4",
+     "text": "Models, libraries and plugins come from vetted sources, are pinned, and scanned for vulnerabilities.",
+     "maps_to": [
+      "LLM03",
+      "ISO27001-8.25",
+      "NIS2-21"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Secure the AI supply chain",
+      "action": "Pin model versions and hashes, scan dependencies, and keep an AI bill of materials for each application.",
+      "effort": 2,
+      "impact": 2,
+      "phase": 2
+     },
+     "show_if": {
+      "any": [
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       },
+       {
+        "signal": "uses_ai_platform"
+       },
+       {
+        "signal": "self_hosted_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "role_in": [
+          "provider",
+          "both"
+         ]
+        },
+        {
+         "signal": "uses_ai_platform"
+        },
+        {
+         "signal": "self_hosted_ai"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "sec_a5",
+     "text": "Usage limits, budgets and rate limits protect AI services from abuse and runaway cost.",
+     "maps_to": [
+      "LLM10"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Cap AI consumption",
+      "action": "Set per-user and per-app rate limits, token budgets and spend alerts on every model endpoint.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     },
+     "show_if": {
+      "any": [
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       },
+       {
+        "signal": "uses_ai_platform"
+       },
+       {
+        "signal": "self_hosted_ai"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "role_in": [
+          "provider",
+          "both"
+         ]
+        },
+        {
+         "signal": "uses_ai_platform"
+        },
+        {
+         "signal": "self_hosted_ai"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "kpi": "AI applications passing an injection test suite before release (target 100%)"
+  },
+  {
+   "id": "ops",
+   "name": "Detection, testing & response",
+   "color": "#F59E0B",
+   "story": "Assume something will go wrong, and be ready.",
+   "questions": [
+    {
+     "id": "sec_o1",
+     "text": "AI usage and AI application activity are logged and monitored for misuse and anomalies.",
+     "maps_to": [
+      "ISO27001-8.16",
+      "NISTCSF-DE",
+      "EUAIA-26"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Log and watch AI activity",
+      "action": "Send AI tool audit logs and model-call logs to your monitoring; alert on unusual volume, data exfiltration and new tools.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2,
+      "variants": {
+       "micro": [
+        "Use the admin console you have",
+        "Turn on audit logs in your productivity suite and AI tool admin consoles and review them monthly."
+       ]
+      }
+     },
+     "variants": {
+      "micro": "We can see who used which AI tool and roughly for what (admin console or logs)."
+     }
+    },
+    {
+     "id": "sec_o2",
+     "text": "AI systems are tested adversarially (red-teamed) before release and after major changes.",
+     "maps_to": [
+      "ATLAS-RT",
+      "EUAIA-15",
+      "DORA-TEST"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Red-team before release",
+      "action": "Run an automated LLM attack suite (e.g. promptfoo, garak) in CI and a manual red-team for high-impact systems.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 3
+     },
+     "show_if": {
+      "all": [
+       {
+        "any": [
+         {
+          "role_in": [
+           "provider",
+           "both"
+          ]
+         },
+         {
+          "signal": "uses_ai_platform"
+         },
+         {
+          "signal": "self_hosted_ai"
+         }
+        ]
+       },
+       {
+        "not": {
+         "size_in": [
+          "micro"
+         ]
+        }
+       }
+      ]
+     },
+     "na_if": {
+      "any": [
+       {
+        "not": {
+         "any": [
+          {
+           "role_in": [
+            "provider",
+            "both"
+           ]
+          },
+          {
+           "signal": "uses_ai_platform"
+          },
+          {
+           "signal": "self_hosted_ai"
+          }
+         ]
+        }
+       },
+       {
+        "size_in": [
+         "micro"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "sec_o3",
+     "text": "Our incident response plan covers AI incidents (data leaked via AI, model misuse, harmful output) including regulatory notification.",
+     "maps_to": [
+      "ISO27001-5.24",
+      "NIS2-23",
+      "GDPR-33",
+      "EUAIA-73",
+      "NISTCSF-RS"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Add AI to incident response",
+      "action": "Extend your incident playbook with AI scenarios and the notification clocks that apply to you (GDPR 72 h; NIS2 24 h early warning where in scope).",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "sec_o4",
+     "text": "Staff are trained to recognise AI-specific risks: data leakage, prompt injection, deepfake and AI-assisted phishing.",
+     "maps_to": [
+      "ISO27001-6.3",
+      "EUAIA-4"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Train people on AI threats",
+      "action": "A 45-minute session on safe AI use, AI-enabled phishing and deepfake verification, repeated yearly.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    }
+   ],
+   "kpi": "Mean time to detect AI misuse (target < 24 h)"
+  }
+ ],
+ "risks": [
+  {
+   "id": "shadow_ai",
+   "severity": "high",
+   "title": "Shadow AI with company data",
+   "detail": "Staff are likely using AI tools outside approved accounts, so customer or confidential data may already sit with providers you have not assessed.",
+   "when": {
+    "any": [
+     {
+      "answer": {
+       "q": "sec_d2",
+       "lte": 1
+      }
+     },
+     {
+      "followup": {
+       "id": "fu_personal",
+       "in": [
+        "yes",
+        "unknown"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "leak",
+   "severity": "high",
+   "title": "Sensitive data leaving through prompts",
+   "detail": "Without data-loss controls on AI services, personal data and secrets can be sent to external models.",
+   "when": {
+    "answer": {
+     "q": "sec_d1",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "injection",
+   "severity": "high",
+   "title": "Prompt injection in your own AI applications",
+   "detail": "AI applications that read documents, email or web pages can be steered by hidden instructions in that content.",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "role_in": [
+         "provider",
+         "both"
+        ]
+       },
+       {
+        "signal": "uses_ai_platform"
+       },
+       {
+        "signal": "self_hosted_ai"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "answer": {
+         "q": "sec_a1",
+         "lte": 1
+        }
+       },
+       {
+        "answer": {
+         "q": "sec_a3",
+         "lte": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "notify",
+   "severity": "medium",
+   "title": "Missed notification deadlines",
+   "detail": "AI incidents not covered by your response plan risk missing the GDPR 72-hour and NIS2 24-hour clocks.",
+   "when": {
+    "answer": {
+     "q": "sec_o3",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "nis2",
+   "severity": "medium",
+   "title": "NIS2 supply-chain duties",
+   "detail": "In an essential or important sector, AI suppliers fall under your NIS2 supply-chain security measures.",
+   "when": {
+    "signal": "nis2_sector"
+   }
+  }
+ ],
+ "followups": [
+  {
+   "id": "fu_personal",
+   "text": "Do people use personal AI accounts (free ChatGPT, Gemini, etc.) for work tasks?",
+   "options": [
+    "yes",
+    "no",
+    "unknown"
+   ],
+   "show_if": {
+    "answer": {
+     "q": "sec_d2",
+     "lte": 2
+    }
+   },
+   "tags": [
+    "data",
+    "identity"
+   ]
+  },
+  {
+   "id": "fu_customer_facing",
+   "text": "Is any AI system directly exposed to customers or the public (chatbot, email assistant)?",
+   "options": [
+    "yes",
+    "no",
+    "planned"
+   ],
+   "show_if": {
+    "any": [
+     {
+      "signal": "uses_genai"
+     },
+     {
+      "role_in": [
+       "provider",
+       "both"
+      ]
+     }
+    ]
+   },
+   "tags": [
+    "appsec"
+   ]
+  },
+  {
+   "id": "fu_agents",
+   "text": "Do any AI agents take actions on your systems (send email, change records, run code)?",
+   "options": [
+    "yes",
+    "no",
+    "planned"
+   ],
+   "show_if": {
+    "any": [
+     {
+      "role_in": [
+       "provider",
+       "both"
+      ]
+     },
+     {
+      "signal": "uses_ai_platform"
+     },
+     {
+      "signal": "self_hosted_ai"
+     }
+    ]
+   },
+   "tags": [
+    "appsec"
+   ]
+  },
+  {
+   "id": "fu_incident",
+   "text": "Have you had an AI-related security incident or near miss in the last 12 months?",
+   "options": [
+    "yes",
+    "no",
+    "unknown"
+   ],
+   "tags": [
+    "ops"
+   ]
+  },
+  {
+   "id": "fu_mssp",
+   "text": "Is your security monitoring run by an external provider (MSSP / managed IT)?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "show_if": {
+    "size_in": [
+     "micro",
+     "small",
+     "medium"
+    ]
+   },
+   "tags": [
+    "ops"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,591 @@
+{
+ "meta": {
+  "name": "Tiếng Việt",
+  "dir": "ltr",
+  "council": "Vietnamese",
+  "date_fmt": "%H:%M, %d/%m/%Y",
+  "short_date": "%d/%m/%Y"
+ },
+ "ui": {
+  "nav_why": "Vì sao cần sẵn sàng",
+  "nav_how": "Cách thức hoạt động",
+  "nav_start": "Bắt đầu đánh giá",
+  "lang_label": "Ngôn ngữ",
+  "hero_kicker": "Đánh giá mức độ sẵn sàng AI",
+  "hero_title_1": "Ai cũng nói về AI.",
+  "hero_title_2": "Tổ chức của bạn đã sẵn sàng chưa?",
+  "hero_lead": "Trả lời 24 câu hỏi trong khoảng mười phút. Hệ thống tư vấn của chúng tôi chấm điểm bạn trên sáu khía cạnh, soạn báo cáo dành cho ban lãnh đạo cùng lộ trình 18 tháng theo từng giai đoạn, và đặt lịch buổi trao đổi với chuyên gia.",
+  "hero_cta": "Bắt đầu đánh giá",
+  "hero_how": "Xem cách thức hoạt động",
+  "meta_min": "10 phút",
+  "meta_min_l": "để hoàn thành",
+  "meta_dims_l": "khía cạnh sẵn sàng",
+  "meta_pdf_l": "báo cáo + lộ trình",
+  "ch1_kicker": "Chương 1 · Khoảng trống",
+  "ch1_title": "Phần lớn dự án AI dừng lại trước khi vận hành thực tế. Hiếm khi do mô hình.",
+  "ch1_body": "Chúng vướng ở trách nhiệm không rõ ràng, dữ liệu khó tìm hoặc không đáng tin, thiếu quy định về những gì được đưa vào mô hình, và những con người chưa từng được đồng hành. Sẵn sàng là công việc diễn ra trước màn trình diễn ấn tượng.",
+  "ch1_s1_t": "Dữ liệu",
+  "ch1_s1": "Đội ngũ của bạn có tìm được, tin tưởng và sử dụng dữ liệu mà AI cần không?",
+  "ch1_s2_t": "Niềm tin",
+  "ch1_s2": "Bạn có biết điều gì được đưa vào mô hình và chứng minh được điều gì đã đi ra không?",
+  "ch1_s3_t": "Con người",
+  "ch1_s3": "Người trực tiếp làm việc sẽ đón nhận AI, hay tìm cách né tránh?",
+  "ch2_kicker": "Chương 2 · Chúng tôi đo lường gì",
+  "ch2_title": "Sáu khía cạnh. Mỗi khía cạnh bốn thực hành. Một bức tranh trung thực.",
+  "ch3_kicker": "Chương 3 · Cách thức hoạt động",
+  "ch3_title": "Từ câu hỏi đến lộ trình chỉ trong một lần.",
+  "st1_t": "Trả lời",
+  "st1": "24 câu hỏi về cách bạn đang làm việc. Không cần chuẩn bị.",
+  "st2_t": "Chia sẻ (tùy chọn)",
+  "st2": "Thêm danh mục hệ thống, ghi chú chiến lược hoặc danh sách dữ liệu. Thông tin nhạy cảm được tự động che đi.",
+  "st3_t": "Phân tích",
+  "st3": "Một hội đồng cố vấn có kiểm soát, gồm nhiều góc nhìn chuyên môn, xem xét hồ sơ và phản biện kế hoạch của bạn.",
+  "st4_t": "Trao đổi",
+  "st4": "Báo cáo được gửi qua email, kèm lịch họp trao đổi đã có sẵn trong lịch của bạn.",
+  "ch4_kicker": "Chương 4 · Dữ liệu vẫn là của bạn",
+  "ch4_title": "Được phân tích trên hạ tầng riêng khi bạn cần.",
+  "ch4_body": "Chọn \"chỉ tại chỗ\" và câu trả lời cùng tài liệu của bạn sẽ được phân tích bằng mô hình chạy trong mạng riêng của chúng tôi. Chúng không bao giờ đi qua dịch vụ AI công cộng. Mọi lệnh gọi mô hình đều được kiểm soát, ghi nhật ký kiểm toán chống giả mạo và tính chi phí.",
+  "flow1": "Câu trả lời + tài liệu của bạn",
+  "flow2": "Bí mật & dữ liệu cá nhân được che",
+  "flow3": "Cổng tin cậy chọn mô hình riêng hoặc đám mây",
+  "flow4": "Hội đồng có kiểm soát viết phân tích",
+  "flow5": "Báo cáo + lịch trao đổi gửi đến bạn",
+  "final_kicker": "Sẵn sàng chưa?",
+  "final_title": "Biết mình đang ở đâu. Biết bước tiếp theo là gì.",
+  "final_cta": "Bắt đầu đánh giá",
+  "wiz_answered": "{n} / {total}",
+  "wiz_answered_l": "câu đã trả lời",
+  "step_about": "Về bạn",
+  "step_data": "Chia sẻ dữ liệu",
+  "step_call": "Lịch trao đổi",
+  "p_kicker": "Bước 1 · Về bạn",
+  "p_title": "Hãy bắt đầu với tổ chức của bạn.",
+  "p_lead": "Chúng tôi dùng thông tin này để điều chỉnh cách chấm điểm (ngành có quản lý chặt sẽ coi trọng quản trị hơn) và để gửi báo cáo cho bạn.",
+  "f_name": "Họ tên",
+  "f_email": "Email công việc *",
+  "f_company": "Công ty *",
+  "f_role": "Chức vụ",
+  "f_role_ph": "vd. COO, Trưởng phòng CNTT",
+  "f_industry": "Ngành",
+  "f_size": "Số nhân viên",
+  "f_select": "Chọn…",
+  "f_goals": "Bạn muốn AI hỗ trợ nhiều nhất ở việc gì?",
+  "f_goals_ph": "vd. chăm sóc khách hàng nhanh hơn, tự động hóa quy trình nhiều giấy tờ…",
+  "f_where": "Dữ liệu của bạn được xử lý ở đâu?",
+  "res_cloud_t": "Riêng hoặc đám mây",
+  "res_cloud": "Nhanh nhất. Ưu tiên mô hình riêng, mô hình đám mây đã duyệt làm dự phòng.",
+  "res_local_t": "Chỉ tại chỗ",
+  "res_local": "Dữ liệu của bạn không bao giờ rời khỏi mạng riêng của chúng tôi.",
+  "dim_lead": "Mỗi nhận định dưới đây đúng với tổ chức của bạn hiện nay đến mức nào?",
+  "data_kicker": "Tùy chọn · Chia sẻ dữ liệu",
+  "data_title": "Cung cấp thêm thông tin cho phân tích.",
+  "data_lead": "Danh mục hệ thống, danh sách nguồn dữ liệu, ghi chú chiến lược hoặc lộ trình CNTT đều hữu ích. CSV, Excel, JSON, văn bản, Markdown hoặc PDF, tối đa {max_files} tệp, mỗi tệp {max_mb} MB. Bí mật và dữ liệu cá nhân được che trước khi bất kỳ mô hình nào nhìn thấy.",
+  "drop_t": "Thả tệp vào đây",
+  "drop_s": "hoặc bấm để chọn",
+  "drop_aria": "Thêm tệp",
+  "remove": "Xóa",
+  "call_kicker": "Bước cuối · Lịch trao đổi",
+  "call_title": "Chọn thời gian để cùng xem báo cáo.",
+  "call_lead": "{minutes} phút với chuyên viên tư vấn. Giờ hiển thị theo múi giờ của bạn ({tz}). Lời mời được gửi cùng báo cáo.",
+  "slots_loading": "Đang tải các khung giờ…",
+  "slot_skip": "Để sau",
+  "slots_none": "Hiện chưa có khung giờ — chúng tôi sẽ đề xuất qua email.",
+  "slots_err": "Không tải được khung giờ — chúng tôi sẽ đề xuất qua email.",
+  "consent": "Tôi đồng ý để DeploySmart AI xử lý câu trả lời và tài liệu của tôi nhằm lập báo cáo mức độ sẵn sàng, và liên hệ với tôi về buổi trao đổi. *",
+  "btn_back": "← Quay lại",
+  "btn_continue": "Tiếp tục →",
+  "btn_submit": "Nhận báo cáo →",
+  "btn_sending": "Đang gửi…",
+  "t_need_profile": "Vui lòng nhập email công việc và tên công ty trước.",
+  "t_email": "Vui lòng nhập email công việc hợp lệ.",
+  "t_company": "Vui lòng nhập tên công ty.",
+  "t_unanswered": "Câu chưa trả lời được tính là \"Chưa bắt đầu\" — bạn có thể quay lại bất cứ lúc nào.",
+  "t_max_files": "Tối đa {n} tệp.",
+  "t_too_big": "{name} lớn hơn {mb} MB.",
+  "t_consent": "Vui lòng đánh dấu ô đồng ý để chúng tôi lập báo cáo.",
+  "t_pick_slot": "Hãy chọn khung giờ trao đổi hoặc chọn \"Để sau\".",
+  "live_kicker": "Đang phân tích",
+  "live_title_1": "Chúng tôi đang chuẩn bị",
+  "live_title_2": "báo cáo mức độ sẵn sàng",
+  "live_lead": "Thường mất chưa đến một phút; với hội đồng cố vấn đầy đủ có thể mất vài phút. Bạn có thể đóng trang — báo cáo sẽ được gửi qua email.",
+  "live_label": "Trực tiếp",
+  "stage_ingest": "Đang đọc tài liệu",
+  "stage_ingest_s": "Che các giá trị nhạy cảm",
+  "stage_score": "Chấm điểm sáu khía cạnh",
+  "stage_score_s": "Trọng số theo ngành của bạn",
+  "stage_route": "Chọn nơi phân tích",
+  "stage_route_s": "Cổng tin cậy kiểm tra yêu cầu lưu trữ dữ liệu",
+  "stage_council": "Hội đồng cố vấn đang làm việc",
+  "stage_council_s": "Chuyên gia xem xét, phản biện và thống nhất",
+  "stage_report": "Đang thiết kế báo cáo",
+  "stage_report_s": "Lộ trình, rủi ro, thắng lợi nhanh",
+  "stage_email": "Đang gửi",
+  "stage_email_s": "Báo cáo + lời mời trao đổi",
+  "r_loading": "Đang tải kết quả…",
+  "r_notfound": "Không tìm thấy báo cáo này.",
+  "r_kicker": "{company} · mức độ sẵn sàng AI",
+  "r_title": "Bạn đang ở giai đoạn {level}.",
+  "r_lead": "{desc} Đòn bẩy lớn nhất của bạn là {dim}.",
+  "r_out_of": "TRÊN 100",
+  "r_aria": "Điểm tổng {score} trên 100",
+  "tag_lan": "Phân tích bằng mô hình riêng",
+  "tag_cloud": "Phân tích bằng mô hình đám mây",
+  "tag_offline": "Phân tích theo quy tắc",
+  "tag_council": "Đã qua hội đồng cố vấn",
+  "tag_emailed": "Đã gửi tới {to}",
+  "tag_review": "Đang được xem lại trước khi gửi",
+  "tag_saved": "Đã lưu để gửi",
+  "tag_call": "Lịch trao đổi: {when}",
+  "r_download": "Tải báo cáo PDF",
+  "r_see_roadmap": "Xem lộ trình ↓",
+  "r_scorecard": "Bảng điểm",
+  "r_shape": "Hình dạng mức độ sẵn sàng",
+  "r_qw_kicker": "Bắt đầu trong tháng này",
+  "r_qw": "Thắng lợi nhanh",
+  "r_rm_kicker": "Hành trình của bạn",
+  "r_rm": "Lộ trình 18 tháng",
+  "r_rm_lead": "Sắp xếp theo tác động, công sức và mức độ phụ thuộc.",
+  "r_keep": "Giữ những gì hiệu quả — và đo lường.",
+  "r_risk_kicker": "Lưu ý",
+  "r_risk": "Rủi ro cần quản lý ngay",
+  "r_council_kicker": "Hội đồng cố vấn · {model}",
+  "r_council": "Kết luận của hội đồng",
+  "r_see_you": "Hẹn gặp bạn trong buổi trao đổi.",
+  "r_talk": "Bạn muốn trao đổi thêm?",
+  "r_call_line": "{display} · {minutes} phút. Lời mời đã có trong hộp thư của bạn.",
+  "r_no_call": "Hãy trả lời email báo cáo, chúng tôi sẽ sắp xếp thời gian.",
+  "r_download_pdf": "Tải PDF",
+  "svc_unavail": "Dịch vụ tạm thời không khả dụng",
+  "svc_retry": "Vui lòng thử lại sau giây lát."
+ },
+ "content": {
+  "dims": {
+   "strategy": {
+    "name": "Chiến lược & Lãnh đạo",
+    "story": "Bạn có biết vì sao làm AI, và ai chịu trách nhiệm?"
+   },
+   "data": {
+    "name": "Nền tảng dữ liệu",
+    "story": "AI chỉ tốt bằng dữ liệu mà bạn tìm được, tin được và dùng được."
+   },
+   "tech": {
+    "name": "Công nghệ & Hạ tầng",
+    "story": "Bạn có thể vận hành AI an toàn, với chi phí hợp lý, tại nơi dữ liệu của bạn nằm không?"
+   },
+   "talent": {
+    "name": "Nhân lực & Văn hóa",
+    "story": "Con người đón nhận những gì họ hiểu và tin tưởng."
+   },
+   "governance": {
+    "name": "Quản trị, Rủi ro & Tuân thủ",
+    "story": "Niềm tin là giấy phép để vận hành AI."
+   },
+   "value": {
+    "name": "Ứng dụng & Giá trị",
+    "story": "Sẵn sàng chỉ có ý nghĩa khi tạo ra kết quả."
+   }
+  },
+  "q": {
+   "s1": {
+    "text": "Có chiến lược AI bằng văn bản gắn với mục tiêu kinh doanh.",
+    "rec_title": "Viết chiến lược AI một trang",
+    "rec_action": "Gắn 3 mục tiêu kinh doanh với kết quả AI đo lường được và được ban lãnh đạo phê duyệt."
+   },
+   "s2": {
+    "text": "Có một lãnh đạo cấp cao chịu trách nhiệm về kết quả và ngân sách AI.",
+    "rec_title": "Chỉ định lãnh đạo bảo trợ AI",
+    "rec_action": "Chỉ định một lãnh đạo chịu trách nhiệm, có ngân sách riêng và rà soát hằng quý."
+   },
+   "s3": {
+    "text": "Các sáng kiến AI được ưu tiên theo khung giá trị/công sức.",
+    "rec_title": "Xây dựng danh mục ứng dụng",
+    "rec_action": "Chấm điểm từng ứng dụng theo giá trị, tính khả thi và rủi ro; cấp vốn cho ba ứng dụng tốt nhất."
+   },
+   "s4": {
+    "text": "Đầu tư AI được theo dõi so với giá trị kinh doanh thực tế.",
+    "rec_title": "Theo dõi giá trị AI như mọi khoản đầu tư",
+    "rec_action": "Xác định mức cơ sở trước khi triển khai từng ứng dụng và báo cáo giá trị đạt được hằng tháng."
+   },
+   "d1": {
+    "text": "Dữ liệu kinh doanh quan trọng được lập danh mục và có người phụ trách rõ ràng.",
+    "rec_title": "Lập danh mục các miền dữ liệu then chốt",
+    "rec_action": "Liệt kê 10 bộ dữ liệu mà các ứng dụng chính cần, kèm người phụ trách, vị trí và cách truy cập."
+   },
+   "d2": {
+    "text": "Chất lượng dữ liệu được đo lường và lỗi được sửa tại nguồn.",
+    "rec_title": "Áp dụng kiểm tra chất lượng dữ liệu",
+    "rec_action": "Tự động kiểm tra độ đầy đủ và độ mới của dữ liệu phục vụ các ứng dụng đầu tiên."
+   },
+   "d3": {
+    "text": "Đội ngũ có được dữ liệu cần thiết trong vài giờ, không phải vài tuần.",
+    "rec_title": "Rút ngắn thời gian truy cập dữ liệu",
+    "rec_action": "Tạo quy trình tự phục vụ có kiểm soát (yêu cầu, phê duyệt, cấp quyền) với mục tiêu 48 giờ."
+   },
+   "d4": {
+    "text": "Tri thức phi cấu trúc (tài liệu, phiếu yêu cầu, email) có thể tìm kiếm được.",
+    "rec_title": "Lập chỉ mục tri thức phi cấu trúc",
+    "rec_action": "Cho phép tìm kiếm trong một kho tri thức có kiểm soát truy cập — nền tảng cho AI kết hợp truy xuất."
+   },
+   "t1": {
+    "text": "Có nền tảng đã được phê duyệt để xây dựng và vận hành AI.",
+    "rec_title": "Chọn nền tảng AI được phê duyệt",
+    "rec_action": "Chọn một nền tảng đám mây hoặc tại chỗ cho thử nghiệm và vận hành, có phê duyệt bảo mật."
+   },
+   "t2": {
+    "text": "Có thể chạy mô hình tại chỗ hoặc trong môi trường riêng khi dữ liệu yêu cầu.",
+    "rec_title": "Cho phép lưu trữ mô hình riêng",
+    "rec_action": "Triển khai điểm truy cập LLM cục bộ (vd. gpt-oss trên máy chủ GPU) cho dữ liệu không được rời khỏi mạng nội bộ."
+   },
+   "t3": {
+    "text": "Các hệ thống lõi có API để dịch vụ AI tích hợp.",
+    "rec_title": "Mở đường tích hợp",
+    "rec_action": "Cung cấp hai hệ thống mà ứng dụng đầu tiên cần qua API có tài liệu và xác thực."
+   },
+   "t4": {
+    "text": "Hệ thống AI được giám sát về chi phí, độ trễ và chất lượng khi vận hành.",
+    "rec_title": "Bổ sung khả năng giám sát AI",
+    "rec_action": "Ghi nhật ký mọi lệnh gọi mô hình kèm chi phí, độ trễ và kết quả; cảnh báo khi lệch chuẩn hoặc vượt chi."
+   },
+   "p1": {
+    "text": "Nhân viên đã được đào tạo thực hành sử dụng công cụ AI an toàn.",
+    "rec_title": "Đào tạo kiến thức AI",
+    "rec_action": "Các buổi thực hành hai giờ cho toàn bộ nhân viên về sử dụng an toàn và hiệu quả công cụ AI đã duyệt."
+   },
+   "p2": {
+    "text": "Chúng tôi có (hoặc tiếp cận được) người xây dựng và duy trì giải pháp AI.",
+    "rec_title": "Bảo đảm năng lực xây dựng AI",
+    "rec_action": "Kết hợp một nhóm nòng cốt nội bộ nhỏ (2–3 người) với đối tác để đáp ứng lúc cao điểm."
+   },
+   "p3": {
+    "text": "Bộ phận kinh doanh cùng thiết kế giải pháp AI với đội kỹ thuật.",
+    "rec_title": "Thành lập nhóm liên chức năng",
+    "rec_action": "Mỗi ứng dụng có một người phụ trách nghiệp vụ và một người xây dựng, cùng chung chỉ số thành công."
+   },
+   "p4": {
+    "text": "Lãnh đạo chủ động truyền đạt AI thay đổi vai trò và công việc ra sao.",
+    "rec_title": "Dẫn dắt câu chuyện thay đổi",
+    "rec_action": "Công bố vai trò sẽ thay đổi thế nào với AI, điều gì được bảo vệ và mọi người sẽ được hỗ trợ ra sao."
+   },
+   "g1": {
+    "text": "Có chính sách sử dụng AI về mục đích được phép và cách xử lý dữ liệu.",
+    "rec_title": "Ban hành chính sách sử dụng AI",
+    "rec_action": "Quy định dữ liệu nào được đưa vào công cụ AI nào, công cụ nào được phê duyệt và cách báo cáo sự cố."
+   },
+   "g2": {
+    "text": "Các ứng dụng AI được đánh giá rủi ro trước khi triển khai (gồm phân loại theo Đạo luật AI của EU).",
+    "rec_title": "Áp dụng đánh giá rủi ro AI",
+    "rec_action": "Một bước rà soát gọn trước triển khai: mức rủi ro, dữ liệu, giám sát của con người, phương án dự phòng. Ghi lại kết quả."
+   },
+   "g3": {
+    "text": "Dữ liệu nhạy cảm được bảo vệ trước khi đến bất kỳ mô hình nào (che dữ liệu, vị trí lưu trữ).",
+    "rec_title": "Bảo vệ dữ liệu trước khi đến mô hình",
+    "rec_action": "Tự động che bí mật và dữ liệu cá nhân, chuyển công việc nhạy cảm sang mô hình riêng."
+   },
+   "g4": {
+    "text": "Quyết định của AI và lệnh gọi mô hình được ghi nhật ký và có thể kiểm toán.",
+    "rec_title": "Bảo đảm AI có thể kiểm toán",
+    "rec_action": "Lưu nhật ký chống giả mạo về prompt, đầu ra, phê duyệt và phiên bản mô hình cho mọi quy trình AI."
+   },
+   "v1": {
+    "text": "Chúng tôi đã xác định được các ứng dụng AI cụ thể, giá trị cao.",
+    "rec_title": "Tổ chức hội thảo khám phá ứng dụng",
+    "rec_action": "Nửa ngày cho mỗi bộ phận để tìm và ước lượng 10–15 ứng dụng tiềm năng."
+   },
+   "v2": {
+    "text": "Có ít nhất một ứng dụng AI đang vận hành thực tế.",
+    "rec_title": "Đưa ứng dụng đầu tiên vào vận hành",
+    "rec_action": "Đưa ứng dụng có điểm cao nhất từ thí điểm sang vận hành trong 90 ngày, có người phụ trách rõ ràng."
+   },
+   "v3": {
+    "text": "Các thí điểm thành công được nhân rộng theo quy trình lặp lại được.",
+    "rec_title": "Xây dựng cẩm nang từ thí điểm đến nhân rộng",
+    "rec_action": "Xác định các cửa kiểm soát (giá trị, rủi ro, sẵn sàng vận hành) mà mọi thí điểm phải vượt qua."
+   },
+   "v4": {
+    "text": "AI được tích hợp vào sản phẩm hoặc dịch vụ cho khách hàng.",
+    "rec_title": "Đưa AI đến khách hàng",
+    "rec_action": "Thiết kế một tính năng AI cho khách hàng, có thông báo rõ ràng và kênh chuyển tiếp đến con người."
+   }
+  },
+  "levels": [
+   {
+    "name": "Khám phá",
+    "description": "AI mới là ý tưởng, chưa thành năng lực."
+   },
+   {
+    "name": "Khởi đầu",
+    "description": "Có thử nghiệm rời rạc nhưng chưa có nền tảng chung."
+   },
+   {
+    "name": "Đang phát triển",
+    "description": "Nền tảng đang hình thành; giá trị chưa lặp lại được."
+   },
+   {
+    "name": "Mở rộng",
+    "description": "AI tạo ra giá trị và tổ chức đang học cách lặp lại."
+   },
+   {
+    "name": "Dẫn đầu",
+    "description": "AI là năng lực được quản lý, đo lường và tạo khác biệt."
+   }
+  ],
+  "phases": {
+   "1": {
+    "name": "Nền tảng",
+    "window": "Ngày 0–90",
+    "goal": "Trách nhiệm, chính sách, quyền truy cập dữ liệu và một nền tảng an toàn."
+   },
+   "2": {
+    "name": "Chứng minh giá trị",
+    "window": "Tháng 3–6",
+    "goal": "Ứng dụng đầu tiên vận hành thực tế, giá trị được đo lường."
+   },
+   "3": {
+    "name": "Mở rộng",
+    "window": "Tháng 6–12",
+    "goal": "Lộ trình lặp lại được từ thí điểm đến vận hành."
+   },
+   "4": {
+    "name": "Tạo khác biệt",
+    "window": "Tháng 12–18",
+    "goal": "AI gắn vào sản phẩm, vận hành và ra quyết định."
+   }
+  },
+  "scale": [
+   {
+    "label": "Chưa bắt đầu",
+    "hint": "Chưa có gì, hoặc chúng tôi không rõ"
+   },
+   {
+    "label": "Tự phát",
+    "hint": "Một số cá nhân làm không chính thức"
+   },
+   {
+    "label": "Đã xác định",
+    "hint": "Có cách làm thống nhất ở một số bộ phận"
+   },
+   {
+    "label": "Được quản lý",
+    "hint": "Toàn công ty, có người phụ trách và nguồn lực"
+   },
+   {
+    "label": "Tối ưu",
+    "hint": "Được đo lường và cải tiến liên tục"
+   }
+  ],
+  "industries": [
+   "Dịch vụ tài chính",
+   "Y tế & khoa học sự sống",
+   "Sản xuất",
+   "Bán lẻ & thương mại điện tử",
+   "Dịch vụ chuyên nghiệp",
+   "Công nghệ & phần mềm",
+   "Khu vực công",
+   "Năng lượng & tiện ích",
+   "Logistics & vận tải",
+   "Khác"
+  ],
+  "risks": {
+   "uncontrolled": {
+    "title": "Sử dụng AI thiếu kiểm soát",
+    "detail": "Ứng dụng phát triển nhanh hơn các quy định quản lý: rò rỉ dữ liệu hoặc sự cố tuân thủ có thể xảy ra trước khi kiểm soát theo kịp."
+   },
+   "leak": {
+    "title": "Dữ liệu nhạy cảm vào mô hình công cộng",
+    "detail": "Không có cơ chế che dữ liệu hay kiểm soát vị trí lưu trữ, nhân viên có thể dán dữ liệu khách hàng hoặc cá nhân vào công cụ AI bên ngoài."
+   },
+   "quality": {
+    "title": "Kết quả kém chất lượng",
+    "detail": "Nền tảng dữ liệu yếu khiến kết quả AI thiếu nhất quán; các thí điểm đầu có thể thất bại vì dữ liệu và làm giảm niềm tin."
+   },
+   "scatter": {
+    "title": "Đầu tư dàn trải",
+    "detail": "Không có người bảo trợ và danh mục, ngân sách bị chia nhỏ cho nhiều thử nghiệm không dẫn đến giá trị."
+   },
+   "adoption": {
+    "title": "Khoảng trống chấp nhận",
+    "detail": "Công cụ được triển khai nhưng không được dùng: mọi người cần đào tạo và một câu chuyện thay đổi rõ ràng."
+   },
+   "regulatory": {
+    "title": "Rủi ro pháp lý",
+    "detail": "Ngành có quản lý chặt cần phân loại rủi ro có tài liệu (vd. Đạo luật AI của EU) trước khi triển khai AI ảnh hưởng đến khách hàng."
+   },
+   "nohost": {
+    "title": "Chưa có nơi tuân thủ để chạy AI",
+    "detail": "Dữ liệu phải ở tại chỗ nhưng chưa có hạ tầng mô hình riêng — công việc AI sẽ đình trệ hoặc vượt rào quy định."
+   }
+  },
+  "kpis": {
+   "strategy": "Sáng kiến AI có người phụ trách và mức cơ sở (mục tiêu 100%)",
+   "data": "Số ngày từ khi yêu cầu đến khi truy cập dữ liệu (mục tiêu < 2)",
+   "tech": "Khối lượng AI chạy trên nền tảng được duyệt (mục tiêu 100%)",
+   "talent": "Nhân viên được đào tạo sử dụng AI an toàn (mục tiêu 80% trong 6 tháng)",
+   "governance": "Ứng dụng AI có đánh giá rủi ro được ghi lại (mục tiêu 100%)",
+   "value": "Ứng dụng vận hành thực tế có giá trị đo được (mục tiêu 3 trong 12 tháng)"
+  },
+  "notes": {
+   "unanswered": "{n} câu hỏi chưa được trả lời và được tính là \"Chưa bắt đầu\".",
+   "regulated": "{industry} là ngành có quản lý chặt: quản trị có trọng số ×1,5 và dữ liệu ×1,2 trong điểm tổng."
+  },
+  "rec_deferred": "chờ nền tảng quản trị/dữ liệu",
+  "rec_note_t2": "Dữ liệu của bạn phải ở tại chỗ: lưu trữ mô hình riêng là điều kiện tiên quyết.",
+  "council": {
+   "AI Strategy Partner": "Cố vấn chiến lược AI",
+   "Data & Platform Architect": "Kiến trúc sư dữ liệu & nền tảng",
+   "Risk & Compliance Lead": "Phụ trách rủi ro & tuân thủ",
+   "Value & Finance Analyst": "Chuyên viên phân tích giá trị & tài chính",
+   "Change & Talent Lead": "Phụ trách thay đổi & nhân lực"
+  },
+  "council_steps": {
+   "diagnose": "Chẩn đoán – điểm số và dữ liệu thực sự cho thấy gì",
+   "prioritise": "Ưu tiên – vài bước tạo đột phá lớn nhất",
+   "roadmap": "Lộ trình – 90 ngày đầu và chặng đường 18 tháng"
+  }
+ },
+ "report": {
+  "cover_1": "Báo cáo mức độ",
+  "cover_2": "sẵn sàng AI",
+  "prepared_for": "Chuẩn bị cho {name}",
+  "of100": "TRÊN 100",
+  "leadership": "ban lãnh đạo",
+  "your_org": "Tổ chức của bạn",
+  "cover_conf": "Bảo mật – chuẩn bị cho {company}. Mã tham chiếu {ref}.",
+  "header": "Báo cáo mức độ sẵn sàng AI · {company}",
+  "footer": "Bảo mật · {ref} · {date}",
+  "page": "Trang {n}",
+  "exec_kicker": "TÓM TẮT ĐIỀU HÀNH",
+  "exec_title": "{company} đang ở giai đoạn {level} về mức độ sẵn sàng AI",
+  "exec_lead": "Điểm tổng {score}/100. {desc} Nền tảng vững nhất là {strong} ({ss}); lĩnh vực cản trở nhiều nhất là {weak} ({ws}).",
+  "m_where_t": "Vị trí hiện tại",
+  "m_where": "Tổng thể ở mức {level}; {n}/{total} khía cạnh đạt mức Mở rộng trở lên.",
+  "m_gap_t": "Khoảng trống lớn nhất",
+  "m_gap": "{dim} đạt {score}/100 – {n} trong 4 thực hành chưa có.",
+  "m_first_t": "Bước đi đầu tiên",
+  "council_view": "QUAN ĐIỂM CỦA HỘI ĐỒNG CỐ VẤN",
+  "sc_kicker": "BẢNG ĐIỂM",
+  "sc_title": "Mức độ sẵn sàng theo khía cạnh",
+  "sc_lead": "Mỗi khía cạnh được chấm từ bốn thực hành trên thang 0–4 (Chưa bắt đầu đến Tối ưu), quy đổi sang 0–100. Giai đoạn: Khám phá <20, Khởi đầu 20–39, Đang phát triển 40–59, Mở rộng 60–79, Dẫn đầu 80+.",
+  "th_dim": "Khía cạnh",
+  "th_score": "Điểm",
+  "th_level": "Giai đoạn",
+  "th_inplace": "Đã có",
+  "th_gaps": "Khoảng trống",
+  "f_kicker": "PHÁT HIỆN",
+  "f_title": "Điều đang cản trở bạn – và điều đang hiệu quả",
+  "gaps": "Khoảng trống",
+  "strengths": "Điểm mạnh",
+  "not_started": "chưa bắt đầu",
+  "ad_hoc": "tự phát",
+  "partial_all": "Đã có một phần ở mọi mặt: lộ trình sẽ nâng các thực hành này lên mức được quản lý.",
+  "risks_kicker": "RỦI RO",
+  "risks_title": "Rủi ro cần quản lý ngay",
+  "sev_high": "CAO",
+  "sev_medium": "TRUNG BÌNH",
+  "rm_kicker": "LỘ TRÌNH",
+  "rm_title": "Lộ trình AI 18 tháng của bạn",
+  "rm_lead": "Sắp xếp theo tác động, công sức và phụ thuộc: nền tảng quản trị và dữ liệu đi trước mở rộng.",
+  "qw_title": "THẮNG LỢI NHANH – ÍT CÔNG SỨC, TÁC ĐỘNG CAO",
+  "phase": "Giai đoạn {n}",
+  "th_action": "Hành động",
+  "th_what": "Việc cần làm",
+  "th_effort": "Công sức",
+  "th_impact": "Tác động",
+  "low": "Thấp",
+  "medium": "Trung bình",
+  "high": "Cao",
+  "overflow": "+{n} hành động khác, sẽ trao đổi trong buổi gặp",
+  "phase_empty": "Không có khoảng trống trong giai đoạn này: duy trì các thực hành và đo lường.",
+  "c_kicker": "HỘI ĐỒNG CỐ VẤN",
+  "c_title": "Kết luận của hội đồng cố vấn",
+  "c_lead": "Một hội đồng có kiểm soát gồm nhiều góc nhìn chuyên môn đã xem xét điểm số và tài liệu của bạn. Mô hình: {model} qua {where}. Mọi nhận định đều do mô hình viết từ dữ liệu của bạn; hãy kiểm chứng trước khi hành động.",
+  "via_lan": "mạng riêng của bạn",
+  "via_cloud": "nhà cung cấp đám mây",
+  "next_steps": "Bước tiếp theo",
+  "c_questions": "Câu hỏi cho buổi trao đổi",
+  "d_kicker": "DỮ LIỆU ĐÃ XEM XÉT",
+  "d_title": "Những gì bạn đã chia sẻ",
+  "th_file": "Tệp",
+  "th_type": "Loại",
+  "th_read": "Nội dung đã đọc",
+  "rows_cols": "{rows} dòng, {cols} cột",
+  "pages": "{n} trang",
+  "words": "{n} từ",
+  "redacted": "{n} giá trị nhạy cảm đã được che trước khi phân tích",
+  "n_kicker": "BƯỚC TIẾP THEO",
+  "n_title": "Đo lường tiến độ và buổi trao đổi",
+  "kpis_title": "Ba chỉ số cần theo dõi từ ngày đầu",
+  "call_kicker": "BUỔI TRAO ĐỔI CỦA BẠN",
+  "call_body": "{minutes} phút với {org}. Chúng ta sẽ cùng xem báo cáo, giải đáp thắc mắc và thống nhất 90 ngày đầu tiên.",
+  "join": "Tham gia: {url}",
+  "a_kicker": "PHỤ LỤC",
+  "a_title": "Phương pháp và nguồn gốc",
+  "a_method": "Điểm số được tính từ câu trả lời của bạn qua mô hình chấm điểm cố định, công khai (bốn thực hành mỗi khía cạnh, có trọng số cho ngành có quản lý chặt). Phát hiện, rủi ro và lộ trình được suy ra theo quy tắc từ các câu trả lời đó. Khi có hội đồng cố vấn, nội dung của hội đồng do mô hình viết và được ghi rõ.",
+  "th_item": "Mục",
+  "th_value": "Giá trị",
+  "prov_engine": "Hệ thống",
+  "prov_generated": "Thời điểm tạo",
+  "prov_route": "Kênh phân tích",
+  "prov_residency": "Vị trí dữ liệu",
+  "prov_answered": "Số câu đã trả lời",
+  "prov_model": "Mô hình của hội đồng",
+  "prov_run": "Phiên hội đồng",
+  "prov_quality": "Chất lượng hội đồng",
+  "prov_gov": "Quản trị",
+  "prov_audit": "Nhật ký kiểm toán",
+  "prov_cost": "Chi phí mô hình",
+  "prov_redacted": "Giá trị nhạy cảm đã che",
+  "prov_language": "Ngôn ngữ báo cáo",
+  "res_local": "chỉ tại chỗ",
+  "res_cloud": "cho phép đám mây",
+  "answered_of": "{a}/{b}",
+  "prov_translation": "Bản dịch",
+  "prov_translation_machine": "Bản dịch máy (Claude); đang chờ người bản ngữ và chuyên gia pháp lý rà soát"
+ },
+ "email": {
+  "subject": "Báo cáo mức độ sẵn sàng AI của bạn – {company}",
+  "hi": "Chào {name},",
+  "thanks": "Cảm ơn bạn đã hoàn thành bài đánh giá mức độ sẵn sàng AI cho {company}.",
+  "score_line": "Điểm tổng của bạn là {score}/100 ({level}). Báo cáo đầy đủ được đính kèm dưới dạng PDF.",
+  "qw_line": "Ba thắng lợi nhanh bạn có thể bắt đầu trong tháng này:",
+  "call_line": "Buổi trao đổi của bạn đã được đặt vào {when}. Lời mời lịch được đính kèm.",
+  "view_online": "Bạn cũng có thể xem kết quả trực tuyến: {url}",
+  "regards": "Trân trọng,",
+  "html_title": "Báo cáo mức độ sẵn sàng AI",
+  "attached": "Cảm ơn bạn đã hoàn thành bài đánh giá mức độ sẵn sàng AI. Báo cáo đầy đủ được đính kèm.",
+  "out_of": "trên 100",
+  "qw_html": "Thắng lợi nhanh trong tháng này",
+  "call_html": "Buổi trao đổi của bạn",
+  "invite_att": "Đã đính kèm lời mời lịch.",
+  "view_btn": "Xem kết quả trực tuyến",
+  "ics_summary": "Trao đổi về mức độ sẵn sàng AI – {company}",
+  "ics_desc": "Cùng xem báo cáo mức độ sẵn sàng AI của {company}: điểm số, phát hiện và 90 ngày đầu tiên.",
+  "ics_location": "Gọi video – sẽ gửi đường dẫn",
+  "file": "Bao-cao-san-sang-AI",
+  "hi_noname": "Xin chào,"
+ },
+ "ev": {
+  "received": "Đã nhận bài đánh giá",
+  "reading": "Đang đọc tài liệu của bạn",
+  "read": "Đã đọc {file}",
+  "nodocs": "Không có tài liệu – chấm điểm từ câu trả lời",
+  "score": "Mức độ sẵn sàng {score}/100 – {level}",
+  "route_lan": "Đang dùng mô hình riêng (LAN) của bạn",
+  "route_cloud": "Đang dùng mô hình đám mây",
+  "route_offline": "Không có mô hình khả dụng – chỉ phân tích theo quy tắc",
+  "council_start": "Hội đồng cố vấn đã được triệu tập",
+  "view": "{who} đã đưa ý kiến",
+  "juror": "Hội đồng đã thống nhất: {step}",
+  "council_done": "Hội đồng đã hoàn tất",
+  "council_unavail": "Hội đồng không khả dụng – dùng phân tích theo quy tắc",
+  "designing": "Đang thiết kế báo cáo",
+  "ready": "Báo cáo đã sẵn sàng",
+  "review": "Báo cáo sẵn sàng, đang được xem lại trước khi gửi",
+  "emailed": "Đã gửi báo cáo tới {to}",
+  "outbox": "Đã lưu báo cáo để gửi",
+  "done": "Hoàn tất",
+  "failed": "Đã xảy ra lỗi khi tạo báo cáo. Câu trả lời của bạn đã được lưu và có thể chạy lại.",
+  "skipped_type": "Bỏ qua {name} (định dạng không hỗ trợ)",
+  "skipped_big": "Bỏ qua {name} (lớn hơn {mb} MB)",
+  "rerun": "Đã yêu cầu chạy lại"
+ }
+}

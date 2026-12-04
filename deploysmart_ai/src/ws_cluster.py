@@ -1,5 +1,6 @@
 from typing import List
 from fastapi import WebSocket
+from starlette.websockets import WebSocketState
 
 class Cluster:
   def __init__(self):

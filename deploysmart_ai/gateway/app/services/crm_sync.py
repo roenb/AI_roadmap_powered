@@ -24,8 +24,7 @@ async def sync_to_suitecrm(report: Dict[str, Any], user_email: str, user_id: int
     crm_payload = {
         "email": user_email,
         "status": "New Lead - AI Report Completed",
-        "description": f"AI Readiness Report Score: {report.get('overall_score', 'N/A')}/100.
-Roadmap: {report.get('roadmap_summary', 'N/A')}",
+        "description": f"AI Readiness Report Score: {report.get('overall_score', 'N/A')}/100.\nRoadmap: {report.get('roadmap_summary', 'N/A')}",
         "name": user_email.split('@')[0], # Simple name extraction
         "score_c": report.get("overall_score"), # Assuming a custom score field
         "report_json_c": str(report) # Storing full report as a string for audit

@@ -1,0 +1,601 @@
+{
+ "schema": "deploysmart.assessment/1",
+ "id": "sovereignty",
+ "version": "1.0.0",
+ "icon": "globe",
+ "color": "#0EA5E9",
+ "title": "Sovereign AI Business Fit",
+ "cover": [
+  "Sovereign AI",
+  "Business Fit Assessment"
+ ],
+ "subtitle": "How much control you need over where and by whom your AI runs, and how much you have.",
+ "story": "Sovereignty is a business decision, not a slogan. We weigh your data, customers, regulators and budget against your current dependence on providers.",
+ "minutes": 12,
+ "standards": [
+  "GDPR",
+  "DATAACT",
+  "GAIAX",
+  "EUCS",
+  "DORA",
+  "NIS2",
+  "ISO27001",
+  "EUAIA",
+  "BMC",
+  "OECD"
+ ],
+ "tool_groups": [
+  "ai_assistants",
+  "ai_platforms",
+  "cloud",
+  "collaboration",
+  "business_apps",
+  "crm"
+ ],
+ "levels": [
+  [
+   0,
+   "Dependent",
+   "AI runs wherever vendors put it; sovereignty is not considered."
+  ],
+  [
+   20,
+   "Aware",
+   "Jurisdiction and dependency risks are known but not managed."
+  ],
+  [
+   40,
+   "Selective",
+   "Sensitive workloads have sovereign options; the rest is ad hoc."
+  ],
+  [
+   60,
+   "Controlled",
+   "You choose where AI runs by data class, with tested exit paths."
+  ],
+  [
+   80,
+   "Sovereign",
+   "Sovereignty is a designed capability and part of your value to customers."
+  ]
+ ],
+ "dimensions": [
+  {
+   "id": "jurisdiction",
+   "name": "Data residency & jurisdiction",
+   "color": "#0EA5E9",
+   "story": "Know where your data goes and whose law reaches it.",
+   "questions": [
+    {
+     "id": "sov_j1",
+     "text": "We know in which countries our AI tools store and process our data, including subprocessors.",
+     "maps_to": [
+      "GDPR-30",
+      "GDPR-28",
+      "ISO27001-5.23"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Map where AI processes your data",
+      "action": "For each AI service record region, subprocessors and retention; add it to your records of processing.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "sov_j2",
+     "text": "Transfers of personal data to AI providers outside the EU/EEA have a valid legal basis and transfer assessment.",
+     "maps_to": [
+      "GDPR-44"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Fix international transfer gaps",
+      "action": "Check each non-EU AI provider for adequacy (e.g. EU-US DPF certification) or SCCs plus a transfer impact assessment.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 1
+     },
+     "show_if": {
+      "not": {
+       "residency_in": [
+        "local_only"
+       ]
+      }
+     }
+    },
+    {
+     "id": "sov_j3",
+     "text": "We have assessed exposure to foreign laws that can compel providers to hand over data (e.g. US CLOUD Act).",
+     "maps_to": [
+      "EUCS-H",
+      "GAIAX-L"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Assess extraterritorial exposure",
+      "action": "List providers with non-EU parents, classify which data they hold, and decide where that exposure is unacceptable.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     },
+     "help": "Shown because at least one tool you selected is run by a provider headquartered outside the EU.",
+     "show_if": {
+      "signal": "us_cloud_act"
+     },
+     "na_if": {
+      "not": {
+       "signal": "us_cloud_act"
+      }
+     }
+    },
+    {
+     "id": "sov_j4",
+     "text": "Data is classified, and the classification decides where AI may process it (public cloud, EU cloud, on-premises).",
+     "maps_to": [
+      "ISO27001-8.12",
+      "DATAACT-32"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Route AI work by data class",
+      "action": "Define three classes (public, internal, restricted) and the AI hosting allowed for each; enforce it in tooling.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 1
+     },
+     "variants": {
+      "micro": "We have a simple rule for which data may go into which AI tool."
+     }
+    }
+   ],
+   "kpi": "Share of restricted data processed only in approved locations (target 100%)",
+   "bmc": "KR"
+  },
+  {
+   "id": "autonomy",
+   "name": "Technical autonomy",
+   "color": "#14B8A6",
+   "story": "Can you keep running if a provider changes terms, prices or access?",
+   "questions": [
+    {
+     "id": "sov_t1",
+     "text": "We can run capable models on infrastructure we control or in an EU sovereign cloud when needed.",
+     "maps_to": [
+      "GAIAX-L",
+      "EUCS-H"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Stand up a sovereign model option",
+      "action": "Pilot an open-weight model on your own server or an EU provider (e.g. via OVHcloud, IONOS, STACKIT, Scaleway) for restricted data.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2,
+      "variants": {
+       "micro": [
+        "Pick an EU-hosted or local AI option",
+        "Use an EU-hosted AI service or a local model on a capable laptop/workstation for sensitive tasks."
+       ]
+      }
+     },
+     "variants": {
+      "micro": "We have at least one AI option that keeps our data in the EU or on our own machines."
+     }
+    },
+    {
+     "id": "sov_t2",
+     "text": "Our AI workloads are portable: we use open standards/APIs and could switch provider within months.",
+     "maps_to": [
+      "DATAACT-23",
+      "DORA-3P"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Design for switching",
+      "action": "Put an abstraction layer (OpenAI-compatible API gateway) in front of models and keep prompts, data and evaluations exportable.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     }
+    },
+    {
+     "id": "sov_t3",
+     "text": "We hold the encryption keys for sensitive AI data ourselves (customer-managed or external keys).",
+     "maps_to": [
+      "ISO27001-8.24",
+      "EUCS-H"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Take control of encryption keys",
+      "action": "Use customer-managed or externally held keys for storage that backs AI workloads with restricted data.",
+      "effort": 2,
+      "impact": 2,
+      "phase": 3
+     },
+     "show_if": {
+      "not": {
+       "size_in": [
+        "micro"
+       ]
+      }
+     },
+     "na_if": {
+      "size_in": [
+       "micro"
+      ]
+     }
+    },
+    {
+     "id": "sov_t4",
+     "text": "Open-weight or open-source models are evaluated as alternatives to proprietary ones for our main use cases.",
+     "maps_to": [
+      "GAIAX-L",
+      "OECD-1"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Benchmark open models on your tasks",
+      "action": "Run your top three use cases against two open-weight models with the same evaluation set; record quality and cost.",
+      "effort": 2,
+      "impact": 2,
+      "phase": 2
+     }
+    }
+   ],
+   "kpi": "AI use cases with a tested alternative provider or model (target 80%)",
+   "bmc": "KR"
+  },
+  {
+   "id": "dependence",
+   "name": "Supplier dependence & exit",
+   "color": "#F59E0B",
+   "story": "Concentration risk is a business risk.",
+   "questions": [
+    {
+     "id": "sov_s1",
+     "text": "We know which critical processes depend on a single AI or cloud provider, and have assessed that concentration risk.",
+     "maps_to": [
+      "DORA-3P",
+      "NIS2-21",
+      "ISO27001-5.19"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Map AI concentration risk",
+      "action": "Mark each critical process with its AI/cloud dependencies; flag single points of failure and their business impact.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "sov_s2",
+     "text": "Contracts with AI providers cover data location, no training on our data, audit rights, and exit/data return.",
+     "maps_to": [
+      "GDPR-28",
+      "ISO27001-5.23",
+      "DATAACT-23"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Strengthen AI contracts",
+      "action": "Add clauses for region, no-training, audit, breach notice, and data return in open formats on exit.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     },
+     "variants": {
+      "micro": "We checked the terms of our AI tools for data location and whether they train on our data."
+     }
+    },
+    {
+     "id": "sov_s3",
+     "text": "We have a documented exit plan for our most important AI and cloud services, and have tested parts of it.",
+     "maps_to": [
+      "DORA-3P",
+      "DATAACT-23"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Write and test an exit plan",
+      "action": "For the top two AI services document how you would switch within 90 days; test the data export.",
+      "effort": 2,
+      "impact": 2,
+      "phase": 3
+     },
+     "show_if": {
+      "not": {
+       "size_in": [
+        "micro"
+       ]
+      }
+     },
+     "na_if": {
+      "size_in": [
+       "micro"
+      ]
+     }
+    },
+    {
+     "id": "sov_s4",
+     "text": "European or self-hosted alternatives have been compared for cost, quality and support.",
+     "maps_to": [
+      "GAIAX-L",
+      "EUCS-H"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Compare sovereign alternatives",
+      "action": "Shortlist EU and self-hosted alternatives to your main AI services (see the alternatives table in this report).",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     }
+    }
+   ],
+   "kpi": "Critical AI services with a documented exit plan (target 100%)",
+   "bmc": "KP"
+  },
+  {
+   "id": "fit",
+   "name": "Business fit",
+   "color": "#6366F1",
+   "story": "Is sovereignty worth paying for in your business model?",
+   "questions": [
+    {
+     "id": "sov_b1",
+     "text": "Our customers, contracts or tenders ask for EU/local data processing or sovereign AI.",
+     "maps_to": [
+      "BMC-CS",
+      "BMC-VP"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Ask what customers require",
+      "action": "Review the last 10 tenders/contracts and customer questionnaires for residency and AI clauses; quantify revenue at stake.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "sov_b2",
+     "text": "Sovereign or trustworthy AI is part of what we promise customers (value proposition).",
+     "maps_to": [
+      "BMC-VP"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Decide if sovereignty is a selling point",
+      "action": "If customers value it, state your AI data promise publicly and back it with certifications.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 3
+     }
+    },
+    {
+     "id": "sov_b3",
+     "text": "We have budgeted the extra cost (or savings) of sovereign options and weighed them against the risk reduced.",
+     "maps_to": [
+      "BMC-RS",
+      "BMC-KR"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Put numbers on sovereignty",
+      "action": "Compare total cost per use case for hyperscaler vs EU vs self-hosted, including staff time and exit cost.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 2
+     }
+    },
+    {
+     "id": "sov_b4",
+     "text": "Regulators or sector rules that apply to us (e.g. DORA, NIS2, public-sector rules) have been checked for AI hosting requirements.",
+     "maps_to": [
+      "DORA-ICT",
+      "NIS2-21",
+      "EUAIA-26"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Check sector rules for AI hosting",
+      "action": "Confirm which outsourcing, ICT-risk and public-sector cloud rules apply and what they require of AI providers.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     },
+     "show_if": {
+      "any": [
+       {
+        "signal": "regulated"
+       },
+       {
+        "signal": "nis2_sector"
+       }
+      ]
+     },
+     "na_if": {
+      "not": {
+       "any": [
+        {
+         "signal": "regulated"
+        },
+        {
+         "signal": "nis2_sector"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "kpi": "Revenue or tenders won that required sovereign AI (track quarterly)",
+   "bmc": "VP"
+  }
+ ],
+ "risks": [
+  {
+   "id": "cloud_act",
+   "severity": "high",
+   "title": "Restricted data under foreign jurisdiction",
+   "detail": "Tools from providers subject to the US CLOUD Act hold your data while extraterritorial exposure is unassessed.",
+   "when": {
+    "all": [
+     {
+      "signal": "us_cloud_act"
+     },
+     {
+      "answer": {
+       "q": "sov_j3",
+       "lte": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "transfer",
+   "severity": "high",
+   "title": "Unlawful data transfers",
+   "detail": "Personal data reaches non-EU AI providers without a verified transfer mechanism.",
+   "when": {
+    "answer": {
+     "q": "sov_j2",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "lockin",
+   "severity": "medium",
+   "title": "Lock-in to one provider",
+   "detail": "Your AI capability depends on one provider with no tested switching path; price or terms changes hit you directly.",
+   "when": {
+    "all": [
+     {
+      "answer": {
+       "q": "sov_t2",
+       "lte": 1
+      }
+     },
+     {
+      "answer": {
+       "q": "sov_s1",
+       "lte": 2
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "overspend",
+   "severity": "medium",
+   "title": "Paying for sovereignty nobody asked for",
+   "detail": "Sovereign hosting costs more; without customer or regulatory demand it may not pay back. Target it at restricted data only.",
+   "when": {
+    "all": [
+     {
+      "answer": {
+       "q": "sov_b1",
+       "lte": 1
+      }
+     },
+     {
+      "not": {
+       "signal": "regulated"
+      }
+     },
+     {
+      "answer": {
+       "q": "sov_t1",
+       "gte": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tender_loss",
+   "severity": "medium",
+   "title": "Lost tenders",
+   "detail": "Customers ask for sovereign AI but you cannot yet evidence it.",
+   "when": {
+    "all": [
+     {
+      "answer": {
+       "q": "sov_b1",
+       "gte": 3
+      }
+     },
+     {
+      "answer": {
+       "q": "sov_t1",
+       "lte": 1
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "followups": [
+  {
+   "id": "fu_public_tender",
+   "text": "Do you bid for public-sector contracts?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "tags": [
+    "fit"
+   ]
+  },
+  {
+   "id": "fu_restricted",
+   "text": "Which data would you never put into a US-hosted AI tool?",
+   "options": [
+    "customer personal data",
+    "health data",
+    "trade secrets",
+    "source code",
+    "none"
+   ],
+   "multi": true,
+   "tags": [
+    "jurisdiction"
+   ]
+  },
+  {
+   "id": "fu_gpu",
+   "text": "Do you own or rent any GPU servers today?",
+   "options": [
+    "yes",
+    "no",
+    "planned"
+   ],
+   "show_if": {
+    "not": {
+     "size_in": [
+      "micro"
+     ]
+    }
+   },
+   "tags": [
+    "autonomy"
+   ]
+  },
+  {
+   "id": "fu_switch",
+   "text": "Have you ever had to switch a major IT provider at short notice?",
+   "options": [
+    "yes",
+    "no"
+   ],
+   "tags": [
+    "dependence"
+   ]
+  }
+ ]
+}

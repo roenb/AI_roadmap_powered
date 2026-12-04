@@ -4,6 +4,10 @@ import uuid
 import jwt
 import httpx
 import json
+try:  # optional: only needed for the AWS session path
+    import boto3
+except ImportError:  # pragma: no cover
+    boto3 = None
 from typing import Optional, Dict, Any
 from datetime import datetime, timedelta, timezone
 

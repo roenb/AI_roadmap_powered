@@ -1,0 +1,21 @@
+{
+ "schema": "deploysmart.models/1",
+ "models": [
+  {
+   "id": "tiny-qwen2-ranker",
+   "purpose": "TEST ONLY - random weights, exercises plumbing; must fail the gate",
+   "arch": "qwen2",
+   "file": "model",
+   "dtype": "fp32",
+   "bytes": 967027,
+   "sha256": {
+    "config.json": "290053e8b9e32eebf09eab06dfde02331d4729a684c48e7df9a6acb720153eaf",
+    "generation_config.json": "b503300c10e4401df7f7beb26f283c13e9b9fd779fe4db3035192eece8bd26ab",
+    "onnx/model.onnx": "cf19e8d9036058df6a683047f3b4ce52dc08194f1de921f420eabe39a45dcc3a",
+    "special_tokens_map.json": "903b2e6d39d7eebaf193b2051bcbd9fec59c43880be0bcf620dffb623d63ff45",
+    "tokenizer.json": "ce288001ac6a590a9501435dc897cd8dd9e701ba2fdf6a85406c9e462c1736d0",
+    "tokenizer_config.json": "4018b18e175e1922edb2153da71336d5b16e21d5f6b930a452f1608da3ee2898"
+   }
+  }
+ ]
+}

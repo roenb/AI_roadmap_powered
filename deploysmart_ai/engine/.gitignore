@@ -1,0 +1,4 @@
+# runtime data: customer assessments, uploads, reports, outbox, admin token
+data/
+.env
+__pycache__/

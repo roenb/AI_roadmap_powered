@@ -1,0 +1,710 @@
+{
+ "schema": "deploysmart.suite_content/1",
+ "lang": "vi",
+ "q": {
+  "sec_g1": {
+   "text": "Chúng tôi duy trì danh mục cập nhật các công cụ, mô hình và tính năng AI đang dùng, kể cả AI tích hợp trong sản phẩm SaaS.",
+   "micro": "Chúng tôi biết mỗi người dùng những công cụ và tính năng AI nào cho công việc."
+  },
+  "sec_g2": {
+   "text": "Có quy định sử dụng AI nêu rõ công cụ nào được phê duyệt và dữ liệu nào được phép nhập vào."
+  },
+  "sec_g3": {
+   "text": "Nhà cung cấp và tính năng AI được đánh giá bảo mật trước khi dùng (dùng dữ liệu để huấn luyện, lưu giữ, vị trí, chứng nhận)."
+  },
+  "sec_g4": {
+   "text": "Mỗi hệ thống AI có bản đánh giá rủi ro bảo mật bằng văn bản, bao gồm các mối đe dọa riêng của AI (chèn prompt, rò rỉ dữ liệu, đầu độc dữ liệu)."
+  },
+  "sec_d1": {
+   "text": "Có biện pháp ngăn dữ liệu nhạy cảm (dữ liệu cá nhân, bí mật, tài liệu mật) bị gửi tới dịch vụ AI bên ngoài."
+  },
+  "sec_d2": {
+   "text": "Nhân viên đăng nhập công cụ AI bằng tài khoản công ty có SSO và MFA; không dùng tài khoản cá nhân cho công việc."
+  },
+  "sec_d3": {
+   "text": "Khóa API và thông tin xác thực mô hình được lưu trong trình quản lý bí mật, được xoay vòng và giới hạn quyền tối thiểu."
+  },
+  "sec_d4": {
+   "text": "Dữ liệu dùng cho truy xuất (RAG), tinh chỉnh hoặc huấn luyện có nguồn gốc rõ ràng, kiểm soát truy cập và kiểm tra chống đầu độc."
+  },
+  "sec_a1": {
+   "text": "Ứng dụng AI của chúng tôi phòng chống chèn prompt, kể cả chèn gián tiếp qua tài liệu, email và nội dung web."
+  },
+  "sec_a2": {
+   "text": "Đầu ra của mô hình được kiểm tra trước khi hiển thị cho người dùng, được thực thi hoặc chuyển sang hệ thống khác."
+  },
+  "sec_a3": {
+   "text": "Tác tử và plugin AI có quyền tối thiểu, và hành động có tác động lớn cần con người phê duyệt."
+  },
+  "sec_a4": {
+   "text": "Mô hình, thư viện và plugin đến từ nguồn đã kiểm chứng, được cố định phiên bản và quét lỗ hổng."
+  },
+  "sec_a5": {
+   "text": "Giới hạn sử dụng, ngân sách và giới hạn tần suất bảo vệ dịch vụ AI khỏi lạm dụng và chi phí mất kiểm soát."
+  },
+  "sec_o1": {
+   "text": "Việc sử dụng AI và hoạt động của ứng dụng AI được ghi nhật ký và giám sát để phát hiện lạm dụng và bất thường.",
+   "micro": "Chúng tôi có thể xem ai đã dùng công cụ AI nào và đại khái để làm gì (bảng quản trị hoặc nhật ký)."
+  },
+  "sec_o2": {
+   "text": "Hệ thống AI được kiểm thử đối kháng (red teaming) trước khi ra mắt và sau các thay đổi lớn."
+  },
+  "sec_o3": {
+   "text": "Kế hoạch ứng phó sự cố bao gồm sự cố AI (rò rỉ dữ liệu qua AI, lạm dụng mô hình, đầu ra gây hại), kể cả thông báo cho cơ quan quản lý."
+  },
+  "sec_o4": {
+   "text": "Nhân viên được đào tạo để nhận biết rủi ro riêng của AI: rò rỉ dữ liệu, chèn prompt, deepfake và lừa đảo có AI hỗ trợ."
+  },
+  "sov_j1": {
+   "text": "Chúng tôi biết công cụ AI lưu trữ và xử lý dữ liệu của mình ở những quốc gia nào, kể cả bên xử lý phụ."
+  },
+  "sov_j2": {
+   "text": "Việc chuyển dữ liệu cá nhân tới nhà cung cấp AI ngoài EU/EEA có cơ sở pháp lý hợp lệ và đánh giá chuyển giao."
+  },
+  "sov_j3": {
+   "text": "Chúng tôi đã đánh giá mức độ bị luật nước ngoài buộc nhà cung cấp phải giao dữ liệu (ví dụ CLOUD Act của Mỹ).",
+   "help": "Hiển thị vì ít nhất một công cụ bạn chọn do nhà cung cấp có trụ sở ngoài EU vận hành."
+  },
+  "sov_j4": {
+   "text": "Dữ liệu được phân loại, và phân loại quyết định nơi AI được xử lý dữ liệu (đám mây công cộng, đám mây EU, tại chỗ).",
+   "micro": "Chúng tôi có quy tắc đơn giản về dữ liệu nào được đưa vào công cụ AI nào."
+  },
+  "sov_t1": {
+   "text": "Khi cần, chúng tôi có thể chạy mô hình đủ mạnh trên hạ tầng do mình kiểm soát hoặc trên đám mây chủ quyền của EU.",
+   "micro": "Chúng tôi có ít nhất một lựa chọn AI giữ dữ liệu trong EU hoặc trên máy của chính mình."
+  },
+  "sov_t2": {
+   "text": "Khối lượng AI của chúng tôi có tính di động: dùng chuẩn/API mở và có thể đổi nhà cung cấp trong vài tháng."
+  },
+  "sov_t3": {
+   "text": "Chúng tôi tự nắm giữ khóa mã hóa cho dữ liệu AI nhạy cảm (khóa do khách hàng quản lý hoặc khóa bên ngoài)."
+  },
+  "sov_t4": {
+   "text": "Mô hình trọng số mở hoặc mã nguồn mở được đánh giá như phương án thay thế mô hình độc quyền cho các trường hợp sử dụng chính."
+  },
+  "sov_s1": {
+   "text": "Chúng tôi biết quy trình quan trọng nào phụ thuộc vào một nhà cung cấp AI hoặc đám mây duy nhất và đã đánh giá rủi ro tập trung đó."
+  },
+  "sov_s2": {
+   "text": "Hợp đồng với nhà cung cấp AI quy định vị trí dữ liệu, không huấn luyện trên dữ liệu của chúng tôi, quyền kiểm toán và rút lui/hoàn trả dữ liệu.",
+   "micro": "Chúng tôi đã kiểm tra điều khoản của công cụ AI về vị trí dữ liệu và việc có huấn luyện trên dữ liệu của mình hay không."
+  },
+  "sov_s3": {
+   "text": "Chúng tôi có kế hoạch rút lui bằng văn bản cho các dịch vụ AI và đám mây quan trọng nhất và đã thử nghiệm một phần."
+  },
+  "sov_s4": {
+   "text": "Các phương án thay thế của châu Âu hoặc tự lưu trữ đã được so sánh về chi phí, chất lượng và hỗ trợ."
+  },
+  "sov_b1": {
+   "text": "Khách hàng, hợp đồng hoặc gói thầu yêu cầu xử lý dữ liệu tại EU/tại chỗ hoặc AI chủ quyền."
+  },
+  "sov_b2": {
+   "text": "AI chủ quyền hoặc đáng tin cậy là một phần cam kết của chúng tôi với khách hàng (đề xuất giá trị)."
+  },
+  "sov_b3": {
+   "text": "Chúng tôi đã lập ngân sách cho chi phí tăng thêm (hoặc khoản tiết kiệm) của phương án chủ quyền và cân nhắc với mức rủi ro giảm được."
+  },
+  "sov_b4": {
+   "text": "Các quy định quản lý hoặc ngành áp dụng cho chúng tôi (ví dụ DORA, NIS2, khu vực công) đã được kiểm tra về yêu cầu lưu trữ AI."
+  },
+  "gov_p1": {
+   "text": "Chính sách AI được lãnh đạo phê duyệt quy định nguyên tắc, phạm vi và trách nhiệm.",
+   "micro": "Chủ doanh nghiệp đã thống nhất và ghi lại cách công ty sử dụng AI."
+  },
+  "gov_p2": {
+   "text": "Có người được chỉ định chịu trách nhiệm về rủi ro AI, tuân thủ và từng hệ thống AI đang dùng."
+  },
+  "gov_p3": {
+   "text": "Hội đồng quản trị hoặc ban lãnh đạo xem xét rủi ro và kết quả AI ít nhất hai lần mỗi năm."
+  },
+  "gov_p4": {
+   "text": "Nhân viên sử dụng hoặc vận hành AI có hiểu biết về AI phù hợp với vai trò (Đạo luật AI của EU, Điều 4)."
+  },
+  "gov_r1": {
+   "text": "Chúng tôi duy trì sổ đăng ký hệ thống và trường hợp sử dụng AI, kể cả AI trong phần mềm mua về."
+  },
+  "gov_r2": {
+   "text": "Mỗi trường hợp sử dụng AI được sàng lọc các hành vi bị cấm và phân loại theo các cấp rủi ro của Đạo luật AI của EU.",
+   "help": "Theo AI Omnibus, nghĩa vụ rủi ro cao áp dụng từ 2/12/2027 cho hệ thống Phụ lục III và từ 2/8/2028 cho hệ thống Phụ lục I; các lệnh cấm và yêu cầu hiểu biết AI đã áp dụng."
+  },
+  "gov_r3": {
+   "text": "Đánh giá tác động được thực hiện khi cần: DPIA cho dữ liệu cá nhân rủi ro cao và FRIA cho AI rủi ro cao khi chúng tôi thuộc phạm vi."
+  },
+  "gov_r4": {
+   "text": "Nhà cung cấp AI được kiểm tra tuân thủ trước khi ký hợp đồng (vai trò theo Đạo luật AI, tài liệu, điều khoản GDPR)."
+  },
+  "gov_l1": {
+   "text": "Mọi người được thông báo khi tương tác với AI hoặc nhận nội dung do AI tạo, và các quyết định AI về con người có thể giải thích được.",
+   "help": "Nghĩa vụ minh bạch theo Điều 50 áp dụng từ 2/8/2026; việc đánh dấu máy đọc được cho nội dung tạo sinh của nhà cung cấp áp dụng từ tháng 12/2026."
+  },
+  "gov_l2": {
+   "text": "Giám sát của con người được thiết kế thực chất: con người có thể xem xét, ghi đè hoặc dừng kết quả AI ảnh hưởng đến cá nhân."
+  },
+  "gov_l3": {
+   "text": "Dữ liệu dùng cho AI được quản trị về chất lượng, mức phù hợp, thiên lệch và cơ sở pháp lý."
+  },
+  "gov_l4": {
+   "text": "Hệ thống AI được kiểm thử độ chính xác, độ bền vững và tính công bằng trước khi ra mắt và khi thay đổi."
+  },
+  "gov_l5": {
+   "text": "Với vai trò nhà cung cấp, chúng tôi duy trì tài liệu kỹ thuật và hệ thống quản lý chất lượng cho các hệ thống AI."
+  },
+  "gov_m1": {
+   "text": "Hệ thống AI đang dùng được giám sát sau triển khai về hiệu năng, độ trôi và lạm dụng."
+  },
+  "gov_m2": {
+   "text": "Sự cố và khiếu nại về AI được ghi nhận, điều tra và báo cáo cơ quan chức năng khi được yêu cầu."
+  },
+  "gov_m3": {
+   "text": "Quản trị AI được kiểm toán nội bộ hoặc bên ngoài, và các phát hiện được theo dõi đến khi khắc phục xong."
+  },
+  "inn_l1": {
+   "text": "Lãnh đạo đã truyền đạt đổi mới và AI nên tạo giá trị ở đâu cho chúng tôi.",
+   "micro": "Chủ doanh nghiệp đã nói rõ muốn ý tưởng mới và AI giúp doanh nghiệp ở đâu."
+  },
+  "inn_l2": {
+   "text": "Mọi người có thời gian hoặc ngân sách được bảo vệ để khám phá ý tưởng mới, kể cả AI."
+  },
+  "inn_l3": {
+   "text": "Lãnh đạo tự tham gia thử nghiệm và cởi mở nói về những điều không thành công."
+  },
+  "inn_l4": {
+   "text": "Ý tưởng được ưu tiên theo chiến lược với tiêu chí rõ ràng và người ra quyết định cụ thể."
+  },
+  "inn_s1": {
+   "text": "Mọi người có thể nêu ý tưởng, lo ngại và sai sót mà không sợ bị đổ lỗi."
+  },
+  "inn_s2": {
+   "text": "Người từ các nhóm khác nhau cùng làm việc với ý tưởng mới."
+  },
+  "inn_s3": {
+   "text": "Nhân viên đang học cách dùng AI trong công việc và chia sẻ mẹo cho nhau."
+  },
+  "inn_s4": {
+   "text": "Đóng góp cho đổi mới được ghi nhận trong đánh giá, khen thưởng hoặc thăng tiến."
+  },
+  "inn_p1": {
+   "text": "Ý tưởng mới được kiểm chứng bằng các thử nghiệm nhỏ, có thời hạn, với tiêu chí thành công đặt trước."
+  },
+  "inn_p2": {
+   "text": "Hiểu biết và phản hồi của khách hàng định hướng ý tưởng chúng tôi theo đuổi."
+  },
+  "inn_p3": {
+   "text": "Thí điểm thành công có lộ trình mở rộng rõ ràng (ngân sách, người phụ trách, phê duyệt CNTT và quản trị)."
+  },
+  "inn_p4": {
+   "text": "Chúng tôi hợp tác với đối tác, start-up, trường đại học hoặc cộng đồng để đón ý tưởng từ bên ngoài."
+  },
+  "inn_m1": {
+   "text": "Chúng tôi đo lường kết quả đổi mới (số thử nghiệm, ý tưởng được mở rộng, giá trị tạo ra)."
+  },
+  "inn_m2": {
+   "text": "Bài học từ thử nghiệm, kể cả thất bại, được ghi lại và chia sẻ."
+  },
+  "inn_m3": {
+   "text": "Kiểm tra AI có trách nhiệm được lồng ghép vào thử nghiệm để ý tưởng tốt không bị chặn muộn."
+  }
+ },
+ "fu": {
+  "fu_personal": "Mọi người có dùng tài khoản AI cá nhân (ChatGPT miễn phí, Gemini, v.v.) cho công việc không?",
+  "fu_customer_facing": "Có hệ thống AI nào tiếp xúc trực tiếp với khách hàng hoặc công chúng (chatbot, trợ lý email) không?",
+  "fu_agents": "Có tác tử AI nào thực hiện hành động trên hệ thống của bạn (gửi email, sửa bản ghi, chạy mã) không?",
+  "fu_incident": "Trong 12 tháng qua bạn có gặp sự cố hoặc suýt sự cố bảo mật liên quan đến AI không?",
+  "fu_mssp": "Việc giám sát bảo mật của bạn có do nhà cung cấp bên ngoài vận hành (MSSP / CNTT thuê ngoài) không?",
+  "fu_public_tender": "Bạn có tham gia đấu thầu khu vực công không?",
+  "fu_restricted": "Bạn sẽ không bao giờ đưa dữ liệu nào vào công cụ AI lưu trữ tại Mỹ?",
+  "fu_gpu": "Hiện bạn có sở hữu hoặc thuê máy chủ GPU không?",
+  "fu_switch": "Bạn đã từng phải đổi một nhà cung cấp CNTT lớn trong thời gian gấp chưa?",
+  "fu_iso42001": "Bạn có đang cân nhắc chứng nhận ISO/IEC 42001 không?",
+  "fu_customers_ask": "Khách hàng hoặc đối tác có gửi bảng câu hỏi về quản trị AI cho bạn không?",
+  "fu_dpo": "Bạn có cán bộ bảo vệ dữ liệu (nội bộ hoặc bên ngoài) không?",
+  "fu_genai_content": "Bạn có đăng văn bản, hình ảnh hoặc video do AI tạo cho khách hàng không?",
+  "fu_survey": "Bạn có thực hiện khảo sát gắn kết hoặc văn hóa nhân viên không?",
+  "fu_hackathon": "Trong năm qua bạn có tổ chức hackathon hoặc thử thách AI không?",
+  "fu_champion": "Có ai để mọi người tìm đến khi có câu hỏi về AI không?"
+ },
+ "fu_opts": {
+  "customer personal data": "dữ liệu cá nhân khách hàng",
+  "health data": "dữ liệu sức khỏe",
+  "trade secrets": "bí mật kinh doanh",
+  "source code": "mã nguồn",
+  "none": "không có"
+ },
+ "dim": {
+  "inventory": "Bạn không thể bảo vệ AI mà bạn không biết đến.",
+  "data": "Phần lớn sự cố AI là sự cố dữ liệu.",
+  "appsec": "Ứng dụng xây trên mô hình cần những lớp phòng thủ mới.",
+  "ops": "Hãy giả định sẽ có sự cố và luôn sẵn sàng.",
+  "jurisdiction": "Biết dữ liệu của bạn đi đâu và luật của ai có thể chạm tới.",
+  "autonomy": "Bạn có tiếp tục vận hành được nếu nhà cung cấp đổi điều khoản, giá hoặc quyền truy cập?",
+  "dependence": "Rủi ro tập trung là rủi ro kinh doanh.",
+  "fit": "Chủ quyền có đáng để chi trả trong mô hình kinh doanh của bạn?",
+  "accountability": "Phải có người chịu trách nhiệm về các quyết định AI.",
+  "risk": "Nắm rõ quy định áp dụng trước khi xây dựng hoặc mua.",
+  "lifecycle": "Các kiểm soát giúp AI đáng tin cậy trong thực tế.",
+  "assurance": "Quản trị không chứng minh được thì coi như không tồn tại.",
+  "leadership": "Mọi người làm theo điều mà lãnh đạo khen thưởng.",
+  "safety": "Ý tưởng cần một nơi an toàn để được phép sai.",
+  "process": "Biến ý tưởng thành bằng chứng thật nhanh.",
+  "learning": "Điều gì được đo lường và chia sẻ sẽ tốt lên."
+ },
+ "rec": {
+  "sec_g1": {
+   "title": "Lập danh mục tài sản AI",
+   "action": "Ghi lại mọi công cụ, mô hình, khóa API và tính năng AI trong SaaS, kèm người phụ trách và dữ liệu liên quan; rà soát hằng quý.",
+   "micro_title": "Liệt kê các công cụ AI bạn dùng",
+   "micro_action": "Một bảng dùng chung: công cụ, ai dùng, dữ liệu nào được đưa vào. Mười lăm phút; cập nhật khi thêm công cụ."
+  },
+  "sec_g2": {
+   "title": "Ban hành quy định sử dụng AI",
+   "action": "Một trang: công cụ được duyệt, loại dữ liệu bị cấm (dữ liệu cá nhân khách hàng, bí mật, mã nguồn), cách đề xuất công cụ mới."
+  },
+  "sec_g3": {
+   "title": "Thêm danh sách kiểm tra nhà cung cấp AI",
+   "action": "Trước khi dùng dịch vụ AI, kiểm tra: tắt huấn luyện trên dữ liệu của bạn, thời gian lưu giữ, khu vực, bên xử lý phụ, SOC 2/ISO 27001, đã ký DPA."
+  },
+  "sec_g4": {
+   "title": "Mô hình hóa mối đe dọa cho hệ thống AI",
+   "action": "Dùng OWASP Top 10 cho ứng dụng LLM và MITRE ATLAS làm danh sách kiểm tra cho buổi mô hình hóa mối đe dọa 1 giờ mỗi hệ thống."
+  },
+  "sec_d1": {
+   "title": "Ngăn dữ liệu nhạy cảm đến AI bên ngoài",
+   "action": "Bật quy tắc DLP cho các trang AI hoặc dùng cổng AI che dữ liệu cá nhân và bí mật trước khi prompt được gửi đi.",
+   "micro_title": "Bật các thiết lập riêng tư bạn đã trả tiền",
+   "micro_action": "Dùng gói doanh nghiệp đã tắt huấn luyện; cấm dán dữ liệu khách hàng; dùng nhãn mức độ nhạy cảm có sẵn trong bộ ứng dụng."
+  },
+  "sec_d2": {
+   "title": "Đưa công cụ AI vào đăng nhập của công ty",
+   "action": "Kết nối công cụ AI được duyệt với nhà cung cấp định danh có MFA; chặn tài khoản cá nhân với dữ liệu công việc."
+  },
+  "sec_d3": {
+   "title": "Chuyển khóa AI vào trình quản lý bí mật",
+   "action": "Kiểm kê khóa API, chuyển vào kho bí mật, đặt ngân sách và lịch xoay vòng, xóa khóa khỏi mã và tin nhắn."
+  },
+  "sec_d4": {
+   "title": "Kiểm soát dữ liệu AI học từ đó",
+   "action": "Giới hạn người được ghi vào nguồn RAG, lưu nguồn gốc và tôn trọng quyền truy cập tài liệu khi truy xuất."
+  },
+  "sec_a1": {
+   "title": "Phòng chống chèn prompt",
+   "action": "Tách chỉ dẫn khỏi dữ liệu, coi nội dung truy xuất là không tin cậy, thêm lớp lọc đầu vào/đầu ra và kiểm thử bằng bộ tấn công đã biết."
+  },
+  "sec_a2": {
+   "title": "Kiểm tra đầu ra của mô hình",
+   "action": "Mã hóa đầu ra theo nơi nhận, kiểm tra theo lược đồ và không bao giờ chạy mã hoặc truy vấn được tạo mà không kiểm tra."
+  },
+  "sec_a3": {
+   "title": "Giới hạn những gì tác tử AI được làm",
+   "action": "Mặc định chỉ cho quyền đọc, giới hạn công cụ theo tác vụ và yêu cầu phê duyệt cho thanh toán, xóa và tin nhắn ra ngoài."
+  },
+  "sec_a4": {
+   "title": "Bảo vệ chuỗi cung ứng AI",
+   "action": "Cố định phiên bản và mã băm mô hình, quét các thành phần phụ thuộc và duy trì danh mục thành phần AI cho mỗi ứng dụng."
+  },
+  "sec_a5": {
+   "title": "Giới hạn mức tiêu thụ AI",
+   "action": "Đặt giới hạn theo người dùng và ứng dụng, ngân sách token và cảnh báo chi phí cho mọi điểm truy cập mô hình."
+  },
+  "sec_o1": {
+   "title": "Ghi nhật ký và theo dõi hoạt động AI",
+   "action": "Gửi nhật ký kiểm toán của công cụ AI và lời gọi mô hình về hệ thống giám sát; cảnh báo khi khối lượng bất thường, rò rỉ dữ liệu hoặc xuất hiện công cụ mới.",
+   "micro_title": "Dùng bảng quản trị sẵn có",
+   "micro_action": "Bật nhật ký kiểm toán trong bộ ứng dụng văn phòng và bảng quản trị của công cụ AI, rà soát hằng tháng."
+  },
+  "sec_o2": {
+   "title": "Red teaming trước khi ra mắt",
+   "action": "Chạy bộ tấn công LLM tự động (ví dụ promptfoo, garak) trong CI và red teaming thủ công cho hệ thống có tác động lớn."
+  },
+  "sec_o3": {
+   "title": "Đưa AI vào ứng phó sự cố",
+   "action": "Bổ sung kịch bản AI vào quy trình ứng phó và các mốc thông báo áp dụng cho bạn (GDPR 72 giờ; cảnh báo sớm NIS2 24 giờ nếu thuộc phạm vi)."
+  },
+  "sec_o4": {
+   "title": "Đào tạo về mối đe dọa AI",
+   "action": "Buổi 45 phút về dùng AI an toàn, lừa đảo có AI hỗ trợ và xác minh deepfake, lặp lại hằng năm."
+  },
+  "sov_j1": {
+   "title": "Xác định nơi AI xử lý dữ liệu của bạn",
+   "action": "Với mỗi dịch vụ AI, ghi lại khu vực, bên xử lý phụ và thời gian lưu giữ; bổ sung vào hồ sơ hoạt động xử lý."
+  },
+  "sov_j2": {
+   "title": "Khắc phục lỗ hổng chuyển dữ liệu quốc tế",
+   "action": "Kiểm tra từng nhà cung cấp AI ngoài EU về mức độ tương xứng (ví dụ chứng nhận EU-US DPF) hoặc SCC kèm đánh giá tác động chuyển giao."
+  },
+  "sov_j3": {
+   "title": "Đánh giá rủi ro ngoài lãnh thổ",
+   "action": "Liệt kê nhà cung cấp có công ty mẹ ngoài EU, phân loại dữ liệu họ nắm giữ và quyết định nơi rủi ro đó không thể chấp nhận."
+  },
+  "sov_j4": {
+   "title": "Điều hướng công việc AI theo loại dữ liệu",
+   "action": "Xác định ba loại (công khai, nội bộ, hạn chế) và nơi lưu trữ AI được phép cho từng loại; áp dụng trong công cụ."
+  },
+  "sov_t1": {
+   "title": "Xây dựng phương án mô hình chủ quyền",
+   "action": "Thí điểm mô hình trọng số mở trên máy chủ riêng hoặc nhà cung cấp EU (ví dụ OVHcloud, IONOS, STACKIT, Scaleway) cho dữ liệu hạn chế.",
+   "micro_title": "Chọn AI lưu trữ tại EU hoặc chạy cục bộ",
+   "micro_action": "Dùng dịch vụ AI lưu trữ tại EU hoặc mô hình cục bộ trên máy đủ mạnh cho các tác vụ nhạy cảm."
+  },
+  "sov_t2": {
+   "title": "Thiết kế để có thể chuyển đổi",
+   "action": "Đặt một lớp trừu tượng (cổng API tương thích OpenAI) trước các mô hình và giữ prompt, dữ liệu, bộ đánh giá ở dạng xuất được."
+  },
+  "sov_t3": {
+   "title": "Nắm quyền kiểm soát khóa mã hóa",
+   "action": "Dùng khóa do khách hàng quản lý hoặc khóa giữ bên ngoài cho kho lưu trữ khối lượng AI có dữ liệu hạn chế."
+  },
+  "sov_t4": {
+   "title": "Đánh giá mô hình mở trên tác vụ của bạn",
+   "action": "Chạy ba trường hợp sử dụng hàng đầu với hai mô hình trọng số mở trên cùng bộ đánh giá; ghi lại chất lượng và chi phí."
+  },
+  "sov_s1": {
+   "title": "Lập bản đồ rủi ro tập trung AI",
+   "action": "Gắn mỗi quy trình quan trọng với các phụ thuộc AI/đám mây; đánh dấu điểm lỗi đơn lẻ và tác động kinh doanh."
+  },
+  "sov_s2": {
+   "title": "Củng cố hợp đồng AI",
+   "action": "Bổ sung điều khoản về khu vực, không huấn luyện, kiểm toán, thông báo vi phạm và hoàn trả dữ liệu ở định dạng mở khi chấm dứt."
+  },
+  "sov_s3": {
+   "title": "Viết và thử kế hoạch rút lui",
+   "action": "Với hai dịch vụ AI hàng đầu, ghi lại cách chuyển đổi trong 90 ngày; thử xuất dữ liệu."
+  },
+  "sov_s4": {
+   "title": "So sánh phương án chủ quyền",
+   "action": "Chọn danh sách ngắn các phương án EU và tự lưu trữ cho dịch vụ AI chính (xem bảng phương án thay thế trong báo cáo)."
+  },
+  "sov_b1": {
+   "title": "Hỏi khách hàng yêu cầu gì",
+   "action": "Rà soát 10 gói thầu/hợp đồng gần nhất và bảng câu hỏi khách hàng về điều khoản lưu trú dữ liệu và AI; định lượng doanh thu liên quan."
+  },
+  "sov_b2": {
+   "title": "Quyết định chủ quyền có phải điểm bán hàng",
+   "action": "Nếu khách hàng coi trọng, công bố cam kết dữ liệu AI và chứng minh bằng chứng nhận."
+  },
+  "sov_b3": {
+   "title": "Lượng hóa chủ quyền bằng con số",
+   "action": "So sánh tổng chi phí mỗi trường hợp sử dụng giữa hyperscaler, đám mây EU và tự lưu trữ, gồm cả thời gian nhân sự và chi phí rút lui."
+  },
+  "sov_b4": {
+   "title": "Kiểm tra quy định ngành về lưu trữ AI",
+   "action": "Xác nhận quy định thuê ngoài, rủi ro CNTT và đám mây khu vực công nào áp dụng và yêu cầu gì với nhà cung cấp AI."
+  },
+  "gov_p1": {
+   "title": "Ban hành chính sách AI",
+   "action": "Hai trang: mục đích, nguyên tắc, phạm vi, vai trò, quy trình phê duyệt việc dùng AI mới; được lãnh đạo phê duyệt.",
+   "micro_title": "Viết ra quy tắc AI của bạn",
+   "micro_action": "Nửa trang: AI được dùng cho việc gì, điều gì không bao giờ được đưa vào, ai quyết định công cụ mới."
+  },
+  "gov_p2": {
+   "title": "Phân công trách nhiệm AI",
+   "action": "Chỉ định một người phụ trách chung về rủi ro AI và một người phụ trách nghiệp vụ cho mỗi hệ thống; ghi vào sổ đăng ký AI."
+  },
+  "gov_p3": {
+   "title": "Đưa AI vào chương trình làm việc của lãnh đạo",
+   "action": "Rà soát AI nửa năm một lần: thay đổi trong sổ đăng ký, sự cố, tình trạng rủi ro, giá trị đạt được."
+  },
+  "gov_p4": {
+   "title": "Đào tạo hiểu biết AI theo vai trò",
+   "action": "Đào tạo cơ bản cho mọi người dùng, chuyên sâu cho người vận hành và người phê duyệt; lưu hồ sơ tham dự làm bằng chứng."
+  },
+  "gov_r1": {
+   "title": "Lập sổ đăng ký AI",
+   "action": "Ghi mỗi hệ thống AI: mục đích, người phụ trách, nhà cung cấp, dữ liệu, người bị ảnh hưởng, cấp rủi ro, trạng thái."
+  },
+  "gov_r2": {
+   "title": "Sàng lọc và phân loại mọi việc dùng AI",
+   "action": "Dùng bảng sàng lọc một trang: hành vi bị cấm, rủi ro cao (Phụ lục I/III), nghĩa vụ minh bạch, rủi ro tối thiểu."
+  },
+  "gov_r3": {
+   "title": "Thực hiện đánh giá tác động",
+   "action": "Kết hợp DPIA và, khi cần, đánh giá tác động quyền cơ bản trong một mẫu cho AI rủi ro cao."
+  },
+  "gov_r4": {
+   "title": "Thêm điều khoản AI vào mua sắm",
+   "action": "Mỗi lần mua AI, yêu cầu vai trò theo Đạo luật AI, hướng dẫn sử dụng, DPA, điều khoản không huấn luyện và thông báo sự cố."
+  },
+  "gov_l1": {
+   "title": "Minh bạch về AI",
+   "action": "Gắn nhãn chatbot và nội dung do AI tạo; giải thích logic của quyết định có AI hỗ trợ về cá nhân khi được yêu cầu."
+  },
+  "gov_l2": {
+   "title": "Thiết kế giám sát của con người",
+   "action": "Với mỗi việc dùng AI ảnh hưởng đến con người, xác định ai xem xét, khi nào được ghi đè và cách dừng hệ thống."
+  },
+  "gov_l3": {
+   "title": "Quản trị dữ liệu AI",
+   "action": "Ghi lại nguồn dữ liệu, cơ sở pháp lý, kiểm tra chất lượng và kiểm thử thiên lệch cho dữ liệu của mỗi hệ thống."
+  },
+  "gov_l4": {
+   "title": "Kiểm thử AI trước khi ra mắt",
+   "action": "Duy trì bộ đánh giá cho mỗi hệ thống và danh sách kiểm tra phát hành về độ chính xác, độ bền vững và công bằng."
+  },
+  "gov_l5": {
+   "title": "Xây dựng tài liệu của nhà cung cấp",
+   "action": "Thiết lập tài liệu kỹ thuật và quy trình hệ thống quản lý chất lượng theo ISO/IEC 42001 cho AI bạn đưa ra thị trường."
+  },
+  "gov_m1": {
+   "title": "Giám sát AI khi vận hành",
+   "action": "Theo dõi chất lượng, khiếu nại và mức sử dụng của mỗi hệ thống; rà soát hằng tháng với người phụ trách."
+  },
+  "gov_m2": {
+   "title": "Xử lý sự cố AI",
+   "action": "Thêm loại sự cố AI, người phụ trách và tiêu chí báo cáo cho sự cố nghiêm trọng và vi phạm dữ liệu cá nhân."
+  },
+  "gov_m3": {
+   "title": "Kiểm toán quản trị AI",
+   "action": "Kiểm toán nội bộ hằng năm theo điều khoản 4-10 của ISO/IEC 42001; quyết định chứng nhận có đem lại giá trị không."
+  },
+  "inn_l1": {
+   "title": "Tuyên bố định hướng đổi mới",
+   "action": "Nêu ba lĩnh vực bạn muốn AI tạo giá trị mới (khách hàng, vận hành, sản phẩm mới) và chia sẻ với mọi người."
+  },
+  "inn_l2": {
+   "title": "Dành thời gian để khám phá",
+   "action": "Cho các nhóm một khung giờ cố định (ví dụ nửa ngày mỗi tháng) và ngân sách nhỏ cho thử nghiệm AI.",
+   "micro_title": "Đặt lịch một buổi chiều AI",
+   "micro_action": "Mỗi tháng dành một buổi chiều thử AI trên một việc thật; chia sẻ điều hiệu quả."
+  },
+  "inn_l3": {
+   "title": "Lãnh đạo bằng cách thử nghiệm",
+   "action": "Mỗi lãnh đạo thực hiện một thử nghiệm AI công khai mỗi quý và chia sẻ kết quả, kể cả thất bại."
+  },
+  "inn_l4": {
+   "title": "Lập phễu ý tưởng",
+   "action": "Một bảng đơn giản: ý tưởng, khách hàng/vấn đề, giá trị kỳ vọng, thử nghiệm tiếp theo, ngày quyết định."
+  },
+  "inn_s1": {
+   "title": "Giúp mọi người an tâm lên tiếng",
+   "action": "Rà soát không đổ lỗi, cảm ơn khi có người nêu lo ngại và đo an toàn tâm lý hai lần mỗi năm."
+  },
+  "inn_s2": {
+   "title": "Trộn các nhóm quanh vấn đề",
+   "action": "Lập nhóm liên chức năng ngắn hạn (nghiệp vụ + kỹ thuật + tiếp xúc khách hàng) cho mỗi thử nghiệm."
+  },
+  "inn_s3": {
+   "title": "Khởi động mạng lưới đại sứ AI",
+   "action": "Mỗi nhóm một đại sứ, một thư viện prompt dùng chung và buổi chia sẻ hằng tháng."
+  },
+  "inn_s4": {
+   "title": "Ghi nhận người đổi mới",
+   "action": "Đưa thử nghiệm và học hỏi vào đánh giá; tôn vinh cả thất bại hữu ích, không chỉ thành công."
+  },
+  "inn_p1": {
+   "title": "Chạy thử nghiệm có thời hạn",
+   "action": "Thử nghiệm hai tuần với giả thuyết, chỉ số và quyết định dừng hoặc mở rộng ở cuối."
+  },
+  "inn_p2": {
+   "title": "Đưa khách hàng vào sớm",
+   "action": "Thử mỗi ý tưởng với năm khách hàng hoặc người dùng trước khi làm nhiều hơn một bản mẫu."
+  },
+  "inn_p3": {
+   "title": "Xác định lộ trình từ thí điểm đến vận hành",
+   "action": "Một cổng một trang: đã chứng minh giá trị, có người phụ trách, đã sàng lọc rủi ro, đã thống nhất chi phí vận hành, rồi mới mở rộng."
+  },
+  "inn_p4": {
+   "title": "Mở cửa cho ý tưởng bên ngoài",
+   "action": "Tham gia một mạng lưới AI trong ngành hoặc hợp tác với trường đại học/start-up về một thử thách mỗi năm."
+  },
+  "inn_m1": {
+   "title": "Đo lường đổi mới",
+   "action": "Theo dõi ba con số hằng tháng: số thử nghiệm bắt đầu, số quyết định đưa ra, giá trị từ ý tưởng được mở rộng."
+  },
+  "inn_m2": {
+   "title": "Ghi nhật ký học hỏi",
+   "action": "Một trang dùng chung cho mỗi thử nghiệm: đã thử gì, học được gì, sẽ làm gì tiếp theo."
+  },
+  "inn_m3": {
+   "title": "Đưa AI có trách nhiệm vào thử nghiệm",
+   "action": "Bảng sàng lọc năm câu hỏi khi bắt đầu thử nghiệm (dữ liệu, người bị ảnh hưởng, mục đích bị cấm, minh bạch, người phụ trách)."
+  }
+ },
+ "risk": {
+  "shadow_ai": {
+   "title": "AI ngầm với dữ liệu công ty",
+   "detail": "Nhân viên có thể đang dùng công cụ AI ngoài tài khoản được duyệt, nên dữ liệu khách hàng hoặc dữ liệu mật có thể đã nằm ở nhà cung cấp chưa được đánh giá."
+  },
+  "leak": {
+   "title": "Dữ liệu nhạy cảm rời đi qua prompt",
+   "detail": "Thiếu kiểm soát chống mất dữ liệu trên dịch vụ AI, dữ liệu cá nhân và bí mật có thể bị gửi tới mô hình bên ngoài."
+  },
+  "injection": {
+   "title": "Chèn prompt vào ứng dụng AI của chính bạn",
+   "detail": "Ứng dụng AI đọc tài liệu, email hoặc trang web có thể bị điều khiển bởi chỉ dẫn ẩn trong nội dung đó."
+  },
+  "notify": {
+   "title": "Trễ hạn thông báo",
+   "detail": "Sự cố AI không nằm trong kế hoạch ứng phó có nguy cơ trễ mốc 72 giờ của GDPR và 24 giờ của NIS2."
+  },
+  "nis2": {
+   "title": "Nghĩa vụ chuỗi cung ứng theo NIS2",
+   "detail": "Trong ngành thiết yếu hoặc quan trọng, nhà cung cấp AI thuộc các biện pháp bảo mật chuỗi cung ứng NIS2 của bạn."
+  },
+  "cloud_act": {
+   "title": "Dữ liệu hạn chế chịu luật nước ngoài",
+   "detail": "Công cụ của nhà cung cấp chịu CLOUD Act của Mỹ đang giữ dữ liệu của bạn trong khi rủi ro ngoài lãnh thổ chưa được đánh giá."
+  },
+  "transfer": {
+   "title": "Chuyển dữ liệu trái pháp luật",
+   "detail": "Dữ liệu cá nhân đến tay nhà cung cấp AI ngoài EU mà không có cơ chế chuyển giao đã xác minh."
+  },
+  "lockin": {
+   "title": "Phụ thuộc vào một nhà cung cấp",
+   "detail": "Năng lực AI của bạn phụ thuộc một nhà cung cấp mà chưa có lộ trình chuyển đổi đã thử; thay đổi giá hoặc điều khoản tác động trực tiếp."
+  },
+  "overspend": {
+   "title": "Trả tiền cho chủ quyền không ai yêu cầu",
+   "detail": "Lưu trữ chủ quyền tốn kém hơn; nếu khách hàng hoặc cơ quan quản lý không yêu cầu, có thể không hoàn vốn. Chỉ áp dụng cho dữ liệu hạn chế."
+  },
+  "tender_loss": {
+   "title": "Mất gói thầu",
+   "detail": "Khách hàng yêu cầu AI chủ quyền nhưng bạn chưa chứng minh được."
+  },
+  "prohibited": {
+   "title": "AI bị cấm hoặc rủi ro cao chưa sàng lọc",
+   "detail": "Việc dùng AI chưa được sàng lọc theo Đạo luật AI; một hành vi bị cấm hoặc hệ thống rủi ro cao chưa kiểm soát có thể đang được sử dụng."
+  },
+  "highrisk_gap": {
+   "title": "AI rủi ro cao chưa đánh giá tác động",
+   "detail": "Bạn dùng AI trong lĩnh vực rủi ro cao (tuyển dụng, tín dụng, giáo dục, dịch vụ thiết yếu) mà không có DPIA/FRIA và giám sát của con người."
+  },
+  "literacy": {
+   "title": "Chưa có bằng chứng nghĩa vụ hiểu biết AI",
+   "detail": "Nghĩa vụ hiểu biết AI đã áp dụng; thiếu hồ sơ đào tạo, bạn không chứng minh được sự tuân thủ."
+  },
+  "transparency": {
+   "title": "Tương tác AI không được công khai",
+   "detail": "Khách hàng có thể tương tác với AI hoặc nhận nội dung AI mà không được thông báo, vi phạm nghĩa vụ minh bạch."
+  },
+  "provider_docs": {
+   "title": "Nghĩa vụ nhà cung cấp chưa có tài liệu",
+   "detail": "Bạn đưa AI ra thị trường nhưng thiếu tài liệu kỹ thuật và hệ thống quản lý chất lượng."
+  },
+  "fear": {
+   "title": "Sợ thất bại cản trở việc áp dụng",
+   "detail": "Thiếu an toàn tâm lý, mọi người sẽ giấu hoặc tránh dùng AI; bạn mất cả giá trị lẫn khả năng quan sát."
+  },
+  "pilot_purgatory": {
+   "title": "Mắc kẹt ở giai đoạn thí điểm",
+   "detail": "Thử nghiệm vẫn chạy nhưng không có lộ trình mở rộng, nên giá trị không bao giờ đến được doanh nghiệp."
+  },
+  "no_time": {
+   "title": "Đổi mới mà không có nguồn lực",
+   "detail": "Ý tưởng được hoan nghênh trên nguyên tắc nhưng không ai có thời gian theo đuổi."
+  },
+  "late_compliance": {
+   "title": "Ý tưởng tốt bị tuân thủ chặn muộn",
+   "detail": "Kiểm tra AI có trách nhiệm đến ở cuối, nên dự án phải làm lại hoặc hủy sau khi đã đầu tư."
+  }
+ },
+ "kpi": {
+  "inventory": "Công cụ AI trong danh mục có người phụ trách cụ thể (mục tiêu 100%)",
+  "data": "Dịch vụ AI có kiểm soát chống mất dữ liệu (mục tiêu 100%)",
+  "appsec": "Ứng dụng AI vượt qua bộ kiểm thử chèn prompt trước khi ra mắt (mục tiêu 100%)",
+  "ops": "Thời gian trung bình phát hiện lạm dụng AI (mục tiêu < 24 giờ)",
+  "jurisdiction": "Tỷ lệ dữ liệu hạn chế chỉ được xử lý tại địa điểm đã duyệt (mục tiêu 100%)",
+  "autonomy": "Trường hợp sử dụng AI có nhà cung cấp hoặc mô hình thay thế đã thử (mục tiêu 80%)",
+  "dependence": "Dịch vụ AI quan trọng có kế hoạch rút lui bằng văn bản (mục tiêu 100%)",
+  "fit": "Doanh thu hoặc gói thầu thắng có yêu cầu AI chủ quyền (theo dõi hằng quý)",
+  "accountability": "Hệ thống AI có người chịu trách nhiệm cụ thể (mục tiêu 100%)",
+  "risk": "Việc sử dụng AI được sàng lọc và phân loại trước khi triển khai (mục tiêu 100%)",
+  "lifecycle": "Bản phát hành AI có hồ sơ kiểm thử đầy đủ (mục tiêu 100%)",
+  "assurance": "Sự cố AI được xử lý xong trong thời hạn đã thống nhất (mục tiêu 90%)",
+  "leadership": "Tỷ lệ nhân viên cho rằng lãnh đạo khuyến khích thử nghiệm (mục tiêu 75%)",
+  "safety": "Điểm an toàn tâm lý (mục tiêu +10 điểm trong 12 tháng)",
+  "process": "Thử nghiệm có quyết định (mở rộng/dừng) trong 6 tuần (mục tiêu 80%)",
+  "learning": "Tỷ lệ thử nghiệm có bài học được ghi lại (mục tiêu 100%)"
+ },
+ "ctl": {
+  "EUAIA-5": "Các hành vi AI bị cấm",
+  "EUAIA-4": "Hiểu biết về AI của nhân viên",
+  "EUAIA-6": "Phân loại hệ thống AI rủi ro cao",
+  "EUAIA-9": "Hệ thống quản lý rủi ro (nhà cung cấp)",
+  "EUAIA-10": "Dữ liệu và quản trị dữ liệu (nhà cung cấp)",
+  "EUAIA-11": "Tài liệu kỹ thuật và lưu giữ hồ sơ",
+  "EUAIA-14": "Giám sát của con người",
+  "EUAIA-15": "Độ chính xác, độ bền vững và an ninh mạng",
+  "EUAIA-17": "Hệ thống quản lý chất lượng (nhà cung cấp)",
+  "EUAIA-26": "Nghĩa vụ của bên triển khai AI rủi ro cao",
+  "EUAIA-27": "Đánh giá tác động quyền cơ bản",
+  "EUAIA-50": "Nghĩa vụ minh bạch (chatbot, nội dung tổng hợp, deepfake)",
+  "EUAIA-73": "Báo cáo sự cố nghiêm trọng",
+  "GDPR-5": "Nguyên tắc gồm tối thiểu hóa và giới hạn mục đích",
+  "GDPR-6": "Cơ sở pháp lý và dữ liệu đặc biệt",
+  "GDPR-13": "Minh bạch với chủ thể dữ liệu",
+  "GDPR-22": "Ra quyết định cá nhân tự động",
+  "GDPR-25": "Bảo vệ dữ liệu theo thiết kế và mặc định",
+  "GDPR-28": "Hợp đồng xử lý dữ liệu (DPA) với nhà cung cấp AI",
+  "GDPR-30": "Hồ sơ hoạt động xử lý",
+  "GDPR-32": "An ninh của việc xử lý",
+  "GDPR-33": "Thông báo vi phạm dữ liệu cá nhân",
+  "GDPR-35": "Đánh giá tác động bảo vệ dữ liệu",
+  "GDPR-44": "Chuyển dữ liệu quốc tế",
+  "ISO42001-5": "Lãnh đạo và chính sách AI",
+  "ISO42001-6": "Đánh giá và xử lý rủi ro AI",
+  "ISO42001-6.1.4": "Đánh giá tác động của hệ thống AI",
+  "ISO42001-7": "Năng lực, nhận thức và nguồn lực",
+  "ISO42001-9": "Giám sát, đánh giá nội bộ, xem xét của lãnh đạo",
+  "ISO42001-A.4": "Nguồn lực cho hệ thống AI (danh mục dữ liệu, công cụ, mô hình)",
+  "ISO42001-A.6": "Vòng đời hệ thống AI",
+  "ISO42001-A.7": "Dữ liệu cho hệ thống AI (chất lượng, nguồn gốc)",
+  "ISO42001-A.10": "Quan hệ với bên thứ ba và khách hàng",
+  "ISO23894-6": "Quy trình quản lý rủi ro AI",
+  "ISO27001-5.9": "Danh mục thông tin và tài sản",
+  "ISO27001-5.15": "Kiểm soát truy cập và quản lý định danh",
+  "ISO27001-5.19": "Quan hệ và an ninh với nhà cung cấp",
+  "ISO27001-5.23": "An ninh thông tin khi dùng dịch vụ đám mây",
+  "ISO27001-5.24": "Quản lý sự cố",
+  "ISO27001-6.3": "Nâng cao nhận thức, giáo dục và đào tạo",
+  "ISO27001-8.12": "Ngăn ngừa rò rỉ dữ liệu",
+  "ISO27001-8.16": "Hoạt động giám sát",
+  "ISO27001-8.25": "Phát triển an toàn và kiểm thử bảo mật",
+  "ISO27001-8.24": "Mật mã và quản lý khóa",
+  "NISTRMF-GOV": "Chính sách, trách nhiệm, văn hóa, rủi ro bên thứ ba",
+  "NISTRMF-MAP": "Bối cảnh, mục đích và phân loại",
+  "NISTRMF-MEA": "Kiểm thử, đánh giá, xác minh, thẩm định",
+  "NISTRMF-MAN": "Xử lý rủi ro, giám sát, ứng phó sự cố",
+  "NISTCSF-GV": "Quản trị an ninh mạng",
+  "NISTCSF-DE": "Giám sát liên tục và phát hiện bất thường",
+  "NISTCSF-RS": "Ứng phó sự cố",
+  "LLM01": "Chèn prompt",
+  "LLM02": "Lộ thông tin nhạy cảm",
+  "LLM03": "Chuỗi cung ứng",
+  "LLM04": "Đầu độc dữ liệu và mô hình",
+  "LLM05": "Xử lý đầu ra không đúng cách",
+  "LLM06": "Quyền tự quyết quá mức",
+  "LLM07": "Lộ prompt hệ thống",
+  "LLM10": "Tiêu thụ không giới hạn",
+  "ATLAS-RT": "Red teaming trước các kỹ thuật ML/LLM",
+  "NIS2-21": "Biện pháp quản lý rủi ro an ninh mạng",
+  "NIS2-23": "Báo cáo sự cố (24 giờ/72 giờ/1 tháng)",
+  "NIS2-20": "Trách nhiệm và đào tạo của cơ quan quản lý",
+  "DORA-ICT": "Khung quản lý rủi ro CNTT-TT",
+  "DORA-3P": "Rủi ro bên thứ ba CNTT-TT và sổ đăng ký thông tin",
+  "DORA-TEST": "Kiểm thử khả năng chống chịu vận hành số",
+  "DATAACT-23": "Chuyển đổi giữa các dịch vụ xử lý dữ liệu",
+  "DATAACT-32": "Biện pháp chống truy cập trái phép từ nước thứ ba",
+  "GAIAX-L": "Nhãn chủ quyền, minh bạch và khả năng kiểm soát",
+  "EUCS-H": "Đám mây được chứng nhận với yêu cầu chủ quyền",
+  "OECD-1": "Nguyên tắc AI đáng tin cậy",
+  "ISO38507-G": "Trách nhiệm của hội đồng quản trị đối với AI",
+  "ISO56002-5": "Lãnh đạo và chiến lược đổi mới",
+  "ISO56002-7": "Hỗ trợ: nguồn lực, năng lực, công cụ, sở hữu trí tuệ",
+  "ISO56002-8": "Quy trình đổi mới (nhận diện, tạo lập, thẩm định, phát triển, triển khai)",
+  "ISO56002-9": "Đánh giá hiệu quả đổi mới",
+  "ISO56002-CULT": "Văn hóa hỗ trợ đổi mới",
+  "BMC-VP": "Đề xuất giá trị",
+  "BMC-KR": "Nguồn lực chính (dữ liệu, mô hình, nhân tài)",
+  "BMC-KP": "Đối tác chính",
+  "BMC-CS": "Cơ cấu chi phí",
+  "BMC-RS": "Dòng doanh thu",
+  "PSYSAFE-1": "An toàn tâm lý và hành vi học hỏi"
+ },
+ "review": {
+  "status": "machine",
+  "translator": "Claude (Opus 5.5)",
+  "date": "2026-12-03",
+  "native_review": null,
+  "legal_review": null,
+  "note": "Pending native-speaker and legal review; see docs/TRANSLATION_REVIEW.md"
+ }
+}

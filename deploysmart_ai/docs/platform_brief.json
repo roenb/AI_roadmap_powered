@@ -1,0 +1,9 @@
+{
+  "title": "DeploySmart AI platform launch readiness",
+  "problem": "Decide what must change before the DeploySmart AI readiness platform takes real customers: analysis on the private LAN model, PDF report, email with a booked review call, in seven languages.",
+  "audience": "the founders and launch partners",
+  "context": "Readiness engine (engine/): 21 automated tests pass; LAN route verified through a governed sprintcouncil (IAIso, hash-chained log); 7 languages at 451/451 strings; email + ICS verified against an SMTP sink; data-residency trust gate; secret/PII redaction of uploads. Legacy services: 4 non-parsing modules and 10 undefined names fixed by governed STAPPs; Next.js frontend now builds (130 pages); ai_pod entrypoint still imports modules that do not exist (~40 unresolved imports in 20 files); docker-compose carries inline DB passwords; a SonarQube password file and two SQLite databases are committed.",
+  "constraints": ["no customer data may leave the LAN when the customer chose on-premises", "launch partners see it tomorrow morning", "small team"],
+  "required_outputs": ["Production readiness score table", "Top 5 blockers", "Remediation roadmap"],
+  "keywords": ["data residency", "email deliverability", "secrets", "legacy services"]
+}

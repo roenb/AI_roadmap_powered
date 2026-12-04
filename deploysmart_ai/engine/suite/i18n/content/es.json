@@ -1,0 +1,710 @@
+{
+ "schema": "deploysmart.suite_content/1",
+ "lang": "es",
+ "q": {
+  "sec_g1": {
+   "text": "Mantenemos un inventario actualizado de las herramientas, modelos y funciones de IA en uso, incluidas las integradas en productos SaaS.",
+   "micro": "Sabemos qué herramientas y funciones de IA usa cada persona en su trabajo."
+  },
+  "sec_g2": {
+   "text": "Existe una norma de uso de IA que indica qué herramientas están aprobadas y qué datos pueden introducirse."
+  },
+  "sec_g3": {
+   "text": "Los proveedores y funciones de IA se evalúan en seguridad antes de usarlos (uso de datos para entrenamiento, conservación, ubicación, certificaciones)."
+  },
+  "sec_g4": {
+   "text": "Cada sistema de IA tiene una evaluación de riesgos de seguridad documentada que cubre amenazas propias de la IA (inyección de prompts, fuga de datos, envenenamiento)."
+  },
+  "sec_d1": {
+   "text": "Hay controles que impiden enviar datos sensibles (datos personales, secretos, documentos confidenciales) a servicios de IA externos."
+  },
+  "sec_d2": {
+   "text": "El personal accede a las herramientas de IA con cuentas corporativas protegidas por SSO y MFA; no se usan cuentas personales para trabajar."
+  },
+  "sec_d3": {
+   "text": "Las claves de API y credenciales de modelos se guardan en un gestor de secretos, se rotan y se limitan al mínimo privilegio."
+  },
+  "sec_d4": {
+   "text": "Los datos usados para recuperación (RAG), ajuste fino o entrenamiento tienen procedencia conocida, controles de acceso y comprobaciones contra envenenamiento."
+  },
+  "sec_a1": {
+   "text": "Nuestras aplicaciones de IA se defienden de la inyección de prompts, incluida la indirecta a través de documentos, correos y contenido web."
+  },
+  "sec_a2": {
+   "text": "La salida del modelo se valida antes de mostrarla a usuarios, ejecutarla o pasarla a otros sistemas."
+  },
+  "sec_a3": {
+   "text": "Los agentes y plugins de IA tienen permisos mínimos, y las acciones de alto impacto requieren aprobación humana."
+  },
+  "sec_a4": {
+   "text": "Modelos, bibliotecas y plugins proceden de fuentes verificadas, tienen versiones fijadas y se analizan en busca de vulnerabilidades."
+  },
+  "sec_a5": {
+   "text": "Límites de uso, presupuestos y límites de frecuencia protegen los servicios de IA frente a abusos y costes descontrolados."
+  },
+  "sec_o1": {
+   "text": "El uso de IA y la actividad de las aplicaciones de IA se registran y supervisan para detectar abusos y anomalías.",
+   "micro": "Podemos ver quién usó qué herramienta de IA y aproximadamente para qué (consola de administración o registros)."
+  },
+  "sec_o2": {
+   "text": "Los sistemas de IA se someten a pruebas adversariales (red teaming) antes de su lanzamiento y tras cambios importantes."
+  },
+  "sec_o3": {
+   "text": "Nuestro plan de respuesta a incidentes cubre incidentes de IA (fuga de datos vía IA, mal uso del modelo, salidas dañinas), incluida la notificación regulatoria."
+  },
+  "sec_o4": {
+   "text": "El personal está formado para reconocer riesgos propios de la IA: fuga de datos, inyección de prompts, deepfakes y phishing asistido por IA."
+  },
+  "sov_j1": {
+   "text": "Sabemos en qué países almacenan y procesan nuestros datos nuestras herramientas de IA, incluidos los subencargados."
+  },
+  "sov_j2": {
+   "text": "Las transferencias de datos personales a proveedores de IA fuera de la UE/EEE tienen una base legal válida y una evaluación de transferencia."
+  },
+  "sov_j3": {
+   "text": "Hemos evaluado la exposición a leyes extranjeras que pueden obligar a los proveedores a entregar datos (p. ej., la CLOUD Act de EE. UU.).",
+   "help": "Se muestra porque al menos una herramienta seleccionada la opera un proveedor con sede fuera de la UE."
+  },
+  "sov_j4": {
+   "text": "Los datos están clasificados y la clasificación decide dónde puede procesarlos la IA (nube pública, nube de la UE, local).",
+   "micro": "Tenemos una regla sencilla sobre qué datos pueden ir a qué herramienta de IA."
+  },
+  "sov_t1": {
+   "text": "Podemos ejecutar modelos capaces en infraestructura propia o en una nube soberana de la UE cuando sea necesario.",
+   "micro": "Tenemos al menos una opción de IA que mantiene nuestros datos en la UE o en nuestros propios equipos."
+  },
+  "sov_t2": {
+   "text": "Nuestras cargas de IA son portables: usamos estándares y API abiertos y podríamos cambiar de proveedor en meses."
+  },
+  "sov_t3": {
+   "text": "Custodiamos nosotros mismos las claves de cifrado de los datos de IA sensibles (claves gestionadas por el cliente o externas)."
+  },
+  "sov_t4": {
+   "text": "Se evalúan modelos de pesos abiertos o de código abierto como alternativa a los propietarios en nuestros principales casos de uso."
+  },
+  "sov_s1": {
+   "text": "Sabemos qué procesos críticos dependen de un único proveedor de IA o nube y hemos evaluado ese riesgo de concentración."
+  },
+  "sov_s2": {
+   "text": "Los contratos con proveedores de IA cubren ubicación de datos, no entrenamiento con nuestros datos, derecho de auditoría y salida/devolución de datos.",
+   "micro": "Hemos revisado las condiciones de nuestras herramientas de IA sobre ubicación de datos y entrenamiento con nuestros datos."
+  },
+  "sov_s3": {
+   "text": "Tenemos un plan de salida documentado para nuestros servicios de IA y nube más importantes y hemos probado parte de él."
+  },
+  "sov_s4": {
+   "text": "Se han comparado alternativas europeas o autoalojadas en coste, calidad y soporte."
+  },
+  "sov_b1": {
+   "text": "Nuestros clientes, contratos o licitaciones exigen procesamiento de datos en la UE/local o IA soberana."
+  },
+  "sov_b2": {
+   "text": "La IA soberana o confiable forma parte de lo que prometemos a los clientes (propuesta de valor)."
+  },
+  "sov_b3": {
+   "text": "Hemos presupuestado el coste adicional (o el ahorro) de las opciones soberanas y lo hemos comparado con el riesgo reducido."
+  },
+  "sov_b4": {
+   "text": "Se han revisado las normas regulatorias o sectoriales que nos aplican (p. ej., DORA, NIS2, sector público) en cuanto al alojamiento de IA."
+  },
+  "gov_p1": {
+   "text": "Una política de IA aprobada por la dirección fija principios, alcance y responsabilidades.",
+   "micro": "Los propietarios han acordado y puesto por escrito cómo usa la empresa la IA."
+  },
+  "gov_p2": {
+   "text": "Hay personas designadas responsables del riesgo de IA, del cumplimiento y de cada sistema de IA en uso."
+  },
+  "gov_p3": {
+   "text": "El consejo o la dirección revisa los riesgos y resultados de la IA al menos dos veces al año."
+  },
+  "gov_p4": {
+   "text": "El personal que usa u opera IA tiene una alfabetización en IA adecuada a su función (Reglamento de IA, art. 4)."
+  },
+  "gov_r1": {
+   "text": "Mantenemos un registro de sistemas y casos de uso de IA, incluida la IA integrada en software comprado."
+  },
+  "gov_r2": {
+   "text": "Cada caso de uso de IA se revisa frente a prácticas prohibidas y se clasifica según los niveles de riesgo del Reglamento de IA.",
+   "help": "Con el Ómnibus de IA, las obligaciones de alto riesgo se aplican desde el 2 de diciembre de 2027 para el anexo III y desde el 2 de agosto de 2028 para el anexo I; las prohibiciones y la alfabetización en IA ya se aplican."
+  },
+  "gov_r3": {
+   "text": "Se realizan evaluaciones de impacto cuando procede: EIPD para datos personales de alto riesgo y FRIA para IA de alto riesgo cuando nos aplique."
+  },
+  "gov_r4": {
+   "text": "Los proveedores de IA se revisan en cumplimiento antes de contratar (función según el Reglamento de IA, documentación, cláusulas RGPD)."
+  },
+  "gov_l1": {
+   "text": "Se informa a las personas cuando interactúan con IA o reciben contenido generado, y las decisiones de IA sobre personas pueden explicarse.",
+   "help": "Las obligaciones de transparencia del artículo 50 se aplican desde el 2 de agosto de 2026; el marcado legible por máquina del contenido generado por los proveedores llega en diciembre de 2026."
+  },
+  "gov_l2": {
+   "text": "La supervisión humana efectiva está diseñada: las personas pueden revisar, anular o detener resultados de IA que afecten a individuos."
+  },
+  "gov_l3": {
+   "text": "Los datos que usa la IA se gobiernan en calidad, pertinencia, sesgo y base legal."
+  },
+  "gov_l4": {
+   "text": "Los sistemas de IA se prueban en exactitud, robustez y equidad antes del lanzamiento y cuando cambian."
+  },
+  "gov_l5": {
+   "text": "Como proveedor, mantenemos documentación técnica y un sistema de gestión de calidad para nuestros sistemas de IA."
+  },
+  "gov_m1": {
+   "text": "Los sistemas de IA en uso se supervisan tras el despliegue en rendimiento, deriva y mal uso."
+  },
+  "gov_m2": {
+   "text": "Los incidentes y quejas de IA se registran, investigan y, cuando procede, se notifican a las autoridades."
+  },
+  "gov_m3": {
+   "text": "La gobernanza de IA se audita interna o externamente y los hallazgos se siguen hasta su cierre."
+  },
+  "inn_l1": {
+   "text": "La dirección ha comunicado dónde deben crear valor la innovación y la IA para nosotros.",
+   "micro": "Los propietarios han dicho dónde quieren que las nuevas ideas y la IA ayuden al negocio."
+  },
+  "inn_l2": {
+   "text": "Las personas tienen tiempo o presupuesto protegidos para explorar nuevas ideas, incluida la IA."
+  },
+  "inn_l3": {
+   "text": "Los líderes participan en experimentos y hablan abiertamente de lo que no funcionó."
+  },
+  "inn_l4": {
+   "text": "Las ideas se priorizan frente a la estrategia con criterios claros y un responsable de decisión."
+  },
+  "inn_s1": {
+   "text": "Las personas pueden plantear ideas, preocupaciones y errores sin miedo a ser culpadas."
+  },
+  "inn_s2": {
+   "text": "Personas de distintos equipos trabajan juntas en nuevas ideas."
+  },
+  "inn_s3": {
+   "text": "El personal aprende a usar la IA en su propio trabajo y comparte consejos."
+  },
+  "inn_s4": {
+   "text": "Las contribuciones a la innovación se reconocen en evaluaciones, recompensas o ascensos."
+  },
+  "inn_p1": {
+   "text": "Las nuevas ideas se prueban con experimentos pequeños y acotados en el tiempo, con criterios de éxito fijados de antemano."
+  },
+  "inn_p2": {
+   "text": "El conocimiento y las opiniones de los clientes orientan las ideas que perseguimos."
+  },
+  "inn_p3": {
+   "text": "Los pilotos exitosos tienen un camino definido para escalar (presupuesto, responsable, aprobación de TI y gobernanza)."
+  },
+  "inn_p4": {
+   "text": "Trabajamos con socios, start-ups, universidades o comunidades para incorporar ideas externas."
+  },
+  "inn_m1": {
+   "text": "Medimos los resultados de la innovación (experimentos realizados, ideas escaladas, valor creado)."
+  },
+  "inn_m2": {
+   "text": "Las lecciones de los experimentos, incluidos los fracasos, se documentan y comparten."
+  },
+  "inn_m3": {
+   "text": "Los controles de IA responsable están integrados en los experimentos para que las buenas ideas no se bloqueen tarde."
+  }
+ },
+ "fu": {
+  "fu_personal": "¿Usan las personas cuentas personales de IA (ChatGPT gratuito, Gemini, etc.) para tareas de trabajo?",
+  "fu_customer_facing": "¿Algún sistema de IA está expuesto directamente a clientes o al público (chatbot, asistente de correo)?",
+  "fu_agents": "¿Algún agente de IA realiza acciones en sus sistemas (enviar correos, cambiar registros, ejecutar código)?",
+  "fu_incident": "¿Ha tenido un incidente o casi incidente de seguridad relacionado con IA en los últimos 12 meses?",
+  "fu_mssp": "¿Su monitorización de seguridad la gestiona un proveedor externo (MSSP / TI gestionada)?",
+  "fu_public_tender": "¿Se presenta a licitaciones del sector público?",
+  "fu_restricted": "¿Qué datos nunca pondría en una herramienta de IA alojada en EE. UU.?",
+  "fu_gpu": "¿Posee o alquila actualmente servidores con GPU?",
+  "fu_switch": "¿Ha tenido alguna vez que cambiar de un proveedor de TI importante con poca antelación?",
+  "fu_iso42001": "¿Está considerando la certificación ISO/IEC 42001?",
+  "fu_customers_ask": "¿Le envían clientes o socios cuestionarios sobre gobernanza de IA?",
+  "fu_dpo": "¿Tiene un delegado de protección de datos (interno o externo)?",
+  "fu_genai_content": "¿Publica para clientes textos, imágenes o vídeos generados por IA?",
+  "fu_survey": "¿Realiza una encuesta de compromiso o de cultura entre los empleados?",
+  "fu_hackathon": "¿Ha organizado un hackatón o reto de IA en el último año?",
+  "fu_champion": "¿Hay alguien a quien acudir con preguntas sobre IA?"
+ },
+ "fu_opts": {
+  "customer personal data": "datos personales de clientes",
+  "health data": "datos de salud",
+  "trade secrets": "secretos comerciales",
+  "source code": "código fuente",
+  "none": "ninguno"
+ },
+ "dim": {
+  "inventory": "No se puede proteger la IA que no se conoce.",
+  "data": "La mayoría de los incidentes de IA son incidentes de datos.",
+  "appsec": "Las aplicaciones basadas en modelos necesitan nuevas defensas.",
+  "ops": "Asuma que algo saldrá mal y esté preparado.",
+  "jurisdiction": "Sepa adónde van sus datos y qué ley puede alcanzarlos.",
+  "autonomy": "¿Puede seguir operando si un proveedor cambia condiciones, precios o acceso?",
+  "dependence": "El riesgo de concentración es un riesgo de negocio.",
+  "fit": "¿Compensa la soberanía en su modelo de negocio?",
+  "accountability": "Alguien debe responder por las decisiones sobre IA.",
+  "risk": "Conozca las normas aplicables antes de desarrollar o comprar.",
+  "lifecycle": "Controles que hacen fiable la IA en la práctica.",
+  "assurance": "La gobernanza que no se puede demostrar no existe.",
+  "leadership": "Las personas siguen lo que la dirección premia.",
+  "safety": "Las ideas necesitan un lugar seguro para equivocarse.",
+  "process": "Convertir ideas en evidencia rápidamente.",
+  "learning": "Lo que se mide y se comparte mejora."
+ },
+ "rec": {
+  "sec_g1": {
+   "title": "Crear un inventario de activos de IA",
+   "action": "Registre cada herramienta, modelo, clave de API y función de IA en SaaS, con responsable y datos afectados; revisión trimestral.",
+   "micro_title": "Listar las herramientas de IA que usa",
+   "micro_action": "Una hoja compartida: herramienta, quién la usa, qué datos entran. Quince minutos; actualícela al añadir una herramienta."
+  },
+  "sec_g2": {
+   "title": "Publicar una norma de uso de IA",
+   "action": "Una página: herramientas aprobadas, tipos de datos prohibidos (datos personales de clientes, secretos, código fuente) y cómo solicitar una nueva herramienta."
+  },
+  "sec_g3": {
+   "title": "Añadir una lista de control de proveedores de IA",
+   "action": "Antes de adoptar un servicio de IA compruebe: entrenamiento con sus datos desactivado, conservación, región, subencargados, SOC 2/ISO 27001, contrato de encargo firmado."
+  },
+  "sec_g4": {
+   "title": "Modelar las amenazas de sus sistemas de IA",
+   "action": "Use el OWASP Top 10 para aplicaciones LLM y MITRE ATLAS como lista para un modelado de amenazas de una hora por sistema."
+  },
+  "sec_d1": {
+   "title": "Evitar que datos sensibles lleguen a IA externa",
+   "action": "Active reglas DLP para sitios de IA o use una pasarela de IA que oculte datos personales y secretos antes de enviar los prompts.",
+   "micro_title": "Activar la privacidad que ya paga",
+   "micro_action": "Use planes empresariales con entrenamiento desactivado; prohíba pegar datos de clientes; use las etiquetas de confidencialidad de su suite."
+  },
+  "sec_d2": {
+   "title": "Integrar las herramientas de IA en el acceso corporativo",
+   "action": "Conecte las herramientas aprobadas a su proveedor de identidad con MFA; bloquee las cuentas personales para datos de trabajo."
+  },
+  "sec_d3": {
+   "title": "Trasladar las claves de IA a un gestor de secretos",
+   "action": "Inventaríe las claves de API, muévalas a una bóveda, fije presupuestos y rotación, y elimínelas del código y los chats."
+  },
+  "sec_d4": {
+   "title": "Controlar de qué aprende su IA",
+   "action": "Restrinja quién escribe en las fuentes RAG, conserve la procedencia y respete los permisos de los documentos al recuperar."
+  },
+  "sec_a1": {
+   "title": "Defenderse de la inyección de prompts",
+   "action": "Separe instrucciones y datos, trate el contenido recuperado como no fiable, añada un filtro de entrada/salida y pruebe con conjuntos de ataques conocidos."
+  },
+  "sec_a2": {
+   "title": "Validar la salida del modelo",
+   "action": "Codifique la salida según su destino, valídela contra esquemas y nunca ejecute código o consultas generadas sin comprobarlas."
+  },
+  "sec_a3": {
+   "title": "Limitar lo que pueden hacer los agentes de IA",
+   "action": "Acceso de solo lectura por defecto, herramientas limitadas por tarea y aprobación para pagos, borrados y mensajes externos."
+  },
+  "sec_a4": {
+   "title": "Asegurar la cadena de suministro de IA",
+   "action": "Fije versiones y hashes de modelos, analice dependencias y mantenga una lista de materiales de IA por aplicación."
+  },
+  "sec_a5": {
+   "title": "Limitar el consumo de IA",
+   "action": "Establezca límites por usuario y aplicación, presupuestos de tokens y alertas de gasto en cada punto de acceso a modelos."
+  },
+  "sec_o1": {
+   "title": "Registrar y vigilar la actividad de IA",
+   "action": "Envíe los registros de auditoría de las herramientas y de las llamadas a modelos a su monitorización; alerte ante volúmenes inusuales, exfiltración y nuevas herramientas.",
+   "micro_title": "Usar la consola de administración que ya tiene",
+   "micro_action": "Active los registros de auditoría de su suite ofimática y de las consolas de las herramientas de IA y revíselos cada mes."
+  },
+  "sec_o2": {
+   "title": "Hacer red teaming antes del lanzamiento",
+   "action": "Ejecute un conjunto automatizado de ataques LLM (p. ej., promptfoo, garak) en la integración continua y red teaming manual para sistemas de alto impacto."
+  },
+  "sec_o3": {
+   "title": "Incluir la IA en la respuesta a incidentes",
+   "action": "Amplíe su protocolo con escenarios de IA y los plazos de notificación aplicables (RGPD 72 h; alerta temprana NIS2 24 h si le aplica)."
+  },
+  "sec_o4": {
+   "title": "Formar sobre amenazas de IA",
+   "action": "Una sesión de 45 minutos sobre uso seguro de IA, phishing asistido por IA y verificación de deepfakes, repetida cada año."
+  },
+  "sov_j1": {
+   "title": "Mapear dónde procesa la IA sus datos",
+   "action": "Para cada servicio de IA registre región, subencargados y conservación; añádalo a su registro de actividades de tratamiento."
+  },
+  "sov_j2": {
+   "title": "Corregir las brechas en transferencias internacionales",
+   "action": "Compruebe en cada proveedor de IA fuera de la UE la adecuación (p. ej., certificación EU-US DPF) o CCT con evaluación de impacto de la transferencia."
+  },
+  "sov_j3": {
+   "title": "Evaluar la exposición extraterritorial",
+   "action": "Enumere los proveedores con matriz fuera de la UE, clasifique los datos que custodian y decida dónde esa exposición es inaceptable."
+  },
+  "sov_j4": {
+   "title": "Asignar el trabajo de IA según la clase de datos",
+   "action": "Defina tres clases (público, interno, restringido) y el alojamiento de IA permitido para cada una; aplíquelo en las herramientas."
+  },
+  "sov_t1": {
+   "title": "Crear una opción de modelo soberano",
+   "action": "Pruebe un modelo de pesos abiertos en su propio servidor o en un proveedor de la UE (p. ej., OVHcloud, IONOS, STACKIT, Scaleway) para datos restringidos.",
+   "micro_title": "Elegir una IA alojada en la UE o local",
+   "micro_action": "Para tareas sensibles use un servicio de IA alojado en la UE o un modelo local en un equipo capaz."
+  },
+  "sov_t2": {
+   "title": "Diseñar para poder cambiar",
+   "action": "Ponga una capa de abstracción (pasarela de API compatible con OpenAI) delante de los modelos y mantenga exportables prompts, datos y evaluaciones."
+  },
+  "sov_t3": {
+   "title": "Tomar el control de las claves de cifrado",
+   "action": "Use claves gestionadas por el cliente o externas para el almacenamiento de cargas de IA con datos restringidos."
+  },
+  "sov_t4": {
+   "title": "Comparar modelos abiertos en sus tareas",
+   "action": "Pruebe sus tres principales casos de uso con dos modelos de pesos abiertos y el mismo conjunto de evaluación; registre calidad y coste."
+  },
+  "sov_s1": {
+   "title": "Mapear el riesgo de concentración en IA",
+   "action": "Marque cada proceso crítico con sus dependencias de IA/nube; señale los puntos únicos de fallo y su impacto en el negocio."
+  },
+  "sov_s2": {
+   "title": "Reforzar los contratos de IA",
+   "action": "Añada cláusulas de región, prohibición de entrenamiento, auditoría, aviso de brechas y devolución de datos en formatos abiertos a la salida."
+  },
+  "sov_s3": {
+   "title": "Redactar y probar un plan de salida",
+   "action": "Para los dos servicios de IA principales, documente cómo cambiaría en 90 días; pruebe la exportación de datos."
+  },
+  "sov_s4": {
+   "title": "Comparar alternativas soberanas",
+   "action": "Preseleccione alternativas europeas y autoalojadas a sus principales servicios de IA (vea la tabla de alternativas de este informe)."
+  },
+  "sov_b1": {
+   "title": "Preguntar qué exigen los clientes",
+   "action": "Revise las últimas 10 licitaciones/contratos y cuestionarios de clientes buscando cláusulas de residencia e IA; cuantifique los ingresos en juego."
+  },
+  "sov_b2": {
+   "title": "Decidir si la soberanía es un argumento de venta",
+   "action": "Si los clientes la valoran, haga pública su promesa sobre los datos de IA y respáldela con certificaciones."
+  },
+  "sov_b3": {
+   "title": "Poner cifras a la soberanía",
+   "action": "Compare el coste total por caso de uso entre hiperescalador, nube de la UE y autoalojamiento, incluidos tiempo del personal y coste de salida."
+  },
+  "sov_b4": {
+   "title": "Revisar las normas sectoriales de alojamiento de IA",
+   "action": "Confirme qué normas de externalización, riesgo TIC y nube del sector público aplican y qué exigen a los proveedores de IA."
+  },
+  "gov_p1": {
+   "title": "Adoptar una política de IA",
+   "action": "Dos páginas: propósito, principios, alcance, funciones y vía de aprobación de nuevos usos de IA; aprobada por la dirección.",
+   "micro_title": "Poner por escrito sus reglas de IA",
+   "micro_action": "Media página: para qué se puede usar la IA, qué nunca se introduce y quién decide sobre nuevas herramientas."
+  },
+  "gov_p2": {
+   "title": "Asignar responsabilidades de IA",
+   "action": "Designe un responsable general del riesgo de IA y un responsable de negocio por sistema; regístrelo en el registro de IA."
+  },
+  "gov_p3": {
+   "title": "Llevar la IA a la agenda de la dirección",
+   "action": "Una revisión semestral: cambios en el registro, incidentes, estado de riesgos y valor obtenido."
+  },
+  "gov_p4": {
+   "title": "Impartir alfabetización en IA según la función",
+   "action": "Formación básica para todos, más profunda para operadores y aprobadores; conserve los registros de asistencia como evidencia."
+  },
+  "gov_r1": {
+   "title": "Crear un registro de IA",
+   "action": "Registre cada sistema: propósito, responsable, proveedor, datos, personas afectadas, clase de riesgo y estado."
+  },
+  "gov_r2": {
+   "title": "Revisar y clasificar cada uso de IA",
+   "action": "Use una revisión de una página: prácticas prohibidas, alto riesgo (anexos I/III), obligaciones de transparencia y riesgo mínimo."
+  },
+  "gov_r3": {
+   "title": "Realizar evaluaciones de impacto",
+   "action": "Combine la EIPD y, cuando proceda, la evaluación de impacto en derechos fundamentales en una plantilla para la IA de alto riesgo."
+  },
+  "gov_r4": {
+   "title": "Añadir cláusulas de IA en las compras",
+   "action": "Exija en cada compra de IA la función según el Reglamento de IA, instrucciones de uso, contrato de encargo, prohibición de entrenamiento y aviso de incidentes."
+  },
+  "gov_l1": {
+   "title": "Ser transparente con la IA",
+   "action": "Etiquete chatbots y contenido generado; explique bajo petición la lógica de las decisiones asistidas por IA sobre personas."
+  },
+  "gov_l2": {
+   "title": "Diseñar la supervisión humana",
+   "action": "Para cada uso de IA que afecte a personas, defina quién revisa, cuándo se puede anular y cómo se detiene el sistema."
+  },
+  "gov_l3": {
+   "title": "Gobernar los datos de IA",
+   "action": "Documente fuentes, base legal, controles de calidad y pruebas de sesgo de los datos de cada sistema."
+  },
+  "gov_l4": {
+   "title": "Probar la IA antes del lanzamiento",
+   "action": "Mantenga un conjunto de evaluación por sistema y una lista de lanzamiento sobre exactitud, robustez y equidad."
+  },
+  "gov_l5": {
+   "title": "Elaborar la documentación de proveedor",
+   "action": "Establezca documentación técnica y procedimientos de gestión de calidad alineados con ISO/IEC 42001 para la IA que comercializa."
+  },
+  "gov_m1": {
+   "title": "Supervisar la IA en producción",
+   "action": "Haga seguimiento de calidad, quejas y uso por sistema; revíselo mensualmente con el responsable."
+  },
+  "gov_m2": {
+   "title": "Gestionar los incidentes de IA",
+   "action": "Añada una categoría de incidente de IA, un responsable y criterios de notificación para incidentes graves y brechas de datos personales."
+  },
+  "gov_m3": {
+   "title": "Auditar su gobernanza de IA",
+   "action": "Realice una auditoría interna anual frente a las cláusulas 4-10 de ISO/IEC 42001; decida si la certificación aporta valor."
+  },
+  "inn_l1": {
+   "title": "Declarar su intención de innovación",
+   "action": "Nombre tres áreas donde la IA debe aportar nuevo valor (clientes, operaciones, nuevas ofertas) y compártalas con todos."
+  },
+  "inn_l2": {
+   "title": "Proteger tiempo para explorar",
+   "action": "Dé a los equipos una franja fija (p. ej., medio día al mes) y un pequeño presupuesto para experimentos de IA.",
+   "micro_title": "Reservar una tarde de IA",
+   "micro_action": "Una vez al mes, dedique una tarde a probar la IA en una tarea real; comparta lo que funcionó."
+  },
+  "inn_l3": {
+   "title": "Liderar experimentando",
+   "action": "Cada líder realiza un experimento de IA visible por trimestre y comparte el resultado, incluidos los fracasos."
+  },
+  "inn_l4": {
+   "title": "Crear un embudo de ideas",
+   "action": "Un tablero sencillo: idea, cliente/problema, valor esperado, próximo experimento y fecha de decisión."
+  },
+  "inn_s1": {
+   "title": "Hacer seguro hablar",
+   "action": "Haga revisiones sin culpables, agradezca las alertas y mida la seguridad psicológica dos veces al año."
+  },
+  "inn_s2": {
+   "title": "Mezclar equipos en torno a los problemas",
+   "action": "Forme equipos breves y transversales (negocio + tecnología + atención al cliente) para cada experimento."
+  },
+  "inn_s3": {
+   "title": "Crear una red de embajadores de IA",
+   "action": "Un embajador por equipo, una biblioteca de prompts compartida y una muestra mensual."
+  },
+  "inn_s4": {
+   "title": "Reconocer a quienes innovan",
+   "action": "Incluya la experimentación y el aprendizaje en las evaluaciones; celebre los fracasos útiles, no solo los éxitos."
+  },
+  "inn_p1": {
+   "title": "Hacer experimentos acotados en el tiempo",
+   "action": "Experimentos de dos semanas con una hipótesis, una métrica y una decisión de parar o escalar al final."
+  },
+  "inn_p2": {
+   "title": "Involucrar a los clientes pronto",
+   "action": "Pruebe cada idea con cinco clientes o usuarios antes de construir más que un prototipo."
+  },
+  "inn_p3": {
+   "title": "Definir el camino del piloto a producción",
+   "action": "Una puerta de una página: valor demostrado, responsable designado, riesgo revisado y coste operativo acordado; luego escalar."
+  },
+  "inn_p4": {
+   "title": "Abrirse a ideas externas",
+   "action": "Únase a una red sectorial de IA o colabore cada año con una universidad o start-up en un reto."
+  },
+  "inn_m1": {
+   "title": "Medir la innovación",
+   "action": "Siga tres cifras al mes: experimentos iniciados, decisiones tomadas y valor de las ideas escaladas."
+  },
+  "inn_m2": {
+   "title": "Llevar un registro de aprendizaje",
+   "action": "Una página compartida por experimento: qué probamos, qué aprendimos y qué haríamos después."
+  },
+  "inn_m3": {
+   "title": "Integrar la IA responsable en la experimentación",
+   "action": "Una revisión de cinco preguntas al inicio (datos, personas afectadas, usos prohibidos, transparencia, responsable)."
+  }
+ },
+ "risk": {
+  "shadow_ai": {
+   "title": "IA en la sombra con datos de la empresa",
+   "detail": "Es probable que el personal use herramientas de IA fuera de las cuentas aprobadas; datos de clientes o confidenciales pueden estar ya en proveedores no evaluados."
+  },
+  "leak": {
+   "title": "Datos sensibles que salen por los prompts",
+   "detail": "Sin controles contra fuga en los servicios de IA, datos personales y secretos pueden enviarse a modelos externos."
+  },
+  "injection": {
+   "title": "Inyección de prompts en sus propias aplicaciones de IA",
+   "detail": "Las aplicaciones que leen documentos, correos o páginas web pueden ser dirigidas por instrucciones ocultas en ese contenido."
+  },
+  "notify": {
+   "title": "Plazos de notificación incumplidos",
+   "detail": "Los incidentes de IA no cubiertos por su plan pueden incumplir los plazos de 72 horas del RGPD y de 24 horas de NIS2."
+  },
+  "nis2": {
+   "title": "Obligaciones NIS2 en la cadena de suministro",
+   "detail": "En un sector esencial o importante, los proveedores de IA entran en sus medidas de seguridad de la cadena de suministro NIS2."
+  },
+  "cloud_act": {
+   "title": "Datos restringidos bajo jurisdicción extranjera",
+   "detail": "Herramientas de proveedores sujetos a la CLOUD Act de EE. UU. custodian sus datos sin que se haya evaluado la exposición extraterritorial."
+  },
+  "transfer": {
+   "title": "Transferencias de datos ilícitas",
+   "detail": "Datos personales llegan a proveedores de IA fuera de la UE sin un mecanismo de transferencia verificado."
+  },
+  "lockin": {
+   "title": "Dependencia de un único proveedor",
+   "detail": "Su capacidad de IA depende de un proveedor sin una vía de cambio probada; los cambios de precio o condiciones le afectan directamente."
+  },
+  "overspend": {
+   "title": "Pagar una soberanía que nadie pidió",
+   "detail": "El alojamiento soberano cuesta más; sin demanda de clientes o reguladores puede no amortizarse. Resérvelo para datos restringidos."
+  },
+  "tender_loss": {
+   "title": "Licitaciones perdidas",
+   "detail": "Los clientes piden IA soberana, pero aún no puede demostrarla."
+  },
+  "prohibited": {
+   "title": "IA prohibida o de alto riesgo sin revisar",
+   "detail": "Los usos de IA no se revisan frente al Reglamento de IA; una práctica prohibida o un sistema de alto riesgo sin control podría estar ya en uso."
+  },
+  "highrisk_gap": {
+   "title": "IA de alto riesgo sin evaluación de impacto",
+   "detail": "Usa IA en un ámbito de alto riesgo (selección, crédito, educación, servicios esenciales) sin EIPD/FRIA ni supervisión humana."
+  },
+  "literacy": {
+   "title": "Obligación de alfabetización en IA sin evidencia",
+   "detail": "Las obligaciones de alfabetización en IA ya se aplican; sin registros de formación no puede demostrar el cumplimiento."
+  },
+  "transparency": {
+   "title": "Interacciones con IA no informadas",
+   "detail": "Los clientes pueden interactuar con IA o recibir contenido generado sin saberlo, incumpliendo las obligaciones de transparencia."
+  },
+  "provider_docs": {
+   "title": "Obligaciones de proveedor sin documentación",
+   "detail": "Comercializa IA pero carece de documentación técnica y de un sistema de gestión de calidad."
+  },
+  "fear": {
+   "title": "El miedo al fracaso frena la adopción",
+   "detail": "Sin seguridad psicológica, las personas ocultan o evitan el uso de IA; pierde valor y visibilidad."
+  },
+  "pilot_purgatory": {
+   "title": "El purgatorio de los pilotos",
+   "detail": "Los experimentos se realizan pero no tienen camino para escalar, así que el valor nunca llega al negocio."
+  },
+  "no_time": {
+   "title": "Innovación sin capacidad",
+   "detail": "Las ideas son bienvenidas en principio, pero nadie tiene tiempo para explorarlas."
+  },
+  "late_compliance": {
+   "title": "Buenas ideas frenadas tarde por el cumplimiento",
+   "detail": "Los controles de IA responsable llegan al final, por lo que los proyectos se rehacen o cancelan tras invertir."
+  }
+ },
+ "kpi": {
+  "inventory": "Herramientas de IA inventariadas con un responsable designado (meta 100 %)",
+  "data": "Servicios de IA cubiertos por controles contra fuga de datos (meta 100 %)",
+  "appsec": "Aplicaciones de IA que superan pruebas de inyección antes del lanzamiento (meta 100 %)",
+  "ops": "Tiempo medio de detección de mal uso de IA (meta < 24 h)",
+  "jurisdiction": "Proporción de datos restringidos tratados solo en ubicaciones aprobadas (meta 100 %)",
+  "autonomy": "Casos de uso de IA con un proveedor o modelo alternativo probado (meta 80 %)",
+  "dependence": "Servicios de IA críticos con un plan de salida documentado (meta 100 %)",
+  "fit": "Ingresos o licitaciones ganadas que exigían IA soberana (seguimiento trimestral)",
+  "accountability": "Sistemas de IA con un responsable designado (meta 100 %)",
+  "risk": "Usos de IA revisados y clasificados antes de su puesta en marcha (meta 100 %)",
+  "lifecycle": "Lanzamientos de IA con registro de pruebas completo (meta 100 %)",
+  "assurance": "Incidentes de IA cerrados en el plazo acordado (meta 90 %)",
+  "leadership": "Proporción del personal que percibe que la dirección fomenta la experimentación (meta 75 %)",
+  "safety": "Puntuación de seguridad psicológica (meta +10 puntos en 12 meses)",
+  "process": "Experimentos decididos (escalar/parar) en 6 semanas (meta 80 %)",
+  "learning": "Proporción de experimentos con un aprendizaje documentado (meta 100 %)"
+ },
+ "ctl": {
+  "EUAIA-5": "Prácticas de IA prohibidas",
+  "EUAIA-4": "Alfabetización en IA del personal",
+  "EUAIA-6": "Clasificación de sistemas de IA de alto riesgo",
+  "EUAIA-9": "Sistema de gestión de riesgos (proveedores)",
+  "EUAIA-10": "Datos y gobernanza de datos (proveedores)",
+  "EUAIA-11": "Documentación técnica y registros",
+  "EUAIA-14": "Supervisión humana",
+  "EUAIA-15": "Precisión, solidez y ciberseguridad",
+  "EUAIA-17": "Sistema de gestión de la calidad (proveedores)",
+  "EUAIA-26": "Obligaciones de los responsables del despliegue de IA de alto riesgo",
+  "EUAIA-27": "Evaluación de impacto en los derechos fundamentales",
+  "EUAIA-50": "Obligaciones de transparencia (chatbots, contenido sintético, deepfakes)",
+  "EUAIA-73": "Notificación de incidentes graves",
+  "GDPR-5": "Principios, incluidas minimización y limitación de la finalidad",
+  "GDPR-6": "Base jurídica y categorías especiales de datos",
+  "GDPR-13": "Transparencia ante los interesados",
+  "GDPR-22": "Decisiones individuales automatizadas",
+  "GDPR-25": "Protección de datos desde el diseño y por defecto",
+  "GDPR-28": "Contratos de encargo (DPA) con proveedores de IA",
+  "GDPR-30": "Registro de actividades de tratamiento",
+  "GDPR-32": "Seguridad del tratamiento",
+  "GDPR-33": "Notificación de violaciones de datos personales",
+  "GDPR-35": "Evaluación de impacto relativa a la protección de datos",
+  "GDPR-44": "Transferencias internacionales de datos",
+  "ISO42001-5": "Liderazgo y política de IA",
+  "ISO42001-6": "Evaluación y tratamiento de riesgos de IA",
+  "ISO42001-6.1.4": "Evaluación de impacto de sistemas de IA",
+  "ISO42001-7": "Competencia, concienciación y recursos",
+  "ISO42001-9": "Seguimiento, auditoría interna, revisión por la dirección",
+  "ISO42001-A.4": "Recursos de los sistemas de IA (inventario de datos, herramientas, modelos)",
+  "ISO42001-A.6": "Ciclo de vida de los sistemas de IA",
+  "ISO42001-A.7": "Datos para sistemas de IA (calidad, procedencia)",
+  "ISO42001-A.10": "Relaciones con terceros y clientes",
+  "ISO23894-6": "Proceso de gestión de riesgos de IA",
+  "ISO27001-5.9": "Inventario de información y activos",
+  "ISO27001-5.15": "Control de acceso y gestión de identidades",
+  "ISO27001-5.19": "Relaciones con proveedores y seguridad",
+  "ISO27001-5.23": "Seguridad de la información en servicios en la nube",
+  "ISO27001-5.24": "Gestión de incidentes",
+  "ISO27001-6.3": "Concienciación, educación y formación",
+  "ISO27001-8.12": "Prevención de fugas de datos",
+  "ISO27001-8.16": "Actividades de seguimiento",
+  "ISO27001-8.25": "Desarrollo seguro y pruebas de seguridad",
+  "ISO27001-8.24": "Criptografía y gestión de claves",
+  "NISTRMF-GOV": "Políticas, responsabilidades, cultura, riesgo de terceros",
+  "NISTRMF-MAP": "Contexto, finalidad y categorización",
+  "NISTRMF-MEA": "Pruebas, evaluación, verificación, validación",
+  "NISTRMF-MAN": "Tratamiento de riesgos, seguimiento, respuesta a incidentes",
+  "NISTCSF-GV": "Gobernanza de la ciberseguridad",
+  "NISTCSF-DE": "Supervisión continua y detección de anomalías",
+  "NISTCSF-RS": "Respuesta a incidentes",
+  "LLM01": "Inyección de prompts",
+  "LLM02": "Divulgación de información sensible",
+  "LLM03": "Cadena de suministro",
+  "LLM04": "Envenenamiento de datos y modelos",
+  "LLM05": "Gestión inadecuada de la salida",
+  "LLM06": "Agencia excesiva",
+  "LLM07": "Filtración del prompt del sistema",
+  "LLM10": "Consumo ilimitado",
+  "ATLAS-RT": "Red teaming contra técnicas de ML/LLM",
+  "NIS2-21": "Medidas de gestión de riesgos de ciberseguridad",
+  "NIS2-23": "Notificación de incidentes (24 h/72 h/1 mes)",
+  "NIS2-20": "Responsabilidad y formación de los órganos de dirección",
+  "DORA-ICT": "Marco de gestión del riesgo de TIC",
+  "DORA-3P": "Riesgo de terceros de TIC y registro de información",
+  "DORA-TEST": "Pruebas de resiliencia operativa digital",
+  "DATAACT-23": "Cambio entre servicios de tratamiento de datos",
+  "DATAACT-32": "Salvaguardias contra el acceso ilícito de terceros países",
+  "GAIAX-L": "Etiquetas de soberanía, transparencia y controlabilidad",
+  "EUCS-H": "Nube certificada con requisitos de soberanía",
+  "OECD-1": "Principios de IA confiable",
+  "ISO38507-G": "Responsabilidad del órgano de gobierno sobre la IA",
+  "ISO56002-5": "Liderazgo y estrategia de innovación",
+  "ISO56002-7": "Apoyo: recursos, competencia, herramientas, PI",
+  "ISO56002-8": "Procesos de innovación (identificar, crear, validar, desarrollar, desplegar)",
+  "ISO56002-9": "Evaluación del desempeño de la innovación",
+  "ISO56002-CULT": "Cultura que favorece la innovación",
+  "BMC-VP": "Propuestas de valor",
+  "BMC-KR": "Recursos clave (datos, modelos, talento)",
+  "BMC-KP": "Socios clave",
+  "BMC-CS": "Estructura de costes",
+  "BMC-RS": "Fuentes de ingresos",
+  "PSYSAFE-1": "Seguridad psicológica y comportamiento de aprendizaje"
+ },
+ "review": {
+  "status": "machine",
+  "translator": "Claude (Opus 5.5)",
+  "date": "2026-12-03",
+  "native_review": null,
+  "legal_review": null,
+  "note": "Pending native-speaker and legal review; see docs/TRANSLATION_REVIEW.md"
+ }
+}

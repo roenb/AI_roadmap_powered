@@ -1,0 +1,710 @@
+{
+ "schema": "deploysmart.suite_content/1",
+ "lang": "de",
+ "q": {
+  "sec_g1": {
+   "text": "Wir führen ein aktuelles Verzeichnis der genutzten KI-Tools, -Modelle und KI-Funktionen, auch der KI-Funktionen in SaaS-Produkten.",
+   "micro": "Wir wissen, welche KI-Tools und KI-Funktionen jede Person für die Arbeit nutzt."
+  },
+  "sec_g2": {
+   "text": "Eine KI-Nutzungsregel legt fest, welche Tools freigegeben sind und welche Daten eingegeben werden dürfen."
+  },
+  "sec_g3": {
+   "text": "KI-Anbieter und KI-Funktionen werden vor der Nutzung sicherheitlich geprüft (Datennutzung fürs Training, Aufbewahrung, Standort, Zertifikate)."
+  },
+  "sec_g4": {
+   "text": "Für jedes KI-System gibt es eine dokumentierte Sicherheits-Risikobewertung zu KI-spezifischen Bedrohungen (Prompt Injection, Datenabfluss, Poisoning)."
+  },
+  "sec_d1": {
+   "text": "Kontrollen verhindern, dass sensible Daten (personenbezogene Daten, Geheimnisse, vertrauliche Dokumente) an externe KI-Dienste gesendet werden."
+  },
+  "sec_d2": {
+   "text": "Mitarbeitende melden sich mit Firmenkonten per Single Sign-on und MFA bei KI-Tools an; private Konten werden nicht für die Arbeit genutzt."
+  },
+  "sec_d3": {
+   "text": "API-Schlüssel und Modell-Zugangsdaten liegen in einem Secrets-Manager, werden rotiert und sind auf minimale Rechte beschränkt."
+  },
+  "sec_d4": {
+   "text": "Daten für Retrieval (RAG), Fine-Tuning oder Training haben eine bekannte Herkunft, Zugriffskontrollen und Prüfungen gegen Poisoning."
+  },
+  "sec_a1": {
+   "text": "Unsere KI-Anwendungen wehren Prompt Injection ab, auch indirekte Injection über Dokumente, E-Mails und Webinhalte."
+  },
+  "sec_a2": {
+   "text": "Modellausgaben werden geprüft, bevor sie Nutzern angezeigt, ausgeführt oder an andere Systeme weitergegeben werden."
+  },
+  "sec_a3": {
+   "text": "KI-Agenten und Plugins haben minimale Berechtigungen; Aktionen mit großer Wirkung erfordern menschliche Freigabe."
+  },
+  "sec_a4": {
+   "text": "Modelle, Bibliotheken und Plugins stammen aus geprüften Quellen, sind versioniert festgelegt und werden auf Schwachstellen gescannt."
+  },
+  "sec_a5": {
+   "text": "Nutzungslimits, Budgets und Ratenbegrenzungen schützen KI-Dienste vor Missbrauch und ausufernden Kosten."
+  },
+  "sec_o1": {
+   "text": "KI-Nutzung und Aktivitäten von KI-Anwendungen werden protokolliert und auf Missbrauch und Auffälligkeiten überwacht.",
+   "micro": "Wir können sehen, wer welches KI-Tool ungefähr wofür genutzt hat (Admin-Konsole oder Protokolle)."
+  },
+  "sec_o2": {
+   "text": "KI-Systeme werden vor der Freigabe und nach größeren Änderungen adversarial getestet (Red Teaming)."
+  },
+  "sec_o3": {
+   "text": "Unser Incident-Response-Plan deckt KI-Vorfälle ab (Datenabfluss über KI, Modellmissbrauch, schädliche Ausgaben), einschließlich behördlicher Meldungen."
+  },
+  "sec_o4": {
+   "text": "Mitarbeitende sind geschult, KI-spezifische Risiken zu erkennen: Datenabfluss, Prompt Injection, Deepfakes und KI-gestütztes Phishing."
+  },
+  "sov_j1": {
+   "text": "Wir wissen, in welchen Ländern unsere KI-Tools unsere Daten speichern und verarbeiten, einschließlich Unterauftragsverarbeitern."
+  },
+  "sov_j2": {
+   "text": "Übermittlungen personenbezogener Daten an KI-Anbieter außerhalb von EU/EWR haben eine gültige Rechtsgrundlage und eine Transferbewertung."
+  },
+  "sov_j3": {
+   "text": "Wir haben bewertet, inwieweit ausländische Gesetze Anbieter zur Herausgabe von Daten zwingen können (z. B. US CLOUD Act).",
+   "help": "Angezeigt, weil mindestens ein von Ihnen gewähltes Tool von einem Anbieter mit Sitz außerhalb der EU betrieben wird."
+  },
+  "sov_j4": {
+   "text": "Daten sind klassifiziert, und die Klassifizierung bestimmt, wo KI sie verarbeiten darf (Public Cloud, EU-Cloud, eigene Systeme).",
+   "micro": "Wir haben eine einfache Regel, welche Daten in welches KI-Tool dürfen."
+  },
+  "sov_t1": {
+   "text": "Wir können leistungsfähige Modelle bei Bedarf auf eigener Infrastruktur oder in einer souveränen EU-Cloud betreiben.",
+   "micro": "Wir haben mindestens eine KI-Option, bei der unsere Daten in der EU oder auf eigenen Rechnern bleiben."
+  },
+  "sov_t2": {
+   "text": "Unsere KI-Workloads sind portabel: Wir nutzen offene Standards/APIs und könnten innerhalb von Monaten den Anbieter wechseln."
+  },
+  "sov_t3": {
+   "text": "Die Schlüssel für sensible KI-Daten halten wir selbst (kundenverwaltete oder externe Schlüssel)."
+  },
+  "sov_t4": {
+   "text": "Open-Weight- oder Open-Source-Modelle werden für unsere Hauptanwendungsfälle als Alternative zu proprietären Modellen geprüft."
+  },
+  "sov_s1": {
+   "text": "Wir wissen, welche kritischen Prozesse von einem einzelnen KI- oder Cloud-Anbieter abhängen, und haben dieses Konzentrationsrisiko bewertet."
+  },
+  "sov_s2": {
+   "text": "Verträge mit KI-Anbietern regeln Datenstandort, kein Training mit unseren Daten, Prüfrechte sowie Exit und Datenrückgabe.",
+   "micro": "Wir haben die Bedingungen unserer KI-Tools auf Datenstandort und Training mit unseren Daten geprüft."
+  },
+  "sov_s3": {
+   "text": "Für unsere wichtigsten KI- und Cloud-Dienste gibt es einen dokumentierten Exit-Plan, der teilweise getestet wurde."
+  },
+  "sov_s4": {
+   "text": "Europäische oder selbst gehostete Alternativen wurden nach Kosten, Qualität und Support verglichen."
+  },
+  "sov_b1": {
+   "text": "Kunden, Verträge oder Ausschreibungen verlangen Datenverarbeitung in der EU/vor Ort oder souveräne KI."
+  },
+  "sov_b2": {
+   "text": "Souveräne bzw. vertrauenswürdige KI ist Teil unseres Kundenversprechens (Wertangebot)."
+  },
+  "sov_b3": {
+   "text": "Wir haben die Mehrkosten (oder Einsparungen) souveräner Optionen budgetiert und gegen das verringerte Risiko abgewogen."
+  },
+  "sov_b4": {
+   "text": "Für uns geltende Aufsichts- oder Branchenregeln (z. B. DORA, NIS2, Vorgaben für den öffentlichen Sektor) wurden auf Anforderungen an KI-Hosting geprüft."
+  },
+  "gov_p1": {
+   "text": "Eine von der Leitung verabschiedete KI-Richtlinie legt Grundsätze, Geltungsbereich und Verantwortlichkeiten fest.",
+   "micro": "Die Inhaber haben vereinbart und schriftlich festgehalten, wie das Unternehmen KI nutzt."
+  },
+  "gov_p2": {
+   "text": "Für KI-Risiken, Compliance und jedes genutzte KI-System sind namentlich Verantwortliche benannt."
+  },
+  "gov_p3": {
+   "text": "Vorstand oder Geschäftsleitung prüfen KI-Risiken und -Ergebnisse mindestens zweimal im Jahr."
+  },
+  "gov_p4": {
+   "text": "Mitarbeitende, die KI nutzen oder betreiben, verfügen über rollengerechte KI-Kompetenz (EU AI Act Art. 4)."
+  },
+  "gov_r1": {
+   "text": "Wir führen ein Register der KI-Systeme und Anwendungsfälle, einschließlich KI in eingekaufter Software."
+  },
+  "gov_r2": {
+   "text": "Jeder KI-Anwendungsfall wird auf verbotene Praktiken geprüft und nach den Risikostufen des EU AI Act eingeordnet.",
+   "help": "Nach dem AI-Omnibus gelten die Hochrisiko-Pflichten für Anhang-III-Systeme ab 2. Dezember 2027 und für Anhang-I-Systeme ab 2. August 2028; Verbote und KI-Kompetenz gelten bereits."
+  },
+  "gov_r3": {
+   "text": "Folgenabschätzungen erfolgen, wo erforderlich: DSFA bei hohem Risiko für personenbezogene Daten und FRIA für Hochrisiko-KI, sofern wir betroffen sind."
+  },
+  "gov_r4": {
+   "text": "KI-Lieferanten werden vor Vertragsabschluss auf Compliance geprüft (Rolle nach AI Act, Dokumentation, DSGVO-Bedingungen)."
+  },
+  "gov_l1": {
+   "text": "Menschen werden informiert, wenn sie mit KI interagieren oder KI-generierte Inhalte erhalten, und KI-Entscheidungen über Personen sind erklärbar.",
+   "help": "Transparenzpflichten nach Art. 50 gelten ab 2. August 2026; die maschinenlesbare Kennzeichnung generierter Inhalte durch Anbieter folgt im Dezember 2026."
+  },
+  "gov_l2": {
+   "text": "Wirksame menschliche Aufsicht ist eingeplant: Menschen können KI-Ergebnisse, die Personen betreffen, prüfen, übersteuern oder stoppen."
+  },
+  "gov_l3": {
+   "text": "Von KI genutzte Daten werden auf Qualität, Relevanz, Verzerrungen und Rechtsgrundlage gesteuert."
+  },
+  "gov_l4": {
+   "text": "KI-Systeme werden vor der Freigabe und bei Änderungen auf Genauigkeit, Robustheit und Fairness getestet."
+  },
+  "gov_l5": {
+   "text": "Als Anbieter pflegen wir technische Dokumentation und ein Qualitätsmanagementsystem für unsere KI-Systeme."
+  },
+  "gov_m1": {
+   "text": "Eingesetzte KI-Systeme werden nach dem Rollout auf Leistung, Drift und Missbrauch überwacht."
+  },
+  "gov_m2": {
+   "text": "KI-Vorfälle und Beschwerden werden erfasst, untersucht und, wo erforderlich, an Behörden gemeldet."
+  },
+  "gov_m3": {
+   "text": "Die KI-Governance wird intern oder extern auditiert, und Feststellungen werden bis zum Abschluss verfolgt."
+  },
+  "inn_l1": {
+   "text": "Die Führung hat kommuniziert, wo Innovation und KI für uns Wert schaffen sollen.",
+   "micro": "Die Inhaber haben gesagt, wo neue Ideen und KI dem Geschäft helfen sollen."
+  },
+  "inn_l2": {
+   "text": "Menschen haben geschützte Zeit oder Budget, um neue Ideen einschließlich KI zu erkunden."
+  },
+  "inn_l3": {
+   "text": "Führungskräfte beteiligen sich selbst an Experimenten und sprechen offen darüber, was nicht funktioniert hat."
+  },
+  "inn_l4": {
+   "text": "Ideen werden mit klaren Kriterien und einer verantwortlichen Entscheidungsperson gegen die Strategie priorisiert."
+  },
+  "inn_s1": {
+   "text": "Menschen können Ideen, Bedenken und Fehler ohne Angst vor Schuldzuweisung ansprechen."
+  },
+  "inn_s2": {
+   "text": "Menschen aus verschiedenen Teams arbeiten gemeinsam an neuen Ideen."
+  },
+  "inn_s3": {
+   "text": "Mitarbeitende lernen, KI in ihrer eigenen Arbeit zu nutzen, und teilen Tipps miteinander."
+  },
+  "inn_s4": {
+   "text": "Beiträge zur Innovation werden in Beurteilungen, Belohnungen oder Beförderungen anerkannt."
+  },
+  "inn_p1": {
+   "text": "Neue Ideen werden in kleinen, zeitlich begrenzten Experimenten mit vorab festgelegten Erfolgskriterien getestet."
+  },
+  "inn_p2": {
+   "text": "Kundenerkenntnisse und Feedback bestimmen, welche Ideen wir verfolgen."
+  },
+  "inn_p3": {
+   "text": "Erfolgreiche Pilotprojekte haben einen definierten Weg zur Skalierung (Budget, Verantwortliche, IT- und Governance-Freigabe)."
+  },
+  "inn_p4": {
+   "text": "Wir arbeiten mit Partnern, Start-ups, Hochschulen oder Communities, um Ideen von außen hereinzuholen."
+  },
+  "inn_m1": {
+   "text": "Wir messen Innovationsergebnisse (durchgeführte Experimente, skalierte Ideen, geschaffener Wert)."
+  },
+  "inn_m2": {
+   "text": "Erkenntnisse aus Experimenten, auch aus Fehlschlägen, werden festgehalten und geteilt."
+  },
+  "inn_m3": {
+   "text": "Prüfungen für verantwortungsvolle KI sind in Experimente eingebaut, damit gute Ideen nicht spät gestoppt werden."
+  }
+ },
+ "fu": {
+  "fu_personal": "Nutzen Mitarbeitende private KI-Konten (kostenloses ChatGPT, Gemini usw.) für berufliche Aufgaben?",
+  "fu_customer_facing": "Ist ein KI-System direkt für Kunden oder die Öffentlichkeit zugänglich (Chatbot, E-Mail-Assistent)?",
+  "fu_agents": "Führen KI-Agenten Aktionen in Ihren Systemen aus (E-Mails senden, Datensätze ändern, Code ausführen)?",
+  "fu_incident": "Hatten Sie in den letzten 12 Monaten einen KI-bezogenen Sicherheitsvorfall oder Beinahe-Vorfall?",
+  "fu_mssp": "Wird Ihre Sicherheitsüberwachung von einem externen Dienstleister betrieben (MSSP / Managed IT)?",
+  "fu_public_tender": "Bewerben Sie sich auf öffentliche Ausschreibungen?",
+  "fu_restricted": "Welche Daten würden Sie nie in ein in den USA gehostetes KI-Tool geben?",
+  "fu_gpu": "Besitzen oder mieten Sie heute GPU-Server?",
+  "fu_switch": "Mussten Sie schon einmal kurzfristig einen wichtigen IT-Anbieter wechseln?",
+  "fu_iso42001": "Erwägen Sie eine Zertifizierung nach ISO/IEC 42001?",
+  "fu_customers_ask": "Senden Ihnen Kunden oder Partner Fragebögen zur KI-Governance?",
+  "fu_dpo": "Haben Sie eine(n) Datenschutzbeauftragte(n) (intern oder extern)?",
+  "fu_genai_content": "Veröffentlichen Sie KI-generierte Texte, Bilder oder Videos für Kunden?",
+  "fu_survey": "Führen Sie eine Mitarbeiter- oder Kulturbefragung durch?",
+  "fu_hackathon": "Haben Sie im letzten Jahr einen Hackathon oder eine KI-Challenge durchgeführt?",
+  "fu_champion": "Gibt es jemanden, an den sich Mitarbeitende mit KI-Fragen wenden?"
+ },
+ "fu_opts": {
+  "customer personal data": "personenbezogene Kundendaten",
+  "health data": "Gesundheitsdaten",
+  "trade secrets": "Geschäftsgeheimnisse",
+  "source code": "Quellcode",
+  "none": "keine"
+ },
+ "dim": {
+  "inventory": "Was Sie nicht kennen, können Sie nicht schützen.",
+  "data": "Die meisten KI-Vorfälle sind Datenvorfälle.",
+  "appsec": "Anwendungen auf Basis von Modellen brauchen neue Abwehrmaßnahmen.",
+  "ops": "Gehen Sie davon aus, dass etwas schiefgeht – und seien Sie vorbereitet.",
+  "jurisdiction": "Wissen, wohin Ihre Daten gehen und wessen Recht sie erreicht.",
+  "autonomy": "Können Sie weiterarbeiten, wenn ein Anbieter Bedingungen, Preise oder Zugang ändert?",
+  "dependence": "Konzentrationsrisiko ist ein Geschäftsrisiko.",
+  "fit": "Lohnt sich Souveränität in Ihrem Geschäftsmodell?",
+  "accountability": "Jemand muss KI-Entscheidungen verantworten.",
+  "risk": "Kennen Sie die geltenden Regeln, bevor Sie entwickeln oder kaufen.",
+  "lifecycle": "Kontrollen, die KI in der Praxis vertrauenswürdig machen.",
+  "assurance": "Governance, die Sie nicht nachweisen können, existiert nicht.",
+  "leadership": "Menschen orientieren sich daran, was Führung belohnt.",
+  "safety": "Ideen brauchen einen sicheren Ort, um falsch zu sein.",
+  "process": "Ideen schnell in Belege verwandeln.",
+  "learning": "Was gemessen und geteilt wird, wird besser."
+ },
+ "rec": {
+  "sec_g1": {
+   "title": "KI-Bestandsverzeichnis aufbauen",
+   "action": "Erfassen Sie jedes KI-Tool, Modell, jeden API-Schlüssel und jede KI-Funktion in SaaS mit Verantwortlichen und betroffenen Daten; vierteljährlich prüfen.",
+   "micro_title": "Ihre KI-Tools auflisten",
+   "micro_action": "Eine gemeinsame Tabelle: Tool, wer es nutzt, welche Daten hineingehen. Fünfzehn Minuten, bei jedem neuen Tool aktualisieren."
+  },
+  "sec_g2": {
+   "title": "KI-Nutzungsregel veröffentlichen",
+   "action": "Eine Seite: freigegebene Tools, verbotene Datenarten (personenbezogene Kundendaten, Geheimnisse, Quellcode), wie man ein neues Tool beantragt."
+  },
+  "sec_g3": {
+   "title": "Checkliste für KI-Anbieter einführen",
+   "action": "Vor der Einführung eines KI-Dienstes prüfen: Training mit Ihren Daten aus, Aufbewahrung, Region, Unterauftragnehmer, SOC 2/ISO 27001, AVV unterzeichnet."
+  },
+  "sec_g4": {
+   "title": "Bedrohungsmodell für KI-Systeme erstellen",
+   "action": "Nutzen Sie die OWASP Top 10 für LLM-Anwendungen und MITRE ATLAS als Checkliste für ein einstündiges Bedrohungsmodell je KI-System."
+  },
+  "sec_d1": {
+   "title": "Sensible Daten von externer KI fernhalten",
+   "action": "DLP-Regeln für KI-Websites aktivieren oder ein KI-Gateway nutzen, das personenbezogene Daten und Geheimnisse vor dem Versand schwärzt.",
+   "micro_title": "Vorhandene Datenschutzeinstellungen einschalten",
+   "micro_action": "Business-Tarife mit deaktiviertem Training nutzen; das Einfügen von Kundendaten untersagen; die Vertraulichkeitskennzeichnungen Ihrer Suite verwenden."
+  },
+  "sec_d2": {
+   "title": "KI-Tools an die Firmenanmeldung anbinden",
+   "action": "Freigegebene KI-Tools mit MFA an Ihren Identitätsanbieter anbinden; private Konten für Arbeitsdaten sperren."
+  },
+  "sec_d3": {
+   "title": "KI-Schlüssel in einen Secrets-Manager verlagern",
+   "action": "API-Schlüssel erfassen, in einen Tresor verlagern, Budgets und Rotation festlegen und Schlüssel aus Code und Chats entfernen."
+  },
+  "sec_d4": {
+   "title": "Kontrollieren, woraus Ihre KI lernt",
+   "action": "Schreibrechte auf RAG-Quellen beschränken, Herkunft festhalten und Dokumentberechtigungen beim Abruf beachten."
+  },
+  "sec_a1": {
+   "title": "Prompt Injection abwehren",
+   "action": "Anweisungen von Daten trennen, abgerufene Inhalte als nicht vertrauenswürdig behandeln, einen Ein-/Ausgabefilter einsetzen und mit bekannten Angriffssätzen testen."
+  },
+  "sec_a2": {
+   "title": "Modellausgaben prüfen",
+   "action": "Ausgaben für ihr Ziel kodieren, gegen Schemata validieren und generierten Code oder Abfragen nie ungeprüft ausführen."
+  },
+  "sec_a3": {
+   "title": "Befugnisse von KI-Agenten begrenzen",
+   "action": "Agenten standardmäßig nur Lesezugriff geben, Werkzeuge je Aufgabe begrenzen und Freigaben für Zahlungen, Löschungen und externe Nachrichten verlangen."
+  },
+  "sec_a4": {
+   "title": "KI-Lieferkette absichern",
+   "action": "Modellversionen und Hashes festschreiben, Abhängigkeiten scannen und je Anwendung eine KI-Stückliste führen."
+  },
+  "sec_a5": {
+   "title": "KI-Verbrauch deckeln",
+   "action": "Ratenlimits je Nutzer und App, Token-Budgets und Kostenwarnungen für jeden Modell-Endpunkt festlegen."
+  },
+  "sec_o1": {
+   "title": "KI-Aktivität protokollieren und überwachen",
+   "action": "Audit-Logs der KI-Tools und Modellaufrufe an Ihr Monitoring senden; bei ungewöhnlichem Volumen, Datenabfluss und neuen Tools alarmieren.",
+   "micro_title": "Die vorhandene Admin-Konsole nutzen",
+   "micro_action": "Audit-Logs in Ihrer Office-Suite und den Admin-Konsolen der KI-Tools einschalten und monatlich prüfen."
+  },
+  "sec_o2": {
+   "title": "Vor der Freigabe Red Teaming durchführen",
+   "action": "Eine automatisierte LLM-Angriffsreihe (z. B. promptfoo, garak) in der CI und manuelles Red Teaming für Systeme mit großer Wirkung durchführen."
+  },
+  "sec_o3": {
+   "title": "KI in die Incident Response aufnehmen",
+   "action": "Das Incident-Playbook um KI-Szenarien und die für Sie geltenden Meldefristen ergänzen (DSGVO 72 h; NIS2 24-h-Frühwarnung, sofern betroffen)."
+  },
+  "sec_o4": {
+   "title": "Mitarbeitende zu KI-Bedrohungen schulen",
+   "action": "45 Minuten zu sicherer KI-Nutzung, KI-gestütztem Phishing und Deepfake-Prüfung, jährlich wiederholt."
+  },
+  "sov_j1": {
+   "title": "Abbilden, wo KI Ihre Daten verarbeitet",
+   "action": "Für jeden KI-Dienst Region, Unterauftragsverarbeiter und Aufbewahrung erfassen und ins Verarbeitungsverzeichnis aufnehmen."
+  },
+  "sov_j2": {
+   "title": "Lücken bei Drittlandtransfers schließen",
+   "action": "Jeden KI-Anbieter außerhalb der EU auf Angemessenheit (z. B. EU-US-DPF-Zertifizierung) oder SCC plus Transfer-Folgenabschätzung prüfen."
+  },
+  "sov_j3": {
+   "title": "Extraterritoriale Risiken bewerten",
+   "action": "Anbieter mit Muttergesellschaft außerhalb der EU auflisten, ihre Daten klassifizieren und festlegen, wo dieses Risiko nicht tragbar ist."
+  },
+  "sov_j4": {
+   "title": "KI-Arbeit nach Datenklasse steuern",
+   "action": "Drei Klassen definieren (öffentlich, intern, eingeschränkt) und das jeweils erlaubte KI-Hosting festlegen; in den Tools durchsetzen."
+  },
+  "sov_t1": {
+   "title": "Eine souveräne Modelloption aufbauen",
+   "action": "Ein Open-Weight-Modell auf eigenem Server oder bei einem EU-Anbieter (z. B. OVHcloud, IONOS, STACKIT, Scaleway) für eingeschränkte Daten pilotieren.",
+   "micro_title": "EU-gehostete oder lokale KI wählen",
+   "micro_action": "Für sensible Aufgaben einen in der EU gehosteten KI-Dienst oder ein lokales Modell auf einem leistungsfähigen Rechner nutzen."
+  },
+  "sov_t2": {
+   "title": "Auf Wechselfähigkeit auslegen",
+   "action": "Eine Abstraktionsschicht (OpenAI-kompatibles API-Gateway) vor die Modelle setzen und Prompts, Daten und Evaluierungen exportierbar halten."
+  },
+  "sov_t3": {
+   "title": "Kontrolle über Schlüssel übernehmen",
+   "action": "Für Speicher mit eingeschränkten KI-Daten kundenverwaltete oder extern gehaltene Schlüssel verwenden."
+  },
+  "sov_t4": {
+   "title": "Offene Modelle an Ihren Aufgaben messen",
+   "action": "Ihre drei wichtigsten Anwendungsfälle mit zwei Open-Weight-Modellen und demselben Evaluierungsset testen; Qualität und Kosten festhalten."
+  },
+  "sov_s1": {
+   "title": "KI-Konzentrationsrisiko abbilden",
+   "action": "Jeden kritischen Prozess mit seinen KI-/Cloud-Abhängigkeiten kennzeichnen; Single Points of Failure und ihre geschäftlichen Folgen markieren."
+  },
+  "sov_s2": {
+   "title": "KI-Verträge stärken",
+   "action": "Klauseln zu Region, Trainingsverbot, Prüfrechten, Meldung von Verletzungen und Datenrückgabe in offenen Formaten beim Exit ergänzen."
+  },
+  "sov_s3": {
+   "title": "Exit-Plan schreiben und testen",
+   "action": "Für die zwei wichtigsten KI-Dienste dokumentieren, wie Sie binnen 90 Tagen wechseln würden; den Datenexport testen."
+  },
+  "sov_s4": {
+   "title": "Souveräne Alternativen vergleichen",
+   "action": "Eine Auswahl an EU- und selbst gehosteten Alternativen zu Ihren wichtigsten KI-Diensten treffen (siehe Alternativentabelle in diesem Bericht)."
+  },
+  "sov_b1": {
+   "title": "Fragen, was Kunden verlangen",
+   "action": "Die letzten 10 Ausschreibungen/Verträge und Kundenfragebögen auf Residenz- und KI-Klauseln prüfen; den betroffenen Umsatz beziffern."
+  },
+  "sov_b2": {
+   "title": "Entscheiden, ob Souveränität ein Verkaufsargument ist",
+   "action": "Wenn Kunden es schätzen, Ihr KI-Datenversprechen öffentlich machen und mit Zertifizierungen belegen."
+  },
+  "sov_b3": {
+   "title": "Souveränität mit Zahlen hinterlegen",
+   "action": "Gesamtkosten je Anwendungsfall für Hyperscaler, EU und selbst gehostet vergleichen, einschließlich Personalaufwand und Exit-Kosten."
+  },
+  "sov_b4": {
+   "title": "Branchenregeln für KI-Hosting prüfen",
+   "action": "Klären, welche Auslagerungs-, IKT-Risiko- und Cloud-Regeln für den öffentlichen Sektor gelten und was sie von KI-Anbietern verlangen."
+  },
+  "gov_p1": {
+   "title": "Eine KI-Richtlinie verabschieden",
+   "action": "Zwei Seiten: Zweck, Grundsätze, Geltungsbereich, Rollen, Freigabeweg für neue KI-Nutzungen; von der Leitung verabschiedet.",
+   "micro_title": "Ihre KI-Regeln aufschreiben",
+   "micro_action": "Eine halbe Seite: wofür KI genutzt werden darf, was nie hineingeht, wer über neue Tools entscheidet."
+  },
+  "gov_p2": {
+   "title": "KI-Verantwortung zuweisen",
+   "action": "Eine Gesamtverantwortung für KI-Risiken und je KI-System eine fachliche Verantwortung benennen; im KI-Register festhalten."
+  },
+  "gov_p3": {
+   "title": "KI auf die Agenda der Leitung setzen",
+   "action": "Halbjährliche KI-Prüfung: Änderungen im Register, Vorfälle, Risikostatus, erzielter Nutzen."
+  },
+  "gov_p4": {
+   "title": "Rollengerechte KI-Kompetenz vermitteln",
+   "action": "Grundschulung für alle Nutzenden, vertiefte Schulung für Betreibende und Freigebende; Teilnahmenachweise aufbewahren."
+  },
+  "gov_r1": {
+   "title": "Ein KI-Register anlegen",
+   "action": "Je KI-System erfassen: Zweck, Verantwortliche, Anbieter, Daten, betroffene Personen, Risikoklasse, Status."
+  },
+  "gov_r2": {
+   "title": "Jede KI-Nutzung prüfen und einstufen",
+   "action": "Einseitiges Screening: Prüfung auf verbotene Praktiken, Hochrisiko (Anhang I/III), Transparenzpflichten, minimales Risiko."
+  },
+  "gov_r3": {
+   "title": "Folgenabschätzungen durchführen",
+   "action": "DSFA und, wo erforderlich, Grundrechte-Folgenabschätzung in einer Vorlage für Hochrisiko-KI kombinieren."
+  },
+  "gov_r4": {
+   "title": "KI-Klauseln im Einkauf verankern",
+   "action": "Bei jedem KI-Einkauf Rolle nach AI Act, Gebrauchsanweisung, AVV, Trainingsverbot und Meldung von Vorfällen verlangen."
+  },
+  "gov_l1": {
+   "title": "Transparent mit KI umgehen",
+   "action": "Chatbots und KI-generierte Inhalte kennzeichnen; die Logik KI-gestützter Entscheidungen über Personen auf Anfrage erklären."
+  },
+  "gov_l2": {
+   "title": "Menschliche Aufsicht gestalten",
+   "action": "Für jede KI-Nutzung mit Personenbezug festlegen, wer prüft, wann übersteuert werden kann und wie das System gestoppt wird."
+  },
+  "gov_l3": {
+   "title": "KI-Daten steuern",
+   "action": "Datenquellen, Rechtsgrundlage, Qualitätsprüfungen und Bias-Tests für die Daten jedes KI-Systems dokumentieren."
+  },
+  "gov_l4": {
+   "title": "KI vor der Freigabe testen",
+   "action": "Je KI-System ein Evaluierungsset und eine Freigabe-Checkliste zu Genauigkeit, Robustheit und Fairness führen."
+  },
+  "gov_l5": {
+   "title": "Anbieter-Dokumentation aufbauen",
+   "action": "Technische Dokumentation und QMS-Verfahren nach ISO/IEC 42001 für KI aufsetzen, die Sie in Verkehr bringen."
+  },
+  "gov_m1": {
+   "title": "KI im Betrieb überwachen",
+   "action": "Qualität, Beschwerden und Nutzung je KI-System verfolgen; monatlich mit der verantwortlichen Person prüfen."
+  },
+  "gov_m2": {
+   "title": "KI-Vorfälle behandeln",
+   "action": "Eine Vorfallkategorie KI, eine verantwortliche Person und Meldekriterien für schwere Vorfälle und Datenschutzverletzungen festlegen."
+  },
+  "gov_m3": {
+   "title": "KI-Governance auditieren",
+   "action": "Einmal jährlich ein internes Audit gegen die Abschnitte 4-10 der ISO/IEC 42001; entscheiden, ob eine Zertifizierung Mehrwert bringt."
+  },
+  "inn_l1": {
+   "title": "Ihre Innovationsabsicht formulieren",
+   "action": "Drei Bereiche benennen, in denen KI neuen Wert schaffen soll (Kunden, Betrieb, neue Angebote), und mit allen teilen."
+  },
+  "inn_l2": {
+   "title": "Zeit zum Erkunden schützen",
+   "action": "Teams ein festes Zeitfenster (z. B. einen halben Tag pro Monat) und ein kleines Budget für KI-Experimente geben.",
+   "micro_title": "Einen KI-Nachmittag einplanen",
+   "micro_action": "Einmal im Monat einen Nachmittag lang KI an einer echten Aufgabe ausprobieren; teilen, was funktioniert hat."
+  },
+  "inn_l3": {
+   "title": "Durch Experimentieren vorangehen",
+   "action": "Jede Führungskraft führt pro Quartal ein sichtbares KI-Experiment durch und teilt das Ergebnis, auch Fehlschläge."
+  },
+  "inn_l4": {
+   "title": "Einen Ideentrichter einrichten",
+   "action": "Ein einfaches Board: Idee, Kunde/Problem, erwarteter Nutzen, nächstes Experiment, Entscheidungsdatum."
+  },
+  "inn_s1": {
+   "title": "Ansprechen sicher machen",
+   "action": "Reviews ohne Schuldzuweisung durchführen, für geäußerte Bedenken danken und psychologische Sicherheit zweimal im Jahr messen."
+  },
+  "inn_s2": {
+   "title": "Teams an Problemen mischen",
+   "action": "Für jedes Experiment kurze, bereichsübergreifende Teams bilden (Fachbereich + Technik + Kundenkontakt)."
+  },
+  "inn_s3": {
+   "title": "Ein Netzwerk von KI-Champions starten",
+   "action": "Ein Champion pro Team, eine gemeinsame Prompt-Bibliothek und eine monatliche Vorstellungsrunde."
+  },
+  "inn_s4": {
+   "title": "Innovatorinnen und Innovatoren anerkennen",
+   "action": "Experimentieren und Lernen in Beurteilungen aufnehmen; nützliche Fehlschläge feiern, nicht nur Erfolge."
+  },
+  "inn_p1": {
+   "title": "Zeitlich begrenzte Experimente durchführen",
+   "action": "Zweiwöchige Experimente mit Hypothese, Kennzahl und einer Entscheidung über Stopp oder Skalierung am Ende."
+  },
+  "inn_p2": {
+   "title": "Kunden früh einbeziehen",
+   "action": "Jede Idee mit fünf Kunden oder Nutzenden testen, bevor mehr als ein Prototyp gebaut wird."
+  },
+  "inn_p3": {
+   "title": "Den Weg vom Pilot zur Produktion festlegen",
+   "action": "Ein einseitiges Gate: Nutzen belegt, Verantwortliche benannt, Risiko geprüft, Betriebskosten vereinbart, dann skalieren."
+  },
+  "inn_p4": {
+   "title": "Für Ideen von außen öffnen",
+   "action": "Einem KI-Branchennetzwerk beitreten oder pro Jahr mit einer Hochschule bzw. einem Start-up an einer Herausforderung arbeiten."
+  },
+  "inn_m1": {
+   "title": "Innovation messen",
+   "action": "Monatlich drei Zahlen verfolgen: gestartete Experimente, getroffene Entscheidungen, Nutzen aus skalierten Ideen."
+  },
+  "inn_m2": {
+   "title": "Ein Lernprotokoll führen",
+   "action": "Eine gemeinsame Seite je Experiment: was wir versucht haben, was wir gelernt haben, was wir als Nächstes tun würden."
+  },
+  "inn_m3": {
+   "title": "Verantwortungsvolle KI zum Teil des Experimentierens machen",
+   "action": "Ein Screening mit fünf Fragen zu Beginn jedes Experiments (Daten, betroffene Personen, verbotene Nutzungen, Transparenz, Verantwortung)."
+  }
+ },
+ "risk": {
+  "shadow_ai": {
+   "title": "Schatten-KI mit Firmendaten",
+   "detail": "Mitarbeitende nutzen vermutlich KI-Tools außerhalb freigegebener Konten; Kunden- oder vertrauliche Daten liegen womöglich schon bei ungeprüften Anbietern."
+  },
+  "leak": {
+   "title": "Abfluss sensibler Daten über Prompts",
+   "detail": "Ohne Kontrollen gegen Datenabfluss bei KI-Diensten können personenbezogene Daten und Geheimnisse an externe Modelle gelangen."
+  },
+  "injection": {
+   "title": "Prompt Injection in eigenen KI-Anwendungen",
+   "detail": "KI-Anwendungen, die Dokumente, E-Mails oder Webseiten lesen, können durch versteckte Anweisungen in diesen Inhalten gesteuert werden."
+  },
+  "notify": {
+   "title": "Versäumte Meldefristen",
+   "detail": "KI-Vorfälle, die Ihr Notfallplan nicht abdeckt, gefährden die Fristen von 72 Stunden (DSGVO) und 24 Stunden (NIS2)."
+  },
+  "nis2": {
+   "title": "NIS2-Pflichten in der Lieferkette",
+   "detail": "In einem wesentlichen oder wichtigen Sektor fallen KI-Lieferanten unter Ihre NIS2-Maßnahmen zur Sicherheit der Lieferkette."
+  },
+  "cloud_act": {
+   "title": "Eingeschränkte Daten unter fremder Rechtsordnung",
+   "detail": "Tools von Anbietern, die dem US CLOUD Act unterliegen, halten Ihre Daten, ohne dass das extraterritoriale Risiko bewertet ist."
+  },
+  "transfer": {
+   "title": "Unrechtmäßige Datenübermittlungen",
+   "detail": "Personenbezogene Daten gelangen ohne geprüften Transfermechanismus zu KI-Anbietern außerhalb der EU."
+  },
+  "lockin": {
+   "title": "Bindung an einen Anbieter",
+   "detail": "Ihre KI-Fähigkeit hängt an einem Anbieter ohne getesteten Wechselweg; Preis- oder Bedingungsänderungen treffen Sie direkt."
+  },
+  "overspend": {
+   "title": "Für Souveränität zahlen, die niemand verlangt",
+   "detail": "Souveränes Hosting kostet mehr; ohne Kunden- oder Aufsichtsnachfrage rechnet es sich womöglich nicht. Nur für eingeschränkte Daten einsetzen."
+  },
+  "tender_loss": {
+   "title": "Verlorene Ausschreibungen",
+   "detail": "Kunden verlangen souveräne KI, aber Sie können sie noch nicht nachweisen."
+  },
+  "prohibited": {
+   "title": "Ungeprüfte verbotene oder Hochrisiko-KI",
+   "detail": "KI-Nutzungen werden nicht gegen den AI Act geprüft; eine verbotene Praxis oder ein ungesteuertes Hochrisiko-System könnte bereits im Einsatz sein."
+  },
+  "highrisk_gap": {
+   "title": "Hochrisiko-KI ohne Folgenabschätzung",
+   "detail": "Sie nutzen KI in einem Hochrisikobereich (z. B. Recruiting, Kredit, Bildung, wesentliche Dienste) ohne DSFA/FRIA und menschliche Aufsicht."
+  },
+  "literacy": {
+   "title": "KI-Kompetenzpflicht nicht nachgewiesen",
+   "detail": "Die Pflichten zur KI-Kompetenz gelten bereits; ohne Schulungsnachweise können Sie die Einhaltung nicht belegen."
+  },
+  "transparency": {
+   "title": "Nicht offengelegte KI-Interaktionen",
+   "detail": "Kunden interagieren womöglich mit KI oder erhalten KI-Inhalte, ohne es zu wissen – ein Verstoß gegen Transparenzpflichten."
+  },
+  "provider_docs": {
+   "title": "Anbieterpflichten ohne Dokumentation",
+   "detail": "Sie bringen KI in Verkehr, verfügen aber nicht über technische Dokumentation und ein QMS."
+  },
+  "fear": {
+   "title": "Angst vor Fehlern bremst die Einführung",
+   "detail": "Ohne psychologische Sicherheit verbergen Menschen ihre KI-Nutzung oder meiden sie; Sie verlieren Nutzen und Überblick."
+  },
+  "pilot_purgatory": {
+   "title": "Pilot-Fegefeuer",
+   "detail": "Experimente laufen, aber ohne Weg zur Skalierung; der Nutzen erreicht das Geschäft nie."
+  },
+  "no_time": {
+   "title": "Innovation ohne Kapazität",
+   "detail": "Ideen sind grundsätzlich willkommen, aber niemand hat Zeit, sie zu verfolgen."
+  },
+  "late_compliance": {
+   "title": "Gute Ideen spät durch Compliance gestoppt",
+   "detail": "Prüfungen für verantwortungsvolle KI kommen erst am Ende; Projekte werden nach der Investition überarbeitet oder abgebrochen."
+  }
+ },
+ "kpi": {
+  "inventory": "KI-Tools im Verzeichnis mit benannter verantwortlicher Person (Ziel 100 %)",
+  "data": "KI-Dienste mit Kontrollen gegen Datenabfluss (Ziel 100 %)",
+  "appsec": "KI-Anwendungen, die vor der Freigabe eine Injection-Testreihe bestehen (Ziel 100 %)",
+  "ops": "Mittlere Zeit bis zur Erkennung von KI-Missbrauch (Ziel < 24 h)",
+  "jurisdiction": "Anteil eingeschränkter Daten, die nur an freigegebenen Orten verarbeitet werden (Ziel 100 %)",
+  "autonomy": "KI-Anwendungsfälle mit getestetem Alternativanbieter oder -modell (Ziel 80 %)",
+  "dependence": "Kritische KI-Dienste mit dokumentiertem Exit-Plan (Ziel 100 %)",
+  "fit": "Umsatz oder Ausschreibungen, die souveräne KI erforderten (vierteljährlich verfolgen)",
+  "accountability": "KI-Systeme mit benannter verantwortlicher Person (Ziel 100 %)",
+  "risk": "KI-Nutzungen, die vor dem Start geprüft und eingestuft wurden (Ziel 100 %)",
+  "lifecycle": "KI-Releases mit vollständigem Testprotokoll (Ziel 100 %)",
+  "assurance": "KI-Vorfälle, die in der vereinbarten Zeit abgeschlossen werden (Ziel 90 %)",
+  "leadership": "Anteil der Mitarbeitenden, die Ermutigung zum Experimentieren durch die Führung erleben (Ziel 75 %)",
+  "safety": "Wert für psychologische Sicherheit (Ziel +10 Punkte in 12 Monaten)",
+  "process": "Experimente mit Entscheidung (skalieren/stoppen) innerhalb von 6 Wochen (Ziel 80 %)",
+  "learning": "Anteil der Experimente mit schriftlich festgehaltener Erkenntnis (Ziel 100 %)"
+ },
+ "ctl": {
+  "EUAIA-5": "Verbotene KI-Praktiken",
+  "EUAIA-4": "KI-Kompetenz der Mitarbeitenden",
+  "EUAIA-6": "Einstufung von Hochrisiko-KI-Systemen",
+  "EUAIA-9": "Risikomanagementsystem (Anbieter)",
+  "EUAIA-10": "Daten und Daten-Governance (Anbieter)",
+  "EUAIA-11": "Technische Dokumentation und Aufzeichnungen",
+  "EUAIA-14": "Menschliche Aufsicht",
+  "EUAIA-15": "Genauigkeit, Robustheit und Cybersicherheit",
+  "EUAIA-17": "Qualitätsmanagementsystem (Anbieter)",
+  "EUAIA-26": "Pflichten der Betreiber von Hochrisiko-KI",
+  "EUAIA-27": "Grundrechte-Folgenabschätzung",
+  "EUAIA-50": "Transparenzpflichten (Chatbots, synthetische Inhalte, Deepfakes)",
+  "EUAIA-73": "Meldung schwerwiegender Vorfälle",
+  "GDPR-5": "Grundsätze inkl. Datenminimierung und Zweckbindung",
+  "GDPR-6": "Rechtsgrundlage und besondere Kategorien",
+  "GDPR-13": "Transparenz gegenüber Betroffenen",
+  "GDPR-22": "Automatisierte Einzelentscheidungen",
+  "GDPR-25": "Datenschutz durch Technikgestaltung und Voreinstellungen",
+  "GDPR-28": "Auftragsverarbeitung (AVV) mit KI-Anbietern",
+  "GDPR-30": "Verzeichnis von Verarbeitungstätigkeiten",
+  "GDPR-32": "Sicherheit der Verarbeitung",
+  "GDPR-33": "Meldung von Datenschutzverletzungen",
+  "GDPR-35": "Datenschutz-Folgenabschätzung",
+  "GDPR-44": "Internationale Datenübermittlungen",
+  "ISO42001-5": "Führung und KI-Richtlinie",
+  "ISO42001-6": "KI-Risikobeurteilung und -behandlung",
+  "ISO42001-6.1.4": "Folgenabschätzung für KI-Systeme",
+  "ISO42001-7": "Kompetenz, Bewusstsein und Ressourcen",
+  "ISO42001-9": "Überwachung, internes Audit, Managementbewertung",
+  "ISO42001-A.4": "Ressourcen für KI-Systeme (Daten-, Tool-, Modellverzeichnis)",
+  "ISO42001-A.6": "Lebenszyklus von KI-Systemen",
+  "ISO42001-A.7": "Daten für KI-Systeme (Qualität, Herkunft)",
+  "ISO42001-A.10": "Beziehungen zu Dritten und Kunden",
+  "ISO23894-6": "KI-Risikomanagementprozess",
+  "ISO27001-5.9": "Inventar der Informationen und Werte",
+  "ISO27001-5.15": "Zugangssteuerung und Identitätsmanagement",
+  "ISO27001-5.19": "Lieferantenbeziehungen und -sicherheit",
+  "ISO27001-5.23": "Informationssicherheit bei Cloud-Diensten",
+  "ISO27001-5.24": "Management von Sicherheitsvorfällen",
+  "ISO27001-6.3": "Sensibilisierung, Ausbildung und Schulung",
+  "ISO27001-8.12": "Verhinderung von Datenabfluss",
+  "ISO27001-8.16": "Überwachungstätigkeiten",
+  "ISO27001-8.25": "Sichere Entwicklung und Sicherheitstests",
+  "ISO27001-8.24": "Kryptografie und Schlüsselverwaltung",
+  "NISTRMF-GOV": "Richtlinien, Verantwortung, Kultur, Drittparteirisiken",
+  "NISTRMF-MAP": "Kontext, Zweck und Einordnung",
+  "NISTRMF-MEA": "Testen, Evaluieren, Verifizieren, Validieren",
+  "NISTRMF-MAN": "Risikobehandlung, Überwachung, Vorfallreaktion",
+  "NISTCSF-GV": "Cybersecurity-Governance",
+  "NISTCSF-DE": "Kontinuierliche Überwachung und Anomalieerkennung",
+  "NISTCSF-RS": "Reaktion auf Vorfälle",
+  "LLM01": "Prompt Injection",
+  "LLM02": "Offenlegung sensibler Informationen",
+  "LLM03": "Lieferkette",
+  "LLM04": "Daten- und Modell-Poisoning",
+  "LLM05": "Unsachgemäße Ausgabeverarbeitung",
+  "LLM06": "Übermäßige Handlungsbefugnis",
+  "LLM07": "Offenlegung des System-Prompts",
+  "LLM10": "Unbegrenzter Ressourcenverbrauch",
+  "ATLAS-RT": "Red Teaming gegen ML-/LLM-Techniken",
+  "NIS2-21": "Risikomanagementmaßnahmen im Bereich Cybersicherheit",
+  "NIS2-23": "Meldepflichten (24 h/72 h/1 Monat)",
+  "NIS2-20": "Verantwortung und Schulung der Leitungsorgane",
+  "DORA-ICT": "IKT-Risikomanagementrahmen",
+  "DORA-3P": "IKT-Drittparteienrisiko und Informationsregister",
+  "DORA-TEST": "Tests der digitalen operationalen Resilienz",
+  "DATAACT-23": "Wechsel zwischen Datenverarbeitungsdiensten",
+  "DATAACT-32": "Schutz vor unrechtmäßigem Drittstaatenzugriff",
+  "GAIAX-L": "Labels für Souveränität, Transparenz und Kontrollierbarkeit",
+  "EUCS-H": "Zertifizierte Cloud mit Souveränitätsanforderungen",
+  "OECD-1": "Grundsätze für vertrauenswürdige KI",
+  "ISO38507-G": "Verantwortung des Leitungsorgans für KI",
+  "ISO56002-5": "Führung und Innovationsstrategie",
+  "ISO56002-7": "Unterstützung: Ressourcen, Kompetenz, Werkzeuge, geistiges Eigentum",
+  "ISO56002-8": "Innovationsprozesse (erkennen, gestalten, validieren, entwickeln, einführen)",
+  "ISO56002-9": "Leistungsbewertung der Innovation",
+  "ISO56002-CULT": "Innovationsfördernde Kultur",
+  "BMC-VP": "Wertangebote",
+  "BMC-KR": "Schlüsselressourcen (Daten, Modelle, Talente)",
+  "BMC-KP": "Schlüsselpartnerschaften",
+  "BMC-CS": "Kostenstruktur",
+  "BMC-RS": "Einnahmequellen",
+  "PSYSAFE-1": "Psychologische Sicherheit und Lernverhalten"
+ },
+ "review": {
+  "status": "machine",
+  "translator": "Claude (Opus 5.5)",
+  "date": "2026-12-03",
+  "native_review": null,
+  "legal_review": null,
+  "note": "Pending native-speaker and legal review; see docs/TRANSLATION_REVIEW.md"
+ }
+}

@@ -1,0 +1,591 @@
+{
+ "meta": {
+  "name": "English",
+  "dir": "ltr",
+  "council": "English",
+  "date_fmt": "%A %d %B %Y, %H:%M",
+  "short_date": "%d %B %Y"
+ },
+ "ui": {
+  "nav_why": "Why readiness",
+  "nav_how": "How it works",
+  "nav_start": "Start assessment",
+  "lang_label": "Language",
+  "hero_kicker": "AI readiness assessment",
+  "hero_title_1": "Everyone is talking about AI.",
+  "hero_title_2": "Is your organisation ready?",
+  "hero_lead": "Answer 24 questions in about ten minutes. Our advisory engine scores you across six dimensions, writes a board-ready report and a phased 18-month roadmap, and books a review call with an expert.",
+  "hero_cta": "Start your assessment",
+  "hero_how": "See how it works",
+  "meta_min": "10 min",
+  "meta_min_l": "to complete",
+  "meta_dims_l": "readiness dimensions",
+  "meta_pdf_l": "report + roadmap",
+  "ch1_kicker": "Chapter 1 · The gap",
+  "ch1_title": "Most AI projects stall before they reach production. Rarely because of the model.",
+  "ch1_body": "They stall on ownership, data that can't be found or trusted, missing rules for what may go into a model, and people who were never brought along. Readiness is the work that comes before the impressive demo.",
+  "ch1_s1_t": "Data",
+  "ch1_s1": "Can your teams find, trust and use the data AI needs?",
+  "ch1_s2_t": "Trust",
+  "ch1_s2": "Do you know what may go into a model, and can you prove what came out?",
+  "ch1_s3_t": "People",
+  "ch1_s3": "Will the people doing the work adopt it, or route around it?",
+  "ch2_kicker": "Chapter 2 · What we measure",
+  "ch2_title": "Six dimensions. Four practices each. One honest picture.",
+  "ch3_kicker": "Chapter 3 · How it works",
+  "ch3_title": "From questions to a roadmap in one sitting.",
+  "st1_t": "Answer",
+  "st1": "24 questions about how you work today. No preparation needed.",
+  "st2_t": "Share (optional)",
+  "st2": "Add a systems inventory, a strategy note or a data list. Sensitive values are redacted automatically.",
+  "st3_t": "Analyse",
+  "st3": "A governed advisory council of specialist perspectives reviews your profile and challenges the plan.",
+  "st4_t": "Review",
+  "st4": "Your report arrives by email with your review call already in the calendar.",
+  "ch4_kicker": "Chapter 4 · Your data stays yours",
+  "ch4_title": "Analysed on private infrastructure when you need it.",
+  "ch4_body": "Choose \"on-premises only\" and your answers and documents are analysed on a model running inside our private network. They never go to a public AI service. Every model call is governed, logged in a tamper-evident audit trail and costed.",
+  "flow1": "Your answers + documents",
+  "flow2": "Secrets & personal data redacted",
+  "flow3": "Trust gate picks a private or cloud model",
+  "flow4": "Governed council writes the analysis",
+  "flow5": "Report + review call, delivered to you",
+  "final_kicker": "Ready?",
+  "final_title": "Know where you stand. Know what to do next.",
+  "final_cta": "Start the assessment",
+  "wiz_answered": "{n} of {total}",
+  "wiz_answered_l": "questions answered",
+  "step_about": "About you",
+  "step_data": "Share data",
+  "step_call": "Review call",
+  "p_kicker": "Step 1 · About you",
+  "p_title": "Let's start with your organisation.",
+  "p_lead": "We use this to tailor the scoring (regulated sectors weigh governance higher) and to send your report.",
+  "f_name": "Your name",
+  "f_email": "Work email *",
+  "f_company": "Company *",
+  "f_role": "Your role",
+  "f_role_ph": "e.g. COO, Head of IT",
+  "f_industry": "Industry",
+  "f_size": "Employees",
+  "f_select": "Select…",
+  "f_goals": "What do you most want AI to help with?",
+  "f_goals_ph": "e.g. faster customer service, automating document-heavy processes…",
+  "f_where": "Where may your data be processed?",
+  "res_cloud_t": "Private or cloud",
+  "res_cloud": "Fastest. Private model first, approved cloud model as fallback.",
+  "res_local_t": "On-premises only",
+  "res_local": "Your data never leaves our private network.",
+  "dim_lead": "How true is each statement for your organisation today?",
+  "data_kicker": "Optional · Share data",
+  "data_title": "Give the analysis more to work with.",
+  "data_lead": "A systems inventory, a list of data sources, a strategy note or an IT roadmap all help. CSV, Excel, JSON, text, Markdown or PDF, up to {max_files} files of {max_mb} MB each. Secrets and personal data are redacted before any model sees them.",
+  "drop_t": "Drop files here",
+  "drop_s": "or click to browse",
+  "drop_aria": "Add files",
+  "remove": "Remove",
+  "call_kicker": "Last step · Review call",
+  "call_title": "Pick a time to walk through your report.",
+  "call_lead": "{minutes} minutes with an advisor. Times are shown in your local time zone ({tz}). The invite arrives with your report.",
+  "slots_loading": "Loading available times…",
+  "slot_skip": "Skip for now",
+  "slots_none": "No times available — we will propose one by email.",
+  "slots_err": "Could not load times — we will propose one by email.",
+  "consent": "I agree that DeploySmart AI may process my answers and documents to prepare my readiness report, and contact me about the review call. *",
+  "btn_back": "← Back",
+  "btn_continue": "Continue →",
+  "btn_submit": "Get my report →",
+  "btn_sending": "Sending…",
+  "t_need_profile": "Please add your work email and company first.",
+  "t_email": "Please enter a valid work email.",
+  "t_company": "Please enter your company name.",
+  "t_unanswered": "Unanswered questions count as 'Not started' — you can come back anytime.",
+  "t_max_files": "At most {n} files.",
+  "t_too_big": "{name} is larger than {mb} MB.",
+  "t_consent": "Please tick the consent box so we can prepare your report.",
+  "t_pick_slot": "Pick a time for your review call, or choose 'Skip for now'.",
+  "live_kicker": "Analysis in progress",
+  "live_title_1": "We're preparing your",
+  "live_title_2": "readiness report",
+  "live_lead": "This usually takes under a minute; with the full advisory council it can take a few minutes. You can close this page — the report will arrive by email.",
+  "live_label": "Live",
+  "stage_ingest": "Reading your documents",
+  "stage_ingest_s": "Redacting sensitive values",
+  "stage_score": "Scoring six dimensions",
+  "stage_score_s": "Weighting for your sector",
+  "stage_route": "Choosing where to analyse",
+  "stage_route_s": "Trust gate checks your data-residency choice",
+  "stage_council": "Advisory council at work",
+  "stage_council_s": "Specialists review, challenge and agree",
+  "stage_report": "Designing your report",
+  "stage_report_s": "Roadmap, risks, quick wins",
+  "stage_email": "Delivering",
+  "stage_email_s": "Report + review-call invite",
+  "r_loading": "Loading your results…",
+  "r_notfound": "We couldn't find that report.",
+  "r_kicker": "{company} · AI readiness",
+  "r_title": "You are at the {level} stage.",
+  "r_lead": "{desc} Your biggest lever is {dim}.",
+  "r_out_of": "OUT OF 100",
+  "r_aria": "Overall score {score} of 100",
+  "tag_lan": "Analysed on a private model",
+  "tag_cloud": "Analysed with a cloud model",
+  "tag_offline": "Rule-based analysis",
+  "tag_council": "Advisory council reviewed",
+  "tag_emailed": "Emailed to {to}",
+  "tag_review": "Being reviewed before sending",
+  "tag_saved": "Saved for delivery",
+  "tag_call": "Review call: {when}",
+  "r_download": "Download your PDF report",
+  "r_see_roadmap": "See your roadmap ↓",
+  "r_scorecard": "Scorecard",
+  "r_shape": "Shape of your readiness",
+  "r_qw_kicker": "Start this month",
+  "r_qw": "Quick wins",
+  "r_rm_kicker": "Your path",
+  "r_rm": "18-month roadmap",
+  "r_rm_lead": "Sequenced by impact, effort and dependency.",
+  "r_keep": "Keep what works — measure it.",
+  "r_risk_kicker": "Watch out",
+  "r_risk": "Risks to manage now",
+  "r_council_kicker": "Advisory council · {model}",
+  "r_council": "What the council concluded",
+  "r_see_you": "See you on the call.",
+  "r_talk": "Want to talk it through?",
+  "r_call_line": "{display} · {minutes} minutes. The invite is in your inbox.",
+  "r_no_call": "Reply to the report email and we'll find a time.",
+  "r_download_pdf": "Download the PDF",
+  "svc_unavail": "Service unavailable",
+  "svc_retry": "Please try again in a moment."
+ },
+ "content": {
+  "dims": {
+   "strategy": {
+    "name": "Strategy & Leadership",
+    "story": "Do you know why you are doing AI, and who owns it?"
+   },
+   "data": {
+    "name": "Data Foundations",
+    "story": "AI is only as good as the data you can find, trust and use."
+   },
+   "tech": {
+    "name": "Technology & Infrastructure",
+    "story": "Can you run AI securely, at the right cost, where your data lives?"
+   },
+   "talent": {
+    "name": "Talent & Culture",
+    "story": "People adopt what they understand and trust."
+   },
+   "governance": {
+    "name": "Governance, Risk & Compliance",
+    "story": "Trust is the licence to operate AI."
+   },
+   "value": {
+    "name": "Use Cases & Value",
+    "story": "Readiness only matters when it turns into results."
+   }
+  },
+  "q": {
+   "s1": {
+    "text": "There is a written AI strategy tied to business objectives.",
+    "rec_title": "Write a one-page AI strategy",
+    "rec_action": "Tie 3 business objectives to measurable AI outcomes; get it signed off by the leadership team."
+   },
+   "s2": {
+    "text": "An executive sponsor owns AI outcomes and budget.",
+    "rec_title": "Name an executive AI sponsor",
+    "rec_action": "Appoint one accountable executive with a ring-fenced budget and a quarterly review."
+   },
+   "s3": {
+    "text": "AI initiatives are prioritised with a value/effort framework.",
+    "rec_title": "Stand up a use-case portfolio",
+    "rec_action": "Score every candidate use case on value, feasibility and risk; fund the top three."
+   },
+   "s4": {
+    "text": "AI investment is tracked against realised business value.",
+    "rec_title": "Track AI value like any investment",
+    "rec_action": "Baseline each use case before launch and report realised value monthly."
+   },
+   "d1": {
+    "text": "Key business data is catalogued with clear owners.",
+    "rec_title": "Catalogue critical data domains",
+    "rec_action": "List the 10 data sets your top use cases need, with owner, location and access route."
+   },
+   "d2": {
+    "text": "Data quality is measured and issues are fixed at the source.",
+    "rec_title": "Introduce data-quality checks",
+    "rec_action": "Add automated completeness and freshness checks on the data feeding your first use cases."
+   },
+   "d3": {
+    "text": "Teams can access the data they need in hours, not weeks.",
+    "rec_title": "Shorten data access",
+    "rec_action": "Create a governed self-service path (request, approve, provision) with a 48-hour target."
+   },
+   "d4": {
+    "text": "Unstructured knowledge (documents, tickets, email) is searchable.",
+    "rec_title": "Index your unstructured knowledge",
+    "rec_action": "Pick one knowledge base and make it searchable with access controls - the base for retrieval-augmented AI."
+   },
+   "t1": {
+    "text": "We have an approved platform to build and run AI workloads.",
+    "rec_title": "Choose an approved AI platform",
+    "rec_action": "Select one cloud or on-premises stack for experimentation and production, with security sign-off."
+   },
+   "t2": {
+    "text": "We can run models on-premises or in a private environment when data requires it.",
+    "rec_title": "Enable private model hosting",
+    "rec_action": "Stand up a local LLM endpoint (e.g. gpt-oss on a GPU server) for data that must not leave your network."
+   },
+   "t3": {
+    "text": "Core systems expose APIs that AI services can integrate with.",
+    "rec_title": "Open integration paths",
+    "rec_action": "Expose the two systems your first use case needs through documented, authenticated APIs."
+   },
+   "t4": {
+    "text": "AI systems are monitored for cost, latency and quality in production.",
+    "rec_title": "Add AI observability",
+    "rec_action": "Log every model call with cost, latency and outcome; alert on drift and spend."
+   },
+   "p1": {
+    "text": "Staff have had practical training on using AI tools safely.",
+    "rec_title": "Run AI literacy training",
+    "rec_action": "Two-hour hands-on sessions for all staff on safe, effective use of approved AI tools."
+   },
+   "p2": {
+    "text": "We have (or can access) people who build and maintain AI solutions.",
+    "rec_title": "Secure AI build capacity",
+    "rec_action": "Combine a small internal core (2-3 people) with a partner for surge capacity."
+   },
+   "p3": {
+    "text": "Business teams co-design AI solutions with technical teams.",
+    "rec_title": "Form fusion teams",
+    "rec_action": "Pair a business owner with a builder for every use case; they share the success metric."
+   },
+   "p4": {
+    "text": "Leaders actively communicate how AI changes roles and work.",
+    "rec_title": "Lead the change story",
+    "rec_action": "Publish how roles evolve with AI, what is protected and how people will be supported."
+   },
+   "g1": {
+    "text": "There is an AI use policy covering acceptable use and data handling.",
+    "rec_title": "Publish an AI acceptable-use policy",
+    "rec_action": "Define what data may go to which AI tools, approved tools, and how to report issues."
+   },
+   "g2": {
+    "text": "AI use cases are risk-assessed before launch (incl. EU AI Act class).",
+    "rec_title": "Introduce an AI risk assessment",
+    "rec_action": "A lightweight pre-launch review: risk class, data, human oversight, fallback. Record it."
+   },
+   "g3": {
+    "text": "Sensitive data is protected before it reaches any model (redaction, residency).",
+    "rec_title": "Protect data before it reaches models",
+    "rec_action": "Redact secrets and personal data automatically and route sensitive work to private models."
+   },
+   "g4": {
+    "text": "AI decisions and model calls are logged and auditable.",
+    "rec_title": "Make AI auditable",
+    "rec_action": "Keep tamper-evident logs of prompts, outputs, approvals and model versions for every AI process."
+   },
+   "v1": {
+    "text": "We have identified specific, high-value AI use cases.",
+    "rec_title": "Run a use-case discovery workshop",
+    "rec_action": "Half-day workshop per function to surface and size 10-15 candidate use cases."
+   },
+   "v2": {
+    "text": "At least one AI use case is live in production.",
+    "rec_title": "Ship a first production use case",
+    "rec_action": "Take the best-scoring use case from pilot to production within 90 days, with a named owner."
+   },
+   "v3": {
+    "text": "Successful pilots are scaled with a repeatable process.",
+    "rec_title": "Create a pilot-to-scale playbook",
+    "rec_action": "Define the gates (value, risk, ops readiness) every pilot passes to scale."
+   },
+   "v4": {
+    "text": "AI is embedded in customer-facing products or services.",
+    "rec_title": "Bring AI to customers",
+    "rec_action": "Design one customer-facing AI feature with clear disclosure and a human escalation path."
+   }
+  },
+  "levels": [
+   {
+    "name": "Exploring",
+    "description": "AI is an idea, not yet a capability."
+   },
+   {
+    "name": "Emerging",
+    "description": "Pockets of experimentation without shared foundations."
+   },
+   {
+    "name": "Developing",
+    "description": "Foundations are forming; value is not yet repeatable."
+   },
+   {
+    "name": "Scaling",
+    "description": "AI delivers value and the organisation is learning to repeat it."
+   },
+   {
+    "name": "Leading",
+    "description": "AI is a managed, measured, differentiating capability."
+   }
+  ],
+  "phases": {
+   "1": {
+    "name": "Foundations",
+    "window": "Days 0-90",
+    "goal": "Ownership, policy, data access and one safe platform."
+   },
+   "2": {
+    "name": "Prove value",
+    "window": "Months 3-6",
+    "goal": "First use case in production with measured value."
+   },
+   "3": {
+    "name": "Scale",
+    "window": "Months 6-12",
+    "goal": "A repeatable path from pilot to production."
+   },
+   "4": {
+    "name": "Differentiate",
+    "window": "Months 12-18",
+    "goal": "AI embedded in products, operations and decisions."
+   }
+  },
+  "scale": [
+   {
+    "label": "Not started",
+    "hint": "Nothing in place, or we don't know"
+   },
+   {
+    "label": "Ad hoc",
+    "hint": "Individuals do it informally"
+   },
+   {
+    "label": "Defined",
+    "hint": "Agreed approach in parts of the business"
+   },
+   {
+    "label": "Managed",
+    "hint": "Company-wide, owned and resourced"
+   },
+   {
+    "label": "Optimised",
+    "hint": "Measured and continuously improved"
+   }
+  ],
+  "industries": [
+   "Financial services",
+   "Healthcare & life sciences",
+   "Manufacturing",
+   "Retail & e-commerce",
+   "Professional services",
+   "Technology & software",
+   "Public sector",
+   "Energy & utilities",
+   "Logistics & transport",
+   "Other"
+  ],
+  "risks": {
+   "uncontrolled": {
+    "title": "Uncontrolled AI use",
+    "detail": "Use cases are moving faster than the rules that govern them: a data-leak or compliance incident is likely before controls catch up."
+   },
+   "leak": {
+    "title": "Sensitive data reaching public models",
+    "detail": "Without redaction or residency controls, staff can paste customer or personal data into external AI tools."
+   },
+   "quality": {
+    "title": "Low-quality outputs",
+    "detail": "Weak data foundations mean AI outputs will be inconsistent; early pilots may fail for data reasons and erode confidence."
+   },
+   "scatter": {
+    "title": "Scattered investment",
+    "detail": "Without a sponsor and portfolio, spend spreads over many small experiments with no path to value."
+   },
+   "adoption": {
+    "title": "Adoption gap",
+    "detail": "Tools may be deployed but not used: people need training and a clear change story."
+   },
+   "regulatory": {
+    "title": "Regulatory exposure",
+    "detail": "Regulated sectors need documented risk classification (e.g. EU AI Act) before deploying AI that affects customers."
+   },
+   "nohost": {
+    "title": "No compliant place to run AI",
+    "detail": "Data must stay on-premises but there is no private model hosting yet - AI work will stall or go around the rules."
+   }
+  },
+  "kpis": {
+   "strategy": "AI initiatives with a named owner and baseline (target 100%)",
+   "data": "Days from data request to access (target < 2)",
+   "tech": "AI workloads running on approved platforms (target 100%)",
+   "talent": "Staff trained on safe AI use (target 80% in 6 months)",
+   "governance": "AI use cases with a recorded risk assessment (target 100%)",
+   "value": "Use cases in production with measured value (target 3 in 12 months)"
+  },
+  "notes": {
+   "unanswered": "{n} question(s) were not answered and were scored as 'Not started'.",
+   "regulated": "{industry} is a regulated sector: governance is weighted x1.5 and data x1.2 in the overall score."
+  },
+  "rec_deferred": "waits for governance/data foundations",
+  "rec_note_t2": "Your data must stay on-premises: private model hosting is a prerequisite.",
+  "council": {
+   "AI Strategy Partner": "AI Strategy Partner",
+   "Data & Platform Architect": "Data & Platform Architect",
+   "Risk & Compliance Lead": "Risk & Compliance Lead",
+   "Value & Finance Analyst": "Value & Finance Analyst",
+   "Change & Talent Lead": "Change & Talent Lead"
+  },
+  "council_steps": {
+   "diagnose": "Diagnose - what the scores and data really say",
+   "prioritise": "Prioritise - the few moves that unlock the most",
+   "roadmap": "Roadmap - first 90 days and the 18-month path"
+  }
+ },
+ "report": {
+  "cover_1": "AI Readiness",
+  "cover_2": "Report",
+  "prepared_for": "Prepared for {name}",
+  "of100": "OF 100",
+  "leadership": "the leadership team",
+  "your_org": "Your organisation",
+  "cover_conf": "Confidential - prepared for {company}. Reference {ref}.",
+  "header": "AI Readiness Report · {company}",
+  "footer": "Confidential · {ref} · {date}",
+  "page": "Page {n}",
+  "exec_kicker": "EXECUTIVE SUMMARY",
+  "exec_title": "{company} is at the {level} stage of AI readiness",
+  "exec_lead": "Overall score {score}/100. {desc} The strongest foundation is {strong} ({ss}); the area holding progress back most is {weak} ({ws}).",
+  "m_where_t": "Where you stand",
+  "m_where": "{level} overall; {n} of {total} dimensions are at Scaling or above.",
+  "m_gap_t": "Biggest gap",
+  "m_gap": "{dim} at {score}/100 - {n} of its 4 practices are not yet in place.",
+  "m_first_t": "First moves",
+  "council_view": "ADVISORY COUNCIL VIEW",
+  "sc_kicker": "SCORECARD",
+  "sc_title": "Readiness by dimension",
+  "sc_lead": "Each dimension is scored from four practices on a 0-4 scale (Not started to Optimised), converted to 0-100. Levels: Exploring <20, Emerging 20-39, Developing 40-59, Scaling 60-79, Leading 80+.",
+  "th_dim": "Dimension",
+  "th_score": "Score",
+  "th_level": "Level",
+  "th_inplace": "In place",
+  "th_gaps": "Gaps",
+  "f_kicker": "FINDINGS",
+  "f_title": "What is holding you back - and what is working",
+  "gaps": "Gaps",
+  "strengths": "Strengths",
+  "not_started": "not started",
+  "ad_hoc": "ad hoc",
+  "partial_all": "Partially in place across the board: the roadmap lifts these to managed practice.",
+  "risks_kicker": "RISKS",
+  "risks_title": "Risks to manage now",
+  "sev_high": "HIGH",
+  "sev_medium": "MEDIUM",
+  "rm_kicker": "ROADMAP",
+  "rm_title": "Your 18-month AI roadmap",
+  "rm_lead": "Sequenced by impact, effort and dependency: governance and data foundations come before scale.",
+  "qw_title": "QUICK WINS - LOW EFFORT, HIGH IMPACT",
+  "phase": "Phase {n}",
+  "th_action": "Action",
+  "th_what": "What to do",
+  "th_effort": "Effort",
+  "th_impact": "Impact",
+  "low": "Low",
+  "medium": "Medium",
+  "high": "High",
+  "overflow": "+{n} further action(s), covered in your review call",
+  "phase_empty": "No gaps fall into this phase: keep the practices in place and measure them.",
+  "c_kicker": "ADVISORY COUNCIL",
+  "c_title": "What the advisory council concluded",
+  "c_lead": "A governed council of specialist perspectives reviewed your scores and documents. Model: {model} via {where}. Each statement is model-written from your data; verify before acting.",
+  "via_lan": "your private network",
+  "via_cloud": "a cloud provider",
+  "next_steps": "Next steps",
+  "c_questions": "Questions for your review call",
+  "d_kicker": "DATA REVIEWED",
+  "d_title": "What you shared with us",
+  "th_file": "File",
+  "th_type": "Type",
+  "th_read": "What we read",
+  "rows_cols": "{rows} rows, {cols} columns",
+  "pages": "{n} pages",
+  "words": "{n} words",
+  "redacted": "{n} sensitive value(s) redacted before analysis",
+  "n_kicker": "NEXT STEPS",
+  "n_title": "Measuring progress and your review call",
+  "kpis_title": "Three KPIs to track from day one",
+  "call_kicker": "YOUR REVIEW CALL",
+  "call_body": "{minutes} minutes with {org}. We will walk through this report, answer questions and agree your first 90 days.",
+  "join": "Join: {url}",
+  "a_kicker": "APPENDIX",
+  "a_title": "Method and provenance",
+  "a_method": "Scores come from your answers through a fixed, published scoring model (four practices per dimension, industry weighting for regulated sectors). Findings, risks and the roadmap are rule-based from those answers. Where an advisory council ran, its text is model-written and labelled as such.",
+  "th_item": "Item",
+  "th_value": "Value",
+  "prov_engine": "Engine",
+  "prov_generated": "Generated",
+  "prov_route": "Analysis route",
+  "prov_residency": "Data residency",
+  "prov_answered": "Questions answered",
+  "prov_model": "Council model",
+  "prov_run": "Council run",
+  "prov_quality": "Council quality",
+  "prov_gov": "Governance",
+  "prov_audit": "Audit log",
+  "prov_cost": "Model cost",
+  "prov_redacted": "Sensitive values redacted",
+  "prov_language": "Report language",
+  "res_local": "on-premises only",
+  "res_cloud": "cloud allowed",
+  "answered_of": "{a} of {b}",
+  "prov_translation": "Translation",
+  "prov_translation_machine": "Machine translation (Claude); native-speaker and legal review pending"
+ },
+ "email": {
+  "subject": "Your AI Readiness Report - {company}",
+  "hi": "Hi {name},",
+  "thanks": "Thank you for completing the AI readiness assessment for {company}.",
+  "score_line": "Your overall score is {score}/100 ({level}). The full report is attached as a PDF.",
+  "qw_line": "Three quick wins you can start this month:",
+  "call_line": "Your review call is booked for {when}. The calendar invite is attached.",
+  "view_online": "You can also view your results online: {url}",
+  "regards": "Best regards,",
+  "html_title": "Your AI Readiness Report",
+  "attached": "Thank you for completing the AI readiness assessment. Your full report is attached.",
+  "out_of": "out of 100",
+  "qw_html": "Quick wins for this month",
+  "call_html": "Your review call",
+  "invite_att": "Calendar invite attached.",
+  "view_btn": "View your results online",
+  "ics_summary": "AI Readiness review - {company}",
+  "ics_desc": "Walk-through of the AI Readiness Report for {company}: scores, findings and your first 90 days.",
+  "ics_location": "Video call - link to follow",
+  "file": "AI-Readiness-Report",
+  "hi_noname": "Hello,"
+ },
+ "ev": {
+  "received": "Assessment received",
+  "reading": "Reading your documents",
+  "read": "Read {file}",
+  "nodocs": "No documents shared - scoring from your answers",
+  "score": "Readiness {score}/100 - {level}",
+  "route_lan": "Using your private (LAN) model",
+  "route_cloud": "Using the cloud model",
+  "route_offline": "No model reachable - rule-based analysis only",
+  "council_start": "Advisory council convened",
+  "view": "{who} weighed in",
+  "juror": "Council agreed: {step}",
+  "council_done": "Council finished",
+  "council_unavail": "Council unavailable - rule-based analysis used",
+  "designing": "Designing your report",
+  "ready": "Report ready",
+  "review": "Report ready for review before it is sent",
+  "emailed": "Report emailed to {to}",
+  "outbox": "Report saved for delivery",
+  "done": "All done",
+  "failed": "Something went wrong while building your report. Your answers are saved and can be re-run.",
+  "skipped_type": "Skipped {name} (unsupported type)",
+  "skipped_big": "Skipped {name} (larger than {mb} MB)",
+  "rerun": "Re-run requested"
+ }
+}

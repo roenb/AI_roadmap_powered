@@ -1,0 +1,540 @@
+{
+ "ui": {
+  "hub_kicker": "Bộ đánh giá",
+  "hub_title": "Chọn bài đánh giá bạn cần",
+  "hub_lead": "Năm bài đánh giá ngắn, có hướng dẫn. Mỗi bài tự điều chỉnh theo quy mô, ngành và công cụ của doanh nghiệp, kết thúc bằng báo cáo PDF riêng và một cuộc gọi trao đổi tùy chọn.",
+  "start": "Bắt đầu",
+  "minutes": "{n} phút",
+  "questions": "{n} câu hỏi",
+  "standards_label": "Đối chiếu với",
+  "readiness_title": "Mức sẵn sàng AI",
+  "readiness_sub": "Vị trí của bạn về chiến lược, dữ liệu, công nghệ, con người, quản trị và giá trị.",
+  "profile_title": "Về tổ chức của bạn",
+  "profile_lead": "Các câu trả lời này điều chỉnh câu hỏi, gợi ý công cụ và báo cáo.",
+  "employees_label": "Số nhân viên",
+  "size_label": "Quy mô doanh nghiệp",
+  "industry_label": "Ngành",
+  "region_label": "Khu vực chính",
+  "role_label": "Vai trò của bạn với AI",
+  "residency_label": "Dữ liệu của bạn được phép xử lý ở đâu?",
+  "uses_label": "Bạn dùng (hoặc dự định dùng) AI để làm gì?",
+  "tools_title": "Công cụ bạn dùng",
+  "tools_lead": "Chạm để chọn. Gợi ý phù hợp với quy mô và ngân sách; hãy gõ thêm nếu còn thiếu.",
+  "add_custom": "Thêm",
+  "custom_placeholder": "Nhập tên sản phẩm...",
+  "match_hint": "Có phải ý bạn là:",
+  "above_size": "thường do tổ chức lớn hơn sử dụng",
+  "below_size": "thường do tổ chức nhỏ hơn sử dụng",
+  "cost_flag": "thường vượt ngân sách ở quy mô của bạn",
+  "badge_us": "Nhà cung cấp Mỹ",
+  "badge_eu": "EU",
+  "badge_europe": "Châu Âu",
+  "badge_self": "tự lưu trữ được",
+  "badge_oss": "mã nguồn mở",
+  "skipped_title": "Đã bỏ qua cho bạn",
+  "skipped_lead": "{n} câu hỏi không áp dụng cho hồ sơ của bạn.",
+  "na": "Không áp dụng",
+  "followups_title": "Vài câu hỏi bổ sung nhanh",
+  "followups_lead": "Được chọn từ câu trả lời của bạn. Không bắt buộc.",
+  "ranker_on": "Gợi ý được sắp xếp bởi mô hình trên thiết bị",
+  "ranker_off": "Gợi ý được sắp xếp theo mức phổ biến ở quy mô của bạn",
+  "ranker_loading": "Đang tải mô hình trên thiết bị...",
+  "ranker_enable": "Dùng AI trên thiết bị để sắp xếp gợi ý",
+  "content_en_notice": "Câu hỏi của bài đánh giá này hiển thị bằng tiếng Anh; bản dịch đang được thực hiện.",
+  "next": "Tiếp",
+  "back": "Quay lại",
+  "submit": "Tạo báo cáo của tôi",
+  "progress": "Đã trả lời {a}/{b}",
+  "all_assessments": "Tất cả bài đánh giá",
+  "selected": "đã chọn",
+  "remove": "Xóa",
+  "custom_tag": "tự nhập",
+  "profile_hint_micro": "Với doanh nghiệp quy mô như bạn, chúng tôi bỏ qua câu hỏi chỉ dành cho tập đoàn lớn và gợi ý công cụ vừa ngân sách.",
+  "details_title": "Thông tin liên hệ",
+  "ranker_unverified": "Mô hình demo chưa được kiểm chứng: chưa vượt được thứ tự theo mức phổ biến trên bộ kiểm thử của chúng tôi.",
+  "why_title": "Vì sao chúng tôi hỏi",
+  "why_lead": "Câu hỏi này cung cấp bằng chứng cho:",
+  "levels_title": "Ý nghĩa các mức trả lời",
+  "autosave": "Tự động lưu trên thiết bị này. Bạn có thể đóng trang và tiếp tục sau.",
+  "time_left": "Còn khoảng {n} phút",
+  "kbd_hint": "Mẹo: dùng phím mũi tên để chuyển giữa các câu trả lời.",
+  "info": "Thêm thông tin",
+  "help_size": "Dựa vào quy mô, chúng tôi bỏ qua câu hỏi chỉ dành cho tổ chức lớn và gợi ý công cụ vừa ngân sách.",
+  "help_role": "Bên triển khai: bạn dùng hệ thống AI do người khác làm. Nhà cung cấp: bạn phát triển AI hoặc đưa ra thị trường dưới tên mình (Đạo luật AI của EU). Nhiều công ty là cả hai.",
+  "help_residency": "Nơi AI được phép xử lý dữ liệu. \"Chỉ EU\" và \"chỉ hệ thống của chúng tôi\" thay đổi gợi ý công cụ và câu hỏi về chủ quyền.",
+  "help_uses": "Lĩnh vực có dấu ▲ là rủi ro cao theo Phụ lục III của Đạo luật AI EU; chúng bổ sung câu hỏi về đánh giá tác động và giám sát của con người.",
+  "help_tools": "Công cụ bạn chọn định hướng câu hỏi (ví dụ nhà cung cấp Mỹ thêm câu hỏi về CLOUD Act) và các phương án thay thế trong báo cáo. Không nội dung nào bạn gõ được gửi tới mô hình AI.",
+  "help_na": "Chỉ chọn khi thực hành này không thể tồn tại trong tổ chức của bạn, không phải khi đơn giản là còn thiếu.",
+  "help_followups": "Các câu này không thay đổi điểm số; chúng bổ sung bối cảnh cho báo cáo và cuộc trao đổi.",
+  "tip_us": "Nhà cung cấp có trụ sở tại Mỹ: dữ liệu của bạn có thể chịu CLOUD Act.",
+  "tip_eu": "Nhà cung cấp có trụ sở tại EU.",
+  "tip_europe": "Nhà cung cấp châu Âu ngoài EU (ví dụ Thụy Sĩ, Anh).",
+  "tip_self": "Có thể chạy trên máy chủ của bạn hoặc đám mây bạn chọn.",
+  "tip_oss": "Mã nguồn được cấp phép mở.",
+  "tip_size": "Thường do tổ chức có quy mô khác lựa chọn; vẫn ổn nếu bạn đang dùng.",
+  "tour_title": "Cách thức hoạt động",
+  "tour_1": "Về tổ chức của bạn – 1 phút",
+  "tour_2": "Chạm vào công cụ bạn dùng",
+  "tour_3": "Trả lời theo lĩnh vực – chúng tôi bỏ qua phần không áp dụng",
+  "tour_4": "Nhận báo cáo, lộ trình và cuộc gọi trao đổi tùy chọn",
+  "glossary": "Thuật ngữ",
+  "selection_title": "Lựa chọn của bạn ({n})",
+  "selection_empty": "Chưa chọn gì – chạm vào các mục bên dưới hoặc nhập tên sản phẩm.",
+  "size_chosen": "Quy mô đã chọn: {band}",
+  "ranker_server": "Gợi ý được sắp xếp bởi mô hình trên máy chủ"
+ },
+ "options": {
+  "bands": {
+   "micro": "1-9 người",
+   "small": "10-49",
+   "medium": "50-249",
+   "large": "250-999",
+   "enterprise": "1.000+"
+  },
+  "roles": {
+   "none": "Chúng tôi chưa dùng AI",
+   "deployer": "Chúng tôi dùng AI của bên khác",
+   "provider": "Chúng tôi phát triển sản phẩm AI cho người khác",
+   "both": "Cả hai: dùng và phát triển AI"
+  },
+  "residency": {
+   "cloud_ok": "Bất kỳ đám mây đáng tin cậy",
+   "eu_only": "Chỉ nhà cung cấp EU / châu Âu",
+   "local_only": "Chỉ trên hệ thống của chúng tôi"
+  },
+  "regions": {
+   "EU": "Liên minh châu Âu",
+   "UK": "Vương quốc Anh",
+   "CH": "Thụy Sĩ",
+   "US": "Hoa Kỳ",
+   "APAC": "Châu Á - Thái Bình Dương",
+   "MEA": "Trung Đông & châu Phi",
+   "LATAM": "Mỹ Latinh",
+   "Other": "Khác"
+  },
+  "uses": {
+   "productivity": "Soạn thảo & năng suất",
+   "coding": "Phát triển phần mềm",
+   "analytics": "Phân tích & dự báo",
+   "content": "Nội dung marketing",
+   "chatbot": "Chatbot khách hàng",
+   "hr": "Tuyển dụng / nhân sự",
+   "credit": "Quyết định tín dụng hoặc bảo hiểm",
+   "education": "Giáo dục / thi cử",
+   "biometrics": "Sinh trắc học",
+   "essential": "Tiếp cận dịch vụ thiết yếu",
+   "safety": "Thành phần an toàn"
+  },
+  "groups": {
+   "business_apps": "Phần mềm doanh nghiệp (ERP, kế toán, nhân sự)",
+   "crm": "CRM và marketing",
+   "collaboration": "Cộng tác và năng suất",
+   "ai_assistants": "Trợ lý AI",
+   "ai_platforms": "Mô hình và nền tảng AI",
+   "cloud": "Đám mây và lưu trữ",
+   "security": "Công cụ bảo mật",
+   "identity": "Định danh và đăng nhập",
+   "data": "Dữ liệu và phân tích"
+  },
+  "reasons": {
+   "size": "không phù hợp với quy mô của bạn",
+   "builds": "chỉ áp dụng nếu bạn tự phát triển hoặc vận hành AI",
+   "us": "chỉ áp dụng với nhà cung cấp có trụ sở ngoài EU",
+   "people": "chỉ áp dụng với AI liên quan đến con người hoặc lĩnh vực rủi ro cao",
+   "regulated": "chỉ áp dụng cho ngành được quản lý hoặc thuộc NIS2",
+   "residency": "không phù hợp với lựa chọn lưu trú dữ liệu",
+   "genai": "chỉ áp dụng nếu bạn dùng AI tạo sinh",
+   "profile": "không phù hợp với hồ sơ của bạn"
+  },
+  "fu_options": {
+   "yes": "Có",
+   "no": "Không",
+   "unknown": "Không rõ",
+   "planned": "Đã lên kế hoạch",
+   "unsure": "Chưa chắc"
+  }
+ },
+ "report": {
+  "std_kicker": "Tiêu chuẩn",
+  "std_title": "Câu trả lời của bạn đối chiếu với các tiêu chuẩn",
+  "std_lead": "Mỗi câu hỏi gắn với các biện pháp kiểm soát trong tiêu chuẩn dưới đây. Trạng thái dựa trên câu trả lời của bạn; đây là tự đánh giá, không phải kiểm toán hay tư vấn pháp lý.",
+  "th_standard": "Tiêu chuẩn",
+  "th_control": "Kiểm soát",
+  "th_status": "Trạng thái",
+  "th_gaps_n": "Thiếu",
+  "th_partial_n": "Một phần",
+  "th_inplace_n": "Đã có",
+  "st_gap": "Thiếu",
+  "st_partial": "Một phần",
+  "st_in place": "Đã có",
+  "st_n/a": "N/A",
+  "tools_kicker": "Bức tranh công cụ",
+  "tools_title": "Các công cụ bạn đã nêu",
+  "th_tool": "Công cụ",
+  "th_category": "Loại",
+  "th_jurisdiction": "Thẩm quyền pháp lý",
+  "th_note": "Ghi chú",
+  "j_us": "Mỹ (CLOUD Act)",
+  "j_eu": "EU",
+  "j_europe": "Châu Âu (ngoài EU)",
+  "j_self": "Tự lưu trữ",
+  "j_other": "Khác",
+  "alt_title": "Lựa chọn thay thế châu Âu và tự lưu trữ",
+  "alt_lead": "Các lựa chọn cùng loại phù hợp quy mô và ngân sách. Để so sánh, không phải khuyến nghị.",
+  "skipped_title": "Câu hỏi được lược bỏ theo hồ sơ",
+  "fu_title": "Câu trả lời bổ sung của bạn",
+  "disclaimer": "Báo cáo này là bản tự đánh giá có cấu trúc dựa trên câu trả lời của bạn. Đây không phải tư vấn pháp lý và không chứng nhận tuân thủ bất kỳ luật hay tiêu chuẩn nào. Các mốc thời gian theo Đạo luật AI của EU đã được sửa đổi bởi AI Omnibus (hiệu lực từ 27/07/2026).",
+  "typed": "do bạn nhập",
+  "core": {
+   "header": "{title} · {company}",
+   "exec_title": "{company} đang ở mức {level}",
+   "m_where": "Tổng thể {level}; {n}/{total} lĩnh vực đạt mức thứ tư trở lên.",
+   "m_gap": "{dim} đạt {score}/100 - {n} thực hành chưa có.",
+   "sc_title": "Mức trưởng thành theo lĩnh vực",
+   "sc_lead": "Mỗi lĩnh vực được chấm từ các thực hành theo thang 0-4, quy đổi sang 0-100. Câu hỏi không áp dụng cho hồ sơ của bạn được loại bỏ và trọng số còn lại được chuẩn hóa lại.",
+   "rm_lead": "Sắp xếp theo tác động, công sức và thứ tự phụ thuộc giữa các kiểm soát.",
+   "a_method": "Điểm số được tính từ câu trả lời qua một mô hình cố định, công khai. Câu hỏi hiển thị chỉ phụ thuộc vào hồ sơ của bạn (quy mô, ngành, vai trò, công cụ), không bao giờ do mô hình AI quyết định. Mỗi câu hỏi gắn với kiểm soát trong các tiêu chuẩn nêu trên; ánh xạ mang tính tham khảo, không phải diễn giải pháp lý."
+  },
+  "recs_en": "Khuyến nghị, rủi ro và chỉ số KPI trong báo cáo này được viết bằng tiếng Anh."
+ },
+ "assessments": {
+  "security": {
+   "title": "Mức trưởng thành bảo mật AI",
+   "subtitle": "Mức độ bạn bảo vệ dữ liệu, mô hình và ứng dụng phía sau việc dùng AI.",
+   "story": "Kẻ tấn công nay nhắm vào prompt, plugin và dữ liệu huấn luyện. Bài đánh giá này kiểm tra các biện pháp ngăn AI trở thành lối vào dễ nhất.",
+   "cover": [
+    "Bảo mật AI",
+    "Đánh giá mức trưởng thành"
+   ],
+   "dims": {
+    "inventory": "Quản trị & danh mục",
+    "data": "Bảo vệ dữ liệu & truy cập",
+    "appsec": "Bảo mật ứng dụng LLM",
+    "ops": "Phát hiện, kiểm thử & ứng phó"
+   },
+   "levels": [
+    [
+     "Khởi đầu",
+     "AI được dùng mà không có biện pháp bảo mật dành riêng."
+    ],
+    [
+     "Nhận thức",
+     "Rủi ro đã được nhận diện; kiểm soát còn tùy tiện, phụ thuộc cá nhân."
+    ],
+    [
+     "Xác định",
+     "Các kiểm soát cốt lõi đã được văn bản hóa và áp dụng một phần."
+    ],
+    [
+     "Quản lý",
+     "Kiểm soát áp dụng cho mọi hệ thống AI, có người phụ trách và giám sát."
+    ],
+    [
+     "Kiên cường",
+     "Bảo mật AI được kiểm thử đối kháng, đo lường và cải tiến liên tục."
+    ]
+   ]
+  },
+  "sovereignty": {
+   "title": "Mức phù hợp AI chủ quyền",
+   "subtitle": "Bạn cần bao nhiêu quyền kiểm soát về nơi và ai vận hành AI của mình, và bạn đang có bao nhiêu.",
+   "story": "Chủ quyền là quyết định kinh doanh, không phải khẩu hiệu. Chúng tôi cân nhắc dữ liệu, khách hàng, cơ quan quản lý và ngân sách so với mức phụ thuộc nhà cung cấp hiện nay.",
+   "cover": [
+    "AI chủ quyền",
+    "Đánh giá mức phù hợp"
+   ],
+   "dims": {
+    "jurisdiction": "Lưu trú dữ liệu & thẩm quyền pháp lý",
+    "autonomy": "Tự chủ kỹ thuật",
+    "dependence": "Phụ thuộc nhà cung cấp & phương án rút lui",
+    "fit": "Phù hợp kinh doanh"
+   },
+   "levels": [
+    [
+     "Phụ thuộc",
+     "AI chạy ở nơi nhà cung cấp đặt; chưa xét đến chủ quyền."
+    ],
+    [
+     "Nhận thức",
+     "Đã biết rủi ro pháp lý và phụ thuộc nhưng chưa quản lý."
+    ],
+    [
+     "Chọn lọc",
+     "Khối lượng nhạy cảm có phương án chủ quyền; phần còn lại tùy tiện."
+    ],
+    [
+     "Kiểm soát",
+     "Bạn chọn nơi chạy AI theo phân loại dữ liệu, có lộ trình rút lui đã thử."
+    ],
+    [
+     "Chủ quyền",
+     "Chủ quyền là năng lực được thiết kế và là giá trị mang lại cho khách hàng."
+    ]
+   ]
+  },
+  "governance": {
+   "title": "Mức trưởng thành quản trị AI",
+   "subtitle": "Quy tắc, vai trò và bằng chứng cho AI có trách nhiệm, đối chiếu với Đạo luật AI EU, GDPR, ISO/IEC 42001 và NIST AI RMF.",
+   "story": "Cơ quan quản lý và khách hàng giờ đòi bằng chứng, không phải nguyên tắc. Bài đánh giá này cho thấy bạn còn cách bao xa với quản trị có thể chứng minh.",
+   "cover": [
+    "Quản trị AI",
+    "Đánh giá mức trưởng thành"
+   ],
+   "dims": {
+    "accountability": "Trách nhiệm & chính sách",
+    "risk": "Phân loại rủi ro & tuân thủ",
+    "lifecycle": "Kiểm soát vòng đời",
+    "assurance": "Giám sát & bảo đảm"
+   },
+   "levels": [
+    [
+     "Chưa quản lý",
+     "AI được áp dụng không có quy tắc, vai trò hay hồ sơ."
+    ],
+    [
+     "Khởi đầu",
+     "Có một số quy tắc; trách nhiệm và hồ sơ còn rời rạc."
+    ],
+    [
+     "Xác định",
+     "Đã có chính sách, vai trò và sổ đăng ký; kiểm soát chưa đồng đều."
+    ],
+    [
+     "Quản lý",
+     "AI được quản trị qua hệ thống quản lý vận hành thực tế, có bằng chứng."
+    ],
+    [
+     "Bảo đảm",
+     "Quản trị được kiểm toán, đo lường và sẵn sàng chứng nhận (vd. ISO/IEC 42001)."
+    ]
+   ]
+  },
+  "innovation": {
+   "title": "Văn hóa đổi mới",
+   "subtitle": "Con người, lãnh đạo và quy trình có biến ý tưởng AI thành giá trị hay không, dựa trên ISO 56002 và nghiên cứu về an toàn tâm lý.",
+   "story": "Công cụ không tự đổi mới; con người mới làm được. Bài đánh giá xem xét lãnh đạo, sự an toàn để thử nghiệm, quy trình và học hỏi.",
+   "cover": [
+    "Văn hóa đổi mới",
+    "Đánh giá"
+   ],
+   "dims": {
+    "leadership": "Lãnh đạo & định hướng",
+    "safety": "Con người & an toàn tâm lý",
+    "process": "Quy trình & thử nghiệm",
+    "learning": "Học hỏi & đo lường"
+   },
+   "levels": [
+    [
+     "Tĩnh",
+     "Ý tưởng mới hiếm khi xuất hiện hoặc tồn tại."
+    ],
+    [
+     "Tò mò",
+     "Cá nhân thử nghiệm; tổ chức chưa học được từ đó."
+    ],
+    [
+     "Thử nghiệm",
+     "Thử nghiệm có cấu trúc nhất định và được lãnh đạo ủng hộ."
+    ],
+    [
+     "Hệ thống",
+     "Đổi mới được quản lý như một quy trình có thời gian, ngân sách và chỉ số."
+    ],
+    [
+     "Thích ứng",
+     "Học nhanh là cách làm việc; AI khuếch đại điều đó."
+    ]
+   ]
+  }
+ },
+ "phases": {
+  "1": [
+   "Nền tảng",
+   "Ngày 0-90"
+  ],
+  "2": [
+   "Xây dựng",
+   "Tháng 3-6"
+  ],
+  "3": [
+   "Củng cố",
+   "Tháng 6-12"
+  ],
+  "4": [
+   "Bảo đảm",
+   "Tháng 12-18"
+  ]
+ },
+ "email": {
+  "subject": "Báo cáo {title} của bạn - {company}",
+  "thanks": "Cảm ơn bạn đã hoàn thành bài đánh giá “{title}” cho {company}.",
+  "attached": "Cảm ơn bạn đã hoàn thành bài đánh giá “{title}”. Báo cáo đầy đủ được đính kèm.",
+  "ics_summary": "Trao đổi {title} - {company}",
+  "ics_desc": "Cùng xem báo cáo “{title}” cho {company}: điểm số, phát hiện và 90 ngày đầu tiên."
+ },
+ "notes": {
+  "unanswered": "{n} câu hỏi chưa trả lời được tính ở mức thấp nhất.",
+  "tailored": "{n} câu hỏi được bỏ qua vì không áp dụng cho hồ sơ của bạn; trọng số đã được chuẩn hóa lại.",
+  "na": "{n} câu hỏi được đánh dấu không áp dụng.",
+  "regulated": "{industry} là ngành được quản lý: các khía cạnh rủi ro và dữ liệu có trọng số cao hơn."
+ },
+ "glossary": {
+  "prompt_injection": {
+   "term": "Chèn prompt",
+   "def": "Chỉ dẫn ẩn hoặc độc hại trong dữ liệu nhập hay tài liệu mà AI đọc, khiến AI bỏ qua quy tắc hoặc làm lộ dữ liệu.",
+   "aliases": [
+    "chèn prompt"
+   ]
+  },
+  "rag": {
+   "term": "RAG",
+   "def": "Sinh nội dung có truy xuất: AI tra cứu tài liệu của bạn và trả lời dựa trên đó.",
+   "aliases": [
+    "RAG"
+   ]
+  },
+  "sso": {
+   "term": "SSO",
+   "def": "Đăng nhập một lần: một tài khoản công ty cho nhiều công cụ, quản lý tập trung.",
+   "aliases": [
+    "SSO"
+   ]
+  },
+  "mfa": {
+   "term": "MFA",
+   "def": "Xác thực đa yếu tố: bằng chứng thứ hai như mã ứng dụng hoặc khóa, ngoài mật khẩu.",
+   "aliases": [
+    "MFA"
+   ]
+  },
+  "secrets_manager": {
+   "term": "Trình quản lý bí mật",
+   "def": "Kho lưu khóa API và mật khẩu đã mã hóa, kiểm soát truy cập và xoay vòng chúng.",
+   "aliases": [
+    "trình quản lý bí mật"
+   ]
+  },
+  "red_team": {
+   "term": "Red teaming",
+   "def": "Chủ động tấn công hệ thống của mình như đối thủ để tìm điểm yếu trước người khác.",
+   "aliases": [
+    "red teaming",
+    "kiểm thử đối kháng"
+   ]
+  },
+  "dpia": {
+   "term": "DPIA",
+   "def": "Đánh giá tác động bảo vệ dữ liệu theo Điều 35 GDPR, bắt buộc với xử lý dữ liệu cá nhân rủi ro cao.",
+   "aliases": [
+    "DPIA"
+   ]
+  },
+  "fria": {
+   "term": "FRIA",
+   "def": "Đánh giá tác động quyền cơ bản theo Điều 27 Đạo luật AI EU cho một số bên triển khai AI rủi ro cao.",
+   "aliases": [
+    "FRIA"
+   ]
+  },
+  "cloud_act": {
+   "term": "CLOUD Act",
+   "def": "Luật Mỹ cho phép cơ quan chức năng Mỹ yêu cầu nhà cung cấp Mỹ giao dữ liệu, kể cả khi lưu ở nước ngoài.",
+   "aliases": [
+    "CLOUD Act"
+   ]
+  },
+  "open_weight": {
+   "term": "Mô hình trọng số mở",
+   "def": "Mô hình được công bố trọng số đã huấn luyện, có thể chạy trên hạ tầng của bạn.",
+   "aliases": [
+    "trọng số mở"
+   ]
+  },
+  "qms": {
+   "term": "Hệ thống quản lý chất lượng",
+   "def": "Quy trình bằng văn bản bảo đảm hệ thống AI được thiết kế, kiểm thử và thay đổi có kiểm soát (Điều 17 Đạo luật AI EU).",
+   "aliases": [
+    "hệ thống quản lý chất lượng"
+   ]
+  },
+  "high_risk": {
+   "term": "AI rủi ro cao",
+   "def": "AI dùng trong các lĩnh vực được Đạo luật AI EU liệt kê (tuyển dụng, tín dụng, giáo dục, hạ tầng trọng yếu) với nghĩa vụ nghiêm ngặt.",
+   "aliases": [
+    "rủi ro cao"
+   ]
+  },
+  "ai_agent": {
+   "term": "Tác tử AI",
+   "def": "Hệ thống AI tự thực hiện hành động, như gửi email hoặc sửa bản ghi.",
+   "aliases": [
+    "tác tử"
+   ]
+  },
+  "drift": {
+   "term": "Độ trôi",
+   "def": "Khi kết quả của hệ thống AI kém dần theo thời gian do dữ liệu hoặc cách dùng thay đổi.",
+   "aliases": [
+    "độ trôi"
+   ]
+  },
+  "ai_literacy": {
+   "term": "Hiểu biết về AI",
+   "def": "Đủ kiến thức để dùng AI an toàn và đánh giá kết quả; bắt buộc theo Điều 4 Đạo luật AI EU.",
+   "aliases": [
+    "hiểu biết về AI"
+   ]
+  },
+  "subprocessor": {
+   "term": "Bên xử lý phụ",
+   "def": "Công ty mà nhà cung cấp của bạn dùng để xử lý dữ liệu, như đơn vị lưu trữ đám mây.",
+   "aliases": [
+    "bên xử lý phụ"
+   ]
+  },
+  "customer_keys": {
+   "term": "Khóa do khách hàng quản lý",
+   "def": "Khóa mã hóa do bạn kiểm soát, nên nhà cung cấp không đọc được dữ liệu nếu không có bạn.",
+   "aliases": [
+    "do khách hàng quản lý"
+   ]
+  },
+  "poisoning": {
+   "term": "Đầu độc dữ liệu",
+   "def": "Thao túng dữ liệu huấn luyện hoặc tham chiếu để AI học hành vi sai hoặc có hại.",
+   "aliases": [
+    "đầu độc"
+   ]
+  }
+ },
+ "standards_short": {
+  "EUAIA": "Đạo luật AI của EU",
+  "GDPR": "GDPR",
+  "ISO42001": "ISO/IEC 42001",
+  "ISO23894": "ISO/IEC 23894",
+  "ISO27001": "ISO/IEC 27001",
+  "NISTRMF": "NIST AI RMF",
+  "NISTCSF": "NIST CSF 2.0",
+  "OWASPLLM": "OWASP LLM Top 10",
+  "ATLAS": "MITRE ATLAS",
+  "NIS2": "NIS2",
+  "DORA": "DORA",
+  "DATAACT": "Đạo luật Dữ liệu EU",
+  "GAIAX": "Gaia-X",
+  "EUCS": "EUCS / C5 / SecNumCloud",
+  "OECD": "Nguyên tắc AI của OECD",
+  "ISO38507": "ISO/IEC 38507",
+  "ISO56002": "ISO 56001/56002",
+  "BMC": "Business Model Canvas",
+  "PSYSAFE": "An toàn tâm lý",
+  "WCAG": "WCAG 2.2"
+ },
+ "clause_words": {
+  "Art.": "Điều",
+  "Annex": "Phụ lục",
+  "Clauses": "Điều khoản",
+  "Clause": "Điều khoản",
+  "Labels": "Nhãn",
+  "Principles": "Nguyên tắc"
+ }
+}

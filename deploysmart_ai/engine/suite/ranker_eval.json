@@ -1,0 +1,512 @@
+{
+ "schema": "deploysmart.ranker_eval/1",
+ "metric": "NDCG@5 over allowed chips",
+ "note": "Labels are expert judgement of the tools a company with this profile most likely uses. The prior is the catalogue popularity order; any model must beat it to be enabled.",
+ "cases": [
+  {
+   "id": "de-micro-acct",
+   "profile": {
+    "size_band": "micro",
+    "region": "EU",
+    "industry": "Professional services"
+   },
+   "group": "business_apps",
+   "relevant": [
+    "datev",
+    "lexware",
+    "sevdesk"
+   ],
+   "why": "German micro firms run DATEV-linked bookkeeping"
+  },
+  {
+   "id": "uk-micro-acct",
+   "profile": {
+    "size_band": "micro",
+    "region": "UK",
+    "industry": "Retail & e-commerce"
+   },
+   "group": "business_apps",
+   "relevant": [
+    "xero",
+    "quickbooks",
+    "sage"
+   ],
+   "why": "UK micro: Xero/QuickBooks/Sage"
+  },
+  {
+   "id": "us-small-acct",
+   "profile": {
+    "size_band": "small",
+    "region": "US",
+    "industry": "Professional services"
+   },
+   "group": "business_apps",
+   "relevant": [
+    "quickbooks",
+    "netsuite",
+    "xero"
+   ],
+   "why": "US small"
+  },
+  {
+   "id": "eu-medium-erp",
+   "profile": {
+    "size_band": "medium",
+    "region": "EU",
+    "industry": "Manufacturing"
+   },
+   "group": "business_apps",
+   "relevant": [
+    "dynamics_bc",
+    "sap_business_one",
+    "odoo",
+    "datev"
+   ],
+   "why": "Mid-market manufacturing"
+  },
+  {
+   "id": "ent-erp",
+   "profile": {
+    "size_band": "enterprise",
+    "region": "EU",
+    "industry": "Manufacturing"
+   },
+   "group": "business_apps",
+   "relevant": [
+    "sap_s4hana",
+    "sap_successfactors",
+    "workday",
+    "dynamics_fo"
+   ],
+   "why": "Enterprise ERP/HR"
+  },
+  {
+   "id": "large-us-erp",
+   "profile": {
+    "size_band": "large",
+    "region": "US",
+    "industry": "Financial services"
+   },
+   "group": "business_apps",
+   "relevant": [
+    "oracle_fusion",
+    "workday",
+    "sap_s4hana"
+   ],
+   "why": "US large"
+  },
+  {
+   "id": "micro-crm",
+   "profile": {
+    "size_band": "micro",
+    "region": "EU",
+    "industry": "Professional services"
+   },
+   "group": "crm",
+   "relevant": [
+    "hubspot",
+    "pipedrive",
+    "brevo"
+   ],
+   "why": "Micro CRM"
+  },
+  {
+   "id": "ent-crm",
+   "profile": {
+    "size_band": "enterprise",
+    "region": "US",
+    "industry": "Technology & software"
+   },
+   "group": "crm",
+   "relevant": [
+    "salesforce",
+    "dynamics_sales",
+    "hubspot"
+   ],
+   "why": "Enterprise CRM"
+  },
+  {
+   "id": "medium-crm-eu",
+   "profile": {
+    "size_band": "medium",
+    "region": "EU",
+    "industry": "Retail & e-commerce",
+    "residency": "eu_only"
+   },
+   "group": "crm",
+   "relevant": [
+    "hubspot",
+    "salesforce",
+    "brevo"
+   ],
+   "why": "EU retail CRM"
+  },
+  {
+   "id": "micro-collab",
+   "profile": {
+    "size_band": "micro",
+    "region": "EU",
+    "industry": "Other"
+   },
+   "group": "collaboration",
+   "relevant": [
+    "m365",
+    "google_ws",
+    "slack"
+   ],
+   "why": "Micro suites"
+  },
+  {
+   "id": "public-collab",
+   "profile": {
+    "size_band": "large",
+    "region": "EU",
+    "industry": "Public sector",
+    "residency": "eu_only"
+   },
+   "group": "collaboration",
+   "relevant": [
+    "opendesk",
+    "nextcloud",
+    "m365"
+   ],
+   "why": "German public sector sovereign workplace"
+  },
+  {
+   "id": "local-collab",
+   "profile": {
+    "size_band": "medium",
+    "region": "EU",
+    "industry": "Healthcare & life sciences",
+    "residency": "local_only"
+   },
+   "group": "collaboration",
+   "relevant": [
+    "nextcloud",
+    "m365",
+    "opendesk"
+   ],
+   "why": "On-prem preference"
+  },
+  {
+   "id": "tech-collab",
+   "profile": {
+    "size_band": "medium",
+    "region": "US",
+    "industry": "Technology & software"
+   },
+   "group": "collaboration",
+   "relevant": [
+    "slack",
+    "atlassian",
+    "google_ws",
+    "notion"
+   ],
+   "why": "Tech companies"
+  },
+  {
+   "id": "micro-ai",
+   "profile": {
+    "size_band": "micro",
+    "region": "EU",
+    "industry": "Professional services"
+   },
+   "group": "ai_assistants",
+   "relevant": [
+    "chatgpt",
+    "deepl",
+    "claude",
+    "m365_copilot"
+   ],
+   "why": "Micro assistants"
+  },
+  {
+   "id": "eu-ai-sov",
+   "profile": {
+    "size_band": "medium",
+    "region": "EU",
+    "industry": "Public sector",
+    "residency": "eu_only"
+   },
+   "group": "ai_assistants",
+   "relevant": [
+    "le_chat",
+    "deepl",
+    "aleph_alpha"
+   ],
+   "why": "EU-only assistants"
+  },
+  {
+   "id": "ent-ai",
+   "profile": {
+    "size_band": "enterprise",
+    "region": "US",
+    "industry": "Financial services"
+   },
+   "group": "ai_assistants",
+   "relevant": [
+    "m365_copilot",
+    "chatgpt",
+    "github_copilot",
+    "claude"
+   ],
+   "why": "Enterprise assistants"
+  },
+  {
+   "id": "dev-ai",
+   "profile": {
+    "size_band": "small",
+    "region": "EU",
+    "industry": "Technology & software",
+    "ai_role": "provider"
+   },
+   "group": "ai_assistants",
+   "relevant": [
+    "github_copilot",
+    "chatgpt",
+    "claude"
+   ],
+   "why": "Dev shop"
+  },
+  {
+   "id": "local-plat",
+   "profile": {
+    "size_band": "medium",
+    "region": "EU",
+    "industry": "Healthcare & life sciences",
+    "residency": "local_only",
+    "ai_role": "both"
+   },
+   "group": "ai_platforms",
+   "relevant": [
+    "selfhosted_llm",
+    "hf",
+    "mistral_api"
+   ],
+   "why": "Local-only platforms"
+  },
+  {
+   "id": "eu-plat",
+   "profile": {
+    "size_band": "medium",
+    "region": "EU",
+    "industry": "Financial services",
+    "residency": "eu_only",
+    "ai_role": "provider"
+   },
+   "group": "ai_platforms",
+   "relevant": [
+    "azure_openai",
+    "mistral_api",
+    "stackit",
+    "ionos_ai"
+   ],
+   "why": "EU platform"
+  },
+  {
+   "id": "us-plat",
+   "profile": {
+    "size_band": "large",
+    "region": "US",
+    "industry": "Technology & software",
+    "ai_role": "provider"
+   },
+   "group": "ai_platforms",
+   "relevant": [
+    "azure_openai",
+    "aws_bedrock",
+    "openai_api",
+    "anthropic_api"
+   ],
+   "why": "US platform"
+  },
+  {
+   "id": "micro-plat",
+   "profile": {
+    "size_band": "micro",
+    "region": "EU",
+    "industry": "Technology & software",
+    "ai_role": "provider"
+   },
+   "group": "ai_platforms",
+   "relevant": [
+    "openai_api",
+    "anthropic_api",
+    "mistral_api",
+    "selfhosted_llm"
+   ],
+   "why": "Micro builders"
+  },
+  {
+   "id": "micro-cloud",
+   "profile": {
+    "size_band": "micro",
+    "region": "EU",
+    "industry": "Technology & software"
+   },
+   "group": "cloud",
+   "relevant": [
+    "hetzner",
+    "onprem",
+    "ovhcloud",
+    "ionos"
+   ],
+   "why": "Micro hosting"
+  },
+  {
+   "id": "ent-cloud",
+   "profile": {
+    "size_band": "enterprise",
+    "region": "US",
+    "industry": "Retail & e-commerce"
+   },
+   "group": "cloud",
+   "relevant": [
+    "aws",
+    "azure",
+    "gcp"
+   ],
+   "why": "Hyperscalers"
+  },
+  {
+   "id": "public-cloud",
+   "profile": {
+    "size_band": "enterprise",
+    "region": "EU",
+    "industry": "Public sector",
+    "residency": "eu_only"
+   },
+   "group": "cloud",
+   "relevant": [
+    "delos",
+    "stackit_cloud",
+    "open_telekom",
+    "ionos"
+   ],
+   "why": "Sovereign public cloud"
+  },
+  {
+   "id": "local-cloud",
+   "profile": {
+    "size_band": "large",
+    "region": "EU",
+    "industry": "Energy & utilities",
+    "residency": "local_only"
+   },
+   "group": "cloud",
+   "relevant": [
+    "onprem",
+    "stackit_cloud",
+    "open_telekom"
+   ],
+   "why": "On-prem energy"
+  },
+  {
+   "id": "micro-sec",
+   "profile": {
+    "size_band": "micro",
+    "region": "EU",
+    "industry": "Professional services"
+   },
+   "group": "security",
+   "relevant": [
+    "defender",
+    "eset",
+    "1password"
+   ],
+   "why": "Micro security"
+  },
+  {
+   "id": "ent-sec",
+   "profile": {
+    "size_band": "enterprise",
+    "region": "US",
+    "industry": "Financial services"
+   },
+   "group": "security",
+   "relevant": [
+    "crowdstrike",
+    "splunk",
+    "sentinel",
+    "purview"
+   ],
+   "why": "Enterprise SOC"
+  },
+  {
+   "id": "medium-sec",
+   "profile": {
+    "size_band": "medium",
+    "region": "EU",
+    "industry": "Manufacturing"
+   },
+   "group": "security",
+   "relevant": [
+    "defender",
+    "sentinelone",
+    "sentinel",
+    "sophos"
+   ],
+   "why": "Mid security"
+  },
+  {
+   "id": "micro-id",
+   "profile": {
+    "size_band": "micro",
+    "region": "EU",
+    "industry": "Other"
+   },
+   "group": "identity",
+   "relevant": [
+    "entra",
+    "google_id"
+   ],
+   "why": "Micro identity"
+  },
+  {
+   "id": "local-id",
+   "profile": {
+    "size_band": "large",
+    "region": "EU",
+    "industry": "Public sector",
+    "residency": "local_only"
+   },
+   "group": "identity",
+   "relevant": [
+    "keycloak",
+    "entra"
+   ],
+   "why": "Self-hosted identity"
+  },
+  {
+   "id": "small-data",
+   "profile": {
+    "size_band": "small",
+    "region": "EU",
+    "industry": "Retail & e-commerce"
+   },
+   "group": "data",
+   "relevant": [
+    "excel",
+    "fabric",
+    "postgres"
+   ],
+   "why": "Small data"
+  },
+  {
+   "id": "ent-data",
+   "profile": {
+    "size_band": "enterprise",
+    "region": "US",
+    "industry": "Technology & software"
+   },
+   "group": "data",
+   "relevant": [
+    "snowflake",
+    "databricks",
+    "bigquery",
+    "fabric"
+   ],
+   "why": "Enterprise data"
+  }
+ ]
+}

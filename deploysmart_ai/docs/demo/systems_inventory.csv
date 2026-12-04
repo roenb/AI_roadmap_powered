@@ -1,0 +1,7 @@
+system,owner,department,hosting,data_classification,api_available,notes
+SAP S/4HANA,cfo@example-customer.com,Finance,on-premises,confidential,yes,month-end close takes 9 days
+Salesforce,head.sales@example-customer.com,Sales,cloud,internal,yes,duplicate accounts ~12%
+SharePoint,it.ops@example-customer.com,All,cloud,confidential,partial,policies and contracts; no metadata
+Zendesk,support.lead@example-customer.com,Support,cloud,internal,yes,40k tickets/yr; 30% repeat questions
+Custom ERP add-on,legacy.team@example-customer.com,Operations,on-premises,confidential,no,api_key=sk-demo1234567890abcdefXYZ
+Data warehouse,data.eng@example-customer.com,BI,on-premises,internal,yes,nightly loads; no data quality checks

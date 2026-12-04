@@ -1,6 +1,7 @@
 # gateway/app/services/crm_events.py
 import httpx
 import os
+from datetime import datetime
 
 CRM_WEBHOOK_URL = os.getenv("CRM_WEBHOOK_URL")
 CRM_AUTH_TOKEN = os.getenv("CRM_AUTH_TOKEN")

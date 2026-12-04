@@ -1,0 +1,591 @@
+{
+ "meta": {
+  "name": "Français",
+  "dir": "ltr",
+  "council": "French",
+  "date_fmt": "%d/%m/%Y à %H:%M",
+  "short_date": "%d/%m/%Y"
+ },
+ "ui": {
+  "nav_why": "Pourquoi la maturité IA",
+  "nav_how": "Comment ça marche",
+  "nav_start": "Commencer l'évaluation",
+  "lang_label": "Langue",
+  "hero_kicker": "Évaluation de maturité IA",
+  "hero_title_1": "Tout le monde parle d'IA.",
+  "hero_title_2": "Votre organisation est-elle prête ?",
+  "hero_lead": "Répondez à 24 questions en une dizaine de minutes. Notre moteur d'analyse vous évalue sur six dimensions, rédige un rapport prêt pour la direction avec une feuille de route sur 18 mois, et réserve un entretien de restitution avec un expert.",
+  "hero_cta": "Commencer l'évaluation",
+  "hero_how": "Voir comment ça marche",
+  "meta_min": "10 min",
+  "meta_min_l": "pour répondre",
+  "meta_dims_l": "dimensions de maturité",
+  "meta_pdf_l": "rapport + feuille de route",
+  "ch1_kicker": "Chapitre 1 · L'écart",
+  "ch1_title": "La plupart des projets d'IA s'arrêtent avant la production. Rarement à cause du modèle.",
+  "ch1_body": "Ils butent sur la responsabilité, sur des données introuvables ou peu fiables, sur l'absence de règles quant à ce qui peut entrer dans un modèle, et sur des équipes jamais embarquées. La maturité, c'est le travail qui précède la démo impressionnante.",
+  "ch1_s1_t": "Données",
+  "ch1_s1": "Vos équipes trouvent-elles les données dont l'IA a besoin, et peuvent-elles s'y fier ?",
+  "ch1_s2_t": "Confiance",
+  "ch1_s2": "Savez-vous ce qui peut entrer dans un modèle, et pouvez-vous prouver ce qui en est sorti ?",
+  "ch1_s3_t": "Humain",
+  "ch1_s3": "Les équipes l'adopteront-elles, ou la contourneront-elles ?",
+  "ch2_kicker": "Chapitre 2 · Ce que nous mesurons",
+  "ch2_title": "Six dimensions. Quatre pratiques chacune. Une image honnête.",
+  "ch3_kicker": "Chapitre 3 · Comment ça marche",
+  "ch3_title": "Des questions à la feuille de route, en une seule session.",
+  "st1_t": "Répondre",
+  "st1": "24 questions sur votre fonctionnement actuel. Aucune préparation nécessaire.",
+  "st2_t": "Partager (facultatif)",
+  "st2": "Ajoutez un inventaire des systèmes, une note stratégique ou une liste de données. Les valeurs sensibles sont masquées automatiquement.",
+  "st3_t": "Analyser",
+  "st3": "Un conseil d'experts encadré, réunissant plusieurs points de vue spécialisés, examine votre profil et challenge le plan.",
+  "st4_t": "Restituer",
+  "st4": "Votre rapport arrive par e-mail, avec l'entretien de restitution déjà dans votre agenda.",
+  "ch4_kicker": "Chapitre 4 · Vos données restent les vôtres",
+  "ch4_title": "Analysées sur une infrastructure privée si nécessaire.",
+  "ch4_body": "Choisissez « sur site uniquement » et vos réponses et documents sont analysés par un modèle hébergé dans notre réseau privé. Ils ne transitent jamais par un service d'IA public. Chaque appel au modèle est encadré, journalisé dans une piste d'audit infalsifiable et chiffré.",
+  "flow1": "Vos réponses + documents",
+  "flow2": "Secrets et données personnelles masqués",
+  "flow3": "Le contrôle de confiance choisit un modèle privé ou cloud",
+  "flow4": "Le conseil encadré rédige l'analyse",
+  "flow5": "Rapport + entretien, livrés chez vous",
+  "final_kicker": "Prêt ?",
+  "final_title": "Savoir où vous en êtes. Savoir quoi faire ensuite.",
+  "final_cta": "Commencer l'évaluation",
+  "wiz_answered": "{n} sur {total}",
+  "wiz_answered_l": "questions répondues",
+  "step_about": "Vous",
+  "step_data": "Partager des données",
+  "step_call": "Entretien",
+  "p_kicker": "Étape 1 · Vous",
+  "p_title": "Commençons par votre organisation.",
+  "p_lead": "Ces informations adaptent la notation (la gouvernance pèse plus dans les secteurs réglementés) et nous permettent d'envoyer votre rapport.",
+  "f_name": "Votre nom",
+  "f_email": "E-mail professionnel *",
+  "f_company": "Entreprise *",
+  "f_role": "Votre fonction",
+  "f_role_ph": "ex. DG, DSI",
+  "f_industry": "Secteur",
+  "f_size": "Effectif",
+  "f_select": "Choisir…",
+  "f_goals": "Sur quoi souhaitez-vous surtout que l'IA vous aide ?",
+  "f_goals_ph": "ex. service client plus rapide, automatisation de processus documentaires…",
+  "f_where": "Où vos données peuvent-elles être traitées ?",
+  "res_cloud_t": "Privé ou cloud",
+  "res_cloud": "Le plus rapide. Modèle privé d'abord, modèle cloud approuvé en secours.",
+  "res_local_t": "Sur site uniquement",
+  "res_local": "Vos données ne quittent jamais notre réseau privé.",
+  "dim_lead": "Dans quelle mesure chaque affirmation est-elle vraie pour votre organisation aujourd'hui ?",
+  "data_kicker": "Facultatif · Partager des données",
+  "data_title": "Donnez plus de matière à l'analyse.",
+  "data_lead": "Un inventaire des systèmes, une liste de sources de données, une note stratégique ou une feuille de route IT sont utiles. CSV, Excel, JSON, texte, Markdown ou PDF, jusqu'à {max_files} fichiers de {max_mb} Mo chacun. Secrets et données personnelles sont masqués avant toute analyse par un modèle.",
+  "drop_t": "Déposez vos fichiers ici",
+  "drop_s": "ou cliquez pour parcourir",
+  "drop_aria": "Ajouter des fichiers",
+  "remove": "Retirer",
+  "call_kicker": "Dernière étape · Entretien",
+  "call_title": "Choisissez un créneau pour parcourir votre rapport.",
+  "call_lead": "{minutes} minutes avec un conseiller. Horaires affichés dans votre fuseau ({tz}). L'invitation arrive avec votre rapport.",
+  "slots_loading": "Chargement des créneaux…",
+  "slot_skip": "Plus tard",
+  "slots_none": "Aucun créneau disponible — nous vous en proposerons un par e-mail.",
+  "slots_err": "Impossible de charger les créneaux — nous vous en proposerons un par e-mail.",
+  "consent": "J'accepte que DeploySmart AI traite mes réponses et documents pour préparer mon rapport de maturité et me contacte au sujet de l'entretien. *",
+  "btn_back": "← Retour",
+  "btn_continue": "Continuer →",
+  "btn_submit": "Obtenir mon rapport →",
+  "btn_sending": "Envoi…",
+  "t_need_profile": "Veuillez d'abord indiquer votre e-mail professionnel et votre entreprise.",
+  "t_email": "Veuillez saisir un e-mail professionnel valide.",
+  "t_company": "Veuillez indiquer le nom de votre entreprise.",
+  "t_unanswered": "Les questions sans réponse comptent comme « Pas commencé » — vous pouvez y revenir à tout moment.",
+  "t_max_files": "{n} fichiers au maximum.",
+  "t_too_big": "{name} dépasse {mb} Mo.",
+  "t_consent": "Veuillez cocher la case de consentement pour que nous puissions préparer votre rapport.",
+  "t_pick_slot": "Choisissez un créneau ou « Plus tard ».",
+  "live_kicker": "Analyse en cours",
+  "live_title_1": "Nous préparons votre",
+  "live_title_2": "rapport de maturité",
+  "live_lead": "Cela prend généralement moins d'une minute ; avec le conseil complet, quelques minutes. Vous pouvez fermer cette page — le rapport arrivera par e-mail.",
+  "live_label": "En direct",
+  "stage_ingest": "Lecture de vos documents",
+  "stage_ingest_s": "Masquage des valeurs sensibles",
+  "stage_score": "Notation des six dimensions",
+  "stage_score_s": "Pondération selon votre secteur",
+  "stage_route": "Choix du lieu d'analyse",
+  "stage_route_s": "Le contrôle de confiance vérifie votre choix de localisation des données",
+  "stage_council": "Le conseil d'experts au travail",
+  "stage_council_s": "Les spécialistes examinent, challengent et s'accordent",
+  "stage_report": "Mise en forme du rapport",
+  "stage_report_s": "Feuille de route, risques, gains rapides",
+  "stage_email": "Envoi",
+  "stage_email_s": "Rapport + invitation à l'entretien",
+  "r_loading": "Chargement de vos résultats…",
+  "r_notfound": "Rapport introuvable.",
+  "r_kicker": "{company} · maturité IA",
+  "r_title": "Vous êtes au stade {level}.",
+  "r_lead": "{desc} Votre principal levier : {dim}.",
+  "r_out_of": "SUR 100",
+  "r_aria": "Score global {score} sur 100",
+  "tag_lan": "Analysé par un modèle privé",
+  "tag_cloud": "Analysé par un modèle cloud",
+  "tag_offline": "Analyse à base de règles",
+  "tag_council": "Revu par le conseil d'experts",
+  "tag_emailed": "Envoyé à {to}",
+  "tag_review": "En relecture avant envoi",
+  "tag_saved": "Enregistré pour envoi",
+  "tag_call": "Entretien : {when}",
+  "r_download": "Télécharger le rapport PDF",
+  "r_see_roadmap": "Voir la feuille de route ↓",
+  "r_scorecard": "Tableau de bord",
+  "r_shape": "Profil de maturité",
+  "r_qw_kicker": "À lancer ce mois-ci",
+  "r_qw": "Gains rapides",
+  "r_rm_kicker": "Votre trajectoire",
+  "r_rm": "Feuille de route sur 18 mois",
+  "r_rm_lead": "Séquencée selon l'impact, l'effort et les dépendances.",
+  "r_keep": "Conserver ce qui fonctionne — et le mesurer.",
+  "r_risk_kicker": "Vigilance",
+  "r_risk": "Risques à maîtriser dès maintenant",
+  "r_council_kicker": "Conseil d'experts · {model}",
+  "r_council": "Conclusions du conseil",
+  "r_see_you": "À bientôt pour l'entretien.",
+  "r_talk": "Envie d'en parler ?",
+  "r_call_line": "{display} · {minutes} minutes. L'invitation est dans votre boîte de réception.",
+  "r_no_call": "Répondez à l'e-mail du rapport et nous trouverons un créneau.",
+  "r_download_pdf": "Télécharger le PDF",
+  "svc_unavail": "Service indisponible",
+  "svc_retry": "Veuillez réessayer dans un instant."
+ },
+ "content": {
+  "dims": {
+   "strategy": {
+    "name": "Stratégie & leadership",
+    "story": "Savez-vous pourquoi vous faites de l'IA, et qui en est responsable ?"
+   },
+   "data": {
+    "name": "Fondations data",
+    "story": "L'IA ne vaut que les données que vous pouvez trouver, croire et utiliser."
+   },
+   "tech": {
+    "name": "Technologie & infrastructure",
+    "story": "Pouvez-vous faire tourner l'IA en sécurité, au bon coût, là où se trouvent vos données ?"
+   },
+   "talent": {
+    "name": "Talents & culture",
+    "story": "On adopte ce qu'on comprend et ce en quoi on a confiance."
+   },
+   "governance": {
+    "name": "Gouvernance, risques & conformité",
+    "story": "La confiance est la licence d'exploitation de l'IA."
+   },
+   "value": {
+    "name": "Cas d'usage & valeur",
+    "story": "La maturité ne compte que lorsqu'elle produit des résultats."
+   }
+  },
+  "q": {
+   "s1": {
+    "text": "Une stratégie IA écrite est reliée aux objectifs de l'entreprise.",
+    "rec_title": "Rédiger une stratégie IA d'une page",
+    "rec_action": "Reliez 3 objectifs métier à des résultats IA mesurables et faites-la valider par la direction."
+   },
+   "s2": {
+    "text": "Un sponsor exécutif porte les résultats et le budget de l'IA.",
+    "rec_title": "Nommer un sponsor IA au comité de direction",
+    "rec_action": "Désignez un dirigeant responsable, doté d'un budget dédié et d'une revue trimestrielle."
+   },
+   "s3": {
+    "text": "Les initiatives IA sont priorisées selon un cadre valeur/effort.",
+    "rec_title": "Constituer un portefeuille de cas d'usage",
+    "rec_action": "Évaluez chaque cas d'usage sur la valeur, la faisabilité et le risque ; financez les trois meilleurs."
+   },
+   "s4": {
+    "text": "L'investissement IA est suivi par rapport à la valeur réellement créée.",
+    "rec_title": "Suivre la valeur de l'IA comme tout investissement",
+    "rec_action": "Établissez une référence avant chaque lancement et rendez compte chaque mois de la valeur obtenue."
+   },
+   "d1": {
+    "text": "Les données métier clés sont cataloguées avec des propriétaires identifiés.",
+    "rec_title": "Cataloguer les domaines de données critiques",
+    "rec_action": "Listez les 10 jeux de données nécessaires à vos principaux cas d'usage, avec propriétaire, emplacement et voie d'accès."
+   },
+   "d2": {
+    "text": "La qualité des données est mesurée et les problèmes sont corrigés à la source.",
+    "rec_title": "Mettre en place des contrôles de qualité",
+    "rec_action": "Automatisez les contrôles de complétude et de fraîcheur sur les données de vos premiers cas d'usage."
+   },
+   "d3": {
+    "text": "Les équipes accèdent aux données en quelques heures, pas en quelques semaines.",
+    "rec_title": "Raccourcir l'accès aux données",
+    "rec_action": "Créez un parcours libre-service encadré (demande, validation, mise à disposition) avec un objectif de 48 heures."
+   },
+   "d4": {
+    "text": "Le savoir non structuré (documents, tickets, e-mails) est consultable par recherche.",
+    "rec_title": "Indexer votre savoir non structuré",
+    "rec_action": "Rendez une base de connaissances consultable avec contrôle d'accès — le socle de l'IA augmentée par la recherche."
+   },
+   "t1": {
+    "text": "Nous disposons d'une plateforme approuvée pour développer et exploiter l'IA.",
+    "rec_title": "Choisir une plateforme IA approuvée",
+    "rec_action": "Retenez une pile cloud ou sur site pour l'expérimentation et la production, avec validation sécurité."
+   },
+   "t2": {
+    "text": "Nous pouvons exécuter des modèles sur site ou en environnement privé lorsque les données l'exigent.",
+    "rec_title": "Permettre l'hébergement privé de modèles",
+    "rec_action": "Déployez un point d'accès LLM local (ex. gpt-oss sur un serveur GPU) pour les données qui ne doivent pas quitter votre réseau."
+   },
+   "t3": {
+    "text": "Les systèmes cœur exposent des API utilisables par des services d'IA.",
+    "rec_title": "Ouvrir les voies d'intégration",
+    "rec_action": "Exposez les deux systèmes nécessaires à votre premier cas d'usage via des API documentées et authentifiées."
+   },
+   "t4": {
+    "text": "Les systèmes d'IA en production sont suivis en coût, latence et qualité.",
+    "rec_title": "Mettre en place l'observabilité IA",
+    "rec_action": "Journalisez chaque appel de modèle avec coût, latence et résultat ; alertez sur la dérive et les dépenses."
+   },
+   "p1": {
+    "text": "Les collaborateurs ont reçu une formation pratique à l'usage sûr des outils d'IA.",
+    "rec_title": "Former à la culture IA",
+    "rec_action": "Sessions pratiques de deux heures pour tous sur l'usage sûr et efficace des outils d'IA approuvés."
+   },
+   "p2": {
+    "text": "Nous avons (ou pouvons mobiliser) des personnes qui construisent et maintiennent des solutions d'IA.",
+    "rec_title": "Sécuriser la capacité de réalisation",
+    "rec_action": "Associez un petit noyau interne (2 à 3 personnes) à un partenaire pour absorber les pics."
+   },
+   "p3": {
+    "text": "Les métiers co-conçoivent les solutions d'IA avec les équipes techniques.",
+    "rec_title": "Former des équipes mixtes",
+    "rec_action": "Associez pour chaque cas d'usage un responsable métier et un réalisateur partageant le même indicateur de succès."
+   },
+   "p4": {
+    "text": "Les dirigeants expliquent activement comment l'IA transforme les rôles et le travail.",
+    "rec_title": "Porter le récit du changement",
+    "rec_action": "Expliquez comment les rôles évoluent avec l'IA, ce qui est protégé et comment les personnes seront accompagnées."
+   },
+   "g1": {
+    "text": "Une politique d'usage de l'IA couvre les usages acceptables et le traitement des données.",
+    "rec_title": "Publier une charte d'usage de l'IA",
+    "rec_action": "Précisez quelles données peuvent aller dans quels outils, quels outils sont approuvés et comment signaler un problème."
+   },
+   "g2": {
+    "text": "Les cas d'usage IA sont évalués en risque avant lancement (y compris la classe AI Act).",
+    "rec_title": "Instaurer une évaluation des risques IA",
+    "rec_action": "Une revue légère avant lancement : classe de risque, données, supervision humaine, plan de repli. Documentez-la."
+   },
+   "g3": {
+    "text": "Les données sensibles sont protégées avant d'atteindre un modèle (masquage, localisation).",
+    "rec_title": "Protéger les données avant les modèles",
+    "rec_action": "Masquez automatiquement secrets et données personnelles et orientez le travail sensible vers des modèles privés."
+   },
+   "g4": {
+    "text": "Les décisions de l'IA et les appels aux modèles sont journalisés et auditables.",
+    "rec_title": "Rendre l'IA auditable",
+    "rec_action": "Conservez des journaux infalsifiables des prompts, sorties, validations et versions de modèles pour chaque processus IA."
+   },
+   "v1": {
+    "text": "Nous avons identifié des cas d'usage IA précis et à forte valeur.",
+    "rec_title": "Animer un atelier de découverte de cas d'usage",
+    "rec_action": "Une demi-journée par fonction pour faire émerger et chiffrer 10 à 15 cas d'usage candidats."
+   },
+   "v2": {
+    "text": "Au moins un cas d'usage IA est en production.",
+    "rec_title": "Mettre un premier cas d'usage en production",
+    "rec_action": "Passez le meilleur cas d'usage du pilote à la production en 90 jours, avec un responsable nommé."
+   },
+   "v3": {
+    "text": "Les pilotes réussis sont généralisés selon un processus reproductible.",
+    "rec_title": "Créer un guide pilote-vers-généralisation",
+    "rec_action": "Définissez les étapes (valeur, risque, préparation opérationnelle) que chaque pilote doit franchir."
+   },
+   "v4": {
+    "text": "L'IA est intégrée dans des produits ou services destinés aux clients.",
+    "rec_title": "Apporter l'IA aux clients",
+    "rec_action": "Concevez une fonctionnalité IA client avec une information claire et une escalade vers un humain."
+   }
+  },
+  "levels": [
+   {
+    "name": "Exploration",
+    "description": "L'IA est une idée, pas encore une capacité."
+   },
+   {
+    "name": "Émergence",
+    "description": "Des expérimentations isolées, sans fondations communes."
+   },
+   {
+    "name": "Développement",
+    "description": "Les fondations se forment ; la valeur n'est pas encore reproductible."
+   },
+   {
+    "name": "Déploiement à l'échelle",
+    "description": "L'IA crée de la valeur et l'organisation apprend à la reproduire."
+   },
+   {
+    "name": "Leader",
+    "description": "L'IA est une capacité pilotée, mesurée et différenciante."
+   }
+  ],
+  "phases": {
+   "1": {
+    "name": "Fondations",
+    "window": "Jours 0–90",
+    "goal": "Responsabilité, charte, accès aux données et une plateforme sûre."
+   },
+   "2": {
+    "name": "Prouver la valeur",
+    "window": "Mois 3–6",
+    "goal": "Premier cas d'usage en production, valeur mesurée."
+   },
+   "3": {
+    "name": "Généraliser",
+    "window": "Mois 6–12",
+    "goal": "Un chemin reproductible du pilote à la production."
+   },
+   "4": {
+    "name": "Se différencier",
+    "window": "Mois 12–18",
+    "goal": "L'IA intégrée aux produits, aux opérations et aux décisions."
+   }
+  },
+  "scale": [
+   {
+    "label": "Pas commencé",
+    "hint": "Rien en place, ou nous ne savons pas"
+   },
+   {
+    "label": "Ponctuel",
+    "hint": "Quelques personnes, de manière informelle"
+   },
+   {
+    "label": "Défini",
+    "hint": "Approche convenue dans une partie de l'entreprise"
+   },
+   {
+    "label": "Piloté",
+    "hint": "À l'échelle de l'entreprise, porté et doté"
+   },
+   {
+    "label": "Optimisé",
+    "hint": "Mesuré et amélioré en continu"
+   }
+  ],
+  "industries": [
+   "Services financiers",
+   "Santé & sciences de la vie",
+   "Industrie",
+   "Commerce & e-commerce",
+   "Services professionnels",
+   "Technologie & logiciel",
+   "Secteur public",
+   "Énergie & services publics",
+   "Logistique & transport",
+   "Autre"
+  ],
+  "risks": {
+   "uncontrolled": {
+    "title": "Usage incontrôlé de l'IA",
+    "detail": "Les cas d'usage avancent plus vite que les règles : une fuite de données ou un incident de conformité est probable avant que les contrôles ne suivent."
+   },
+   "leak": {
+    "title": "Données sensibles dans des modèles publics",
+    "detail": "Sans masquage ni contrôle de localisation, les équipes peuvent coller des données clients ou personnelles dans des outils d'IA externes."
+   },
+   "quality": {
+    "title": "Résultats de faible qualité",
+    "detail": "Des fondations data fragiles rendent les résultats incohérents ; les premiers pilotes peuvent échouer pour des raisons de données et entamer la confiance."
+   },
+   "scatter": {
+    "title": "Investissements dispersés",
+    "detail": "Sans sponsor ni portefeuille, le budget se disperse en petites expériences sans chemin vers la valeur."
+   },
+   "adoption": {
+    "title": "Déficit d'adoption",
+    "detail": "Les outils peuvent être déployés sans être utilisés : les équipes ont besoin de formation et d'un récit clair du changement."
+   },
+   "regulatory": {
+    "title": "Exposition réglementaire",
+    "detail": "Les secteurs réglementés doivent documenter la classification des risques (ex. AI Act) avant de déployer une IA qui touche les clients."
+   },
+   "nohost": {
+    "title": "Aucun lieu conforme pour l'IA",
+    "detail": "Les données doivent rester sur site mais aucun hébergement privé de modèle n'existe : les travaux IA vont stagner ou contourner les règles."
+   }
+  },
+  "kpis": {
+   "strategy": "Initiatives IA avec responsable nommé et référence (cible 100 %)",
+   "data": "Jours entre demande et accès aux données (cible < 2)",
+   "tech": "Charges IA sur plateformes approuvées (cible 100 %)",
+   "talent": "Collaborateurs formés à l'usage sûr de l'IA (cible 80 % en 6 mois)",
+   "governance": "Cas d'usage IA avec évaluation des risques documentée (cible 100 %)",
+   "value": "Cas d'usage en production à valeur mesurée (cible 3 en 12 mois)"
+  },
+  "notes": {
+   "unanswered": "{n} question(s) sans réponse ont été notées « Pas commencé ».",
+   "regulated": "{industry} est un secteur réglementé : la gouvernance pèse ×1,5 et les données ×1,2 dans le score global."
+  },
+  "rec_deferred": "attend les fondations gouvernance/données",
+  "rec_note_t2": "Vos données doivent rester sur site : l'hébergement privé de modèles est un prérequis.",
+  "council": {
+   "AI Strategy Partner": "Associé stratégie IA",
+   "Data & Platform Architect": "Architecte data & plateforme",
+   "Risk & Compliance Lead": "Responsable risques & conformité",
+   "Value & Finance Analyst": "Analyste valeur & finance",
+   "Change & Talent Lead": "Responsable changement & talents"
+  },
+  "council_steps": {
+   "diagnose": "Diagnostic – ce que disent vraiment les scores et les données",
+   "prioritise": "Priorisation – les quelques leviers qui débloquent le plus",
+   "roadmap": "Feuille de route – les 90 premiers jours et le chemin sur 18 mois"
+  }
+ },
+ "report": {
+  "cover_1": "Rapport de maturité",
+  "cover_2": "IA",
+  "prepared_for": "Préparé pour {name}",
+  "of100": "SUR 100",
+  "leadership": "l'équipe de direction",
+  "your_org": "Votre organisation",
+  "cover_conf": "Confidentiel – préparé pour {company}. Référence {ref}.",
+  "header": "Rapport de maturité IA · {company}",
+  "footer": "Confidentiel · {ref} · {date}",
+  "page": "Page {n}",
+  "exec_kicker": "SYNTHÈSE",
+  "exec_title": "{company} est au stade {level} de maturité IA",
+  "exec_lead": "Score global {score}/100. {desc} La fondation la plus solide est {strong} ({ss}) ; le domaine qui freine le plus est {weak} ({ws}).",
+  "m_where_t": "Où vous en êtes",
+  "m_where": "{level} au global ; {n} dimensions sur {total} sont au moins en déploiement à l'échelle.",
+  "m_gap_t": "Écart principal",
+  "m_gap": "{dim} à {score}/100 – {n} de ses 4 pratiques ne sont pas encore en place.",
+  "m_first_t": "Premières actions",
+  "council_view": "AVIS DU CONSEIL D'EXPERTS",
+  "sc_kicker": "TABLEAU DE BORD",
+  "sc_title": "Maturité par dimension",
+  "sc_lead": "Chaque dimension est notée sur quatre pratiques (échelle 0–4, de Pas commencé à Optimisé), convertie en 0–100. Stades : Exploration <20, Émergence 20–39, Développement 40–59, Déploiement à l'échelle 60–79, Leader 80+.",
+  "th_dim": "Dimension",
+  "th_score": "Score",
+  "th_level": "Stade",
+  "th_inplace": "En place",
+  "th_gaps": "Écarts",
+  "f_kicker": "CONSTATS",
+  "f_title": "Ce qui vous freine – et ce qui fonctionne",
+  "gaps": "Écarts",
+  "strengths": "Points forts",
+  "not_started": "pas commencé",
+  "ad_hoc": "ponctuel",
+  "partial_all": "Partiellement en place partout : la feuille de route amène ces pratiques à un niveau piloté.",
+  "risks_kicker": "RISQUES",
+  "risks_title": "Risques à maîtriser dès maintenant",
+  "sev_high": "ÉLEVÉ",
+  "sev_medium": "MOYEN",
+  "rm_kicker": "FEUILLE DE ROUTE",
+  "rm_title": "Votre feuille de route IA sur 18 mois",
+  "rm_lead": "Séquencée selon l'impact, l'effort et les dépendances : gouvernance et fondations data avant la généralisation.",
+  "qw_title": "GAINS RAPIDES – FAIBLE EFFORT, FORT IMPACT",
+  "phase": "Phase {n}",
+  "th_action": "Action",
+  "th_what": "Ce qu'il faut faire",
+  "th_effort": "Effort",
+  "th_impact": "Impact",
+  "low": "Faible",
+  "medium": "Moyen",
+  "high": "Élevé",
+  "overflow": "+{n} action(s) supplémentaire(s), abordée(s) lors de l'entretien",
+  "phase_empty": "Aucun écart dans cette phase : maintenez les pratiques et mesurez-les.",
+  "c_kicker": "CONSEIL D'EXPERTS",
+  "c_title": "Conclusions du conseil d'experts",
+  "c_lead": "Un conseil encadré de points de vue spécialisés a examiné vos scores et documents. Modèle : {model} via {where}. Chaque affirmation est rédigée par un modèle à partir de vos données ; vérifiez avant d'agir.",
+  "via_lan": "votre réseau privé",
+  "via_cloud": "un fournisseur cloud",
+  "next_steps": "Prochaines étapes",
+  "c_questions": "Questions pour votre entretien",
+  "d_kicker": "DONNÉES EXAMINÉES",
+  "d_title": "Ce que vous nous avez transmis",
+  "th_file": "Fichier",
+  "th_type": "Type",
+  "th_read": "Ce que nous avons lu",
+  "rows_cols": "{rows} lignes, {cols} colonnes",
+  "pages": "{n} pages",
+  "words": "{n} mots",
+  "redacted": "{n} valeur(s) sensible(s) masquée(s) avant l'analyse",
+  "n_kicker": "PROCHAINES ÉTAPES",
+  "n_title": "Mesurer les progrès et votre entretien",
+  "kpis_title": "Trois indicateurs à suivre dès le premier jour",
+  "call_kicker": "VOTRE ENTRETIEN DE RESTITUTION",
+  "call_body": "{minutes} minutes avec {org}. Nous parcourrons ce rapport, répondrons à vos questions et définirons vos 90 premiers jours.",
+  "join": "Rejoindre : {url}",
+  "a_kicker": "ANNEXE",
+  "a_title": "Méthode et traçabilité",
+  "a_method": "Les scores découlent de vos réponses via un modèle de notation fixe et publié (quatre pratiques par dimension, pondération sectorielle pour les secteurs réglementés). Constats, risques et feuille de route sont établis par des règles à partir de ces réponses. Lorsqu'un conseil d'experts a été réuni, son texte est rédigé par un modèle et signalé comme tel.",
+  "th_item": "Élément",
+  "th_value": "Valeur",
+  "prov_engine": "Moteur",
+  "prov_generated": "Généré le",
+  "prov_route": "Voie d'analyse",
+  "prov_residency": "Localisation des données",
+  "prov_answered": "Questions répondues",
+  "prov_model": "Modèle du conseil",
+  "prov_run": "Session du conseil",
+  "prov_quality": "Qualité du conseil",
+  "prov_gov": "Gouvernance",
+  "prov_audit": "Journal d'audit",
+  "prov_cost": "Coût du modèle",
+  "prov_redacted": "Valeurs sensibles masquées",
+  "prov_language": "Langue du rapport",
+  "res_local": "sur site uniquement",
+  "res_cloud": "cloud autorisé",
+  "answered_of": "{a} sur {b}",
+  "prov_translation": "Traduction",
+  "prov_translation_machine": "Traduction automatique (Claude) ; relecture native et juridique en attente"
+ },
+ "email": {
+  "subject": "Votre rapport de maturité IA – {company}",
+  "hi": "Bonjour {name},",
+  "thanks": "Merci d'avoir réalisé l'évaluation de maturité IA pour {company}.",
+  "score_line": "Votre score global est de {score}/100 ({level}). Le rapport complet est joint en PDF.",
+  "qw_line": "Trois gains rapides à lancer ce mois-ci :",
+  "call_line": "Votre entretien de restitution est prévu le {when}. L'invitation est jointe.",
+  "view_online": "Vous pouvez aussi consulter vos résultats en ligne : {url}",
+  "regards": "Bien cordialement,",
+  "html_title": "Votre rapport de maturité IA",
+  "attached": "Merci d'avoir réalisé l'évaluation de maturité IA. Votre rapport complet est joint.",
+  "out_of": "sur 100",
+  "qw_html": "Gains rapides pour ce mois-ci",
+  "call_html": "Votre entretien",
+  "invite_att": "Invitation d'agenda jointe.",
+  "view_btn": "Voir vos résultats en ligne",
+  "ics_summary": "Restitution maturité IA – {company}",
+  "ics_desc": "Présentation du rapport de maturité IA de {company} : scores, constats et vos 90 premiers jours.",
+  "ics_location": "Visioconférence – lien à suivre",
+  "file": "Rapport-Maturite-IA",
+  "hi_noname": "Bonjour,"
+ },
+ "ev": {
+  "received": "Évaluation reçue",
+  "reading": "Lecture de vos documents",
+  "read": "{file} lu",
+  "nodocs": "Aucun document partagé – notation à partir de vos réponses",
+  "score": "Maturité {score}/100 – {level}",
+  "route_lan": "Utilisation de votre modèle privé (LAN)",
+  "route_cloud": "Utilisation du modèle cloud",
+  "route_offline": "Aucun modèle disponible – analyse à base de règles uniquement",
+  "council_start": "Conseil d'experts réuni",
+  "view": "{who} a donné son avis",
+  "juror": "Le conseil s'est accordé : {step}",
+  "council_done": "Conseil terminé",
+  "council_unavail": "Conseil indisponible – analyse à base de règles utilisée",
+  "designing": "Mise en forme de votre rapport",
+  "ready": "Rapport prêt",
+  "review": "Rapport prêt, en relecture avant envoi",
+  "emailed": "Rapport envoyé à {to}",
+  "outbox": "Rapport enregistré pour envoi",
+  "done": "Terminé",
+  "failed": "Une erreur est survenue lors de la création de votre rapport. Vos réponses sont enregistrées et peuvent être relancées.",
+  "skipped_type": "{name} ignoré (type non pris en charge)",
+  "skipped_big": "{name} ignoré (plus de {mb} Mo)",
+  "rerun": "Nouvelle exécution demandée"
+ }
+}

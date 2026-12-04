@@ -1,0 +1,169 @@
+{
+ "model": "tiny-qwen2-ranker",
+ "cases": 32,
+ "prior_ndcg": 0.7685,
+ "model_ndcg": 0.5189,
+ "rows": [
+  {
+   "id": "de-micro-acct",
+   "prior": 0.7039,
+   "model": 0.8529
+  },
+  {
+   "id": "uk-micro-acct",
+   "prior": 0.4776,
+   "model": 0.5307
+  },
+  {
+   "id": "us-small-acct",
+   "prior": 0.2961,
+   "model": 0.7654
+  },
+  {
+   "id": "eu-medium-erp",
+   "prior": 0.8319,
+   "model": 0.7095
+  },
+  {
+   "id": "ent-erp",
+   "prior": 0.9047,
+   "model": 1.0
+  },
+  {
+   "id": "large-us-erp",
+   "prior": 1.0,
+   "model": 0.4367
+  },
+  {
+   "id": "micro-crm",
+   "prior": 0.9675,
+   "model": 0.6183
+  },
+  {
+   "id": "ent-crm",
+   "prior": 1.0,
+   "model": 1.0
+  },
+  {
+   "id": "medium-crm-eu",
+   "prior": 1.0,
+   "model": 0.4367
+  },
+  {
+   "id": "micro-collab",
+   "prior": 1.0,
+   "model": 0.3836
+  },
+  {
+   "id": "public-collab",
+   "prior": 0.6714,
+   "model": 0.0
+  },
+  {
+   "id": "local-collab",
+   "prior": 0.9675,
+   "model": 0.0
+  },
+  {
+   "id": "tech-collab",
+   "prior": 0.6096,
+   "model": 0.151
+  },
+  {
+   "id": "micro-ai",
+   "prior": 1.0,
+   "model": 0.4367
+  },
+  {
+   "id": "eu-ai-sov",
+   "prior": 0.3869,
+   "model": 0.0
+  },
+  {
+   "id": "ent-ai",
+   "prior": 0.7537,
+   "model": 0.5143
+  },
+  {
+   "id": "dev-ai",
+   "prior": 0.6714,
+   "model": 0.4162
+  },
+  {
+   "id": "local-plat",
+   "prior": 0.6508,
+   "model": 0.6714
+  },
+  {
+   "id": "eu-plat",
+   "prior": 0.5414,
+   "model": 0.4144
+  },
+  {
+   "id": "us-plat",
+   "prior": 1.0,
+   "model": 0.0
+  },
+  {
+   "id": "micro-plat",
+   "prior": 0.9558,
+   "model": 0.3973
+  },
+  {
+   "id": "micro-cloud",
+   "prior": 1.0,
+   "model": 1.0
+  },
+  {
+   "id": "ent-cloud",
+   "prior": 1.0,
+   "model": 0.1815
+  },
+  {
+   "id": "public-cloud",
+   "prior": 0.1681,
+   "model": 0.5585
+  },
+  {
+   "id": "local-cloud",
+   "prior": 0.4693,
+   "model": 0.4693
+  },
+  {
+   "id": "micro-sec",
+   "prior": 1.0,
+   "model": 0.7123
+  },
+  {
+   "id": "ent-sec",
+   "prior": 0.6096,
+   "model": 0.151
+  },
+  {
+   "id": "medium-sec",
+   "prior": 0.3904,
+   "model": 0.3904
+  },
+  {
+   "id": "micro-id",
+   "prior": 1.0,
+   "model": 1.0
+  },
+  {
+   "id": "local-id",
+   "prior": 1.0,
+   "model": 0.6509
+  },
+  {
+   "id": "small-data",
+   "prior": 1.0,
+   "model": 0.9675
+  },
+  {
+   "id": "ent-data",
+   "prior": 0.5654,
+   "model": 0.7877
+  }
+ ],
+ "passed": false
+}
