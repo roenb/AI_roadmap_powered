@@ -99,6 +99,8 @@ class Settings:
     mail_from: str = field(default_factory=lambda: _s("DS_MAIL_FROM", "DeploySmart AI <readiness@deploysmart.ai>"))
     mail_bcc: str = field(default_factory=lambda: _s("DS_MAIL_BCC"))
     send_mode: str = field(default_factory=lambda: _s("DS_SEND_MODE", "auto").lower())   # auto | review
+    # who may download the full PDF: held = only the summary until an admin releases it per assessment, public = everyone (previous behaviour)
+    full_report: str = field(default_factory=lambda: _s("DS_FULL_REPORT", "held").lower())
 
     # --- review call
     call_tz: str = field(default_factory=lambda: _s("DS_CALL_TZ", "Europe/Berlin"))

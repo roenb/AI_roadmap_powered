@@ -128,7 +128,8 @@ async function fillRisk(a) {
       <div class="muted">${esc(dname[s.because] || "")}</div><span class="hub-go">${esc(S("next_start"))}</span></a>`).join("");
   const next = `<div class="kicker" style="margin-top:34px">${esc(S("next_kicker"))}</div><h2>${esc(S("next_title"))} <span class="tag">${esc(S("next_stage_" + (nx.level ?? 0)))}</span></h2>
     <p class="muted">${esc(nx.ready_for_ai ? S("next_ready") : nx.fix_first ? S("next_first") : S("next_lead"))}</p><div class="list">${steps}</div>`;
-  el.innerHTML = who + next;
+  el.innerHTML = who + next + '<div id="viz-stress"></div>';
+  if (window.DSViz) { try { window.DSViz.stress(document.getElementById("viz-stress"), { who_map: r.who_map, scale }); } catch (e) { console.warn("viz", e); } }
 }
 
 /* ------------------------------------------------------------------ hub (front page) */
@@ -558,7 +559,14 @@ async function wizard(aid) {
 }
 
 /* ------------------------------------------------------------------ results extras */
-function resultsExtra(a) {
+function resultsExtra(a) {   // a results link opened directly has not loaded the suite text yet: draw once it has (was showing raw keys)
+  if (!SUITE || SUITE._lang !== D().lang()) {
+    queueMicrotask(() => loadSuite().then(() => { const el = document.getElementById("suite-extra"); if (el) el.innerHTML = resultsBody(a); }).catch(() => {}));
+    return '<div id="suite-extra"></div>';
+  }
+  return `<div id="suite-extra">${resultsBody(a)}</div>`;
+}
+function resultsBody(a) {
   const { esc } = D();
   const r = a.result || {};
   const std = (r.standards || []).filter(s => s.controls.length);

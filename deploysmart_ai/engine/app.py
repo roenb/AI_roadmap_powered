@@ -154,6 +154,8 @@ def _public_view(a: dict) -> dict:
         out["call"] = {"display": mailer.describe_slot(s, a["call_start"], (a.get("profile") or {}).get("timezone", ""), lang),
                        "minutes": s.call_minutes, "url": s.meeting_url}
     out["has_pdf"] = bool(a.get("pdf"))
+    from . import reportgate
+    out.update(reportgate.release_state(a, s))
     return out
 
 
@@ -390,8 +392,11 @@ async def stream(aid: str, request: Request, t: str = Query(""), after: int = Qu
 @app.get("/api/assessments/{aid}/report.pdf")
 def pdf(aid: str, t: str = Query("")):
     a = _own(aid, t)
-    if not a.get("pdf") or not Path(a["pdf"]).is_file():
+    from . import reportgate
+    path, _lite = reportgate.customer_pdf(a, s)
+    if not path or not Path(path).is_file():
         raise HTTPException(404, "report not ready")
+    a = {**a, "pdf": str(path)}
     name = re.sub(r"[^A-Za-z0-9]+", "-", a.get("company") or "report").strip("-")[:40]
     kind = (a.get("profile") or {}).get("assessment", "readiness")
     stem = pipeline.FILE_STEMS.get(kind, "AI-Readiness")
@@ -399,6 +404,31 @@ def pdf(aid: str, t: str = Query("")):
 
 
 # ------------------------------------------------------------------------------------------------- admin API
+@app.get("/api/assessments/{aid}/report-lite.pdf")
+def pdf_lite(aid: str, t: str = Query("")):
+    """The summary edition, always available to the customer."""
+    a = _own(aid, t)
+    from . import reportgate
+    path, _ = reportgate.customer_pdf(a, s, lite=True)
+    if not path:
+        raise HTTPException(404, "summary not ready")
+    name = re.sub(r"[^A-Za-z0-9]+", "-", a.get("company") or "report").strip("-")[:40]
+    return FileResponse(path, media_type="application/pdf", filename=f"Summary-Report-{name}.pdf")
+
+
+@app.post("/api/admin/assessments/{aid}/release-full")
+def admin_release_full(aid: str, release: bool = Query(True), x_admin_token: str | None = Header(None)):
+    """Release (or take back) the full PDF for one assessment. The customer's download button then serves the full report."""
+    _admin(x_admin_token)
+    a = store.get(aid)
+    if not a:
+        raise HTTPException(404, "unknown assessment")
+    import time as _time
+    store.update(aid, full_released=_time.time() if release else 0)
+    store.event(aid, "release", "full report released" if release else "full report held again", {})
+    return {"id": aid, "full_released": bool(release)}
+
+
 @app.get("/api/admin/overview")
 def admin_overview(x_admin_token: str | None = Header(None)):
     _admin(x_admin_token)

@@ -29,7 +29,7 @@ def _free_port() -> int:
 def env(tmp_path_factory):
     d = tmp_path_factory.mktemp("data")
     os.environ.update({"DS_DATA_DIR": str(d), "DS_MODEL_ROUTE": "offline", "DS_ADMIN_TOKEN": "test-admin-token",
-                       "DS_MEETING_URL": "https://meet.example.com/x", "DS_SMTP_HOST": ""})
+                       "DS_MEETING_URL": "https://meet.example.com/x", "DS_SMTP_HOST": "", "DS_FULL_REPORT": "public"})
     os.environ.pop("OPENAI_API_KEY", None)
     from engine import config
     return config.get_settings(reload=True)

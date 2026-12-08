@@ -457,13 +457,14 @@ async function results(id, t) {
         <div class="tags">${routeTxt ? `<span class="tag ok">${esc(routeTxt)}</span>` : ""}${a.council?.ran ? `<span class="tag ok">${esc(T("tag_council"))}</span>` : ""}
           ${a.email?.sent ? `<span class="tag ok">${esc(T("tag_emailed", { to: a.email.to }))}</span>` : a.status === "review" ? `<span class="tag">${esc(T("tag_review"))}</span>` : a.email?.smtp ? `<span class="tag">${esc(T("tag_saved"))}</span>` : ""}
           ${a.call ? `<span class="tag ok">${esc(T("tag_call", { when: fmtDate(a.call_start) }))}</span>` : ""}</div>
-        <div class="cta-bar">${a.has_pdf ? `<a class="btn" href="${pdfUrl}" target="_blank" rel="noopener">${esc(T("r_download"))}</a>` : ""}<a class="btn btn-ghost" href="#roadmap" data-scroll>${esc(T("r_see_roadmap"))}</a></div>
+        <div class="cta-bar">${a.has_pdf ? `<a class="btn" href="${pdfUrl}" target="_blank" rel="noopener">${esc(T(a.full_released ? "r_download" : "lite_dl"))}</a>` : ""}<a class="btn btn-ghost" href="#roadmap" data-scroll>${esc(T("r_see_roadmap"))}</a></div>
       </div>
     </section>
     <div class="grid2">
       <div class="card bars"><div class="kicker">${esc(T("r_scorecard"))}</div>${dims.map(d => `<div class="row"><span>${esc(d.name)}</span><div class="track"><div class="fill" style="background:${d.color}" data-w="${d.score}"></div></div><b>${d.score.toFixed(0)}</b></div>`).join("")}</div>
       <div class="card radar"><div class="kicker">${esc(r.assessment_title || T("r_shape"))}</div>${radarSVG(dims)}</div>
     </div>
+    <section class="block" id="viz-well"></section>
     ${r.quick_wins.length ? `<section class="block"><div class="kicker">${esc(T("r_qw_kicker"))}</div><h2>${esc(T("r_qw"))}</h2><div class="list">${r.quick_wins.map(q => `<div class="risk" style="--c:var(--green)"><b>${esc(q.title)}</b><div class="muted">${esc(q.action)}</div></div>`).join("")}</div></section>` : ""}
     <section class="block" id="roadmap"><div class="kicker">${esc(T("r_rm_kicker"))}</div><h2>${esc(T("r_rm"))}</h2><p class="muted">${esc(T("r_rm_lead"))}</p>
       <div class="timeline">${r.roadmap.map((p, i) => `<div class="phase" style="animation:enter .6s ${i * .12}s both cubic-bezier(.2,.8,.2,1);"--pc:var(--ph${i + 1})"><div class="w">${esc(p.window)}</div><h3>${p.n}. ${esc(p.name)}</h3><div class="muted" style="font-size:14px">${esc(p.goal)}</div>
@@ -474,15 +475,17 @@ async function results(id, t) {
     ${a.council?.ran ? `<section class="block"><div class="kicker">${esc(T("r_council_kicker", { model: a.council.model }))}</div><h2>${esc(T("r_council"))}</h2>
       ${a.council.sections.map(s => `<div class="voice"><b>${esc(stepTitle(s))}</b><p>${esc(s.summary || s.detail.slice(0, 600))}</p>${s.next_steps.length ? `<ul class="muted">${s.next_steps.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`).join("")}</section>` : ""}
     ${a.assessment && a.assessment !== "readiness" && window.DSSuite ? window.DSSuite.resultsExtra(a) : ""}
+    ${a.full_released || !a.has_pdf ? "" : `<section class="block"><div class="viz-card"><h2 style="margin-top:0">${esc(T("viz_unlock_t"))}</h2><p class="muted">${esc(T("viz_unlock_b"))}</p></div></section>`}
     <section class="block final" style="padding:70px 0 110px"><h2>${esc(a.call ? T("r_see_you") : T("r_talk"))}</h2>
       <p class="muted">${esc(a.call ? T("r_call_line", { display: fmtDate(a.call_start, { dateStyle: "full", timeStyle: "short" }), minutes: a.call.minutes }) : T("r_no_call"))}</p>
-      ${a.has_pdf ? `<a class="btn" href="${pdfUrl}" target="_blank" rel="noopener">${esc(T("r_download_pdf"))}</a>` : ""}</section>
+      ${a.has_pdf ? `<a class="btn" href="${pdfUrl}" target="_blank" rel="noopener">${esc(T(a.full_released ? "r_download_pdf" : "lite_dl2"))}</a>` : ""}</section>
   </div>`;
   $("[data-scroll]").onclick = e => { e.preventDefault(); $("#roadmap").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); };
   requestAnimationFrame(() => {
     setTimeout(() => { $("#garc").style.strokeDashoffset = C * (1 - r.overall / 100); countUp($("#gval"), r.overall); $$(".fill").forEach(f => f.style.width = f.dataset.w + "%"); }, 120);
   });
   reveal();
+  if (window.DSViz) { try { window.DSViz.well(a, document.getElementById("viz-well")); } catch (e) { console.warn("viz", e); } }
   if (!reduced && r.overall >= 60) confetti();
 }
 function radarSVG(dims) {
@@ -656,7 +659,7 @@ function rankerCard(r) {
 }
 
 /* ------------------------------------------------------------------ shared helpers for suite.js */
-window.DS = { $, $$, esc, api, toast, store, icon, reduced, rtl, arrowFwd, reveal, fmtDate,
+window.DS = { T, $, $$, esc, api, toast, store, icon, reduced, rtl, arrowFwd, reveal, fmtDate,
   T: (k, p) => T(k, p), lang: () => LANG, cfg: () => CFG, app };
 
 /* ------------------------------------------------------------------ router */

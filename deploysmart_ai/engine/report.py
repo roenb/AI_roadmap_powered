@@ -624,7 +624,7 @@ def _build(path, *, profile, result, council, files, meta):
     dot = " · " if UNICODE else " - "
 
     # ---- 1. executive summary
-    story += [P(t(L("exec_kicker")), "kicker"),
+    story += [P(t(L("exec_kicker") + ((" \u00b7 " + L("lite_stamp")) if meta.get("lite") else "")), "kicker"),
               P(t(L("exec_title", company=company, level=result["level"]["name"])), "h1"),
               P(t(L("exec_lead", score=f"{result['overall']:.0f}", desc=result["level"]["description"],
                     strong=strongest["name"], ss=f"{strongest['score']:.0f}", weak=weakest["name"],
@@ -641,7 +641,7 @@ def _build(path, *, profile, result, council, files, meta):
         (L("m_first_t"), "; ".join(r["title"] for r in first_moves)),
     ]
     story += [row_of([card([P(t(k), "h3"), P(t(v), "cell")], width=fw / 3 - 6) for k, v in msgs], fw), Spacer(1, 8)]
-    if council.get("ran") and council.get("sections"):
+    if council.get("ran") and council.get("sections") and not meta.get("lite"):
         s0 = council["sections"][0]
         story += [card([P(t(L("council_view")), "kicker"), P(t(s0["summary"] or s0["detail"][:600]), "body")],
                        border=TEAL)]
@@ -657,6 +657,11 @@ def _build(path, *, profile, result, council, files, meta):
                      P(str(len([s for s in result["strengths"] if s["dimension"] == dm["id"]])), "cell"),
                      P(str(len([f for f in result["findings"] if f["dimension"] == dm["id"]])), "cell")])
     story.append(grid(rows, [fw * 0.4, fw * 0.12, fw * 0.18, fw * 0.15, fw * 0.15]))
+
+    if meta.get("lite"):                      # summary edition: summary, scorecard, top gaps, benchmark, what the full report adds
+        story += _lite_tail(result, fw, meta, ranked)
+        doc.build(story)
+        return path
 
     # ---- 3. findings
     story += [PageBreak(), P(t(L("f_kicker")), "kicker"), P(t(L("f_title")), "h1")]
@@ -965,6 +970,41 @@ def _journey_section(raw: dict, fw: float, result: dict | None = None) -> list:
                   P(t("–" if r["benchmark"] is None else f"{r['benchmark']:.0f}"), "cell")] for r in bench["rows"]]
         block.append(grid(rows, [fw * 0.5, fw * 0.25, fw * 0.25]))
     out.append(KeepTogether(block))
+    return out
+
+
+
+def _lite_tail(result: dict, fw: float, meta: dict, ranked: list) -> list:
+    """The part of the summary edition after the scorecard: three biggest gaps, the industry comparison only where a real
+    benchmark exists, and what the full report adds. No roadmap, standards, tools or council text."""
+    dims = {d["id"]: d for d in result["dimensions"]}
+    rank = {d["id"]: i for i, d in enumerate(ranked)}
+    fs = sorted(result.get("findings", []), key=lambda f: (rank.get(f["dimension"], 99), f.get("answer", 0)))[:3]
+    out = []
+    if fs:
+        out += [Spacer(1, 12), P(t(L("lite_top_kicker")), "kicker"), P(t(L("lite_top_title")), "h1"), P(t(L("lite_top_lead")), "body")]
+        for f in fs:
+            nm = (dims.get(f["dimension"]) or {}).get("name", "")
+            out += [card([P(f"<b>{t(f['question'])}</b>", "body"), P(t(nm), "small")], border=AMBER), Spacer(1, 5)]
+    jp = result.get("journey_plan")
+    if jp:
+        from .rma import l10n as _rl
+        d = _rl.localise(LANG, jp, _rl.titles_from(result))
+        if d:
+            lb, bench = d["labels"], d["benchmark"]
+            block = [P(t(lb["bench_title"]), "h2"), P(t(bench["text"]), "cell")]
+            if bench.get("available"):
+                rows = [[P(t(x), "th") for x in ("", lb["bench_you"], lb["bench_peer"])]]
+                rows += [[P(t(r["dimension"]), "cell"), P(t("-" if r["score"] is None else f"{r['score']:.0f}"), "cell"),
+                          P(t("-" if r["benchmark"] is None else f"{r['benchmark']:.0f}"), "cell")] for r in bench["rows"]]
+                block.append(grid(rows, [fw * 0.5, fw * 0.25, fw * 0.25]))
+            out += [Spacer(1, 8), KeepTogether(block)]
+    inc = [L(f"lite_inc_{i}") for i in range(1, 6)]
+    call = meta.get("call") or {}
+    card_items = [P(t(L("lite_unlock_kicker")), "kicker"), P(t(L("lite_unlock_title")), "h2"), P(t(L("lite_unlock_body")), "body")] + bullets(inc)
+    if call.get("display"):
+        card_items += [Spacer(1, 4), P(f"<b>{t(call['display'])}</b>", "cellb")]
+    out += [Spacer(1, 14), KeepTogether([card(card_items, border=TEAL)])]
     return out
 
 

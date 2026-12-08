@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS events (
 CREATE INDEX IF NOT EXISTS ev_aid ON events(aid, id);
 """
 JSON_COLS = ("profile", "answers", "files", "result", "council", "route", "cost", "email_status", "booking")
-ADDED_COLUMNS = {"booking": "TEXT", "integration_pulled": "REAL"}          # columns added after release 1.0 (existing databases are migrated in place)
+ADDED_COLUMNS = {"booking": "TEXT", "integration_pulled": "REAL", "pdf_lite": "TEXT", "full_released": "REAL"}          # columns added after release 1.0 (existing databases are migrated in place)
 
 
 class Store:

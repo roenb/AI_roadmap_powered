@@ -127,11 +127,13 @@ def build_ics(s: Settings, *, start_utc: str, attendee_name: str, attendee_email
 # ----------------------------------------------------------------------------------------- message
 def build_message(s: Settings, *, to_name: str, to_email: str, company: str, score: float, level: str,
                   pdf_path: Path, call_display: str, ics: str | None, quick_wins: list, report_url: str,
-                  lang: str = "en", title: str | None = None, file_stem: str | None = None) -> EmailMessage:
+                  lang: str = "en", title: str | None = None, file_stem: str | None = None, lite: bool = False) -> EmailMessage:
     base = lambda k, **kw: i18n.tr(lang, f"email.{k}", **kw)  # noqa: E731
     pal = MAIL_THEMES.get(s.theme, MAIL_THEMES["deploysmart"])
 
     def T(k, **kw):  # assessment-suite reports carry their own title in every customer-facing string
+        if lite and k in ("score_line", "attached"):
+            return base(k + "_lite", **kw)
         if title and k in ("subject", "thanks", "attached"):
             return _suite_text(lang, k, title, **kw)
         if title and k == "html_title":
@@ -179,7 +181,7 @@ def build_message(s: Settings, *, to_name: str, to_email: str, company: str, sco
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
     msg.add_attachment(pdf_path.read_bytes(), maintype="application", subtype="pdf",
-                       filename=f"{T('file')}-{_safe(company)}.pdf")
+                       filename=f"{T('file')}{'-Summary' if lite else ''}-{_safe(company)}.pdf")
     if ics:
         msg.add_attachment(ics.encode("utf-8"), maintype="text", subtype="calendar", filename="review-call.ics",
                            params={"method": "REQUEST"})
