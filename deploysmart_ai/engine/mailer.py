@@ -184,13 +184,13 @@ def _safe(name: str) -> str:
     return "".join(c if c.isalnum() else "-" for c in name).strip("-")[:40] or "report"
 
 
-def deliver(s: Settings, msg: EmailMessage, ref: str) -> dict:
-    """Gate, write to outbox, then send over SMTP when configured."""
+def deliver(s: Settings, msg: EmailMessage, ref: str, outbox_msg: EmailMessage | None = None) -> dict:
+    """Gate, write to outbox, then send over SMTP when configured. outbox_msg: a redacted copy for the outbox file."""
     to = parseaddr(msg["To"])[1]
     decision = gate(s).evaluate({"action_id": f"email-{ref}-{uuid.uuid4().hex[:8]}", "agent_id": "deploysmart-mailer",
                                  "action_type": "message_send", "target": to})
     outbox = s.data_dir / "outbox" / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{ref}.eml"
-    outbox.write_bytes(bytes(msg))
+    outbox.write_bytes(bytes(outbox_msg or msg))
     res = {"gate": {k: decision.get(k) for k in ("decision", "score", "level", "reasons")}, "outbox": str(outbox),
            "smtp": "not configured", "sent": False, "to": to}
     if decision.get("decision") == "block":

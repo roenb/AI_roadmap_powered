@@ -168,6 +168,12 @@ class Settings:
     # --- security
     admin_token: str = field(default_factory=lambda: _s("DS_ADMIN_TOKEN"))
     integration_token: str = field(default_factory=lambda: _s("DS_INTEGRATION_TOKEN"))
+    # 1.4.0 consultant platform: storage root per residency region ("EU=/srv/ds/eu,UK=/srv/ds/uk"), the region this
+    # instance serves, and the clamd scanner ("host:port" or "unix:/path"); without one evidence stays "not scanned"
+    residency_roots: dict = field(default_factory=lambda: {k.strip().upper(): v.strip() for k, v in
+                                  (x.split("=", 1) for x in _s("DS_RESIDENCY_ROOTS").split(",") if "=" in x)})
+    region: str = field(default_factory=lambda: _s("DS_REGION", ""))
+    clamd: str = field(default_factory=lambda: _s("DS_CLAMD"))
     max_upload_mb: int = field(default_factory=lambda: _i("DS_MAX_UPLOAD_MB", 10))
     max_files: int = field(default_factory=lambda: _i("DS_MAX_FILES", 8))
 

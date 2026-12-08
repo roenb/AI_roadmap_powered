@@ -1,0 +1,40 @@
+/* FS-RMA-001 console (operators, English). Uses the app.css tokens. */
+body.rma{background:var(--deep);min-height:100vh}
+.rma main{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+.rma .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rma .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.rma label{display:block;font-size:13px;color:var(--ink2);margin:8px 0 4px}
+.rma input,.rma select,.rma textarea{width:100%}
+.rma .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.rma .tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer}
+.rma .tabs button[aria-selected=true]{background:var(--teal);color:#04221E;border-color:var(--teal)}
+.rma table.t td,.rma table.t th{padding:7px 8px;font-size:13px}
+.rma .lv{display:flex;gap:4px;flex-wrap:wrap}
+.rma .lv button{min-width:34px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.rma .lv button.sel{background:var(--teal);color:#04221E;border-color:var(--teal)}
+.rma .q{border-bottom:1px dashed var(--line);padding:10px 0}
+.rma .q .anchor{font-size:12px;color:var(--ink2);margin-top:4px}
+.rma .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.rma .pill.approved,.rma .pill.clean,.rma .pill.accepted{border-color:var(--green);color:var(--green)}
+.rma .pill.rejected,.rma .pill.infected,.rma .pill.critical{border-color:var(--red);color:var(--red)}
+.rma .pill.not_scanned,.rma .pill.high,.rma .pill.clarification{border-color:var(--amber);color:var(--amber)}
+.rma .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rma .kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rma .kpi b{display:block;font-size:24px}
+.rma .warn{color:var(--amber);font-weight:600}
+.rma .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.rma .bar i{display:block;height:100%;background:var(--teal)}
+.rma .tbl-wrap{overflow-x:auto}
+.rma .card.login{max-width:420px;margin:40px auto}
+.rma .btn-ghost{color:var(--ink)!important;border:1px solid var(--line);background:transparent}
+.rma .pill.changed{border-color:var(--indigo);color:var(--indigo)}
+.rma .dash{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rma .gauge{width:100%;max-width:260px}.rma .g-bg{fill:none;stroke:var(--line);stroke-width:16}.rma .g-fg{fill:none;stroke:var(--teal);stroke-width:16;stroke-linecap:round}
+.rma .g-t{font-size:30px;font-weight:800;fill:var(--ink)}.rma .g-s{font-size:11px;fill:var(--ink2)}
+.rma .radar{width:100%;max-width:340px}.rma .r-grid{fill:none;stroke:var(--line)}.rma .r-tgt{fill:none;stroke:var(--amber);stroke-dasharray:4 3}
+.rma .r-cur{fill:color-mix(in srgb,var(--teal) 35%,transparent);stroke:var(--teal)}.rma .r-l{font-size:11px;fill:var(--ink2)}
+.rma .heat td.hm{text-align:center;cursor:pointer}.rma .hm.h1{background:color-mix(in srgb,var(--amber) 18%,transparent)}
+.rma .hm.h2{background:color-mix(in srgb,var(--amber) 34%,transparent)}.rma .hm.h3{background:color-mix(in srgb,var(--red) 34%,transparent)}
+.rma .hm.h4{background:color-mix(in srgb,var(--red) 55%,transparent)}
+.rma .pd{display:grid;grid-template-columns:70px 1fr 30px;gap:8px;align-items:center;margin:6px 0}
+@media (max-width:760px){.rma .dash{grid-template-columns:1fr}}
+@media (max-width:760px){.rma .grid2,.rma .kpi{grid-template-columns:1fr}}

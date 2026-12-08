@@ -1,0 +1,234 @@
+{
+ "schema": "deploysmart.rma.templates/1",
+ "version": "1.4.0-draft.1",
+ "templates": [
+  {
+   "id": "sme",
+   "name": "Startup / SME",
+   "tiers": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "H",
+    "J"
+   ],
+   "weights": {},
+   "targets": {
+    "default": 3
+   }
+  },
+  {
+   "id": "charity",
+   "name": "Charity / NFP",
+   "tiers": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "H",
+    "J"
+   ],
+   "weights": {},
+   "targets": {
+    "default": 3
+   }
+  },
+  {
+   "id": "bank",
+   "name": "FS - Bank",
+   "tiers": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M"
+   ],
+   "weights": {
+    "F": 1.5,
+    "E": 1.5
+   },
+   "targets": {
+    "default": 4
+   }
+  },
+  {
+   "id": "insurer",
+   "name": "FS - Insurer",
+   "tiers": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "M"
+   ],
+   "weights": {
+    "F": 1.5
+   },
+   "targets": {
+    "default": 4
+   }
+  },
+  {
+   "id": "healthcare",
+   "name": "Healthcare",
+   "tiers": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "J",
+    "O"
+   ],
+   "weights": {
+    "B": 2.0,
+    "O": 1.5
+   },
+   "targets": {
+    "default": 4
+   }
+  },
+  {
+   "id": "saas",
+   "name": "Tech / SaaS",
+   "tiers": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "J"
+   ],
+   "weights": {
+    "A": 1.5,
+    "G": 1.25
+   },
+   "targets": {
+    "default": 3
+   }
+  },
+  {
+   "id": "public",
+   "name": "Public sector",
+   "tiers": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "weights": {
+    "B": 1.5,
+    "E": 1.5
+   },
+   "targets": {
+    "default": 4
+   }
+  },
+  {
+   "id": "enterprise",
+   "name": "Large enterprise",
+   "tiers": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "domains": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "N"
+   ],
+   "weights": {},
+   "targets": {
+    "default": 4
+   }
+  }
+ ]
+}

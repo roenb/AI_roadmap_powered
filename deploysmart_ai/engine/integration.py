@@ -44,7 +44,8 @@ def make_router(store, s, crm=None) -> APIRouter:
                 "person": {"first_name": first, "last_name": last, "email": a.get("email"), "role": p.get("role")},
                 "employees": p.get("employees"),
                 "readiness": {"overall": res.get("overall"), "level": res.get("level"),
-                              "dimensions": res.get("dimensions") or [], "iaiso5": res.get("iaiso5") or {}},
+                              "dimensions": res.get("dimensions") or [], "iaiso5": res.get("iaiso5") or {},
+                              "journey_plan": res.get("journey_plan") or {}},
                 "answers": a.get("answers") or {},
                 "assigned_rep": (a.get("booking") or {}).get("rep") if isinstance(a.get("booking"), dict) else None,
                 "has_pdf": bool(a.get("pdf") and Path(a["pdf"]).is_file())}
@@ -88,10 +89,9 @@ def make_router(store, s, crm=None) -> APIRouter:
         a = store.get(aid)
         if not a: raise HTTPException(404, "unknown assessment")
         removed = {"id": aid, "crm": None, "pdf": False, "erased": False}
-        if crm is not None and getattr(crm, "enabled", False) and a.get("email"):
+        if crm is not None and a.get("email"):
             try:
-                b = getattr(crm, "bridge", None)
-                removed["crm"] = b.erase(a["email"], [aid]) if b and hasattr(b, "erase") else "no-bridge-erase"
+                removed["crm"] = crm.erase(a["email"], [aid])
             except Exception as e:
                 removed["crm_error"] = str(e)
         if a.get("pdf") and Path(a["pdf"]).is_file():

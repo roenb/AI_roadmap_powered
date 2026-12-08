@@ -156,7 +156,24 @@
   "r_no_call": "Hãy trả lời email báo cáo, chúng tôi sẽ sắp xếp thời gian.",
   "r_download_pdf": "Tải PDF",
   "svc_unavail": "Dịch vụ tạm thời không khả dụng",
-  "svc_retry": "Vui lòng thử lại sau giây lát."
+  "svc_retry": "Vui lòng thử lại sau giây lát.",
+  "jr_q": "Bạn đang ở đâu trên hành trình AI?",
+  "jr_explore": "Khám phá - chưa có chính sách hay danh mục AI",
+  "jr_document_plan": "Lập tài liệu và kế hoạch - cần chính sách, quy trình và lựa chọn giải pháp",
+  "jr_pilot": "Thí điểm - có một số sử dụng được duyệt, đang đánh giá giải pháp",
+  "jr_integrate": "Tích hợp - đã biết cần gì và sẵn sàng triển khai",
+  "jr_scale": "Mở rộng - nhiều hệ thống AI đang vận hành",
+  "ks_q": "Bạn đã biết mình muốn giải pháp AI nào chưa?",
+  "ks_yes": "Có",
+  "ks_partly": "Một phần",
+  "ks_no": "Chưa",
+  "sp_title": "Tùy chọn: hiện các công cụ này tốn bao nhiêu?",
+  "sp_lead": "Nhập chi phí hằng năm để thay ước tính theo giá niêm yết. Để trống để dùng giá công khai.",
+  "sp_year": "mỗi năm",
+  "sp_seats": "Số người dùng sẽ chuyển (tùy chọn)",
+  "sp_pick": "Tùy chọn: bạn đang trả phí cho công cụ nào?",
+  "jr_title": "Hành trình AI của bạn",
+  "sp_ccy": "Đơn vị tiền tệ"
  },
  "content": {
   "dims": {

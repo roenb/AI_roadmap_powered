@@ -1,0 +1,385 @@
+{
+ "schema": "deploysmart.rma.obligations/1",
+ "version": "1.4.0-draft.1",
+ "effective_note": "Summaries for scoping only; not legal advice.",
+ "items": [
+  {
+   "id": "GDPR-5",
+   "source": "GDPR",
+   "jurisdiction": "EU",
+   "summary": "Principles: lawfulness, purpose limitation, minimisation, accuracy, storage limitation, integrity, accountability.",
+   "domains": [
+    "B"
+   ],
+   "controls": [
+    "data map",
+    "retention schedule",
+    "DPIA"
+   ],
+   "effective": "2018-05-25"
+  },
+  {
+   "id": "GDPR-30",
+   "source": "GDPR",
+   "jurisdiction": "EU",
+   "summary": "Records of processing activities.",
+   "domains": [
+    "B"
+   ],
+   "controls": [
+    "RoPA"
+   ],
+   "effective": "2018-05-25"
+  },
+  {
+   "id": "GDPR-32",
+   "source": "GDPR",
+   "jurisdiction": "EU",
+   "summary": "Security of processing appropriate to risk.",
+   "domains": [
+    "A",
+    "B"
+   ],
+   "controls": [
+    "encryption",
+    "access control",
+    "testing"
+   ],
+   "effective": "2018-05-25"
+  },
+  {
+   "id": "GDPR-33",
+   "source": "GDPR",
+   "jurisdiction": "EU",
+   "summary": "Personal data breach notification within 72 hours.",
+   "domains": [
+    "B",
+    "A"
+   ],
+   "controls": [
+    "breach procedure"
+   ],
+   "effective": "2018-05-25"
+  },
+  {
+   "id": "GDPR-28",
+   "source": "GDPR",
+   "jurisdiction": "EU",
+   "summary": "Processor contracts and due diligence.",
+   "domains": [
+    "D",
+    "B"
+   ],
+   "controls": [
+    "DPA clauses"
+   ],
+   "effective": "2018-05-25"
+  },
+  {
+   "id": "UKGDPR",
+   "source": "UK_GDPR",
+   "jurisdiction": "UK",
+   "summary": "UK GDPR and DPA 2018 obligations equivalent to EU GDPR.",
+   "domains": [
+    "B"
+   ],
+   "controls": [
+    "RoPA",
+    "DPIA"
+   ],
+   "effective": "2021-01-01"
+  },
+  {
+   "id": "EUAIA-4",
+   "source": "EU_AI_ACT",
+   "jurisdiction": "EU",
+   "summary": "AI literacy of staff dealing with AI systems.",
+   "domains": [
+    "J",
+    "H"
+   ],
+   "controls": [
+    "AI training"
+   ],
+   "effective": "2025-02-02"
+  },
+  {
+   "id": "EUAIA-5",
+   "source": "EU_AI_ACT",
+   "jurisdiction": "EU",
+   "summary": "Prohibited AI practices.",
+   "domains": [
+    "J",
+    "F"
+   ],
+   "controls": [
+    "use-case screening"
+   ],
+   "effective": "2025-02-02"
+  },
+  {
+   "id": "EUAIA-26",
+   "source": "EU_AI_ACT",
+   "jurisdiction": "EU",
+   "summary": "Obligations of deployers of high-risk AI systems.",
+   "domains": [
+    "J"
+   ],
+   "controls": [
+    "human oversight",
+    "logs",
+    "monitoring"
+   ],
+   "effective": "2026-08-02"
+  },
+  {
+   "id": "EUAIA-50",
+   "source": "EU_AI_ACT",
+   "jurisdiction": "EU",
+   "summary": "Transparency for AI interacting with people and generated content.",
+   "domains": [
+    "J"
+   ],
+   "controls": [
+    "notices",
+    "labels"
+   ],
+   "effective": "2026-08-02"
+  },
+  {
+   "id": "NIS2-21",
+   "source": "NIS2",
+   "jurisdiction": "EU",
+   "summary": "Cybersecurity risk-management measures.",
+   "domains": [
+    "A",
+    "D",
+    "E"
+   ],
+   "controls": [
+    "risk analysis",
+    "incident handling",
+    "supply chain security"
+   ],
+   "effective": "2024-10-18"
+  },
+  {
+   "id": "NIS2-23",
+   "source": "NIS2",
+   "jurisdiction": "EU",
+   "summary": "Incident reporting (24h early warning, 72h notification).",
+   "domains": [
+    "A",
+    "F"
+   ],
+   "controls": [
+    "incident reporting"
+   ],
+   "effective": "2024-10-18"
+  },
+  {
+   "id": "DORA-5",
+   "source": "DORA",
+   "jurisdiction": "EU",
+   "summary": "ICT risk-management framework for financial entities.",
+   "domains": [
+    "A",
+    "E",
+    "G"
+   ],
+   "controls": [
+    "ICT risk framework"
+   ],
+   "effective": "2025-01-17"
+  },
+  {
+   "id": "DORA-28",
+   "source": "DORA",
+   "jurisdiction": "EU",
+   "summary": "ICT third-party risk management and register of information.",
+   "domains": [
+    "D"
+   ],
+   "controls": [
+    "register of information",
+    "exit plans"
+   ],
+   "effective": "2025-01-17"
+  },
+  {
+   "id": "DORA-24",
+   "source": "DORA",
+   "jurisdiction": "EU",
+   "summary": "Digital operational resilience testing.",
+   "domains": [
+    "E",
+    "A"
+   ],
+   "controls": [
+    "testing programme"
+   ],
+   "effective": "2025-01-17"
+  },
+  {
+   "id": "ISO27001",
+   "source": "ISO27001",
+   "jurisdiction": "global",
+   "summary": "ISMS requirements and Annex A controls.",
+   "domains": [
+    "A",
+    "G",
+    "H",
+    "D"
+   ],
+   "controls": [
+    "ISMS"
+   ],
+   "effective": "2022-10-25"
+  },
+  {
+   "id": "ISO42001",
+   "source": "ISO42001",
+   "jurisdiction": "global",
+   "summary": "AI management system requirements.",
+   "domains": [
+    "J"
+   ],
+   "controls": [
+    "AIMS",
+    "AI impact assessment"
+   ],
+   "effective": "2023-12-18"
+  },
+  {
+   "id": "SOC2",
+   "source": "SOC2",
+   "jurisdiction": "US",
+   "summary": "Trust services criteria attestation.",
+   "domains": [
+    "A",
+    "G",
+    "D"
+   ],
+   "controls": [
+    "control testing"
+   ],
+   "effective": "2017-01-01"
+  },
+  {
+   "id": "HIPAA",
+   "source": "HIPAA",
+   "jurisdiction": "US",
+   "summary": "Privacy and security of protected health information.",
+   "domains": [
+    "B",
+    "A",
+    "O"
+   ],
+   "controls": [
+    "risk analysis",
+    "BAAs"
+   ],
+   "effective": "2003-04-14"
+  },
+  {
+   "id": "PCI-DSS",
+   "source": "PCI_DSS",
+   "jurisdiction": "global",
+   "summary": "Payment card data security requirements (v4.0).",
+   "domains": [
+    "A",
+    "B"
+   ],
+   "controls": [
+    "segmentation",
+    "logging"
+   ],
+   "effective": "2025-03-31"
+  },
+  {
+   "id": "CCPA",
+   "source": "CCPA",
+   "jurisdiction": "US",
+   "summary": "California consumer privacy rights.",
+   "domains": [
+    "B"
+   ],
+   "controls": [
+    "notices",
+    "rights handling"
+   ],
+   "effective": "2023-01-01"
+  },
+  {
+   "id": "FCA-SYSC",
+   "source": "FCA",
+   "jurisdiction": "UK",
+   "summary": "Systems and controls, operational resilience.",
+   "domains": [
+    "F",
+    "E",
+    "C"
+   ],
+   "controls": [
+    "important business services",
+    "impact tolerances"
+   ],
+   "effective": "2022-03-31"
+  },
+  {
+   "id": "BAFIN-DORA",
+   "source": "BAFIN",
+   "jurisdiction": "EU",
+   "summary": "German supervisory expectations (BAIT/VAIT superseded by DORA).",
+   "domains": [
+    "A",
+    "D",
+    "G"
+   ],
+   "controls": [
+    "IT governance"
+   ],
+   "effective": "2025-01-17"
+  },
+  {
+   "id": "CSRD",
+   "source": "CSRD",
+   "jurisdiction": "EU",
+   "summary": "Sustainability reporting under ESRS.",
+   "domains": [
+    "N"
+   ],
+   "controls": [
+    "double materiality"
+   ],
+   "effective": "2024-01-01"
+  },
+  {
+   "id": "NIST-CSF",
+   "source": "NIST_CSF",
+   "jurisdiction": "US",
+   "summary": "NIST CSF 2.0 functions: govern, identify, protect, detect, respond, recover.",
+   "domains": [
+    "A",
+    "E"
+   ],
+   "controls": [
+    "CSF profile"
+   ],
+   "effective": "2024-02-26"
+  },
+  {
+   "id": "NIST-AI-RMF",
+   "source": "NIST_AI_RMF",
+   "jurisdiction": "US",
+   "summary": "AI RMF 1.0: govern, map, measure, manage.",
+   "domains": [
+    "J"
+   ],
+   "controls": [
+    "AI risk profile"
+   ],
+   "effective": "2023-01-26"
+  }
+ ]
+}

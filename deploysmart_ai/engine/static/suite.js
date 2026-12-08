@@ -63,13 +63,42 @@ const S = (k, p = {}) => String(SUITE?.ui?.[k] ?? SUITE?.report?.[k] ?? k).repla
 const debounce = (fn, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; };
 
 /* ------------------------------------------------------------------ hub (front page) */
+const hubCards = () => [{ id: "readiness", href: "#/assess", title: S("readiness_title"), subtitle: S("readiness_sub"), icon: "compass",
+                           color: "#14B8A6", minutes: 10, questions: 24, standards: [] },
+                         ...SUITE.assessments.map(a => ({ ...a, href: `#/suite/${a.id}` }))];
+
+/* "Start assessment" opens this chooser wherever it is clicked (header, hero, footer, inside a form), so the
+   button always does something visible, even when the page is already at #/assessments. Native <dialog>:
+   Esc closes, focus is trapped and returned, the page behind is inert. */
+async function picker(opener) {
+  const { esc, arrowFwd } = D();
+  try { await loadSuite(); } catch { location.hash = "#/assessments"; return; }
+  let dlg = document.getElementById("pick-dlg");
+  if (!dlg) { dlg = document.createElement("dialog"); dlg.id = "pick-dlg"; dlg.className = "pick-dlg"; document.body.appendChild(dlg); }
+  dlg.setAttribute("aria-labelledby", "pick-title");
+  dlg.innerHTML = `<div class="pick-head"><div><div class="kicker">${esc(S("hub_kicker"))}</div><h2 id="pick-title">${esc(S("hub_title"))}</h2></div>
+      <button type="button" class="pick-x" data-pick-close aria-label="${esc(S("close"))}">✕</button></div>
+    <p class="muted">${esc(S("hub_lead"))}</p>
+    <div class="pick-grid">${hubCards().map(c => `
+      <a class="pick-card" href="${c.href}" data-pick="${esc(c.id)}" style="--c:${c.color}">
+        <span class="ic" style="background:${c.color}22">${svg(c.icon, c.color)}</span>
+        <span class="pick-txt"><b>${esc(c.title)}</b><span class="muted">${esc(c.subtitle)}</span>
+          <span class="pick-meta">${esc(S("minutes", { n: c.minutes }))} · ${esc(S("questions", { n: c.questions }))}</span></span>
+        <span class="pick-go" aria-hidden="true">${arrowFwd()}</span></a>`).join("")}</div>`;
+  const close = () => { if (dlg.open) dlg.close(); };
+  dlg.querySelector("[data-pick-close]").onclick = close;
+  dlg.onclick = e => { if (e.target === dlg) close(); };                      // click on the backdrop
+  dlg.querySelectorAll("[data-pick]").forEach(a => a.onclick = () => close()); // the link itself navigates
+  dlg.onclose = () => { try { opener?.focus(); } catch { /* opener gone */ } };
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector("[data-pick]")?.focus();
+}
+
 async function hub(el) {
   if (!el) return;
   const { esc, T, arrowFwd } = D();
   try { await loadSuite(); } catch { el.innerHTML = ""; return; }
-  const cards = [{ id: "readiness", href: "#/assess", title: S("readiness_title"), subtitle: S("readiness_sub"), icon: "compass",
-                   color: "#14B8A6", minutes: 10, questions: 24, standards: [] },
-                 ...SUITE.assessments.map(a => ({ ...a, href: `#/suite/${a.id}` }))];
+  const cards = hubCards();
   el.innerHTML = `<div class="kicker reveal">${esc(S("hub_kicker"))}</div>
     <h2 class="reveal d1">${esc(S("hub_title"))}</h2>
     <p class="muted reveal d2" style="max-width:720px">${esc(S("hub_lead"))}</p>
@@ -130,6 +159,8 @@ async function wizard(aid) {
   let plan = null, planSeq = 0, rankerOn = store.get("ds.suite.ranker", false);
   const scale = D().cfg().questionnaire.scale;
 
+  const mappedSaas = () => (D().cfg().rma_saas || []).filter(x => (x.tool_ids || []).some(t => sp.tools.includes(t)));
+  const spendBox = () => window.DSJourney ? `<div class="jr-spend" id="jr-spend"><h3 class="jr-h">${esc(S("sp_title"))}</h3>${window.DSJourney.spend({ ...sp, saas: mappedSaas().map(x => x.id) }, S, mappedSaas())}</div>` : "";
   const profilePayload = () => ({ employees: sp.employees, size_band: sp.size_band || undefined, industry: sp.industry || "Other",
     region: sp.region, ai_role: sp.ai_role, residency: sp.residency, ai_uses: sp.ai_uses, tools: sp.tools, custom_tools: sp.custom_tools });
   async function refreshPlan() {
@@ -204,6 +235,7 @@ async function wizard(aid) {
             ${O.residency.map(r => `<button type="button" role="radio" class="chip ${sp.residency === r.id ? "on" : ""}" aria-checked="${sp.residency === r.id}" data-res="${r.id}">${esc(r.label)}</button>`).join("")}</div></div>
           <div class="full"><span class="lbl" id="l-uses">${esc(S("uses_label"))}</span>${tipBtn(S("help_uses"))}<div class="chips" role="group" aria-labelledby="l-uses">
             ${O.uses.map(u => `<button type="button" class="chip ${sp.ai_uses.includes(u.id) ? "on" : ""}" aria-pressed="${sp.ai_uses.includes(u.id)}" data-use="${u.id}">${esc(u.label)}${u.high ? ' <i class="bd hr" title="EU AI Act Annex III">▲</i>' : ""}</button>`).join("")}</div></div>
+          ${window.DSJourney ? window.DSJourney.fields(sp, S, []) : ""}
         </div>${nav(false)}</div>`;
     }
     if (s.id === "tools") {
@@ -220,6 +252,7 @@ async function wizard(aid) {
         <div class="tray" id="tray" aria-live="polite">${trayHTML()}</div>
         ${plan.tool_groups.map(g => `<section class="tgroup"><h3 id="g-${g.id}">${esc(g.label)}</h3>
           <div class="chips" role="group" aria-labelledby="g-${g.id}" data-group="${g.id}">${g.chips.map(c => chipBtn(c.id, c.name, sel.has(c.id), badges(c), 'data-tool="1"')).join("")}</div></section>`).join("")}
+        ${spendBox()}
         ${nav()}</div>`;
     }
     if (s.dim) {
@@ -361,7 +394,9 @@ async function wizard(aid) {
       }
       save(); refreshTray(); refreshSoon();
     });
-    const refreshTray = () => { const t = $("#tray"); if (t) { t.innerHTML = trayHTML(); bindTray(); } };
+    const refreshSpend = () => { const b = $("#jr-spend"); if (b && window.DSJourney) { b.outerHTML = spendBox(); window.DSJourney.bindSpend(sp, save); } };
+    const refreshTray = () => { const t = $("#tray"); if (t) { t.innerHTML = trayHTML(); bindTray(); } refreshSpend(); };
+    if (window.DSJourney) window.DSJourney.bind(sp, save, S, []);
     bindTray();
     $$("[data-tool]").forEach(b => b.onclick = () => { const id = b.dataset.chip, on = !sp.tools.includes(id);
       sp.tools = on ? [...sp.tools, id] : sp.tools.filter(x => x !== id);
@@ -433,6 +468,7 @@ async function wizard(aid) {
     fd.append("payload", JSON.stringify({ assessment: aid, profile: { ...c, industry: sp.industry || "Other", lang: D().lang(),
       data_residency: sp.residency === "local_only" ? "local_only" : "cloud_ok", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },
       suite_profile: profilePayload(), answers: d.answers, followups: d.followups, call_start: d.call || null,
+      journey: window.DSJourney ? window.DSJourney.payload(sp) : undefined,
       call_token: d.call ? (d.callToken || null) : null, consent: true }));
     try {
       const r = await api("/api/assessments", { method: "POST", body: fd });
@@ -464,5 +500,5 @@ function resultsExtra(a) {
     <p class="muted notice">${esc(S("disclaimer"))}</p>`;
 }
 
-window.DSSuite = { hub, wizard, resultsExtra, _loadSuite: loadSuite };
+window.DSSuite = { hub, picker, wizard, resultsExtra, _loadSuite: loadSuite };
 })();

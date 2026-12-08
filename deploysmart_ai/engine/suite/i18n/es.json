@@ -81,7 +81,25 @@
   "selection_title": "Su selección ({n})",
   "selection_empty": "Aún no hay nada seleccionado: toque las opciones de abajo o escriba un producto.",
   "size_chosen": "Tamaño elegido: {band}",
-  "ranker_server": "Sugerencias ordenadas por el modelo del servidor"
+  "ranker_server": "Sugerencias ordenadas por el modelo del servidor",
+  "close": "Cerrar",
+  "jr_q": "¿En qué punto de su camino hacia la IA se encuentra?",
+  "jr_explore": "Explorando - sin política ni inventario de IA",
+  "jr_document_plan": "Documentar y planificar - necesitamos políticas, protocolos y elegir soluciones",
+  "jr_pilot": "Piloto - algún uso aprobado, evaluando soluciones",
+  "jr_integrate": "Integrando - sabemos lo que queremos y estamos listos para instalar",
+  "jr_scale": "Escalando - varios sistemas de IA en producción",
+  "ks_q": "¿Sabe ya qué soluciones de IA quiere?",
+  "ks_yes": "Sí",
+  "ks_partly": "En parte",
+  "ks_no": "Todavía no",
+  "sp_title": "Opcional: ¿cuánto le cuestan hoy estas herramientas?",
+  "sp_lead": "Indique su gasto anual para sustituir nuestra estimación con precios de lista. Déjelo vacío para usar precios públicos.",
+  "sp_year": "al año",
+  "sp_seats": "Usuarios que cambiarían (opcional)",
+  "sp_pick": "Opcional: ¿cuáles de estos paga hoy?",
+  "jr_title": "Su camino hacia la IA",
+  "sp_ccy": "Moneda de sus cifras"
  },
  "options": {
   "bands": {

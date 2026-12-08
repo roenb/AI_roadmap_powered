@@ -65,7 +65,7 @@ function chrome() {
     <a href="#/how" data-nav="how">${esc(T("nav_how"))}</a>
     <label class="lang">${icon("globe", "currentColor", 16)}<span class="sr">${esc(T("lang_label"))}</span>
       <select id="langsel" aria-label="${esc(T("lang_label"))}">${CFG.languages.map(l => `<option value="${l.code}" ${l.code === CFG.lang ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>
-    <a class="btn btn-sm" href="#/assessments">${esc(T("nav_start"))}</a>`;
+    <a class="btn btn-sm" href="#/assessments" data-start>${esc(T("nav_start"))}</a>`;
   $("#langsel").onchange = e => setLang(e.target.value);
 }
 async function loadConfig() {
@@ -152,7 +152,7 @@ function home(scrollTo) {
         <h1 class="reveal d1">${esc(T("hero_title_1"))}<br><span class="grad">${esc(T("hero_title_2"))}</span></h1>
         <p class="lead reveal d2">${esc(T("hero_lead"))}</p>
         <div class="cta reveal d3">
-          <a class="btn" href="#/assessments">${esc(T("hero_cta"))} <span aria-hidden="true">${arrowFwd()}</span></a>
+          <a class="btn" href="#/assessments" data-start>${esc(T("hero_cta"))} <span aria-hidden="true">${arrowFwd()}</span></a>
           <a class="btn btn-ghost" href="#/how">${esc(T("hero_how"))}</a>
         </div>
         <div class="meta reveal d4"><div><b>${esc(T("meta_min"))}</b>${esc(T("meta_min_l"))}</div><div><b>6</b>${esc(T("meta_dims_l"))}</div><div><b>PDF</b>${esc(T("meta_pdf_l"))}</div></div>
@@ -197,7 +197,7 @@ function home(scrollTo) {
   <section class="final"><div class="wrap">
     <div class="kicker reveal">${esc(T("final_kicker"))}</div>
     <h2 class="reveal d1" style="font-size:clamp(32px,4.5vw,54px);font-weight:800;max-width:780px">${esc(T("final_title"))}</h2>
-    <a class="btn reveal d2" href="#/assessments">${esc(T("final_cta"))} <span aria-hidden="true">${arrowFwd()}</span></a>
+    <a class="btn reveal d2" href="#/assessments" data-start>${esc(T("final_cta"))} <span aria-hidden="true">${arrowFwd()}</span></a>
   </div></section>`;
   if (window.DSSuite) window.DSSuite.hub($("#hubwrap")).then(() => { reveal();
     if (scrollTo === "hub") $("#hub")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); });
@@ -261,6 +261,7 @@ function assess() {
         <div><label for="f-role">${esc(T("f_role"))}</label><input id="f-role" data-p="role" value="${esc(d.profile.role)}" placeholder="${esc(T("f_role_ph"))}"></div>
         <div><label for="f-ind">${esc(T("f_industry"))}</label><select id="f-ind" data-p="industry"><option value="">${esc(T("f_select"))}</option>${opt(Q.industries, Q.industry_labels, d.profile.industry)}</select></div>
         <div><label for="f-size">${esc(T("f_size"))}</label><select id="f-size" data-p="size"><option value="">${esc(T("f_select"))}</option>${opt(Q.sizes, null, d.profile.size)}</select></div>
+        ${journeyFields(d.profile, T, CFG.rma_saas || [])}
         <div class="full"><label for="f-goals">${esc(T("f_goals"))}</label><textarea id="f-goals" data-p="goals" placeholder="${esc(T("f_goals_ph"))}">${esc(d.profile.goals)}</textarea></div>
         <div class="full"><label>${esc(T("f_where"))}</label><div class="choice">
           <button type="button" data-res="cloud_ok" class="${d.profile.data_residency !== "local_only" ? "sel" : ""}"><b>${esc(T("res_cloud_t"))}</b><span>${esc(T("res_cloud"))}</span></button>
@@ -316,6 +317,7 @@ function assess() {
       go(d.step + 1);
     });
     $$("[data-p]").forEach(inp => { const h = () => { d.profile[inp.dataset.p] = inp.value; save(); }; inp.oninput = h; inp.onchange = h; });
+    bindJourney(d.profile, save, T, CFG.rma_saas || []);
     $$("[data-res]").forEach(b => b.onclick = () => { d.profile.data_residency = b.dataset.res; save(); $$("[data-res]").forEach(x => x.classList.toggle("sel", x === b)); });
     $$(".q").forEach(qel => $$("button", qel).forEach(b => {
       b.onclick = () => {
@@ -370,7 +372,7 @@ function assess() {
     const btn = $("#submit"); btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> ${esc(T("btn_sending"))}`;
     const fd = new FormData();
     fd.append("payload", JSON.stringify({ profile: { ...d.profile, lang: LANG, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },
-      answers: d.answers, call_start: d.call || null, call_token: d.call ? (d.callToken || null) : null, consent: true }));
+      answers: d.answers, journey: journeyPayload(d.profile), call_start: d.call || null, call_token: d.call ? (d.callToken || null) : null, consent: true }));
     files.forEach(f => fd.append("files", f, f.name));
     try {
       const r = await api("/api/assessments", { method: "POST", body: fd });
@@ -465,6 +467,7 @@ async function results(id, t) {
         <ul>${p.items.slice(0, 5).map(it => `<li><b>${esc(it.title)}</b></li>`).join("") || `<li>${esc(T("r_keep"))}</li>`}</ul></div>`).join("")}</div></section>
     ${r.risks.length ? `<section class="block"><div class="kicker">${esc(T("r_risk_kicker"))}</div><h2>${esc(T("r_risk"))}</h2><div class="list">${r.risks.map(k => `<div class="risk" style="--c:${k.severity === "high" ? "var(--red)" : "var(--amber)"}"><b>${esc(k.title)}</b><div class="muted">${esc(k.detail)}</div></div>`).join("")}</div></section>` : ""}
     ${iaiso5Block(r.iaiso5)}
+    ${journeyBlock(r.journey_plan)}
     ${a.council?.ran ? `<section class="block"><div class="kicker">${esc(T("r_council_kicker", { model: a.council.model }))}</div><h2>${esc(T("r_council"))}</h2>
       ${a.council.sections.map(s => `<div class="voice"><b>${esc(stepTitle(s))}</b><p>${esc(s.summary || s.detail.slice(0, 600))}</p>${s.next_steps.length ? `<ul class="muted">${s.next_steps.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`).join("")}</section>` : ""}
     ${a.assessment && a.assessment !== "readiness" && window.DSSuite ? window.DSSuite.resultsExtra(a) : ""}
@@ -509,6 +512,73 @@ function iaiso5Block(x) {
       ${x.invariants.map(row).join("")}</div>
     <p class="muted small i5-disc">${esc(L.disclaimer || "")}</p></section>`;
 }
+
+/* ------------------------------------------------------------------ 1.4.0 journey, solution, savings */
+const JR_STAGES = ["explore", "document_plan", "pilot", "integrate", "scale"];
+function journeyFields(p, T, saas) {
+  const o = (v, lab, cur) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(lab)}</option>`;
+  const picked = new Set(p.saas || []);
+  return `<div class="full jr-fields"><h3 class="jr-h">${esc(T("jr_title"))}</h3>
+    <div class="form jr-grid"><div><label for="f-jr">${esc(T("jr_q"))}</label><select id="f-jr" data-jr="journey_stage"><option value="">${esc(T("f_select"))}</option>${JR_STAGES.map(s => o(s, T("jr_" + s), p.journey_stage)).join("")}</select></div>
+    <div><label for="f-ks">${esc(T("ks_q"))}</label><select id="f-ks" data-jr="knows_solution"><option value="">${esc(T("f_select"))}</option>${["yes", "partly", "no"].map(s => o(s, T("ks_" + s), p.knows_solution)).join("")}</select></div></div>
+    ${saas.length ? `<label class="jr-l">${esc(T("sp_pick"))}</label><div class="chips jr-saas" role="group" aria-label="${esc(T("sp_pick"))}">${saas.map(x => `<button type="button" class="chip ${picked.has(x.id) ? "on" : ""}" aria-pressed="${picked.has(x.id)}" data-saas="${esc(x.id)}">${esc(x.product + " " + x.plan)}</button>`).join("")}</div>
+    <div class="jr-spend" id="jr-spend">${spendRows(p, T, saas)}</div>` : ""}</div>`;
+}
+function spendRows(p, T, saas) {
+  const sel = saas.filter(x => (p.saas || []).includes(x.id));
+  if (!sel.length) return "";
+  const sp = p.saas_spend || {};
+  return `<p class="muted small">${esc(T("sp_lead"))}</p>${sel.map(x => `<div class="jr-row"><label for="sp-${esc(x.id)}">${esc(x.product + " " + x.plan)}</label>
+    <span class="jr-in"><input id="sp-${esc(x.id)}" type="number" min="0" step="1" inputmode="numeric" dir="ltr" data-spend="${esc(x.id)}" value="${esc(sp[x.id] ?? "")}"><span class="muted">${esc(T("sp_year"))}</span></span></div>`).join("")}
+    <div class="jr-row"><label for="sp-ccy">${esc(T("sp_ccy"))}</label><span class="jr-in"><select id="sp-ccy" data-ccy="1">${["EUR", "USD", "GBP", "CHF"].map(c => `<option ${(p.spend_currency || "EUR") === c ? "selected" : ""}>${c}</option>`).join("")}</select></span></div>
+    <div class="jr-row"><label for="sp-seats">${esc(T("sp_seats"))}</label><span class="jr-in"><input id="sp-seats" type="number" min="1" step="1" inputmode="numeric" dir="ltr" data-seats="1" value="${esc(p.seats ?? "")}"></span></div>`;
+}
+function bindSpend(p, save) {
+  $$("[data-spend]").forEach(i => i.oninput = () => { p.saas_spend = { ...(p.saas_spend || {}) }; if (i.value === "") delete p.saas_spend[i.dataset.spend]; else p.saas_spend[i.dataset.spend] = i.value; save(); });
+  $$("[data-seats]").forEach(i => i.oninput = () => { p.seats = i.value; save(); });
+  $$("[data-ccy]").forEach(i => i.onchange = () => { p.spend_currency = i.value; save(); });
+}
+function bindJourney(p, save, T, saas) {
+  $$("[data-jr]").forEach(s => s.onchange = () => { p[s.dataset.jr] = s.value; save(); });
+  $$("[data-saas]").forEach(b => b.onclick = () => {
+    const id = b.dataset.saas, on = !(p.saas || []).includes(id);
+    p.saas = on ? [...(p.saas || []), id] : (p.saas || []).filter(x => x !== id);
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); save();
+    const box = $("#jr-spend"); if (box) { box.innerHTML = spendRows(p, T, saas); bindSpend(p, save); }
+  });
+  bindSpend(p, save);
+}
+const journeyPayload = p => ({ journey_stage: p.journey_stage || undefined, knows_solution: p.knows_solution || undefined,
+  saas_confirmed: p.saas || [], saas_spend: p.saas_spend || {}, seats: p.seats || undefined,
+  spend_currency: Object.keys(p.saas_spend || {}).length ? (p.spend_currency || "EUR") : undefined });
+const money = (v, c) => `${Number(v).toLocaleString(LANG, { maximumFractionDigits: 0 })} ${c || ""}`.trim();
+function journeyBlock(x) {
+  if (!x || !x.journey) return "";
+  const L = x.labels, j = x.journey, sol = x.solution || {}, sv = x.savings || {}, b = x.benchmark || {};
+  const yn = v => v === true ? L.yes : v === false ? L.no : v == null ? "–" : String(v);
+  const steps = [1, 2, 3, 4, 5].map(n => `<li class="${n === j.stage ? "cur" : n < j.stage ? "done" : ""}" ${n === j.stage ? 'aria-current="step"' : ""}><b>S${n}</b><span>${esc(L["s" + n])}</span></li>`).join("");
+  const crit = j.criteria.map(c => `<tr><td>S${c.stage}</td><td>${esc(c.label)}</td><td>${typeof c.threshold === "boolean" ? esc(yn(c.threshold)) : "≥ " + c.threshold}</td><td>${esc(yn(c.value))}</td><td class="${c.met ? "ok" : ""}">${esc(c.met ? L.yes : L.no)}</td></tr>`).join("");
+  const mods = (sol.modules || []).map(m => `<div class="jr-mod"><span class="tag">${esc((sol.phase_labels || {})[m.phase] || m.phase)}</span><div><b>${esc(m.name)}</b><div class="muted small">${esc(m.description)}</div>
+    ${m.addresses.length ? `<div class="small"><span class="muted">${esc(L.addresses)}:</span> ${esc(m.addresses.slice(0, 4).join("; "))}</div>` : ""}</div></div>`).join("");
+  const lines = (sv.lines || []).map(l => `<tr><td>${esc(l.product + " " + l.plan)}</td><td>${esc(l.basis_label)} (${l.quantity})</td><td class="num">${money(l.current_annual, l.currency)}</td><td>${esc(l.replaced_by.join(", "))}</td><td><a href="${esc(l.source)}" target="_blank" rel="noopener noreferrer">${esc(l.checked)}</a></td></tr>`).join("");
+  return `<section class="block jr" id="journey"><div class="kicker">${esc(L.kicker)}</div><h2>${esc(L.title)}</h2>
+    <ol class="jr-steps">${steps}</ol>
+    <div class="card jr-card ${j.disagreement ? "warn" : ""}"><div class="kicker">${esc(L.track)}</div><h3>${esc(j.track_label)}</h3><p>${esc(j.track_lead)}</p>
+      ${j.disagreement_text ? `<p class="jr-dis">${esc(j.disagreement_text)}</p>` : ""}
+      <div class="small muted">${esc(L.deliverables)}: ${esc((x.deliverable_labels || []).join(" · "))}</div></div>
+    <details class="jr-why"><summary>${esc(L.criteria)}</summary><p class="muted small">${esc(L.rule)}</p>
+      <div class="tbl-wrap"><table class="t"><thead><tr><th>${esc(L.stage)}</th><th>${esc(L.criteria)}</th><th>${esc(L.c_needed)}</th><th>${esc(L.c_yours)}</th><th>${esc(L.c_met)}</th></tr></thead><tbody>${crit}</tbody></table></div></details>
+    ${mods ? `<h3>${esc(L.sol_title)}</h3><p class="muted">${esc(L.sol_lead)} ${esc(sol.mode_text || "")}</p><div class="jr-mods">${mods}</div><p class="muted small">${esc(L.draft_note)}</p>` : ""}
+    <h3>${esc(L.sav_title)}</h3>
+    ${lines ? `<div class="tbl-wrap"><table class="t"><thead><tr><th>${esc(L.sav_tool)}</th><th>${esc(L.sav_basis)}</th><th>${esc(L.sav_current)}</th><th>${esc(L.sav_by)}</th><th>${esc(L.sav_source)}</th></tr></thead><tbody>${lines}</tbody></table></div>` : ""}
+    ${sv.status === "ok" ? `<div class="card jr-save"><div>${esc(L.sav_total_now)}: <b>${money(sv.current_total, sv.currency)}</b> · ${esc(L.sav_total_new)}: <b>${money(sv.new_total, sv.currency)}</b></div>
+      <div class="jr-big">${esc(L.sav_saving)}: ${money(sv.annual_saving, sv.currency)}</div><div class="muted">${esc(L.sav_3y)}: ${money(sv.three_year_saving, sv.currency)}</div></div>` : `<p class="muted">${esc(sv.status_text || "")}</p>`}
+    <p class="muted small">${esc(sv.assumption_text || "")}</p>
+    <h3>${esc(L.bench_title)}</h3><p class="muted">${esc(b.text || "")}</p>
+    ${b.available ? `<div class="tbl-wrap"><table class="t"><thead><tr><th></th><th>${esc(L.bench_you)}</th><th>${esc(L.bench_peer)}</th></tr></thead><tbody>${b.rows.map(r => `<tr><td>${esc(r.dimension)}</td><td class="num">${r.score == null ? "–" : Math.round(r.score)}</td><td class="num">${r.benchmark == null ? "–" : Math.round(r.benchmark)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+  </section>`;
+}
+window.DSJourney = { fields: journeyFields, bind: bindJourney, payload: journeyPayload, spend: spendRows, bindSpend };
 
 function confetti() {
   const cv = document.createElement("canvas"); cv.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:40"; document.body.appendChild(cv);
@@ -607,4 +677,10 @@ loadConfig().then(route).catch(() => {
   app.innerHTML = '<div class="wrap" style="padding:80px 0"><h2>Service unavailable</h2><p class="muted">Please try again in a moment.</p></div>';
 });
 addEventListener("hashchange", route);
+// every "Start assessment" button opens the chooser (falls back to the #/assessments section without the suite)
+document.addEventListener("click", e => {
+  const a = e.target.closest?.("[data-start]");
+  if (!a || !window.DSSuite?.picker || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault(); window.DSSuite.picker(a);
+});
 })();

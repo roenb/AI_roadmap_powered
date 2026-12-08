@@ -666,6 +666,10 @@ def _build(path, *, profile, result, council, files, meta):
     if result.get("iaiso5"):
         story += _iaiso5_section(result["iaiso5"], fw)
 
+    # ---- 4d. 1.4.0 roadmap add-on: AI journey stage, component solution, savings, industry comparison
+    if result.get("journey_plan"):
+        story += _journey_section(result["journey_plan"], fw, result)
+
     # ---- 5. roadmap
     story += [PageBreak(), P(t(L("rm_kicker")), "kicker"), P(t(L("rm_title")), "h1"),
               P(t(L("rm_lead")), "body"), Spacer(1, 6), gantt(result["roadmap"], fw), Spacer(1, 8)]
@@ -873,6 +877,64 @@ def _iaiso5_section(raw: dict, fw: float) -> list:
                      P(t(x["weakest_text"] or x["note"]), "small")])
     out.append(KeepTogether([grid(rows, [fw * 0.36, fw * 0.15, mw, fw - fw * 0.51 - mw])]))
     out += [Spacer(1, 8), P(t(lb["disclaimer"]), "small")]
+    return out
+
+
+def _journey_section(raw: dict, fw: float, result: dict | None = None) -> list:
+    """AI journey stage + engagement track, component solution by phase, SaaS savings and the industry comparison."""
+    from .rma import l10n as _rl
+    d = _rl.localise(LANG, raw, _rl.titles_from(result))
+    if not d:
+        return []
+    lb, j, sol, sv, bench = d["labels"], d["journey"], d["solution"], d["savings"], d["benchmark"]
+    dot = "  ·  " if UNICODE else " - "
+    out = [PageBreak(), P(t(lb["kicker"].upper()), "kicker"), P(t(lb["title"]), "h1")]
+    head = [P(t(lb["stage"]), "kicker"), P(t(f"S{j['stage']}{dot}{j['stage_name']}"), "h2"),
+            P(t(f"{lb['track']}: {j['track_label']}"), "cellb"), P(t(j["track_lead"]), "body")]
+    if j.get("disagreement_text"):
+        head.append(P(t(j["disagreement_text"]), "cell"))
+    out += [card(head, border=AMBER if j.get("disagreement") else GREEN), Spacer(1, 6), P(t(lb["rule"]), "small"), Spacer(1, 6)]
+    rows = [[P(t(lb[k]), "th") for k in ("stage", "criteria", "c_needed", "c_yours", "c_met")]]
+    for c in j["criteria"]:
+        need = (lb["yes"] if c["threshold"] else lb["no"]) if isinstance(c["threshold"], bool) else (f"\u2265 {c['threshold']}" if UNICODE else f">= {c['threshold']}")
+        got = "–" if c["value"] is None else ((lb["yes"] if c["value"] else lb["no"]) if isinstance(c["value"], bool) else f"{c['value']:g}")
+        rows.append([P(t(f"S{c['stage']}"), "cell"), P(t(c["label"]), "cell"), P(t(need), "cell"), P(t(got), "cell"),
+                     P(t(lb["yes"] if c["met"] else lb["no"]), "cellb" if c["met"] else "cell")])
+    out += [KeepTogether([P(t(lb["criteria"]), "h2"), grid(rows, [fw * 0.1, fw * 0.45, fw * 0.15, fw * 0.15, fw * 0.15])]), Spacer(1, 8)]
+    out += [KeepTogether([P(t(lb["deliverables"]), "h2")] + bullets([t(x) for x in d["deliverable_labels"]])), Spacer(1, 8)]
+    if sol.get("modules"):
+        block = [P(t(lb["sol_title"]), "h2"), P(t(lb["sol_lead"]), "body"), P(t(sol["mode_text"]), "cell")]
+        rows = [[P("", "th"), P(t(lb["sol_title"]), "th"), P(t(lb["addresses"]), "th")]]
+        for m in sol["modules"]:
+            rows.append([P(t(sol["phase_labels"][str(m["phase"])]), "cell"), [P(t(m["name"]), "cellb"), P(t(m["description"]), "small")],
+                         P(t("; ".join(m["addresses"][:4])), "small")])
+        block += [grid(rows, [fw * 0.16, fw * 0.5, fw * 0.34]), P(t(lb["draft_note"]), "small")]
+        out += block + [Spacer(1, 8)]
+    if sv:
+        block = [P(t(lb["sav_title"]), "h2")]
+        if sv.get("lines"):
+            rows = [[P(t(lb[k]), "th") for k in ("sav_tool", "sav_basis", "sav_current", "sav_by", "sav_source")]]
+            for ln in sv["lines"]:
+                rows.append([P(t(f"{ln['product']} {ln['plan']}"), "cell"), P(t(f"{ln['basis_label']} ({ln['quantity']})"), "small"),
+                             P(t(f"{ln['current_annual']:,.0f} {ln['currency']}"), "cell"), P(t(", ".join(ln["replaced_by"])), "small"),
+                             P(t(f"{ln['checked']}"), "small")])
+            block.append(grid(rows, [fw * 0.26, fw * 0.2, fw * 0.18, fw * 0.2, fw * 0.16]))
+        if sv.get("status") == "ok":
+            block.append(card([P(t(f"{lb['sav_total_now']}: {sv['current_total']:,.0f} {sv['currency']}{dot}{lb['sav_total_new']}: "
+                                   f"{sv['new_total']:,.0f} {sv['currency']}"), "cell"),
+                               P(t(f"{lb['sav_saving']}: {sv['annual_saving']:,.0f} {sv['currency']}{dot}{lb['sav_3y']}: "
+                                   f"{sv['three_year_saving']:,.0f} {sv['currency']}"), "h2")], border=GREEN))
+        elif sv.get("status_text"):
+            block.append(P(t(sv["status_text"]), "cell"))
+        block.append(P(t(sv["assumption_text"]), "small"))
+        out += [KeepTogether(block), Spacer(1, 8)]
+    block = [P(t(lb["bench_title"]), "h2"), P(t(bench["text"]), "cell")]
+    if bench.get("available"):
+        rows = [[P(t(x), "th") for x in ("", lb["bench_you"], lb["bench_peer"])]]
+        rows += [[P(t(r["dimension"]), "cell"), P(t("–" if r["score"] is None else f"{r['score']:.0f}"), "cell"),
+                  P(t("–" if r["benchmark"] is None else f"{r['benchmark']:.0f}"), "cell")] for r in bench["rows"]]
+        block.append(grid(rows, [fw * 0.5, fw * 0.25, fw * 0.25]))
+    out.append(KeepTogether(block))
     return out
 
 

@@ -1,0 +1,7 @@
+{
+ "schema": "deploysmart.rma.benchmarks/1",
+ "version": "1.4.0-draft.1",
+ "min_cell_size": 5,
+ "published": [],
+ "note": "Published benchmark figures are entered by admin with source and date. The platform never invents a benchmark."
+}

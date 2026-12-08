@@ -156,7 +156,24 @@
   "r_no_call": "Reply to the report email and we'll find a time.",
   "r_download_pdf": "Download the PDF",
   "svc_unavail": "Service unavailable",
-  "svc_retry": "Please try again in a moment."
+  "svc_retry": "Please try again in a moment.",
+  "jr_q": "Where are you on your AI journey?",
+  "jr_explore": "Exploring - no AI policy or inventory yet",
+  "jr_document_plan": "Documenting and planning - we need policies, protocols and a choice of solutions",
+  "jr_pilot": "Piloting - some approved use, evaluating solutions",
+  "jr_integrate": "Integrating - we know what we want and are ready to install",
+  "jr_scale": "Scaling - several AI systems in production",
+  "ks_q": "Do you already know which AI solutions you want?",
+  "ks_yes": "Yes",
+  "ks_partly": "Partly",
+  "ks_no": "Not yet",
+  "sp_title": "Optional: what do these tools cost you today?",
+  "sp_lead": "Enter your yearly spend to replace our list-price estimate. Leave empty to use public list prices.",
+  "sp_year": "per year",
+  "sp_seats": "Users who would switch (optional)",
+  "sp_pick": "Optional: which of these do you pay for today?",
+  "jr_title": "Your AI journey",
+  "sp_ccy": "Currency of your figures"
  },
  "content": {
   "dims": {

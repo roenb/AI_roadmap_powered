@@ -156,7 +156,24 @@
   "r_no_call": "Répondez à l'e-mail du rapport et nous trouverons un créneau.",
   "r_download_pdf": "Télécharger le PDF",
   "svc_unavail": "Service indisponible",
-  "svc_retry": "Veuillez réessayer dans un instant."
+  "svc_retry": "Veuillez réessayer dans un instant.",
+  "jr_q": "Où en êtes-vous dans votre parcours IA ?",
+  "jr_explore": "Exploration - pas encore de politique ni d'inventaire IA",
+  "jr_document_plan": "Documenter et planifier - il nous faut politiques, protocoles et choix de solutions",
+  "jr_pilot": "Pilote - quelques usages approuvés, solutions en évaluation",
+  "jr_integrate": "Intégration - nous savons ce que nous voulons et sommes prêts à installer",
+  "jr_scale": "Passage à l'échelle - plusieurs systèmes IA en production",
+  "ks_q": "Savez-vous déjà quelles solutions IA vous voulez ?",
+  "ks_yes": "Oui",
+  "ks_partly": "En partie",
+  "ks_no": "Pas encore",
+  "sp_title": "Facultatif : combien vous coûtent ces outils aujourd'hui ?",
+  "sp_lead": "Saisissez votre dépense annuelle pour remplacer notre estimation au prix catalogue. Laissez vide pour utiliser les prix publics.",
+  "sp_year": "par an",
+  "sp_seats": "Utilisateurs concernés (facultatif)",
+  "sp_pick": "Facultatif : lesquels payez-vous aujourd'hui ?",
+  "jr_title": "Votre parcours IA",
+  "sp_ccy": "Devise de vos montants"
  },
  "content": {
   "dims": {

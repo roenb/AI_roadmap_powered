@@ -156,7 +156,24 @@
   "r_no_call": "回复报告邮件，我们会为您安排时间。",
   "r_download_pdf": "下载 PDF",
   "svc_unavail": "服务暂不可用",
-  "svc_retry": "请稍后重试。"
+  "svc_retry": "请稍后重试。",
+  "jr_q": "您在 AI 之旅中处于哪个阶段?",
+  "jr_explore": "探索 - 尚无 AI 政策或清单",
+  "jr_document_plan": "记录与规划 - 需要政策、规程和方案选型",
+  "jr_pilot": "试点 - 部分已批准使用,正在评估方案",
+  "jr_integrate": "集成 - 明确需求,准备部署",
+  "jr_scale": "规模化 - 多个 AI 系统已投产",
+  "ks_q": "您是否已确定想要哪些 AI 方案?",
+  "ks_yes": "是",
+  "ks_partly": "部分",
+  "ks_no": "还没有",
+  "sp_title": "可选:这些工具目前花费多少?",
+  "sp_lead": "输入年度支出以替代我们按标价的估算。留空则使用公开标价。",
+  "sp_year": "每年",
+  "sp_seats": "将切换的用户数(可选)",
+  "sp_pick": "可选:您目前为哪些工具付费?",
+  "jr_title": "您的 AI 之旅",
+  "sp_ccy": "金额币种"
  },
  "content": {
   "dims": {
