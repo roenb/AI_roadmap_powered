@@ -1,0 +1,1703 @@
+{
+ "schema": "deploysmart.rma.questions/1",
+ "version": "1.4.0-draft.1",
+ "anchors": {
+  "0": "Non-existent: nothing in place",
+  "1": "Initial: ad hoc, depends on individuals",
+  "2": "Developing: partly defined, applied unevenly",
+  "3": "Defined: documented, approved and applied consistently",
+  "4": "Managed: measured, monitored and reviewed",
+  "5": "Optimised: continuously improved, automated where sensible, benchmarked"
+ },
+ "tier0": [
+  {
+   "id": "0.1",
+   "text": "Organisation type",
+   "type": "single",
+   "options": [
+    "company_private",
+    "company_listed",
+    "charity_nfp",
+    "public_sector",
+    "partnership",
+    "startup"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.2",
+   "text": "Number of employees",
+   "type": "number",
+   "required": true
+  },
+  {
+   "id": "0.3",
+   "text": "Annual revenue band",
+   "type": "single",
+   "options": [
+    "lt_1m",
+    "1m_10m",
+    "10m_50m",
+    "50m_250m",
+    "250m_1b",
+    "gt_1b",
+    "na"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.4",
+   "text": "Sector",
+   "type": "single",
+   "options": [
+    "financial_services_bank",
+    "financial_services_insurer",
+    "financial_services_other",
+    "healthcare",
+    "tech_saas",
+    "public_sector",
+    "charity_nfp",
+    "manufacturing",
+    "retail",
+    "professional_services",
+    "energy_utilities",
+    "education",
+    "other"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.5",
+   "text": "Jurisdictions you operate in",
+   "type": "multi",
+   "options": [
+    "EU",
+    "UK",
+    "US",
+    "CH",
+    "APAC",
+    "MEA",
+    "LATAM",
+    "other"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.6",
+   "text": "Regulatory status",
+   "type": "single",
+   "options": [
+    "regulated_prudential",
+    "regulated_conduct",
+    "regulated_sector",
+    "listed",
+    "unregulated"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.7",
+   "text": "Regulators and frameworks that apply",
+   "type": "multi",
+   "options": [
+    "GDPR",
+    "UK_GDPR",
+    "EU_AI_ACT",
+    "NIS2",
+    "DORA",
+    "ISO27001",
+    "ISO42001",
+    "SOC2",
+    "HIPAA",
+    "PCI_DSS",
+    "CCPA",
+    "FCA",
+    "BAFIN",
+    "CSRD",
+    "NIST_CSF",
+    "NIST_AI_RMF"
+   ],
+   "required": false
+  },
+  {
+   "id": "0.8",
+   "text": "Most sensitive data you process",
+   "type": "multi",
+   "options": [
+    "none",
+    "business_confidential",
+    "PII",
+    "special_category",
+    "PHI",
+    "payment_card",
+    "children",
+    "government_classified"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.9",
+   "text": "Group structure",
+   "type": "single",
+   "options": [
+    "single_entity",
+    "group_with_subsidiaries",
+    "franchise_network",
+    "joint_venture"
+   ],
+   "required": false
+  },
+  {
+   "id": "0.10",
+   "text": "Critical business services that must not fail",
+   "type": "text",
+   "required": false,
+   "max": 2000
+  },
+  {
+   "id": "0.11",
+   "text": "Key outsourcing or cloud dependencies",
+   "type": "multi",
+   "options": [
+    "hyperscaler_cloud",
+    "saas_core",
+    "managed_service_provider",
+    "payment_processor",
+    "ai_model_provider",
+    "none"
+   ],
+   "required": false
+  },
+  {
+   "id": "0.12",
+   "text": "Existing GRC or risk tooling",
+   "type": "multi",
+   "options": [
+    "none",
+    "spreadsheets",
+    "grc_platform",
+    "ticketing",
+    "siem",
+    "dlp",
+    "other"
+   ],
+   "required": false
+  },
+  {
+   "id": "0.13",
+   "text": "Significant incidents in the last 24 months (domains affected)",
+   "type": "multi",
+   "options": [
+    "none",
+    "cyber",
+    "data_breach",
+    "operational_outage",
+    "third_party",
+    "fraud",
+    "regulatory_finding",
+    "ai_incident"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.14",
+   "text": "How AI is used today",
+   "type": "single",
+   "options": [
+    "none",
+    "staff_genai",
+    "embedded_in_saas",
+    "own_ai_systems",
+    "customer_facing_ai",
+    "revenue_generating_ai"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.15",
+   "text": "People working on risk, compliance or security (FTE)",
+   "type": "number",
+   "required": false
+  },
+  {
+   "id": "0.16",
+   "text": "Board or oversight body for risk",
+   "type": "single",
+   "options": [
+    "none",
+    "advisory",
+    "board_no_committee",
+    "board_risk_committee",
+    "board_and_risk_committee_and_audit_committee"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.17",
+   "text": "Where do you want to be in 24 months?",
+   "type": "single",
+   "options": [
+    "basic_compliance",
+    "certifiable",
+    "certified",
+    "sector_leader"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.18",
+   "text": "Business ambition for risk management",
+   "type": "single",
+   "options": [
+    "avoid_fines",
+    "certification",
+    "competitive_advantage",
+    "enable_growth"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.19",
+   "text": "Planned changes (next 24 months)",
+   "type": "multi",
+   "options": [
+    "new_markets",
+    "acquisition",
+    "new_products",
+    "cloud_migration",
+    "ai_rollout",
+    "ipo",
+    "none"
+   ],
+   "required": false
+  },
+  {
+   "id": "0.20",
+   "text": "Where are you on your AI journey?",
+   "type": "single",
+   "options": [
+    "explore",
+    "document_plan",
+    "pilot",
+    "integrate",
+    "scale"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.21",
+   "text": "Do you already know which AI solutions you want to put in place?",
+   "type": "single",
+   "options": [
+    "yes",
+    "partly",
+    "no"
+   ],
+   "required": true
+  },
+  {
+   "id": "0.22",
+   "text": "Budget horizon for risk and AI work",
+   "type": "single",
+   "options": [
+    "lt_25k",
+    "25k_100k",
+    "100k_500k",
+    "gt_500k",
+    "unknown"
+   ],
+   "required": false
+  }
+ ],
+ "tier1": {
+  "governance": [
+   {
+    "id": "1.1",
+    "text": "A risk management framework is approved by leadership and defines scope, roles and appetite.",
+    "level5": "Framework reviewed yearly, linked to strategy and appetite metrics.",
+    "maps_to": [
+     "ISO31000-4",
+     "COSO-ERM"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.2",
+    "text": "Risk appetite and tolerances are defined and used in decisions.",
+    "level5": "Appetite statements are quantified per domain and monitored on a dashboard.",
+    "maps_to": [
+     "COSO-ERM",
+     "ISO31000-5"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.3",
+    "text": "Roles and accountabilities for risk are assigned (owners, first and second line).",
+    "level5": "RACI kept current; owners report on their risks quarterly.",
+    "maps_to": [
+     "ISO31000-5",
+     "3LOD"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.4",
+    "text": "Risk is a standing item for leadership and the board.",
+    "level5": "Board receives risk reports with trends and decides on exceptions.",
+    "maps_to": [
+     "ISO37301",
+     "3LOD"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.5",
+    "text": "A risk register exists and is kept current.",
+    "level5": "Register is live, linked to controls, incidents and actions.",
+    "maps_to": [
+     "ISO31000-6"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.6",
+    "text": "Compliance obligations are identified and owned.",
+    "level5": "Obligation register is maintained and mapped to controls.",
+    "maps_to": [
+     "ISO37301-4"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "policy": [
+   {
+    "id": "1.7",
+    "text": "Core policies exist (security, privacy, acceptable use, third parties, continuity).",
+    "level5": "Policies are versioned, approved, published and attested by staff.",
+    "maps_to": [
+     "ISO27001-5.1"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.8",
+    "text": "Policies have owners and a review cycle.",
+    "level5": "Every policy reviewed on schedule; exceptions are logged and approved.",
+    "maps_to": [
+     "ISO27001-5.1"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.9",
+    "text": "Staff acknowledge relevant policies.",
+    "level5": "Attestation tracked; gaps chased automatically.",
+    "maps_to": [
+     "ISO27001-6.3"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.10",
+    "text": "Policy exceptions are requested, approved and recorded.",
+    "level5": "Exceptions expire and are re-approved; trends are reported.",
+    "maps_to": [
+     "ISO27001-5.1"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "process": [
+   {
+    "id": "1.11",
+    "text": "Risks are identified and assessed with a consistent method.",
+    "level5": "Method calibrated with data; assessments repeatable across teams.",
+    "maps_to": [
+     "ISO31000-6.4"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.12",
+    "text": "Controls are designed against key risks.",
+    "level5": "Control library mapped to risks and obligations.",
+    "maps_to": [
+     "ISO27001-A",
+     "COSO-IC"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.13",
+    "text": "Control effectiveness is tested.",
+    "level5": "Testing is risk-based and results drive remediation.",
+    "maps_to": [
+     "COSO-IC",
+     "SOX"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.14",
+    "text": "Incidents are logged, investigated and learned from.",
+    "level5": "Root causes feed the risk register; lessons tracked to closure.",
+    "maps_to": [
+     "ISO27001-5.24",
+     "NIS2-23"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.15",
+    "text": "Issues and actions are tracked to closure.",
+    "level5": "Actions have owners, due dates and escalation.",
+    "maps_to": [
+     "ISO31000-6.5"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.16",
+    "text": "Change management considers risk.",
+    "level5": "Risk review is a gate for significant changes.",
+    "maps_to": [
+     "ISO27001-8.32"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.17",
+    "text": "Third-party risk is assessed before onboarding.",
+    "level5": "Tiered due diligence with ongoing monitoring.",
+    "maps_to": [
+     "ISO27001-5.19",
+     "DORA-3P"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.18",
+    "text": "Risk reporting is regular and decision-useful.",
+    "level5": "Reports show trends, KRIs and decisions required.",
+    "maps_to": [
+     "ISO31000-6.6"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "systems": [
+   {
+    "id": "1.19",
+    "text": "Risk and compliance data live in a system, not only spreadsheets.",
+    "level5": "A GRC system links risks, controls, incidents and actions.",
+    "maps_to": [
+     "GRC-TOOL"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.20",
+    "text": "Key risk indicators are measured automatically.",
+    "level5": "KRIs feed dashboards with thresholds and alerts.",
+    "maps_to": [
+     "COSO-ERM"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.21",
+    "text": "Evidence for controls is stored and retrievable.",
+    "level5": "Evidence collected continuously with retention rules.",
+    "maps_to": [
+     "ISO27001-5.33"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.22",
+    "text": "Systems integrate (HR, IT, finance) for risk data.",
+    "level5": "Integrations remove manual re-keying.",
+    "maps_to": [
+     "GRC-TOOL"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "people": [
+   {
+    "id": "1.23",
+    "text": "Staff receive risk, security and privacy training.",
+    "level5": "Role-based training with measured effectiveness.",
+    "maps_to": [
+     "ISO27001-6.3",
+     "EUAIA-4"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.24",
+    "text": "Risk culture is measured (speak-up, near misses).",
+    "level5": "Culture surveys and speak-up data reviewed by leadership.",
+    "maps_to": [
+     "ISO37301-5"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "1.25",
+    "text": "Risk and compliance teams have the skills and capacity needed.",
+    "level5": "Capacity planned against the risk profile; skills matrix maintained.",
+    "maps_to": [
+     "ISO31000-5"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ]
+ },
+ "domains": [
+  {
+   "id": "A",
+   "key": "cyber",
+   "name": "Cyber & information security",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "A.1",
+     "text": "Assets and identities are inventoried and access is least-privilege.",
+     "level5": "Automated asset and access reviews with privileged access management.",
+     "maps_to": [
+      "ISO27001-5.9",
+      "ISO27001-5.15",
+      "NISTCSF-ID"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "A.2",
+     "text": "Vulnerabilities are found and fixed within defined timelines.",
+     "level5": "Risk-based patching SLAs met and measured.",
+     "maps_to": [
+      "ISO27001-8.8",
+      "NISTCSF-PR"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "A.3",
+     "text": "Security monitoring detects and responds to attacks.",
+     "level5": "24x7 detection with tested response playbooks.",
+     "maps_to": [
+      "ISO27001-8.16",
+      "NISTCSF-DE",
+      "NIS2-21"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "key": "privacy",
+   "name": "Data protection & privacy",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "B.1",
+     "text": "Personal data is mapped (records of processing).",
+     "level5": "Data map maintained automatically with lineage.",
+     "maps_to": [
+      "GDPR-30"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "B.2",
+     "text": "Lawful basis, notices and consent are managed.",
+     "level5": "Consent and notices managed in a system with audit trail.",
+     "maps_to": [
+      "GDPR-6",
+      "GDPR-13"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "B.3",
+     "text": "Data subject requests and breaches are handled within deadlines.",
+     "level5": "Tracked end to end with metrics; breach drills run.",
+     "maps_to": [
+      "GDPR-15",
+      "GDPR-33"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "key": "operational",
+   "name": "Operational risk & processes",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "C.1",
+     "text": "Critical processes are documented with owners.",
+     "level5": "Process risk and control self-assessments run regularly.",
+     "maps_to": [
+      "ISO31000-6.4"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "C.2",
+     "text": "Operational losses and near misses are recorded.",
+     "level5": "Loss data analysed for trends and root causes.",
+     "maps_to": [
+      "BASEL-OPRISK"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "C.3",
+     "text": "Key person and manual-process risks are managed.",
+     "level5": "Automation and cover plans for single points of failure.",
+     "maps_to": [
+      "ISO22301-8"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "key": "third_party",
+   "name": "Third-party & supply chain",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "D.1",
+     "text": "Suppliers are tiered by criticality.",
+     "level5": "Tiering drives due diligence and contract terms.",
+     "maps_to": [
+      "DORA-3P",
+      "ISO27001-5.19"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "D.2",
+     "text": "Contracts include security, privacy, audit and exit terms.",
+     "level5": "Standard clauses enforced; exit plans tested for critical suppliers.",
+     "maps_to": [
+      "GDPR-28",
+      "DORA-30"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "D.3",
+     "text": "Critical suppliers are monitored continuously.",
+     "level5": "Performance and risk signals monitored with alerts.",
+     "maps_to": [
+      "ISO27001-5.22"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "key": "resilience",
+   "name": "Business continuity & resilience",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "E.1",
+     "text": "Business impact analysis sets recovery objectives.",
+     "level5": "BIA current for all critical services.",
+     "maps_to": [
+      "ISO22301-8.2"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "E.2",
+     "text": "Continuity and recovery plans exist and are tested.",
+     "level5": "Scenario tests including severe but plausible events.",
+     "maps_to": [
+      "ISO22301-8.5",
+      "DORA-TEST"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "E.3",
+     "text": "Backups are protected and restores are tested.",
+     "level5": "Immutable backups; restore tests meet objectives.",
+     "maps_to": [
+      "ISO27001-8.13"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "key": "compliance",
+   "name": "Regulatory compliance",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "F.1",
+     "text": "Regulatory change is monitored and assessed.",
+     "level5": "Horizon scanning with impact assessments and owners.",
+     "maps_to": [
+      "ISO37301-4.5"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "F.2",
+     "text": "Compliance monitoring tests key obligations.",
+     "level5": "Risk-based monitoring plan with reporting to the board.",
+     "maps_to": [
+      "ISO37301-9"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "F.3",
+     "text": "Regulatory reporting is accurate and on time.",
+     "level5": "Automated reporting with controls and reconciliations.",
+     "maps_to": [
+      "ISO37301-9"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "key": "technology",
+   "name": "Technology & change",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "G.1",
+     "text": "IT changes follow a controlled process.",
+     "level5": "Automated pipelines with approvals and rollback.",
+     "maps_to": [
+      "ISO27001-8.32"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "G.2",
+     "text": "Technology debt and end-of-life systems are managed.",
+     "level5": "Lifecycle roadmap funded and tracked.",
+     "maps_to": [
+      "ISO27001-8.1"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "G.3",
+     "text": "Cloud and SaaS use is governed.",
+     "level5": "Cloud posture managed; shadow IT discovered and resolved.",
+     "maps_to": [
+      "ISO27017",
+      "EUCS-H"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "key": "people",
+   "name": "People & conduct",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "H.1",
+     "text": "Screening, joiners, movers and leavers are controlled.",
+     "level5": "Automated access changes tied to HR events.",
+     "maps_to": [
+      "ISO27001-6.1",
+      "ISO27001-5.18"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "H.2",
+     "text": "Conduct and ethics expectations are set and enforced.",
+     "level5": "Conduct metrics reviewed; breaches handled consistently.",
+     "maps_to": [
+      "ISO37301-5"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "H.3",
+     "text": "Whistleblowing channels exist and are trusted.",
+     "level5": "Independent channel with reporting to the board.",
+     "maps_to": [
+      "EU-WHISTLEBLOWING"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "key": "fraud",
+   "name": "Fraud & financial crime",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "I.1",
+     "text": "Fraud risks are assessed.",
+     "level5": "Fraud risk assessment refreshed yearly with scenarios.",
+     "maps_to": [
+      "ACFE-FRM"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "I.2",
+     "text": "Payments and approvals have segregation of duties.",
+     "level5": "Automated controls and exception reporting.",
+     "maps_to": [
+      "COSO-IC"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "I.3",
+     "text": "AML, sanctions and anti-bribery checks are applied where relevant.",
+     "level5": "Screening automated and tuned with QA.",
+     "maps_to": [
+      "AMLD",
+      "UKBA"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ],
+   "na_domain": true
+  },
+  {
+   "id": "J",
+   "key": "ai",
+   "name": "AI & model risk",
+   "kind": "core",
+   "questions": [
+    {
+     "id": "J.1",
+     "text": "AI systems and models are inventoried with owners.",
+     "level5": "Inventory live, with risk tier and lifecycle status.",
+     "maps_to": [
+      "ISO42001-A.4",
+      "EUAIA-49"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "J.2",
+     "text": "AI risks are assessed before deployment.",
+     "level5": "Impact assessments for every material use case.",
+     "maps_to": [
+      "ISO42001-6.1.4",
+      "EUAIA-9",
+      "NISTRMF-MAP"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "J.3",
+     "text": "AI is monitored in production (quality, drift, misuse).",
+     "level5": "Monitoring with thresholds and human escalation.",
+     "maps_to": [
+      "ISO42001-9",
+      "NISTRMF-MEA"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "K",
+   "key": "capital",
+   "name": "Financial & capital risk",
+   "kind": "extended",
+   "questions": [
+    {
+     "id": "K.1",
+     "text": "Capital and solvency are planned against risk.",
+     "level5": "Stress-tested capital plan approved by the board.",
+     "maps_to": [
+      "BASEL-PILLAR2",
+      "SOLVENCY2"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "K.2",
+     "text": "Financial risk limits are set and monitored.",
+     "level5": "Limits monitored daily with escalation.",
+     "maps_to": [
+      "BASEL"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "K.3",
+     "text": "Stress testing covers severe scenarios.",
+     "level5": "Reverse stress tests inform strategy.",
+     "maps_to": [
+      "EBA-STRESS"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "key": "liquidity",
+   "name": "Market & liquidity risk",
+   "kind": "extended",
+   "questions": [
+    {
+     "id": "L.1",
+     "text": "Liquidity needs are forecast.",
+     "level5": "Daily liquidity monitoring with contingency funding plan.",
+     "maps_to": [
+      "BASEL-LCR"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "L.2",
+     "text": "Market risk exposures are measured.",
+     "level5": "Independent valuation and VaR/ES with back-testing.",
+     "maps_to": [
+      "FRTB"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "L.3",
+     "text": "Treasury controls are independent.",
+     "level5": "Front/back office segregation with reconciliations.",
+     "maps_to": [
+      "COSO-IC"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "M",
+   "key": "credit",
+   "name": "Credit risk",
+   "kind": "extended",
+   "questions": [
+    {
+     "id": "M.1",
+     "text": "Credit decisions follow approved criteria.",
+     "level5": "Models validated; overrides monitored.",
+     "maps_to": [
+      "EBA-LOM"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "M.2",
+     "text": "Concentrations are limited and monitored.",
+     "level5": "Portfolio limits with early-warning indicators.",
+     "maps_to": [
+      "BASEL"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "M.3",
+     "text": "Provisioning is timely and governed.",
+     "level5": "Forward-looking provisioning with challenge.",
+     "maps_to": [
+      "IFRS9"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "N",
+   "key": "esg",
+   "name": "Environmental, social & climate",
+   "kind": "extended",
+   "questions": [
+    {
+     "id": "N.1",
+     "text": "Climate and ESG risks are identified.",
+     "level5": "Scenario analysis informs strategy.",
+     "maps_to": [
+      "TCFD",
+      "CSRD"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "N.2",
+     "text": "ESG data is collected with controls.",
+     "level5": "Assured ESG reporting.",
+     "maps_to": [
+      "CSRD",
+      "ESRS"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "N.3",
+     "text": "Human-rights and supply-chain due diligence is performed.",
+     "level5": "Risk-based due diligence with remediation.",
+     "maps_to": [
+      "CSDDD"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  },
+  {
+   "id": "O",
+   "key": "safety",
+   "name": "Health, safety & clinical risk",
+   "kind": "extended",
+   "questions": [
+    {
+     "id": "O.1",
+     "text": "Safety risks are assessed and controlled.",
+     "level5": "Leading indicators monitored; incidents trending down.",
+     "maps_to": [
+      "ISO45001"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "O.2",
+     "text": "Clinical or product safety incidents are reported and learned from.",
+     "level5": "Safety culture metrics; reporting systems trusted.",
+     "maps_to": [
+      "ISO14971"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    },
+    {
+     "id": "O.3",
+     "text": "Regulated safety obligations are met.",
+     "level5": "Inspections pass; actions closed on time.",
+     "maps_to": [
+      "ISO45001"
+     ],
+     "weight": 1.0,
+     "na_allowed": true
+    }
+   ]
+  }
+ ],
+ "tier3": {
+  "board": [
+   {
+    "id": "3.1",
+    "text": "The board sets and reviews risk appetite.",
+    "level5": "Appetite reviewed yearly and used in strategy decisions.",
+    "maps_to": [
+     "3LOD",
+     "ISO37301"
+    ],
+    "weight": 1.0,
+    "na_allowed": true,
+    "aspirational_text": "We intend the board to set and review risk appetite."
+   },
+   {
+    "id": "3.2",
+    "text": "The board receives independent risk reporting.",
+    "level5": "CRO/second line reports directly to the board.",
+    "maps_to": [
+     "3LOD"
+    ],
+    "weight": 1.0,
+    "na_allowed": true,
+    "aspirational_text": "We intend to give the board independent risk reporting."
+   },
+   {
+    "id": "3.3",
+    "text": "Board members have risk, cyber and AI competence.",
+    "level5": "Skills matrix and training; external advice when needed.",
+    "maps_to": [
+     "NIS2-20",
+     "EUAIA-4"
+    ],
+    "weight": 1.0,
+    "na_allowed": true,
+    "aspirational_text": "We intend to build board competence in risk, cyber and AI."
+   },
+   {
+    "id": "3.4",
+    "text": "A board-level risk committee exists with a charter.",
+    "level5": "Committee effectiveness reviewed.",
+    "maps_to": [
+     "UKCGC"
+    ],
+    "weight": 1.0,
+    "na_allowed": true,
+    "aspirational_text": "We intend to set up a risk committee."
+   },
+   {
+    "id": "3.5",
+    "text": "Board minutes show challenge and decisions on risk.",
+    "level5": "Decisions tracked to outcomes.",
+    "maps_to": [
+     "UKCGC"
+    ],
+    "weight": 1.0,
+    "na_allowed": true,
+    "aspirational_text": "We intend to record board challenge on risk."
+   },
+   {
+    "id": "3.6",
+    "text": "Executive incentives consider risk outcomes.",
+    "level5": "Remuneration adjusted for risk events.",
+    "maps_to": [
+     "CRD-REM"
+    ],
+    "weight": 1.0,
+    "na_allowed": true,
+    "aspirational_text": "We intend to link incentives to risk outcomes."
+   }
+  ],
+  "lod": [
+   {
+    "id": "3.7",
+    "text": "First line owns and manages its risks.",
+    "level5": "Risk ownership embedded in objectives.",
+    "maps_to": [
+     "3LOD"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.8",
+    "text": "A second line sets methods and challenges the first line.",
+    "level5": "Independent second line with adequate resources.",
+    "maps_to": [
+     "3LOD"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.9",
+    "text": "Internal audit (third line) gives independent assurance.",
+    "level5": "Risk-based audit plan; findings tracked to closure.",
+    "maps_to": [
+     "IIA-3LM"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.10",
+    "text": "Lines coordinate and avoid gaps and overlaps.",
+    "level5": "Combined assurance map maintained.",
+    "maps_to": [
+     "IIA-3LM"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.11",
+    "text": "The second line has escalation rights to the board.",
+    "level5": "Escalations used and recorded.",
+    "maps_to": [
+     "3LOD"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.12",
+    "text": "Risk functions have adequate resources.",
+    "level5": "Resourcing benchmarked against peers.",
+    "maps_to": [
+     "3LOD"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "ecosystem": [
+   {
+    "id": "3.13",
+    "text": "Concentration risk on key providers is understood.",
+    "level5": "Concentration monitored with exit strategies.",
+    "maps_to": [
+     "DORA-28"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.14",
+    "text": "Fourth-party risk is considered.",
+    "level5": "Critical fourth parties identified.",
+    "maps_to": [
+     "DORA-28"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.15",
+    "text": "Industry information sharing is used.",
+    "level5": "Active in ISACs or sector forums.",
+    "maps_to": [
+     "NIS2-29"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.16",
+    "text": "Joint exercises with critical partners are run.",
+    "level5": "Joint incident exercises yearly.",
+    "maps_to": [
+     "DORA-TEST"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.17",
+    "text": "Customer and partner obligations are tracked.",
+    "level5": "Obligations mapped to controls.",
+    "maps_to": [
+     "ISO37301-4"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "assurance": [
+   {
+    "id": "3.18",
+    "text": "Controls are tested independently.",
+    "level5": "Independent testing coverage meets plan.",
+    "maps_to": [
+     "IIA-3LM"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.19",
+    "text": "External certifications or attestations are held.",
+    "level5": "Certifications maintained without major findings.",
+    "maps_to": [
+     "ISO27001",
+     "SOC2"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.20",
+    "text": "Regulatory examinations are prepared for.",
+    "level5": "Findings closed on time.",
+    "maps_to": [
+     "ISO37301-9"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "3.21",
+    "text": "Assurance results are reported to the board.",
+    "level5": "Combined assurance report yearly.",
+    "maps_to": [
+     "IIA-3LM"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ]
+ },
+ "tier4_profile": [
+  {
+   "id": "4.1",
+   "text": "AI use cases in place or planned",
+   "type": "usecases",
+   "required": true
+  },
+  {
+   "id": "4.2",
+   "text": "Types of AI used",
+   "type": "multi",
+   "options": [
+    "genai_assistants",
+    "embedded_saas_ai",
+    "predictive_ml",
+    "computer_vision",
+    "agentic",
+    "biometric",
+    "none",
+    "unknown"
+   ],
+   "required": true
+  },
+  {
+   "id": "4.3",
+   "text": "Data used by AI",
+   "type": "multi",
+   "options": [
+    "public",
+    "internal",
+    "PII",
+    "special_category",
+    "PHI",
+    "children",
+    "unknown"
+   ],
+   "required": true
+  },
+  {
+   "id": "4.4",
+   "text": "Model sources",
+   "type": "multi",
+   "options": [
+    "us_provider_api",
+    "eu_provider_api",
+    "open_weights_self_hosted",
+    "own_trained",
+    "embedded_vendor",
+    "unknown"
+   ],
+   "required": true
+  },
+  {
+   "id": "4.5",
+   "text": "Who uses AI outputs",
+   "type": "multi",
+   "options": [
+    "internal_staff",
+    "customers",
+    "public",
+    "automated_decisions"
+   ],
+   "required": true
+  },
+  {
+   "id": "4.6",
+   "text": "Main AI vendors",
+   "type": "text",
+   "required": false,
+   "max": 2000
+  }
+ ],
+ "tier4": {
+  "governance": [
+   {
+    "id": "4.7",
+    "text": "An AI policy and acceptable-use rules are in place.",
+    "level5": "Policy owned, approved, trained and enforced technically.",
+    "maps_to": [
+     "ISO42001-5",
+     "EUAIA-4"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.8",
+    "text": "AI accountability is assigned.",
+    "level5": "Named owners per AI system; AI committee decides on new uses.",
+    "maps_to": [
+     "ISO42001-5.3"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "inventory": [
+   {
+    "id": "4.9",
+    "text": "An inventory of AI systems exists.",
+    "level5": "Inventory includes shadow AI discovery and risk tiers.",
+    "maps_to": [
+     "ISO42001-A.4",
+     "EUAIA-49"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.10",
+    "text": "Use cases are classified by risk.",
+    "level5": "Classification reviewed on change.",
+    "maps_to": [
+     "EUAIA-6"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "data": [
+   {
+    "id": "4.11",
+    "text": "Data entering AI is classified and controlled.",
+    "level5": "DLP and gateways enforce data rules.",
+    "maps_to": [
+     "GDPR-25",
+     "LLM02"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.12",
+    "text": "Training and fine-tuning data is governed.",
+    "level5": "Lineage, consent and quality checks recorded.",
+    "maps_to": [
+     "EUAIA-10"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "model": [
+   {
+    "id": "4.13",
+    "text": "Models are validated before use.",
+    "level5": "Independent validation with documented limits.",
+    "maps_to": [
+     "NISTRMF-MEA",
+     "EUAIA-15"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.14",
+    "text": "Model performance and bias are monitored.",
+    "level5": "Thresholds and alerts with remediation.",
+    "maps_to": [
+     "ISO42001-9"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "security": [
+   {
+    "id": "4.15",
+    "text": "AI-specific threats are tested (prompt injection, data leakage, poisoning).",
+    "level5": "Red teaming before release and periodically.",
+    "maps_to": [
+     "LLM01",
+     "ATLAS-RT"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.16",
+    "text": "AI access and tools follow least privilege.",
+    "level5": "Tool permissions scoped and logged.",
+    "maps_to": [
+     "LLM06"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "operations": [
+   {
+    "id": "4.17",
+    "text": "AI incidents are logged and handled.",
+    "level5": "AI incidents part of incident response with reporting.",
+    "maps_to": [
+     "EUAIA-73"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.18",
+    "text": "Human oversight is designed in.",
+    "level5": "Oversight tested; overrides recorded.",
+    "maps_to": [
+     "EUAIA-14"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "compliance": [
+   {
+    "id": "4.19",
+    "text": "EU AI Act and sector obligations are mapped.",
+    "level5": "Obligation register per AI system.",
+    "maps_to": [
+     "EUAIA-26"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.20",
+    "text": "Transparency to users is provided.",
+    "level5": "Notices and labels consistent.",
+    "maps_to": [
+     "EUAIA-50"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "culture": [
+   {
+    "id": "4.21",
+    "text": "Staff are trained on safe AI use.",
+    "level5": "Role-based AI literacy measured.",
+    "maps_to": [
+     "EUAIA-4"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.22",
+    "text": "Staff can raise AI concerns.",
+    "level5": "Concerns tracked and answered.",
+    "maps_to": [
+     "ISO42001-7"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   }
+  ],
+  "agentic": [
+   {
+    "id": "4.23",
+    "text": "Vendors' AI features are reviewed before enabling.",
+    "level5": "AI features assessed in vendor reviews.",
+    "maps_to": [
+     "ISO42001-A.10"
+    ],
+    "weight": 1.0,
+    "na_allowed": true
+   },
+   {
+    "id": "4.24",
+    "text": "Agentic AI has autonomy limits, kill-switches and action logs.",
+    "level5": "Limits enforced technically; logs reviewed.",
+    "maps_to": [
+     "IAISO-L4",
+     "LLM06"
+    ],
+    "weight": 1.0,
+    "na_allowed": true,
+    "condition": {
+     "field": "4.2",
+     "includes": "agentic"
+    }
+   },
+   {
+    "id": "4.25",
+    "text": "Agents act under their own identity with scoped permissions.",
+    "level5": "Per-agent identity with time-boxed credentials.",
+    "maps_to": [
+     "IAISO-I4",
+     "LLM06"
+    ],
+    "weight": 1.0,
+    "na_allowed": true,
+    "condition": {
+     "field": "4.2",
+     "includes": "agentic"
+    }
+   }
+  ]
+ },
+ "notes": "Question bank v1 for FS-RMA-001 (Tier 0-4). English source text; anchors 0-5 are shared, level5 gives the per-question description of level 5. Editable in admin (versioned)."
+}

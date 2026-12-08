@@ -188,6 +188,37 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px}
 table.t th,table.t td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.t th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:1px}
 table.t tr:hover td{background:var(--card)}
+/* 1.4.0 journey, solution, savings */
+.jr-fields{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.jr-h{margin:0 0 10px;font-size:17px}
+.form.jr-grid{margin:0}
+.form.jr-grid>div:first-child{grid-column:1/-1}
+.jr-l{display:block;margin:14px 0 8px}
+.jr-saas{display:flex;flex-wrap:wrap;gap:8px}
+.jr-spend{margin-top:10px}
+.jr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.jr-in{display:inline-flex;align-items:center;gap:8px}
+.jr-in input{width:130px}
+.jr-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;list-style:none;padding:0;margin:16px 0}
+.jr-steps li{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ink2)}
+.jr-steps li.done{background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.jr-steps li.cur{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 24%,transparent);color:var(--ink-strong)}
+.jr-card{border-inline-start:4px solid var(--teal)}
+.jr-card.warn{border-inline-start-color:var(--amber)}
+.jr-dis{color:var(--amber);font-weight:600}
+.jr-why{margin:12px 0}
+.jr-why summary{cursor:pointer;font-weight:600}
+.jr-mods{display:grid;gap:10px}
+.jr-mod{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px}
+.jr-save{border-inline-start:4px solid var(--green)}
+.jr-big{font-size:clamp(20px,3vw,28px);font-weight:800;margin:6px 0}
+.tbl-wrap{overflow-x:auto;max-width:100%}
+.block.jr,.jr .card,.jr-mod>div{min-width:0}
+.jr-mod{overflow-wrap:anywhere}
+td.num{text-align:end;font-variant-numeric:tabular-nums}
+td.ok{font-weight:700;color:var(--green)}
+[dir=rtl] table.t th,[dir=rtl] table.t td{text-align:right}
+@media (max-width:640px){.jr-steps{grid-template-columns:1fr 1fr}.jr-row{flex-direction:column;align-items:stretch}.jr-in input{width:100%}}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--card2)}
 .badge.done{background:rgba(34,197,94,.18);color:#86efac}.badge.failed{background:rgba(239,68,68,.18);color:#fca5a5}
 .badge.running,.badge.queued{background:rgba(99,102,241,.2);color:#c7d2fe}.badge.review{background:rgba(245,158,11,.2);color:#fcd34d}
@@ -212,7 +243,7 @@ pre.code{white-space:pre-wrap;font-size:12px;color:var(--ink2);background:rgba(0
   .bars .row{grid-template-columns:120px 1fr 40px}
   .health{grid-template-columns:1fr}
 }
-@media (max-width:560px){.stat-row,.dims,.steps,.timeline{grid-template-columns:1fr}.top nav .btn{display:none}.logo span{font-size:15px}.top{padding:12px 16px}}
+@media (max-width:560px){.stat-row,.dims,.steps,.timeline{grid-template-columns:1fr}.top nav .btn{padding:8px 12px;font-size:13px;white-space:nowrap}.top nav{gap:10px}.lang span.sr+select{max-width:96px}.logo span{font-size:15px}.top{padding:12px 16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* ---------- language switcher + RTL */
@@ -247,3 +278,5 @@ pre.code{white-space:pre-wrap;font-size:12px;color:var(--ink2);background:rgba(0
 }
 .i5-meter .i5-n{grid-column:1/-1;font-size:12px;margin-top:-2px}
 @media (max-width:900px){.lang span.sr+select{max-width:120px}}
+/* phones: the 900px rule above used to win over the 560px one, so the header overflowed by 44-61px at 390px */
+@media (max-width:560px){.lang span.sr+select{max-width:76px;padding:7px 6px}.lang svg{display:none}.top nav .btn{padding:7px 10px;font-size:12px;max-width:128px;white-space:normal;line-height:1.15;text-align:center}}

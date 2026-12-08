@@ -1974,6 +1974,123 @@
     "google sheets"
    ],
    "tags": []
+  },
+  {
+   "id": "webflow",
+   "name": "Webflow",
+   "group": "business_apps",
+   "category": "Website builder",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": false,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "webflow"
+   ],
+   "tags": []
+  },
+  {
+   "id": "toggl",
+   "name": "Toggl Track",
+   "group": "business_apps",
+   "category": "Time tracking",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "EE",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.45,
+   "aliases": [
+    "toggl",
+    "toggl track"
+   ],
+   "tags": []
+  },
+  {
+   "id": "harvest",
+   "name": "Harvest",
+   "group": "business_apps",
+   "category": "Time tracking",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": false,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.35,
+   "aliases": [
+    "harvest",
+    "getharvest"
+   ],
+   "tags": []
+  },
+  {
+   "id": "zapier",
+   "name": "Zapier",
+   "group": "business_apps",
+   "category": "Automation",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": false,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.55,
+   "aliases": [
+    "zapier"
+   ],
+   "tags": []
+  },
+  {
+   "id": "make",
+   "name": "Make",
+   "group": "business_apps",
+   "category": "Automation",
+   "min_band": "micro",
+   "max_band": "large",
+   "cost_tier": "low",
+   "hq": "CZ",
+   "cloud_act": false,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.4,
+   "aliases": [
+    "make.com",
+    "integromat"
+   ],
+   "tags": []
+  },
+  {
+   "id": "asana",
+   "name": "Asana",
+   "group": "collaboration",
+   "category": "Work management",
+   "min_band": "micro",
+   "max_band": "enterprise",
+   "cost_tier": "low",
+   "hq": "US",
+   "cloud_act": true,
+   "eu_region": true,
+   "open_source": false,
+   "self_hostable": false,
+   "popularity": 0.5,
+   "aliases": [
+    "asana"
+   ],
+   "tags": []
   }
  ]
 }

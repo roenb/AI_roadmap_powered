@@ -10,6 +10,8 @@ from datetime import datetime
 from . import __version__, cost, i18n, inference, ingest, mailer, report, scoring, suite
 from .suite import l10n as suite_l10n
 from .suite import iaiso5
+from . import funnel
+from .rma import selfservice as rma_ss
 from .config import Settings
 from .store import Store
 
@@ -63,6 +65,17 @@ def run(s: Settings, store: Store, aid: str) -> None:
         except Exception as e:  # noqa: BLE001 - the IAIso 5 view is an add-on; it never blocks the report
             res["iaiso5"] = None
             ev("score", f"IAIso 5 analysis skipped: {type(e).__name__}")
+        try:
+            res["journey_plan"] = rma_ss.analyse(kind, profile, answers, res, records=rma_ss.peer_records(store, aid, kind))
+        except Exception as e:  # noqa: BLE001 - roadmap add-on; never blocks the report
+            prev = (a.get("result") or {}).get("journey_plan")              # R8 lock stale-on-failure
+            res["journey_plan"] = {**prev, "stale": True} if prev else None
+            ev("score", f"Roadmap add-on skipped: {type(e).__name__}" + (" - previous result kept, marked stale" if prev else ""))
+        if kind == "risk":
+            try:
+                res.update(funnel.risk_extras(res, answers, profile.get("followups") or {}))
+            except Exception as e:  # noqa: BLE001 - the owner map is an add-on; it never blocks the report
+                ev("score", f"Risk starter extras skipped: {type(e).__name__}")
         store.update(aid, result=res)
         ev("score", E("score", score=f"{res['overall']:.0f}", level=loc["level"]["name"]),
            {"overall": res["overall"], "dimensions": loc["dimensions"]})
@@ -138,7 +151,15 @@ def run(s: Settings, store: Store, aid: str) -> None:
                             meta={"brand": s.display_brand, "tagline": s.brand_tagline, "ref": aid.upper(), "call": call,
                                   "theme": s.theme, "flow": s.flow,
                                   "organizer": s.organizer_name, "provenance": prov}, lang=lang)
-        store.update(aid, pdf=str(pdf))
+        lite = pdf.with_name(f"{aid}-lite.pdf")        # summary edition: what the customer gets until the full report is released
+        try:
+            report.build_report(lite, profile=profile, result=res, council=council, files=files,
+                                meta={"brand": s.display_brand, "tagline": s.brand_tagline, "ref": aid.upper(), "call": call,
+                                      "theme": s.theme, "flow": s.flow, "organizer": s.organizer_name, "provenance": prov, "lite": True}, lang=lang)
+        except Exception as e:  # noqa: BLE001  the summary must never stop the full report from being delivered
+            lite = None
+            store.event(aid, "report", f"summary edition not built: {type(e).__name__}")
+        store.update(aid, pdf=str(pdf), pdf_lite=str(lite) if lite else "")
         for hook in HOOKS:
             try:
                 hook(aid)
@@ -172,9 +193,11 @@ def send(s: Settings, store: Store, aid: str) -> dict:
                                title=res.get("assessment_title"))
         call_display = mailer.describe_slot(s, a["call_start"], profile.get("timezone", ""), lang)
     from pathlib import Path
+    from . import reportgate
+    _att, _is_lite = reportgate.customer_pdf(a, s)
     msg = mailer.build_message(s, to_name=profile.get("name", ""), to_email=profile["email"],
                                company=profile.get("company", ""), score=res["overall"], level=res["level"]["name"],
-                               pdf_path=Path(a["pdf"]), call_display=call_display, ics=ics,
+                               pdf_path=_att or Path(a["pdf"]), lite=_is_lite, call_display=call_display, ics=ics,
                                quick_wins=[q["title"] for q in res.get("quick_wins", [])],
                                report_url=f"{s.public_url}/?lang={lang}#/results/{aid}?t={a['token']}", lang=lang,
                                title=res.get("assessment_title"), file_stem=FILE_STEMS.get(res.get("assessment")))

@@ -2,7 +2,7 @@
  "ui": {
   "hub_kicker": "Suite d'évaluations",
   "hub_title": "Choisissez l'évaluation dont vous avez besoin",
-  "hub_lead": "Cinq évaluations courtes et guidées. Chacune s'adapte à la taille, au secteur et aux outils de votre entreprise, et se termine par un rapport PDF personnalisé et un appel de restitution facultatif.",
+  "hub_lead": "Des évaluations courtes et guidées. Chacune s'adapte à la taille, au secteur et aux outils de votre entreprise, et se termine par un rapport PDF personnalisé et un appel de restitution facultatif.",
   "start": "Commencer",
   "minutes": "{n} min",
   "questions": "{n} questions",
@@ -81,7 +81,57 @@
   "selection_title": "Votre sélection ({n})",
   "selection_empty": "Rien de sélectionné – touchez les puces ci-dessous ou saisissez un produit.",
   "size_chosen": "Taille choisie : {band}",
-  "ranker_server": "Suggestions classées par le modèle du serveur"
+  "ranker_server": "Suggestions classées par le modèle du serveur",
+  "close": "Fermer",
+  "jr_q": "Où en êtes-vous dans votre parcours IA ?",
+  "jr_explore": "Exploration - pas encore de politique ni d'inventaire IA",
+  "jr_document_plan": "Documenter et planifier - il nous faut politiques, protocoles et choix de solutions",
+  "jr_pilot": "Pilote - quelques usages approuvés, solutions en évaluation",
+  "jr_integrate": "Intégration - nous savons ce que nous voulons et sommes prêts à installer",
+  "jr_scale": "Passage à l'échelle - plusieurs systèmes IA en production",
+  "ks_q": "Savez-vous déjà quelles solutions IA vous voulez ?",
+  "ks_yes": "Oui",
+  "ks_partly": "En partie",
+  "ks_no": "Pas encore",
+  "sp_title": "Facultatif : combien vous coûtent ces outils aujourd'hui ?",
+  "sp_lead": "Saisissez votre dépense annuelle pour remplacer notre estimation au prix catalogue. Laissez vide pour utiliser les prix publics.",
+  "sp_year": "par an",
+  "sp_seats": "Utilisateurs concernés (facultatif)",
+  "sp_pick": "Facultatif : lesquels payez-vous aujourd'hui ?",
+  "jr_title": "Votre parcours IA",
+  "sp_ccy": "Devise de vos montants",
+  "fn_kicker": "Commencez ici",
+  "fn_title": "Où en êtes-vous aujourd'hui avec l'IA et les risques ?",
+  "fn_lead": "Choisissez ce qui vous ressemble le plus. Vous pouvez changer d'avis à tout moment.",
+  "fn_s1_t": "Nous n'avons pas commencé",
+  "fn_s1": "Nous ne savons pas par où commencer, ni même qui en est responsable. Commencez par un court bilan en mots simples.",
+  "fn_s1_cta": "Lancer le bilan des risques",
+  "fn_s2_t": "Nous avons commencé",
+  "fn_s2": "Certains utilisent l'IA et quelques règles existent, mais c'est inégal. Passez directement à une évaluation ciblée.",
+  "fn_s2_cta": "Choisir une évaluation ciblée",
+  "fn_s3_t": "Nous savons ce que nous faisons",
+  "fn_s3": "L'IA est utilisée et nous voulons une vue fondée sur des preuves d'un domaine précis.",
+  "fn_s3_cta": "Choisir une évaluation ciblée",
+  "fn_pick_title": "Qu'est-ce qui compte le plus pour vous en ce moment ?",
+  "fn_c_governance": "Règles, rôles et conformité",
+  "fn_c_security": "Protéger les données et les systèmes",
+  "fn_c_sovereignty": "Où se trouvent nos données et nos fournisseurs",
+  "fn_c_innovation": "Rendre l'IA utile dans les équipes",
+  "fn_c_readiness": "Un bilan général de maturité IA",
+  "fn_back": "Retour",
+  "fn_all": "Toutes les évaluations",
+  "who_kicker": "Qui est responsable de quoi",
+  "who_title": "À qui vous avez pensé",
+  "who_lead": "Pour chaque risque du quotidien, voici le type de responsable qui vous est venu à l'esprit. Les lacunes sont là où personne, ou une seule personne surchargée, est venue à l'esprit.",
+  "next_kicker": "Et ensuite",
+  "next_title": "Vos prochaines étapes suggérées",
+  "next_lead": "D'après vos réponses, ces évaluations ciblées vous en apprendront le plus.",
+  "next_start": "Commencer",
+  "next_stage_0": "Niveau 0 · Ad hoc",
+  "next_stage_1": "Niveau 1 · Fondations",
+  "next_stage_2": "Niveau 2 · Opérationnel",
+  "next_ready": "Vous avez assez de responsabilités en place pour examiner la maturité IA.",
+  "next_first": "Clarifiez d'abord les responsabilités : les gains rapides ci-dessus prennent des jours, pas des mois."
  },
  "options": {
   "bands": {
@@ -343,6 +393,66 @@
     [
      "Adaptatif",
      "Apprendre vite fait partie de votre façon de travailler ; l'IA l'amplifie."
+    ]
+   ]
+  },
+  "risk": {
+   "title": "Bilan des risques de l'entreprise",
+   "subtitle": "À qui pensez-vous quand quelque chose tourne mal ? Un regard court et sans jargon sur la façon dont les risques sont pris en charge dans votre entreprise, avant tout projet d'IA.",
+   "story": "La plupart des problèmes de risque sont des problèmes de responsabilité. Ce bilan demande qui vous vient à l'esprit pour les risques du quotidien et montre où la réponse est personne, une seule personne surchargée, ou quelqu'un à qui on n'a jamais demandé.",
+   "cover": [
+    "Bilan des risques",
+    "pour bien démarrer"
+   ],
+   "dims": {
+    "rk_access": "Personnes et accès",
+    "rk_systems": "Systèmes et fournisseurs",
+    "rk_data": "Données et sauvegardes",
+    "rk_response": "Incidents et preuves",
+    "rk_ai": "Nouvelles technologies et IA"
+   },
+   "levels": [
+    [
+     "Sans responsable",
+     "Les risques sont traités quand ils surviennent, et personne n'est censé prendre les commandes."
+    ],
+    [
+     "Sur une seule personne",
+     "La plupart des risques retombent sur une personne, qui a aussi d'autres missions."
+    ],
+    [
+     "Informel",
+     "Quelqu'un s'en occupe en général, mais personne n'a été sollicité ni n'a donné son accord."
+    ],
+    [
+     "Attribué",
+     "Des personnes nommées savent que chaque risque est le leur, et les autres le savent aussi."
+    ],
+    [
+     "Couvert",
+     "Responsables nommés avec suppléants, étapes écrites et habitude de les essayer."
+    ]
+   ],
+   "scale": [
+    [
+     "Personne",
+     "Personne ne me vient à l'esprit. Nous verrions le moment venu."
+    ],
+    [
+     "Moi ou le dirigeant",
+     "Cela retombe sur une personne, qui a aussi d'autres missions."
+    ],
+    [
+     "Celui qui sait",
+     "Quelqu'un d'informel, comme la personne de l'informatique, un prestataire externe ou la responsable de bureau, mais personne n'a été sollicité."
+    ],
+    [
+     "Une personne nommée",
+     "Une personne nommée dont c'est la mission, et les autres le savent."
+    ],
+    [
+     "Nommée, avec suppléant",
+     "Une personne nommée et un suppléant, avec des étapes écrites qui ont été essayées."
     ]
    ]
   }

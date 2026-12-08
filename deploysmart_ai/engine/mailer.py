@@ -87,6 +87,12 @@ MAIL_THEMES = {
            "accent_ink": "#FFFFFF", "soft": "#F6EFE3", "callbg": "#EFE4D2", "ink": "#2A241C", "muted": "#6E6250"},
     "st": {"page": "#F7F4EF", "head": "#1F2433", "kicker": "#FF9AA3", "headsub": "#D6D0C4", "accent": "#2563EB",
            "accent_ink": "#FFFFFF", "soft": "#F7F4EF", "callbg": "#E7EEFE", "ink": "#1F2433", "muted": "#5F6472"},
+    "ta": {"page": "#F7F4EF", "head": "#1F2433", "kicker": "#E39A6E", "headsub": "#D6D0C4", "accent": "#A5562A",
+           "accent_ink": "#FFFFFF", "soft": "#F7F4EF", "callbg": "#F6E3D6", "ink": "#1F2433", "muted": "#5F6472"},
+    "tb": {"page": "#F7F4EF", "head": "#141A1E", "kicker": "#E39A6E", "headsub": "#B7C0CA", "accent": "#A5562A",
+           "accent_ink": "#FFFFFF", "soft": "#F7F4EF", "callbg": "#F6E3D6", "ink": "#1F2433", "muted": "#5F6472"},
+    "tc": {"page": "#F7F4EF", "head": "#141A1E", "kicker": "#E39A6E", "headsub": "#B7C0CA", "accent": "#CB7443",
+           "accent_ink": "#141A1E", "soft": "#F7F4EF", "callbg": "#F6E3D6", "ink": "#1F2433", "muted": "#5F6472"},
 }
 
 
@@ -121,11 +127,13 @@ def build_ics(s: Settings, *, start_utc: str, attendee_name: str, attendee_email
 # ----------------------------------------------------------------------------------------- message
 def build_message(s: Settings, *, to_name: str, to_email: str, company: str, score: float, level: str,
                   pdf_path: Path, call_display: str, ics: str | None, quick_wins: list, report_url: str,
-                  lang: str = "en", title: str | None = None, file_stem: str | None = None) -> EmailMessage:
+                  lang: str = "en", title: str | None = None, file_stem: str | None = None, lite: bool = False) -> EmailMessage:
     base = lambda k, **kw: i18n.tr(lang, f"email.{k}", **kw)  # noqa: E731
     pal = MAIL_THEMES.get(s.theme, MAIL_THEMES["deploysmart"])
 
     def T(k, **kw):  # assessment-suite reports carry their own title in every customer-facing string
+        if lite and k in ("score_line", "attached"):
+            return base(k + "_lite", **kw)
         if title and k in ("subject", "thanks", "attached"):
             return _suite_text(lang, k, title, **kw)
         if title and k == "html_title":
@@ -173,7 +181,7 @@ def build_message(s: Settings, *, to_name: str, to_email: str, company: str, sco
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
     msg.add_attachment(pdf_path.read_bytes(), maintype="application", subtype="pdf",
-                       filename=f"{T('file')}-{_safe(company)}.pdf")
+                       filename=f"{T('file')}{'-Summary' if lite else ''}-{_safe(company)}.pdf")
     if ics:
         msg.add_attachment(ics.encode("utf-8"), maintype="text", subtype="calendar", filename="review-call.ics",
                            params={"method": "REQUEST"})
@@ -184,13 +192,13 @@ def _safe(name: str) -> str:
     return "".join(c if c.isalnum() else "-" for c in name).strip("-")[:40] or "report"
 
 
-def deliver(s: Settings, msg: EmailMessage, ref: str) -> dict:
-    """Gate, write to outbox, then send over SMTP when configured."""
+def deliver(s: Settings, msg: EmailMessage, ref: str, outbox_msg: EmailMessage | None = None) -> dict:
+    """Gate, write to outbox, then send over SMTP when configured. outbox_msg: a redacted copy for the outbox file."""
     to = parseaddr(msg["To"])[1]
     decision = gate(s).evaluate({"action_id": f"email-{ref}-{uuid.uuid4().hex[:8]}", "agent_id": "deploysmart-mailer",
                                  "action_type": "message_send", "target": to})
     outbox = s.data_dir / "outbox" / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-{ref}.eml"
-    outbox.write_bytes(bytes(msg))
+    outbox.write_bytes(bytes(outbox_msg or msg))
     res = {"gate": {k: decision.get(k) for k in ("decision", "score", "level", "reasons")}, "outbox": str(outbox),
            "smtp": "not configured", "sent": False, "to": to}
     if decision.get("decision") == "block":

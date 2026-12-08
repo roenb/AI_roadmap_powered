@@ -99,6 +99,8 @@ class Settings:
     mail_from: str = field(default_factory=lambda: _s("DS_MAIL_FROM", "DeploySmart AI <readiness@deploysmart.ai>"))
     mail_bcc: str = field(default_factory=lambda: _s("DS_MAIL_BCC"))
     send_mode: str = field(default_factory=lambda: _s("DS_SEND_MODE", "auto").lower())   # auto | review
+    # who may download the full PDF: held = only the summary until an admin releases it per assessment, public = everyone (previous behaviour)
+    full_report: str = field(default_factory=lambda: _s("DS_FULL_REPORT", "held").lower())
 
     # --- review call
     call_tz: str = field(default_factory=lambda: _s("DS_CALL_TZ", "Europe/Berlin"))
@@ -132,7 +134,7 @@ class Settings:
 
     @property
     def display_brand(self) -> str:
-        partner = self.partner_brand or ("tok ai" if self.theme in PARTNER_THEMES else "")
+        partner = self.partner_brand or default_partner(self.theme)
         return f"{self.brand} × {partner}" if partner else self.brand
 
     # --- CRM (engine/crm): connectors, booking, outbox. Secrets are read from the environment variables NAMED here.
@@ -168,6 +170,12 @@ class Settings:
     # --- security
     admin_token: str = field(default_factory=lambda: _s("DS_ADMIN_TOKEN"))
     integration_token: str = field(default_factory=lambda: _s("DS_INTEGRATION_TOKEN"))
+    # 1.4.0 consultant platform: storage root per residency region ("EU=/srv/ds/eu,UK=/srv/ds/uk"), the region this
+    # instance serves, and the clamd scanner ("host:port" or "unix:/path"); without one evidence stays "not scanned"
+    residency_roots: dict = field(default_factory=lambda: {k.strip().upper(): v.strip() for k, v in
+                                  (x.split("=", 1) for x in _s("DS_RESIDENCY_ROOTS").split(",") if "=" in x)})
+    region: str = field(default_factory=lambda: _s("DS_REGION", ""))
+    clamd: str = field(default_factory=lambda: _s("DS_CLAMD"))
     max_upload_mb: int = field(default_factory=lambda: _i("DS_MAX_UPLOAD_MB", 10))
     max_files: int = field(default_factory=lambda: _i("DS_MAX_FILES", 8))
 
@@ -227,8 +235,13 @@ class Settings:
 _settings: Settings | None = None
 
 
-THEMES = ("deploysmart", "jv", "st")
-PARTNER_THEMES = ("jv", "st")
+THEMES = ("deploysmart", "jv", "st", "ta", "tb", "tc")
+PARTNER_THEMES = ("jv", "st", "ta", "tb", "tc")
+TORK_THEMES = ("ta", "tb", "tc")      # TORK x DeploySmart x SmartTasks designs
+
+
+def default_partner(theme: str) -> str:
+    return "TORK" if theme in TORK_THEMES else ("tok ai" if theme in ("jv", "st") else "")
 MIRRORED_THEMES = ("jv",)          # designs whose "auto" layout flow is the mirrored right-to-left frame
 UI_KEYS = {"theme": THEMES, "flow_setting": ("auto", "ltr", "rtl"), "scale_flow": ("follow", "reading")}
 

@@ -42,13 +42,13 @@ def test_design_switch_is_live_and_validated(client, tmp_path):
     before = appmod.s.theme, appmod.s.flow_setting, appmod.s.scale_flow, appmod.s.partner_brand
     try:
         d = client.get("/api/admin/design", headers=H).json()
-        assert [t["id"] for t in d["themes"]] == ["deploysmart", "jv", "st"]
+        assert [t["id"] for t in d["themes"]] == ["deploysmart", "jv", "st", "ta", "tb", "tc"]
         assert client.put("/api/admin/design", json={"theme": "st"}).status_code in (401, 403)
         assert client.put("/api/admin/design", headers=H, json={"theme": "<script>"}).status_code == 422
         r = client.put("/api/admin/design", headers=H, json={"theme": "st", "flow": "auto", "scale": "reading", "partner": "tok ai<b>"}).json()
         assert r["display_brand"] == "DeploySmart AI × tok aib"
         cfg = client.get("/api/config").json()["theme"]
-        assert cfg["id"] == "st" and cfg["flow"] == "ltr" and cfg["scale"] == "reading" and cfg["ids"] == ["deploysmart", "jv", "st"]
+        assert cfg["id"] == "st" and cfg["flow"] == "ltr" and cfg["scale"] == "reading" and cfg["ids"] == ["deploysmart", "jv", "st", "ta", "tb", "tc"]
         saved = json.loads((appmod.s.data_dir / "ui_settings.json").read_text())
         assert saved["theme"] == "st"
         from engine import config

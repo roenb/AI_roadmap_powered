@@ -1,0 +1,29 @@
+/* ds_viz1: gravity well + stress test. Tokens only, so every theme (jv, st, ta, tb, tc ...) restyles it. */
+.viz-card{background:var(--card);border:1px solid var(--line,var(--track));border-radius:16px;padding:18px;margin-top:14px}
+.viz-stage{width:100%;min-width:0}
+.viz-canvas{display:block;width:100%;height:340px;border-radius:12px}
+.viz-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.viz-gap{color:var(--ink2);font-size:14px}
+.viz-whatif{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px;color:var(--ink);font-weight:600;font-size:14px}
+.viz-whatif input[type=range]{width:100%;accent-color:var(--teal,#14B8A6)}
+.viz-whatif output{color:var(--ink2);font-weight:500}
+.viz-note{font-size:13px;margin:8px 0 0}.viz-note:empty{display:none}
+.viz-table{margin-top:14px}
+.viz-table summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:14px}
+.viz-table table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+.viz-table th,.viz-table td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--track);color:var(--ink)}
+.viz-sum{margin:14px 0 0;color:var(--ink)}
+.st-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.st-cell{position:relative;text-align:start;background:transparent;border:1px solid var(--track);border-radius:10px;padding:10px 12px 14px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;min-width:0}
+.st-cell b{font-weight:600;display:block;line-height:1.3}
+.st-cell i{position:absolute;inset-inline:12px;bottom:6px;height:4px;border-radius:2px;background:var(--track)}
+.st-cell[data-r=run] i{background:var(--viz-a,var(--teal))}
+.st-cell[data-r=hold] i{background:var(--green)}.st-cell[data-r=slow] i{background:var(--amber)}.st-cell[data-r=fail] i{background:var(--red)}
+.st-cell:focus-visible,.viz-toggle:focus-visible{outline:2px solid var(--teal,#14B8A6);outline-offset:2px}
+@media (max-width:520px){.viz-card{padding:12px}.viz-canvas{height:300px}}
+@media (prefers-reduced-motion:reduce){.st-cell i{transition:none}}
+.viz-card [hidden]{display:none!important}
+.viz-btn{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--line-strong,var(--track));background:transparent;color:var(--ink);cursor:pointer}
+.viz-btn:hover{border-color:var(--teal,#14B8A6)}
+.viz-btn-main{background:var(--teal,#14B8A6);border-color:transparent;color:#fff}
+.viz-btn:focus-visible{outline:2px solid var(--teal,#14B8A6);outline-offset:2px}

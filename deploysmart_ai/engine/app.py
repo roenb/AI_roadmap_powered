@@ -13,20 +13,60 @@ from fastapi.staticfiles import StaticFiles
 
 from . import __version__, i18n, inference, mailer, pipeline, scoring, suite
 from .suite import iaiso5
+from . import funnel  # noqa: E402
+from .rma import l10n as rma_l10n
+from .rma import selfservice as rma_ss
 from .suite import l10n as suite_i18n
 from .config import ENGINE_DIR, get_settings
 from .store import Store
 
 s = get_settings()
-from .config import THEMES, apply_ui_settings, save_ui_settings  # noqa: E402
+from .config import THEMES, apply_ui_settings, default_partner, save_ui_settings  # noqa: E402
 apply_ui_settings(s)
 store = Store(s.data_dir / "readiness.db")
+from .rma import rules as rma_rules  # noqa: E402
+rma_rules.set_override_dir(s.data_dir / "rma_config")       # admin edits of the RMA stores (versioned, with history)
 from .crm import CRM, CRMError  # noqa: E402
 crm = CRM(s, store)
 pipeline.HOOKS[:] = [crm.report_ready] if crm.enabled else []
 app = FastAPI(title="DeploySmart AI Readiness Engine", version=__version__, docs_url="/api/docs", redoc_url=None)
 from . import integration  # noqa: E402
 app.include_router(integration.make_router(store, s, crm))
+app.include_router(funnel.make_router())
+from .rma import routes as rma_routes, store as rma_store  # noqa: E402
+
+
+def _rma_notify(to: str, subject: str, body: str, ref: str) -> dict:
+    """Invitations and review notices through the existing mailer (SmartGate + outbox; SMTP when configured)."""
+    from email.message import EmailMessage
+    m = EmailMessage()
+    m["From"], m["To"], m["Subject"] = s.mail_from, to, subject
+    m.set_content(body)
+    red = EmailMessage()                                       # R10 lock outbox-redaction: no live token on disk
+    red["From"], red["To"], red["Subject"] = s.mail_from, to, subject
+    import re as _re
+    red.set_content(_re.sub(r"(#link=)[\w-]+", r"\1[redacted]", body))
+    try:
+        return mailer.deliver(s, m, ref, outbox_msg=red)
+    except Exception as e:  # noqa: BLE001 - a mail failure never blocks the console; the link is shown there
+        return {"sent": False, "smtp": f"error: {type(e).__name__}"}
+
+
+rma_pf = rma_store.Platform(s.data_dir, s.residency_roots, s.region, s.clamd, notify=_rma_notify)
+
+
+def _rma_assist(brief: dict, allow_cloud: bool = False) -> dict:
+    """AI assistant for the consultant platform: the same council route as the readiness reports (sprintcouncil under
+    IAIso governance); with an offline route it returns no text and the API answers 503."""
+    plan = inference.plan_route(s, "cloud_ok" if allow_cloud else "local_only")     # R10 lock: local unless the lead allowed cloud
+    if plan["route"] == "offline":
+        return {"text": "", "route": "offline", "error": "AI assistant unavailable: " + plan.get("reason", "model route offline")}
+    out = inference.run_readiness_council(s, plan, brief)
+    text = "\n\n".join(f"{x.get('title', '')}: {x.get('summary', '')}".strip(": ") for x in out.sections)
+    return {"text": text, "route": out.route, "model": out.model, "run_id": out.run_id, "error": out.error}
+
+
+app.include_router(rma_routes.make_router(rma_pf, lambda: s.admin_token, lambda: s.public_url, _rma_assist))
 
 
 @app.on_event("startup")
@@ -102,6 +142,8 @@ def _public_view(a: dict) -> dict:
         out["result"] = (suite_i18n.result(lang, out["result"]) if out["result"].get("assessment")
                          else i18n.result(lang, out["result"]))
         out["result"]["iaiso5"] = iaiso5.localise(lang, out["result"].get("iaiso5"))
+        out["result"]["journey_plan"] = rma_l10n.localise(lang, out["result"].get("journey_plan"),
+                                                          rma_l10n.titles_from(out["result"]))
     c = a.get("council") or {}
     out["council"] = {k: c.get(k) for k in ("ran", "route", "model", "sections", "open_questions", "decisions")} if c else None
     out["route"] = {k: (a.get("route") or {}).get(k) for k in ("route", "reason")}
@@ -112,6 +154,8 @@ def _public_view(a: dict) -> dict:
         out["call"] = {"display": mailer.describe_slot(s, a["call_start"], (a.get("profile") or {}).get("timezone", ""), lang),
                        "minutes": s.call_minutes, "url": s.meeting_url}
     out["has_pdf"] = bool(a.get("pdf"))
+    from . import reportgate
+    out.update(reportgate.release_state(a, s))
     return out
 
 
@@ -121,6 +165,15 @@ def _public_view(a: dict) -> dict:
 def index():
     return HTMLResponse((STATIC / "index.html").read_text(encoding="utf-8"),
                         headers={"Cache-Control": "no-store"})
+
+
+@app.get("/rma", response_class=HTMLResponse)
+def rma_console():
+    """FS-RMA-001 consultant console and respondent/executive pages (magic link in the URL fragment)."""
+    return HTMLResponse((STATIC / "rma.html").read_text(encoding="utf-8"),
+                        headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY",
+                                 "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; "
+                                                            "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"})
 
 
 # ------------------------------------------------------------------------------------------------- public API
@@ -135,13 +188,13 @@ def config(lang: str = Query("en")):
     b = i18n.bundle(lang)
     return {"brand": s.brand, "tagline": s.brand_tagline, "lang": lang, "dir": b["meta"]["dir"],
             "theme": {"id": s.theme if s.theme in THEMES else "deploysmart", "flow": s.flow,
-                      "partner": s.partner_brand or ("tok ai" if s.theme in ("jv", "st") else ""), "display_brand": s.display_brand,
+                      "partner": s.partner_brand or default_partner(s.theme), "display_brand": s.display_brand,
                       "scale": s.scale_flow, "ids": list(THEMES)},
             "languages": i18n.languages(), "ui": b["ui"], "council_names": b["content"]["council"],
             "council_steps": b["content"].get("council_steps", {}),
             "questionnaire": i18n.questionnaire(lang, scoring.questionnaire()),
             "call": {"minutes": s.call_minutes, "tz": s.call_tz}, "max_files": s.max_files,
-            "max_upload_mb": s.max_upload_mb}
+            "max_upload_mb": s.max_upload_mb, "rma_saas": rma_ss.replaceable_saas()}
 
 
 # ------------------------------------------------------------------------------------------------- assessment suite
@@ -256,6 +309,13 @@ async def create(payload: str = Form(...), files: list[UploadFile] = File(defaul
         profile["data_residency"] = "local_only" if clean["profile"]["residency"] == "local_only" else profile["data_residency"]
     else:
         raise HTTPException(404, "unknown assessment")
+    jsrc = dict(data.get("journey") or {}) if isinstance(data.get("journey"), dict) else {}
+    if kind in suite.ASSESSMENT_IDS and isinstance(data.get("suite_profile"), dict):
+        jsrc.setdefault("employees", data["suite_profile"].get("employees"))
+    profile["journey"] = rma_ss.clean_fields(jsrc)
+    _entry = funnel.clean_entry(data.get("entry"))          # risk1: what the visitor chose at the front door
+    if _entry:
+        profile["entry"] = _entry
     call = data.get("call_start") or None
     call_token = str(data.get("call_token") or "")[:600] or None
     if call and not call_token:
@@ -332,8 +392,11 @@ async def stream(aid: str, request: Request, t: str = Query(""), after: int = Qu
 @app.get("/api/assessments/{aid}/report.pdf")
 def pdf(aid: str, t: str = Query("")):
     a = _own(aid, t)
-    if not a.get("pdf") or not Path(a["pdf"]).is_file():
+    from . import reportgate
+    path, _lite = reportgate.customer_pdf(a, s)
+    if not path or not Path(path).is_file():
         raise HTTPException(404, "report not ready")
+    a = {**a, "pdf": str(path)}
     name = re.sub(r"[^A-Za-z0-9]+", "-", a.get("company") or "report").strip("-")[:40]
     kind = (a.get("profile") or {}).get("assessment", "readiness")
     stem = pipeline.FILE_STEMS.get(kind, "AI-Readiness")
@@ -341,6 +404,31 @@ def pdf(aid: str, t: str = Query("")):
 
 
 # ------------------------------------------------------------------------------------------------- admin API
+@app.get("/api/assessments/{aid}/report-lite.pdf")
+def pdf_lite(aid: str, t: str = Query("")):
+    """The summary edition, always available to the customer."""
+    a = _own(aid, t)
+    from . import reportgate
+    path, _ = reportgate.customer_pdf(a, s, lite=True)
+    if not path:
+        raise HTTPException(404, "summary not ready")
+    name = re.sub(r"[^A-Za-z0-9]+", "-", a.get("company") or "report").strip("-")[:40]
+    return FileResponse(path, media_type="application/pdf", filename=f"Summary-Report-{name}.pdf")
+
+
+@app.post("/api/admin/assessments/{aid}/release-full")
+def admin_release_full(aid: str, release: bool = Query(True), x_admin_token: str | None = Header(None)):
+    """Release (or take back) the full PDF for one assessment. The customer's download button then serves the full report."""
+    _admin(x_admin_token)
+    a = store.get(aid)
+    if not a:
+        raise HTTPException(404, "unknown assessment")
+    import time as _time
+    store.update(aid, full_released=_time.time() if release else 0)
+    store.event(aid, "release", "full report released" if release else "full report held again", {})
+    return {"id": aid, "full_released": bool(release)}
+
+
 @app.get("/api/admin/overview")
 def admin_overview(x_admin_token: str | None = Header(None)):
     _admin(x_admin_token)
@@ -408,7 +496,10 @@ def admin_design(x_admin_token: str | None = Header(None)):
             "partner": s.partner_brand, "display_brand": s.display_brand, "themes": [
                 {"id": "deploysmart", "name": "DeploySmart", "about": "Navy and teal, the original look"},
                 {"id": "jv", "name": "DeploySmart × tok ai", "about": "Warm sand and cocoa, teal, bronze; mirrored flow"},
-                {"id": "st", "name": "SmartTasks × tok ai", "about": "SmartTasks desktop UI on tok ai's warm canvas; logo coral and blue"}]}
+                {"id": "st", "name": "SmartTasks × tok ai", "about": "SmartTasks desktop UI on tok ai's warm canvas; logo coral and blue"},
+                {"id": "ta", "name": "TORK × DeploySmart: A Handover", "about": "SmartTasks light workspace; TORK bronze as the action colour and a TORK logo lockup"},
+                {"id": "tb", "name": "TORK × DeploySmart: B Door and workspace", "about": "Onyx TORK header and front door that hand over to the light SmartTasks workspace"},
+                {"id": "tc", "name": "TORK × DeploySmart: C TORK-led dark", "about": "Onyx and bronze throughout; SmartTasks coral and blue as signal colours"}]}
 
 
 @app.put("/api/admin/design")

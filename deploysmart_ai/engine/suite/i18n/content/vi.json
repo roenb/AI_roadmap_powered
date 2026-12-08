@@ -203,6 +203,51 @@
   },
   "inn_m3": {
    "text": "Kiểm tra AI có trách nhiệm được lồng ghép vào thử nghiệm để ý tưởng tốt không bị chặn muộn."
+  },
+  "rsk_a1": {
+   "text": "Có người rời công ty. Bạn nghĩ đến ai là người đảm bảo quyền truy cập của họ được tắt?"
+  },
+  "rsk_a2": {
+   "text": "Một đồng nghiệp bấm vào liên kết lừa đảo rất thuyết phục. Bạn nghĩ đến ai là người xử lý việc này?"
+  },
+  "rsk_a3": {
+   "text": "Một laptop hoặc điện thoại chứa thông tin khách hàng bị mất. Bạn nghĩ đến ai?"
+  },
+  "rsk_s1": {
+   "text": "Hệ thống kinh doanh quan trọng nhất của bạn ngừng hoạt động một ngày. Bạn nghĩ đến ai là người đưa nó chạy lại?"
+  },
+  "rsk_s2": {
+   "text": "Có người hỏi công ty thực sự dùng những hệ thống và phần mềm nào. Bạn nghĩ đến ai?"
+  },
+  "rsk_s3": {
+   "text": "Một nhà cung cấp hoặc dịch vụ đám mây quan trọng bị gián đoạn hoặc bị xâm phạm. Bạn nghĩ đến ai là người quản lý mối quan hệ đó?"
+  },
+  "rsk_d1": {
+   "text": "Một khách hàng hỏi bạn đang giữ những dữ liệu cá nhân nào về họ. Bạn nghĩ đến ai?"
+  },
+  "rsk_d2": {
+   "text": "Bạn nghĩ đến ai là người biết dữ liệu nhạy cảm nhất của bạn được lưu ở đâu và ai xem được?"
+  },
+  "rsk_d3": {
+   "text": "Bạn nghĩ đến ai là người biết các bản sao lưu thật sự khôi phục được?"
+  },
+  "rsk_r1": {
+   "text": "Lúc 2 giờ sáng có chuyện nghiêm trọng: mã độc tống tiền, rò rỉ dữ liệu hoặc gián đoạn kéo dài. Bạn nghĩ đến ai là người đứng ra điều hành?"
+  },
+  "rsk_r2": {
+   "text": "Một khách hàng, hãng bảo hiểm hoặc cơ quan quản lý yêu cầu bạn chứng minh cách quản lý an ninh và rủi ro. Bạn nghĩ đến ai?"
+  },
+  "rsk_r3": {
+   "text": "Bạn nghĩ đến ai là người báo cho chủ sở hữu hoặc hội đồng quản trị biết công ty đang chịu rủi ro đến mức nào?"
+  },
+  "rsk_i1": {
+   "text": "Một nhóm muốn bắt đầu dùng công cụ AI với thông tin của công ty. Bạn nghĩ đến ai là người quyết định điều đó có ổn không?"
+  },
+  "rsk_i2": {
+   "text": "Bạn nghĩ đến ai là người biết mọi người đã dùng những công cụ AI nào trong công việc?"
+  },
+  "rsk_i3": {
+   "text": "Có người đề xuất một dự án AI mới. Bạn nghĩ đến ai là người cân nhắc rủi ro trước khi bắt đầu?"
   }
  },
  "fu": {
@@ -221,7 +266,10 @@
   "fu_genai_content": "Bạn có đăng văn bản, hình ảnh hoặc video do AI tạo cho khách hàng không?",
   "fu_survey": "Bạn có thực hiện khảo sát gắn kết hoặc văn hóa nhân viên không?",
   "fu_hackathon": "Trong năm qua bạn có tổ chức hackathon hoặc thử thách AI không?",
-  "fu_champion": "Có ai để mọi người tìm đến khi có câu hỏi về AI không?"
+  "fu_champion": "Có ai để mọi người tìm đến khi có câu hỏi về AI không?",
+  "fu_rk_incident": "Trong hai năm qua, công ty có sự cố an ninh hoặc gián đoạn nghiêm trọng nào không?",
+  "fu_rk_proof": "Khách hàng, ngân hàng hoặc hãng bảo hiểm đã yêu cầu bạn chứng minh các biện pháp an ninh chưa?",
+  "fu_rk_ai": "Đã có ai dùng công cụ AI cho công việc chưa, kể cả không chính thức?"
  },
  "fu_opts": {
   "customer personal data": "dữ liệu cá nhân khách hàng",
@@ -246,7 +294,12 @@
   "leadership": "Mọi người làm theo điều mà lãnh đạo khen thưởng.",
   "safety": "Ý tưởng cần một nơi an toàn để được phép sai.",
   "process": "Biến ý tưởng thành bằng chứng thật nhanh.",
-  "learning": "Điều gì được đo lường và chia sẻ sẽ tốt lên."
+  "learning": "Điều gì được đo lường và chia sẻ sẽ tốt lên.",
+  "rk_access": "Người đến người đi, thiết bị bị mất. Phải có người sẵn sàng.",
+  "rk_systems": "Hoạt động kinh doanh dựa trên các hệ thống và nhà cung cấp mà ai đó phải chăm lo.",
+  "rk_data": "Biết ai chăm lo dữ liệu bạn đang giữ và các bản sao lưu đứng sau đó.",
+  "rk_response": "Khi có sự cố, phải có người điều hành và có người đưa ra bằng chứng.",
+  "rk_ai": "Công cụ mới đến nhanh hơn quy tắc. Ai quyết định?"
  },
  "rec": {
   "sec_g1": {
@@ -516,6 +569,66 @@
   "inn_m3": {
    "title": "Đưa AI có trách nhiệm vào thử nghiệm",
    "action": "Bảng sàng lọc năm câu hỏi khi bắt đầu thử nghiệm (dữ liệu, người bị ảnh hưởng, mục đích bị cấm, minh bạch, người phụ trách)."
+  },
+  "rsk_a1": {
+   "title": "Chỉ định người thu hồi quyền truy cập",
+   "action": "Chỉ định một người và một người thay thế để tắt tài khoản của người nghỉ việc vào ngày cuối, và giữ một danh sách kiểm tra ngắn."
+  },
+  "rsk_a2": {
+   "title": "Thống nhất ai xử lý báo cáo lừa đảo",
+   "action": "Cho nhân viên biết báo email đáng ngờ cho ai, và ghi ra ba bước đầu tiên người đó thực hiện."
+  },
+  "rsk_a3": {
+   "title": "Chỉ định người xử lý thiết bị bị mất",
+   "action": "Quyết định ai khóa hoặc xóa laptop, điện thoại bị mất và ai đánh giá dữ liệu khách hàng có bị đe dọa không."
+  },
+  "rsk_s1": {
+   "title": "Chỉ định người khôi phục hệ thống then chốt",
+   "action": "Chỉ định người phụ trách cho từng hệ thống trọng yếu và ghi ra ai gọi nhà cung cấp và gọi như thế nào."
+  },
+  "rsk_s2": {
+   "title": "Giữ một danh sách duy nhất các hệ thống và người phụ trách",
+   "action": "Một danh sách chung: mỗi hệ thống, nó chứa gì và ai phụ trách. Nhờ mỗi nhóm bổ sung những gì họ dùng."
+  },
+  "rsk_s3": {
+   "title": "Chỉ định người phụ trách cho từng nhà cung cấp chính",
+   "action": "Với mỗi nhà cung cấp quan trọng, chỉ định ai theo dõi an ninh và sự cố của họ và ai quyết định có đổi hay không."
+  },
+  "rsk_d1": {
+   "title": "Chỉ định người trả lời yêu cầu về dữ liệu",
+   "action": "Chỉ định ai trả lời yêu cầu của khách hàng về dữ liệu của họ và thống nhất thời hạn; GDPR cho phép một tháng."
+  },
+  "rsk_d2": {
+   "title": "Chỉ định người biết dữ liệu nhạy cảm nằm ở đâu",
+   "action": "Chỉ định người phụ trách cho kho dữ liệu khách hàng và nhân viên, liệt kê ai xem được và rà soát danh sách hai lần mỗi năm."
+  },
+  "rsk_d3": {
+   "title": "Chỉ định người chứng minh sao lưu khôi phục được",
+   "action": "Chỉ định ai thử khôi phục ít nhất hai lần mỗi năm và ghi lại kết quả. Bản sao lưu chưa từng khôi phục chỉ là hy vọng."
+  },
+  "rsk_r1": {
+   "title": "Chỉ định trưởng xử lý sự cố và người thay thế",
+   "action": "Chỉ định một trưởng nhóm và một người thay thế, giữ một trang có số điện thoại và các bước đầu khi bị xâm phạm, mã độc tống tiền hoặc gián đoạn."
+  },
+  "rsk_r2": {
+   "title": "Chỉ định người trả lời câu hỏi «hãy cho chúng tôi xem các biện pháp kiểm soát»",
+   "action": "Chỉ định người trả lời bảng câu hỏi an ninh và giữ một thư mục bằng chứng nhỏ: chính sách, thử nghiệm sao lưu, đào tạo."
+  },
+  "rsk_r3": {
+   "title": "Chỉ định người báo cáo rủi ro cho chủ sở hữu",
+   "action": "Thống nhất ai báo cáo các rủi ro hàng đầu cho chủ sở hữu hoặc hội đồng mỗi quý, bằng lời đơn giản trên một trang."
+  },
+  "rsk_i1": {
+   "title": "Chỉ định người quyết định về công cụ AI",
+   "action": "Chỉ định ai phê duyệt công cụ AI và thông tin nào được đưa vào. Một quy tắc nửa trang là đủ để bắt đầu."
+  },
+  "rsk_i2": {
+   "title": "Tìm hiểu những công cụ AI đã được dùng",
+   "action": "Hỏi từng nhóm họ dùng công cụ AI nào và với thông tin gì. Chấp nhận điều hợp lý và dừng điều không hợp lý."
+  },
+  "rsk_i3": {
+   "title": "Chỉ định người cân nhắc rủi ro AI trước dự án",
+   "action": "Trước mỗi dự án AI, chỉ định ai cân nhắc rủi ro bằng một danh sách ngắn: dữ liệu, người bị ảnh hưởng, nhà cung cấp, phương án dự phòng."
   }
  },
  "risk": {
@@ -594,6 +707,30 @@
   "late_compliance": {
    "title": "Ý tưởng tốt bị tuân thủ chặn muộn",
    "detail": "Kiểm tra AI có trách nhiệm đến ở cuối, nên dự án phải làm lại hoặc hủy sau khi đã đầu tư."
+  },
+  "rk_leavers": {
+   "title": "Người đã nghỉ có thể vẫn giữ quyền truy cập",
+   "detail": "Không ai rõ ràng phụ trách việc tắt tài khoản của người nghỉ việc, nên nhân viên cũ có thể vẫn truy cập được hệ thống và dữ liệu."
+  },
+  "rk_incident": {
+   "title": "Không ai điều hành khi có sự cố",
+   "detail": "Nếu có chuyện ngoài giờ làm việc, không ai được kỳ vọng đứng ra điều hành, nên những giờ đầu bị mất và quyết định đến muộn."
+  },
+  "rk_backups": {
+   "title": "Sao lưu chưa được chứng minh",
+   "detail": "Không ai kiểm tra rằng bản sao lưu khôi phục được, nên mã độc tống tiền hoặc hỏng phần cứng có thể biến thành mất dữ liệu lâu dài."
+  },
+  "rk_data_unknown": {
+   "title": "Dữ liệu nhạy cảm không có người phụ trách",
+   "detail": "Không ai nói được dữ liệu nhạy cảm nằm ở đâu và ai xem được, nên khó kiểm soát rò rỉ, yêu cầu về dữ liệu và việc dùng AI."
+  },
+  "rk_shadow_ai": {
+   "title": "Dùng AI mà không ai phê duyệt",
+   "detail": "Không ai quyết định công cụ AI nào được chạm vào thông tin công ty, và không ai biết hiện đang dùng những gì."
+  },
+  "rk_no_proof": {
+   "title": "Không thể đưa ra bằng chứng khi được hỏi",
+   "detail": "Khách hàng, hãng bảo hiểm và cơ quan quản lý ngày càng đòi bằng chứng. Không có người được chỉ định và một thư mục, hợp đồng và gia hạn sẽ chậm lại."
   }
  },
  "kpi": {
@@ -612,7 +749,12 @@
   "leadership": "Tỷ lệ nhân viên cho rằng lãnh đạo khuyến khích thử nghiệm (mục tiêu 75%)",
   "safety": "Điểm an toàn tâm lý (mục tiêu +10 điểm trong 12 tháng)",
   "process": "Thử nghiệm có quyết định (mở rộng/dừng) trong 6 tuần (mục tiêu 80%)",
-  "learning": "Tỷ lệ thử nghiệm có bài học được ghi lại (mục tiêu 100%)"
+  "learning": "Tỷ lệ thử nghiệm có bài học được ghi lại (mục tiêu 100%)",
+  "rk_access": "Các trường hợp nghỉ việc và mất thiết bị có người phụ trách được chỉ định (mục tiêu 100%)",
+  "rk_systems": "Hệ thống trọng yếu và nhà cung cấp có người phụ trách được chỉ định (mục tiêu 100%)",
+  "rk_data": "Kho dữ liệu nhạy cảm có người phụ trách và đã thử khôi phục (mục tiêu 100%)",
+  "rk_response": "Nghĩa vụ về sự cố, bằng chứng và báo cáo có người phụ trách và người thay thế (mục tiêu 100%)",
+  "rk_ai": "Công cụ và dự án AI có người quyết định được chỉ định (mục tiêu 100%)"
  },
  "ctl": {
   "EUAIA-5": "Các hành vi AI bị cấm",

@@ -1,0 +1,585 @@
+{
+ "schema": "deploysmart.rma.modules/1",
+ "version": "1.4.0-draft.1",
+ "status": "DRAFT - names, availability and prices to be confirmed by SmartTasks in admin",
+ "modules": [
+  {
+   "id": "ST-DESK",
+   "name": "SmartTasks Desktop - documents, sheets and decks on demand",
+   "description": "Desktop app with workflow nodes, skills and standards that generate documents, spreadsheets and presentations through APIs when needed, instead of per-seat office suites.",
+   "addresses": {
+    "questions": [
+     "1.19",
+     "1.22",
+     "G.3"
+    ],
+    "domains": [
+     "G",
+     "C"
+    ]
+   },
+   "phases": [
+    2,
+    3,
+    4
+   ],
+   "replaces": [
+    "m365_business_standard",
+    "google_workspace_business_standard",
+    "notion_plus"
+   ],
+   "effort": "M",
+   "install_days": 5,
+   "dependencies": [],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_user_month",
+    "status": "placeholder"
+   },
+   "replace_share": {
+    "m365_business_standard": 0.5,
+    "google_workspace_business_standard": 0.5
+   }
+  },
+  {
+   "id": "ST-WEB",
+   "name": "SmartTasks Web publishing",
+   "description": "Generates and publishes web pages from skills and content maps, replacing hosted site builders.",
+   "addresses": {
+    "questions": [],
+    "domains": [
+     "G"
+    ]
+   },
+   "phases": [
+    3,
+    4
+   ],
+   "replaces": [
+    "webflow_premium_site"
+   ],
+   "effort": "S",
+   "install_days": 3,
+   "dependencies": [
+    "ST-DESK"
+   ],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_site_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-TIME",
+   "name": "SmartTasks Time & activity",
+   "description": "Time and activity capture inside the desktop workflows, replacing separate time-tracking SaaS.",
+   "addresses": {
+    "questions": [],
+    "domains": [
+     "C"
+    ]
+   },
+   "phases": [
+    3,
+    4
+   ],
+   "replaces": [
+    "toggl_track_starter",
+    "harvest_teams"
+   ],
+   "effort": "S",
+   "install_days": 2,
+   "dependencies": [
+    "ST-DESK"
+   ],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_user_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-FLOW",
+   "name": "SmartTasks Workflow automation",
+   "description": "Workflow nodes and plugins that connect systems through APIs, replacing per-task automation SaaS.",
+   "addresses": {
+    "questions": [
+     "1.20",
+     "1.22",
+     "C.3"
+    ],
+    "domains": [
+     "C",
+     "G"
+    ]
+   },
+   "phases": [
+    2,
+    3,
+    4
+   ],
+   "replaces": [
+    "zapier_professional",
+    "make_pro"
+   ],
+   "effort": "M",
+   "install_days": 5,
+   "dependencies": [
+    "ST-DESK"
+   ],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_account_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-GRC",
+   "name": "SmartTasks Risk & control registers",
+   "description": "Risk register, controls, incidents, issues and actions with owners, KRIs and evidence links.",
+   "addresses": {
+    "questions": [
+     "1.5",
+     "1.6",
+     "1.11",
+     "1.12",
+     "1.13",
+     "1.14",
+     "1.15",
+     "1.18",
+     "1.19",
+     "1.20",
+     "1.21",
+     "C.1",
+     "C.2",
+     "F.2"
+    ],
+    "domains": [
+     "C",
+     "F"
+    ]
+   },
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "replaces": [],
+   "effort": "M",
+   "install_days": 10,
+   "dependencies": [
+    "ST-DESK"
+   ],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_user_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-POLICY",
+   "name": "Policy & protocol pack (skills + standards)",
+   "description": "Generates policies, protocols and procedures from standards (ISO 27001, ISO 42001, GDPR, EU AI Act) with owners, review dates and attestation.",
+   "addresses": {
+    "questions": [
+     "1.1",
+     "1.2",
+     "1.3",
+     "1.6",
+     "1.7",
+     "1.8",
+     "1.9",
+     "1.10",
+     "4.7",
+     "4.8",
+     "4.19",
+     "H.2"
+    ],
+    "domains": [
+     "F",
+     "H",
+     "J"
+    ]
+   },
+   "phases": [
+    1,
+    2
+   ],
+   "replaces": [],
+   "effort": "S",
+   "install_days": 5,
+   "dependencies": [],
+   "licensing_tier": "starter",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "one_off",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-GDPR",
+   "name": "SmartTasks GDPR module",
+   "description": "Records of processing, data-subject requests, retention sweeps, erasure and access log.",
+   "addresses": {
+    "questions": [
+     "B.1",
+     "B.2",
+     "B.3",
+     "4.11"
+    ],
+    "domains": [
+     "B"
+    ]
+   },
+   "phases": [
+    1,
+    2
+   ],
+   "replaces": [],
+   "effort": "M",
+   "install_days": 7,
+   "dependencies": [
+    "ST-DESK"
+   ],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_user_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-AIINV",
+   "name": "AI inventory & model cards",
+   "description": "AI system inventory with risk tier, owners, model cards and EU AI Act obligations (from this platform).",
+   "addresses": {
+    "questions": [
+     "J.1",
+     "J.2",
+     "4.9",
+     "4.10",
+     "4.19",
+     "4.23"
+    ],
+    "domains": [
+     "J"
+    ]
+   },
+   "phases": [
+    1,
+    2
+   ],
+   "replaces": [],
+   "effort": "S",
+   "install_days": 3,
+   "dependencies": [],
+   "licensing_tier": "starter",
+   "availability": "released",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_user_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-IAISO",
+   "name": "IAIso governance runtime",
+   "description": "Containment layers, consent scopes, escalation and audit for AI agents and model calls (IAIso Framework v5.0).",
+   "addresses": {
+    "questions": [
+     "J.3",
+     "4.13",
+     "4.14",
+     "4.15",
+     "4.16",
+     "4.17",
+     "4.18",
+     "4.24",
+     "4.25"
+    ],
+    "domains": [
+     "J",
+     "A"
+    ]
+   },
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "replaces": [],
+   "effort": "M",
+   "install_days": 10,
+   "dependencies": [
+    "ST-AIINV"
+   ],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_user_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-EXT",
+   "name": "SmartTasks browser assistant with PII masking",
+   "description": "Governed AI assistant in the browser with PII masking and policy enforcement, reducing shadow-AI use.",
+   "addresses": {
+    "questions": [
+     "4.7",
+     "4.11",
+     "4.16",
+     "4.21"
+    ],
+    "domains": [
+     "J",
+     "B"
+    ]
+   },
+   "phases": [
+    1,
+    2
+   ],
+   "replaces": [],
+   "effort": "S",
+   "install_days": 2,
+   "dependencies": [],
+   "licensing_tier": "starter",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_user_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-SIGNAL",
+   "name": "SmartSignal horizon scanning",
+   "description": "News, regulatory and threat signals matched to your obligations and risks.",
+   "addresses": {
+    "questions": [
+     "F.1",
+     "3.15"
+    ],
+    "domains": [
+     "F",
+     "A"
+    ]
+   },
+   "phases": [
+    2,
+    3
+   ],
+   "replaces": [],
+   "effort": "S",
+   "install_days": 3,
+   "dependencies": [],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_user_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-CVE",
+   "name": "SmartCVEScan vulnerability scanning",
+   "description": "Dependency and vulnerability scanning with IAIso-governed triage.",
+   "addresses": {
+    "questions": [
+     "A.2",
+     "G.2"
+    ],
+    "domains": [
+     "A",
+     "G"
+    ]
+   },
+   "phases": [
+    1,
+    2
+   ],
+   "replaces": [],
+   "effort": "S",
+   "install_days": 3,
+   "dependencies": [],
+   "licensing_tier": "business",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_account_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-COST",
+   "name": "LLM cost & usage metering",
+   "description": "Per-call AI cost and usage metering with budgets and alerts.",
+   "addresses": {
+    "questions": [
+     "4.14",
+     "J.3"
+    ],
+    "domains": [
+     "J"
+    ]
+   },
+   "phases": [
+    3,
+    4
+   ],
+   "replaces": [],
+   "effort": "S",
+   "install_days": 1,
+   "dependencies": [
+    "ST-IAISO"
+   ],
+   "licensing_tier": "starter",
+   "availability": "to_confirm",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_account_month",
+    "status": "placeholder"
+   }
+  },
+  {
+   "id": "ST-RMA",
+   "name": "DeploySmart risk maturity assessments",
+   "description": "Consultant-led and self-service maturity assessments, gap register, phased roadmap and re-assessment trends (this platform).",
+   "addresses": {
+    "questions": [
+     "1.18",
+     "3.18",
+     "3.21"
+    ],
+    "domains": [
+     "F"
+    ]
+   },
+   "phases": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "replaces": [],
+   "effort": "S",
+   "install_days": 1,
+   "dependencies": [],
+   "licensing_tier": "starter",
+   "availability": "released",
+   "price": {
+    "amount": null,
+    "currency": "EUR",
+    "unit": "per_engagement",
+    "status": "placeholder"
+   }
+  }
+ ],
+ "savings_defaults": {
+  "knowledge_share": 0.7,
+  "amortise_months": 36,
+  "sites": 1,
+  "accounts": 1,
+  "day_rate": null,
+  "fx": {}
+ },
+ "selfservice_map": {
+  "_about": "Which catalogue modules answer a weak self-service answer (readiness question id or suite assessment). Editable in admin.",
+  "readiness": {
+   "s1": [
+    "ST-RMA"
+   ],
+   "s3": [
+    "ST-AIINV"
+   ],
+   "s4": [
+    "ST-COST"
+   ],
+   "d1": [
+    "ST-GDPR"
+   ],
+   "d4": [
+    "ST-DESK"
+   ],
+   "t2": [
+    "ST-IAISO"
+   ],
+   "t3": [
+    "ST-FLOW"
+   ],
+   "t4": [
+    "ST-COST",
+    "ST-IAISO"
+   ],
+   "p1": [
+    "ST-EXT"
+   ],
+   "g1": [
+    "ST-POLICY",
+    "ST-EXT"
+   ],
+   "g2": [
+    "ST-AIINV"
+   ],
+   "g3": [
+    "ST-GDPR",
+    "ST-EXT"
+   ],
+   "g4": [
+    "ST-IAISO"
+   ],
+   "v3": [
+    "ST-FLOW"
+   ]
+  },
+  "suite": {
+   "governance": [
+    "ST-POLICY",
+    "ST-AIINV",
+    "ST-GRC"
+   ],
+   "security": [
+    "ST-IAISO",
+    "ST-CVE",
+    "ST-EXT"
+   ],
+   "sovereignty": [
+    "ST-GDPR",
+    "ST-DESK"
+   ],
+   "innovation": [
+    "ST-FLOW",
+    "ST-COST",
+    "ST-AIINV"
+   ]
+  }
+ }
+}

@@ -2,7 +2,7 @@
  "ui": {
   "hub_kicker": "Bộ đánh giá",
   "hub_title": "Chọn bài đánh giá bạn cần",
-  "hub_lead": "Năm bài đánh giá ngắn, có hướng dẫn. Mỗi bài tự điều chỉnh theo quy mô, ngành và công cụ của doanh nghiệp, kết thúc bằng báo cáo PDF riêng và một cuộc gọi trao đổi tùy chọn.",
+  "hub_lead": "Các bài đánh giá ngắn, có hướng dẫn. Mỗi bài tự điều chỉnh theo quy mô, ngành và công cụ của doanh nghiệp, kết thúc bằng báo cáo PDF riêng và một cuộc gọi trao đổi tùy chọn.",
   "start": "Bắt đầu",
   "minutes": "{n} phút",
   "questions": "{n} câu hỏi",
@@ -81,7 +81,57 @@
   "selection_title": "Lựa chọn của bạn ({n})",
   "selection_empty": "Chưa chọn gì – chạm vào các mục bên dưới hoặc nhập tên sản phẩm.",
   "size_chosen": "Quy mô đã chọn: {band}",
-  "ranker_server": "Gợi ý được sắp xếp bởi mô hình trên máy chủ"
+  "ranker_server": "Gợi ý được sắp xếp bởi mô hình trên máy chủ",
+  "close": "Đóng",
+  "jr_q": "Bạn đang ở đâu trên hành trình AI?",
+  "jr_explore": "Khám phá - chưa có chính sách hay danh mục AI",
+  "jr_document_plan": "Lập tài liệu và kế hoạch - cần chính sách, quy trình và lựa chọn giải pháp",
+  "jr_pilot": "Thí điểm - có một số sử dụng được duyệt, đang đánh giá giải pháp",
+  "jr_integrate": "Tích hợp - đã biết cần gì và sẵn sàng triển khai",
+  "jr_scale": "Mở rộng - nhiều hệ thống AI đang vận hành",
+  "ks_q": "Bạn đã biết mình muốn giải pháp AI nào chưa?",
+  "ks_yes": "Có",
+  "ks_partly": "Một phần",
+  "ks_no": "Chưa",
+  "sp_title": "Tùy chọn: hiện các công cụ này tốn bao nhiêu?",
+  "sp_lead": "Nhập chi phí hằng năm để thay ước tính theo giá niêm yết. Để trống để dùng giá công khai.",
+  "sp_year": "mỗi năm",
+  "sp_seats": "Số người dùng sẽ chuyển (tùy chọn)",
+  "sp_pick": "Tùy chọn: bạn đang trả phí cho công cụ nào?",
+  "jr_title": "Hành trình AI của bạn",
+  "sp_ccy": "Đơn vị tiền tệ",
+  "fn_kicker": "Bắt đầu tại đây",
+  "fn_title": "Hiện nay bạn đang ở đâu với AI và rủi ro?",
+  "fn_lead": "Chọn mô tả giống bạn nhất. Bạn luôn có thể đổi ý.",
+  "fn_s1_t": "Chúng tôi chưa bắt đầu",
+  "fn_s1": "Chúng tôi chưa biết bắt đầu từ đâu, thậm chí ai phụ trách. Hãy bắt đầu bằng một bài kiểm tra ngắn bằng ngôn ngữ đơn giản.",
+  "fn_s1_cta": "Bắt đầu kiểm tra rủi ro",
+  "fn_s2_t": "Chúng tôi đã bắt đầu",
+  "fn_s2": "Một số người dùng AI và có vài quy tắc, nhưng còn rời rạc. Hãy đi thẳng đến một đánh giá chuyên sâu.",
+  "fn_s2_cta": "Chọn một đánh giá chuyên sâu",
+  "fn_s3_t": "Chúng tôi biết mình đang làm gì",
+  "fn_s3": "AI đang được sử dụng và chúng tôi muốn có cái nhìn dựa trên bằng chứng về một lĩnh vực cụ thể.",
+  "fn_s3_cta": "Chọn một đánh giá chuyên sâu",
+  "fn_pick_title": "Điều gì quan trọng nhất với bạn lúc này?",
+  "fn_c_governance": "Quy tắc, vai trò và tuân thủ",
+  "fn_c_security": "Bảo vệ dữ liệu và hệ thống",
+  "fn_c_sovereignty": "Dữ liệu và nhà cung cấp của chúng tôi nằm ở đâu",
+  "fn_c_innovation": "Làm cho AI hữu ích trong các nhóm",
+  "fn_c_readiness": "Kiểm tra mức sẵn sàng AI tổng quát",
+  "fn_back": "Quay lại",
+  "fn_all": "Tất cả các đánh giá",
+  "who_kicker": "Ai phụ trách việc gì",
+  "who_title": "Bạn đã nghĩ đến ai",
+  "who_lead": "Với mỗi rủi ro hằng ngày, đây là kiểu người phụ trách mà bạn nghĩ đến. Khoảng trống nằm ở nơi bạn không nghĩ đến ai, hoặc chỉ một người quá tải.",
+  "next_kicker": "Bước tiếp theo",
+  "next_title": "Các bước tiếp theo được đề xuất",
+  "next_lead": "Dựa trên câu trả lời của bạn, các đánh giá chuyên sâu này sẽ cho bạn biết nhiều nhất.",
+  "next_start": "Bắt đầu",
+  "next_stage_0": "Cấp 0 · Tự phát",
+  "next_stage_1": "Cấp 1 · Nền tảng",
+  "next_stage_2": "Cấp 2 · Vận hành",
+  "next_ready": "Bạn đã phân định đủ trách nhiệm để xem xét mức sẵn sàng AI.",
+  "next_first": "Hãy phân định trách nhiệm trước: các việc nhanh ở trên chỉ mất vài ngày, không phải vài tháng."
  },
  "options": {
   "bands": {
@@ -343,6 +393,66 @@
     [
      "Thích ứng",
      "Học nhanh là cách làm việc; AI khuếch đại điều đó."
+    ]
+   ]
+  },
+  "risk": {
+   "title": "Kiểm tra rủi ro doanh nghiệp",
+   "subtitle": "Bạn nghĩ đến ai khi có sự cố? Một cái nhìn ngắn, không thuật ngữ, về việc ai chịu trách nhiệm về rủi ro trong công ty bạn, trước khi làm bất cứ việc gì với AI.",
+   "story": "Phần lớn vấn đề rủi ro là vấn đề về người chịu trách nhiệm. Bài kiểm tra này hỏi bạn nghĩ đến ai trước các rủi ro hằng ngày và cho thấy chỗ nào câu trả lời là không ai, một người quá tải, hoặc một người chưa từng được giao việc.",
+   "cover": [
+    "Kiểm tra rủi ro",
+    "để bắt đầu"
+   ],
+   "dims": {
+    "rk_access": "Con người và quyền truy cập",
+    "rk_systems": "Hệ thống và nhà cung cấp",
+    "rk_data": "Dữ liệu và sao lưu",
+    "rk_response": "Sự cố và bằng chứng",
+    "rk_ai": "Công nghệ mới và AI"
+   },
+   "levels": [
+    [
+     "Chưa có người phụ trách",
+     "Rủi ro chỉ được xử lý khi xảy ra, và không ai được kỳ vọng đứng ra điều hành."
+    ],
+    [
+     "Dồn vào một người",
+     "Hầu hết rủi ro dồn vào một người vốn còn nhiều việc khác."
+    ],
+    [
+     "Không chính thức",
+     "Thường có người lo, nhưng không ai được nhờ hay đã đồng ý."
+    ],
+    [
+     "Có người phụ trách",
+     "Có người được chỉ định biết rằng rủi ro đó thuộc về mình, và những người khác cũng biết."
+    ],
+    [
+     "Được bao phủ",
+     "Có người phụ trách kèm người thay thế, các bước được viết ra và thói quen thử lại."
+    ]
+   ],
+   "scale": [
+    [
+     "Không ai",
+     "Tôi không nghĩ đến ai. Chúng tôi sẽ tính khi chuyện xảy ra."
+    ],
+    [
+     "Tôi hoặc chủ doanh nghiệp",
+     "Việc dồn vào một người vốn còn nhiều việc khác."
+    ],
+    [
+     "Ai biết thì làm",
+     "Một người không chính thức, như nhân viên IT, nhà cung cấp bên ngoài hoặc người phụ trách văn phòng, nhưng không ai được giao."
+    ],
+    [
+     "Một người được chỉ định",
+     "Một người được chỉ định có nhiệm vụ đó, và những người khác biết điều này."
+    ],
+    [
+     "Được chỉ định, có người thay thế",
+     "Một người được chỉ định và một người thay thế, với các bước bằng văn bản đã được thử."
     ]
    ]
   }

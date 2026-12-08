@@ -61,8 +61,22 @@ THEMES = {
                AMBER="#E5484D", RED="#C2334A", GREEN="#15803D", SOFT="#F7F4EF",
                PHASES=("#C2334A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#FBF8F3", COVER_INK="#1F2433",
                COVER_SUB="#5F6472", COVER_TRACK="#E8E2D8", CHROME_ACCENT="#FF9AA3", CHROME_INK="#F7F4EF", MARK=True),
+    # TORK x DeploySmart designs: bronze #A5562A on light (5.3:1), bright bronze on onyx.
+    "ta": dict(NAVY="#1F2433", INK="#1F2433", MUTED="#5F6472", LINE="#E8E2D8", TEAL="#A5562A", INDIGO="#4F46E5",
+               AMBER="#B7791F", RED="#C2334A", GREEN="#15803D", SOFT="#F7F4EF",
+               PHASES=("#A5562A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#FBF8F3", COVER_INK="#1F2433",
+               COVER_SUB="#5F6472", COVER_TRACK="#E8E2D8", CHROME_ACCENT="#E39A6E", CHROME_INK="#F7F4EF", MARK=True, TORK=True),
+    "tb": dict(NAVY="#141A1E", INK="#1F2433", MUTED="#5F6472", LINE="#E8E2D8", TEAL="#A5562A", INDIGO="#4F46E5",
+               AMBER="#B7791F", RED="#C2334A", GREEN="#15803D", SOFT="#F7F4EF",
+               PHASES=("#A5562A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#F7F4EF", COVER_INK="#141A1E",
+               COVER_SUB="#5F6472", COVER_TRACK="#E8E2D8", CHROME_ACCENT="#CB7443", CHROME_INK="#FFFFFF", MARK=True, TORK=True),
+    "tc": dict(NAVY="#141A1E", INK="#1F2433", MUTED="#5F6472", LINE="#E8E2D8", TEAL="#A5562A", INDIGO="#4F46E5",
+               AMBER="#B7791F", RED="#C2334A", GREEN="#15803D", SOFT="#F7F4EF",
+               PHASES=("#A5562A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#141A1E", COVER_INK="#FFFFFF",
+               COVER_SUB="#9AA6B2", COVER_TRACK="#2A333A", CHROME_ACCENT="#CB7443", CHROME_INK="#FFFFFF", MARK=True, TORK=True),
 }
 MARK = False            # draw the SmartTasks logo mark (theme "st")
+TORK = False            # draw the TORK icon (themes ta, tb, tc)
 
 
 def _mark(c, x: float, y: float, r: float) -> None:
@@ -91,9 +105,19 @@ def _mark(c, x: float, y: float, r: float) -> None:
     c.restoreState()
 
 
+def _tork(c, x: float, y: float, h: float, right: bool = False) -> None:
+    """TORK icon (transparent PNG); (x, y) is the left-bottom corner, or the right-bottom corner when right."""
+    try:
+        p = FONT_DIR.parent / "static" / "brand" / "tork-icon.png"
+        w = h * 0.978
+        c.drawImage(str(p), x - w if right else x, y, width=w, height=h, mask="auto", preserveAspectRatio=True)
+    except Exception:  # noqa: BLE001 - a missing logo never blocks a report
+        pass
+
+
 def _set_theme(theme: str, flow: str) -> None:
     global NAVY, INK, MUTED, LINE, TEAL, INDIGO, AMBER, RED, GREEN, SOFT, PHASE_COLORS
-    global COVER_BG, COVER_INK, COVER_SUB, COVER_TRACK, CHROME_ACCENT, CHROME_INK, MIRROR, MARK
+    global COVER_BG, COVER_INK, COVER_SUB, COVER_TRACK, CHROME_ACCENT, CHROME_INK, MIRROR, MARK, TORK
     t = THEMES.get(theme) or THEMES["deploysmart"]
     h = colors.HexColor
     NAVY, INK, MUTED, LINE, TEAL = h(t["NAVY"]), h(t["INK"]), h(t["MUTED"]), h(t["LINE"]), h(t["TEAL"])
@@ -103,6 +127,7 @@ def _set_theme(theme: str, flow: str) -> None:
     CHROME_ACCENT, CHROME_INK = h(t["CHROME_ACCENT"]), h(t["CHROME_INK"])
     MIRROR = flow == "rtl"
     MARK = bool(t.get("MARK"))
+    TORK = bool(t.get("TORK"))
 W, H = A4
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
 
@@ -495,6 +520,8 @@ class _Doc(BaseDocTemplate):
         if MARK:
             _mark(c, x0 - 7 * mm if right else x0 + 7 * mm, H - 24 * mm, 6.5 * mm)
             x0 = x0 - 17 * mm if right else x0 + 17 * mm
+        if TORK:
+            _tork(c, 22 * mm if right else W - 22 * mm, H - 31 * mm, 14 * mm, right=not right)
         c.setFillColor(TEAL)
         c.setFont(FONT_B, 10)
         self._txt(c, x0, H - 28 * mm, m["brand"].upper(), right)
@@ -540,6 +567,9 @@ class _Doc(BaseDocTemplate):
         if MARK:
             _mark(c, a - 3.2 * mm if flip else a + 3.2 * mm, H - 6 * mm, 3.2 * mm)
             a = a - 8 * mm if flip else a + 8 * mm
+        if TORK:
+            _tork(c, a, H - 10 * mm, 8 * mm, right=flip)
+            a = a - 9 * mm if flip else a + 9 * mm
         c.setFillColor(CHROME_ACCENT)
         c.setFont(FONT_B, 8)
         self._txt(c, a, H - 7.5 * mm, m["brand"].upper(), flip)
@@ -594,7 +624,7 @@ def _build(path, *, profile, result, council, files, meta):
     dot = " · " if UNICODE else " - "
 
     # ---- 1. executive summary
-    story += [P(t(L("exec_kicker")), "kicker"),
+    story += [P(t(L("exec_kicker") + ((" \u00b7 " + L("lite_stamp")) if meta.get("lite") else "")), "kicker"),
               P(t(L("exec_title", company=company, level=result["level"]["name"])), "h1"),
               P(t(L("exec_lead", score=f"{result['overall']:.0f}", desc=result["level"]["description"],
                     strong=strongest["name"], ss=f"{strongest['score']:.0f}", weak=weakest["name"],
@@ -611,7 +641,7 @@ def _build(path, *, profile, result, council, files, meta):
         (L("m_first_t"), "; ".join(r["title"] for r in first_moves)),
     ]
     story += [row_of([card([P(t(k), "h3"), P(t(v), "cell")], width=fw / 3 - 6) for k, v in msgs], fw), Spacer(1, 8)]
-    if council.get("ran") and council.get("sections"):
+    if council.get("ran") and council.get("sections") and not meta.get("lite"):
         s0 = council["sections"][0]
         story += [card([P(t(L("council_view")), "kicker"), P(t(s0["summary"] or s0["detail"][:600]), "body")],
                        border=TEAL)]
@@ -627,6 +657,11 @@ def _build(path, *, profile, result, council, files, meta):
                      P(str(len([s for s in result["strengths"] if s["dimension"] == dm["id"]])), "cell"),
                      P(str(len([f for f in result["findings"] if f["dimension"] == dm["id"]])), "cell")])
     story.append(grid(rows, [fw * 0.4, fw * 0.12, fw * 0.18, fw * 0.15, fw * 0.15]))
+
+    if meta.get("lite"):                      # summary edition: summary, scorecard, top gaps, benchmark, what the full report adds
+        story += _lite_tail(result, fw, meta, ranked)
+        doc.build(story)
+        return path
 
     # ---- 3. findings
     story += [PageBreak(), P(t(L("f_kicker")), "kicker"), P(t(L("f_title")), "h1")]
@@ -665,6 +700,10 @@ def _build(path, *, profile, result, council, files, meta):
     # ---- 4c. IAIso 5 analysis (all assessments)
     if result.get("iaiso5"):
         story += _iaiso5_section(result["iaiso5"], fw)
+
+    # ---- 4d. 1.4.0 roadmap add-on: AI journey stage, component solution, savings, industry comparison
+    if result.get("journey_plan"):
+        story += _journey_section(result["journey_plan"], fw, result)
 
     # ---- 5. roadmap
     story += [PageBreak(), P(t(L("rm_kicker")), "kicker"), P(t(L("rm_title")), "h1"),
@@ -873,6 +912,99 @@ def _iaiso5_section(raw: dict, fw: float) -> list:
                      P(t(x["weakest_text"] or x["note"]), "small")])
     out.append(KeepTogether([grid(rows, [fw * 0.36, fw * 0.15, mw, fw - fw * 0.51 - mw])]))
     out += [Spacer(1, 8), P(t(lb["disclaimer"]), "small")]
+    return out
+
+
+def _journey_section(raw: dict, fw: float, result: dict | None = None) -> list:
+    """AI journey stage + engagement track, component solution by phase, SaaS savings and the industry comparison."""
+    from .rma import l10n as _rl
+    d = _rl.localise(LANG, raw, _rl.titles_from(result))
+    if not d:
+        return []
+    lb, j, sol, sv, bench = d["labels"], d["journey"], d["solution"], d["savings"], d["benchmark"]
+    dot = "  ·  " if UNICODE else " - "
+    out = [PageBreak(), P(t(lb["kicker"].upper()), "kicker"), P(t(lb["title"]), "h1")]
+    head = [P(t(lb["stage"]), "kicker"), P(t(f"S{j['stage']}{dot}{j['stage_name']}"), "h2"),
+            P(t(f"{lb['track']}: {j['track_label']}"), "cellb"), P(t(j["track_lead"]), "body")]
+    if j.get("disagreement_text"):
+        head.append(P(t(j["disagreement_text"]), "cell"))
+    out += [card(head, border=AMBER if j.get("disagreement") else GREEN), Spacer(1, 6), P(t(lb["rule"]), "small"), Spacer(1, 6)]
+    rows = [[P(t(lb[k]), "th") for k in ("stage", "criteria", "c_needed", "c_yours", "c_met")]]
+    for c in j["criteria"]:
+        need = (lb["yes"] if c["threshold"] else lb["no"]) if isinstance(c["threshold"], bool) else (f"\u2265 {c['threshold']}" if UNICODE else f">= {c['threshold']}")
+        got = "–" if c["value"] is None else ((lb["yes"] if c["value"] else lb["no"]) if isinstance(c["value"], bool) else f"{c['value']:g}")
+        rows.append([P(t(f"S{c['stage']}"), "cell"), P(t(c["label"]), "cell"), P(t(need), "cell"), P(t(got), "cell"),
+                     P(t(lb["yes"] if c["met"] else lb["no"]), "cellb" if c["met"] else "cell")])
+    out += [KeepTogether([P(t(lb["criteria"]), "h2"), grid(rows, [fw * 0.1, fw * 0.45, fw * 0.15, fw * 0.15, fw * 0.15])]), Spacer(1, 8)]
+    out += [KeepTogether([P(t(lb["deliverables"]), "h2")] + bullets([t(x) for x in d["deliverable_labels"]])), Spacer(1, 8)]
+    if sol.get("modules"):
+        block = [P(t(lb["sol_title"]), "h2"), P(t(lb["sol_lead"]), "body"), P(t(sol["mode_text"]), "cell")]
+        rows = [[P("", "th"), P(t(lb["sol_title"]), "th"), P(t(lb["addresses"]), "th")]]
+        for m in sol["modules"]:
+            rows.append([P(t(sol["phase_labels"][str(m["phase"])]), "cell"), [P(t(m["name"]), "cellb"), P(t(m["description"]), "small")],
+                         P(t("; ".join(m["addresses"][:4])), "small")])
+        block += [grid(rows, [fw * 0.16, fw * 0.5, fw * 0.34]), P(t(lb["draft_note"]), "small")]
+        out += block + [Spacer(1, 8)]
+    if sv:
+        block = [P(t(lb["sav_title"]), "h2")]
+        if sv.get("lines"):
+            rows = [[P(t(lb[k]), "th") for k in ("sav_tool", "sav_basis", "sav_current", "sav_by", "sav_source")]]
+            for ln in sv["lines"]:
+                rows.append([P(t(f"{ln['product']} {ln['plan']}"), "cell"), P(t(f"{ln['basis_label']} ({ln['quantity']})"), "small"),
+                             P(t(f"{ln['current_annual']:,.0f} {ln['currency']}"), "cell"), P(t(", ".join(ln["replaced_by"])), "small"),
+                             P(t(f"{ln['checked']}"), "small")])
+            block.append(grid(rows, [fw * 0.26, fw * 0.2, fw * 0.18, fw * 0.2, fw * 0.16]))
+        if sv.get("status") == "ok":
+            block.append(card([P(t(f"{lb['sav_total_now']}: {sv['current_total']:,.0f} {sv['currency']}{dot}{lb['sav_total_new']}: "
+                                   f"{sv['new_total']:,.0f} {sv['currency']}"), "cell"),
+                               P(t(f"{lb['sav_saving']}: {sv['annual_saving']:,.0f} {sv['currency']}{dot}{lb['sav_3y']}: "
+                                   f"{sv['three_year_saving']:,.0f} {sv['currency']}"), "h2")], border=GREEN))
+        elif sv.get("status_text"):
+            block.append(P(t(sv["status_text"]), "cell"))
+        block.append(P(t(sv["assumption_text"]), "small"))
+        out += [KeepTogether(block), Spacer(1, 8)]
+    block = [P(t(lb["bench_title"]), "h2"), P(t(bench["text"]), "cell")]
+    if bench.get("available"):
+        rows = [[P(t(x), "th") for x in ("", lb["bench_you"], lb["bench_peer"])]]
+        rows += [[P(t(r["dimension"]), "cell"), P(t("–" if r["score"] is None else f"{r['score']:.0f}"), "cell"),
+                  P(t("–" if r["benchmark"] is None else f"{r['benchmark']:.0f}"), "cell")] for r in bench["rows"]]
+        block.append(grid(rows, [fw * 0.5, fw * 0.25, fw * 0.25]))
+    out.append(KeepTogether(block))
+    return out
+
+
+
+def _lite_tail(result: dict, fw: float, meta: dict, ranked: list) -> list:
+    """The part of the summary edition after the scorecard: three biggest gaps, the industry comparison only where a real
+    benchmark exists, and what the full report adds. No roadmap, standards, tools or council text."""
+    dims = {d["id"]: d for d in result["dimensions"]}
+    rank = {d["id"]: i for i, d in enumerate(ranked)}
+    fs = sorted(result.get("findings", []), key=lambda f: (rank.get(f["dimension"], 99), f.get("answer", 0)))[:3]
+    out = []
+    if fs:
+        out += [Spacer(1, 12), P(t(L("lite_top_kicker")), "kicker"), P(t(L("lite_top_title")), "h1"), P(t(L("lite_top_lead")), "body")]
+        for f in fs:
+            nm = (dims.get(f["dimension"]) or {}).get("name", "")
+            out += [card([P(f"<b>{t(f['question'])}</b>", "body"), P(t(nm), "small")], border=AMBER), Spacer(1, 5)]
+    jp = result.get("journey_plan")
+    if jp:
+        from .rma import l10n as _rl
+        d = _rl.localise(LANG, jp, _rl.titles_from(result))
+        if d:
+            lb, bench = d["labels"], d["benchmark"]
+            block = [P(t(lb["bench_title"]), "h2"), P(t(bench["text"]), "cell")]
+            if bench.get("available"):
+                rows = [[P(t(x), "th") for x in ("", lb["bench_you"], lb["bench_peer"])]]
+                rows += [[P(t(r["dimension"]), "cell"), P(t("-" if r["score"] is None else f"{r['score']:.0f}"), "cell"),
+                          P(t("-" if r["benchmark"] is None else f"{r['benchmark']:.0f}"), "cell")] for r in bench["rows"]]
+                block.append(grid(rows, [fw * 0.5, fw * 0.25, fw * 0.25]))
+            out += [Spacer(1, 8), KeepTogether(block)]
+    inc = [L(f"lite_inc_{i}") for i in range(1, 6)]
+    call = meta.get("call") or {}
+    card_items = [P(t(L("lite_unlock_kicker")), "kicker"), P(t(L("lite_unlock_title")), "h2"), P(t(L("lite_unlock_body")), "body")] + bullets(inc)
+    if call.get("display"):
+        card_items += [Spacer(1, 4), P(f"<b>{t(call['display'])}</b>", "cellb")]
+    out += [Spacer(1, 14), KeepTogether([card(card_items, border=TEAL)])]
     return out
 
 

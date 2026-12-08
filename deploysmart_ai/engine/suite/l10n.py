@@ -182,6 +182,8 @@ def listing(lang: str, items: list) -> list:
         it.update({k: a[k] for k in ("title", "subtitle", "story") if k in a})
         it["dimensions"] = list(a.get("dims", {}).values()) or it["dimensions"]
         it["content_lang"] = content_lang(lang)
+        if a.get("scale"):
+            it["scale"] = [{"v": i, "label": x[0], "hint": x[1]} for i, x in enumerate(a["scale"])]
     return out
 
 
@@ -257,6 +259,8 @@ def plan(lang: str, pl: dict) -> dict:
         f["option_labels"] = {x: o["fu_options"].get(x) or c.get("fu_opts", {}).get(x) or x for x in f["options"]}
     pl["content_lang"] = content_lang(lang)
     pl["content_coverage"] = content_coverage(lang)
+    if a.get("scale"):                                  # risk1: answers named after who owns the risk
+        pl["scale"] = [{"v": i, "label": x[0], "hint": x[1]} for i, x in enumerate(a["scale"])]
     return pl
 
 

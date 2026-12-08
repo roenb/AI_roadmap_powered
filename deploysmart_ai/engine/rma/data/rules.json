@@ -1,0 +1,593 @@
+{
+ "schema": "deploysmart.rma.rules/1",
+ "version": "1.4.0-draft.1",
+ "branching": [
+  {
+   "id": "BR-CHARITY-NO-FIN",
+   "priority": 10,
+   "when": {
+    "all": [
+     {
+      "field": "0.1",
+      "eq": "charity_nfp"
+     },
+     {
+      "not": {
+       "field": "0.14",
+       "eq": "revenue_generating_ai"
+      }
+     }
+    ]
+   },
+   "exclude_domains": [
+    "K",
+    "L",
+    "M",
+    "I"
+   ],
+   "why": "Charity profile: financial/capital, market, credit and fraud-finance domains excluded unless revenue-generating (FS-RMA 3.2.4)."
+  },
+  {
+   "id": "BR-NO-AI-SKIP-T4",
+   "priority": 20,
+   "when": {
+    "field": "0.14",
+    "eq": "none"
+   },
+   "tier4": "optional",
+   "why": "No AI use: Tier 4 becomes optional (consultant may override)."
+  },
+  {
+   "id": "BR-BOARD-ASPIRATIONAL",
+   "priority": 30,
+   "when": {
+    "field": "0.16",
+    "in": [
+     "none",
+     "advisory"
+    ]
+   },
+   "tier3_mode": "aspirational",
+   "why": "No board risk oversight: Tier 3 board questions run as target-state intent."
+  },
+  {
+   "id": "BR-FS-EXTENDED",
+   "priority": 40,
+   "when": {
+    "field": "0.4",
+    "in": [
+     "financial_services_bank",
+     "financial_services_insurer",
+     "financial_services_other"
+    ]
+   },
+   "include_domains": [
+    "K",
+    "L",
+    "M"
+   ],
+   "why": "Financial services: capital, liquidity/market and credit domains are in scope."
+  },
+  {
+   "id": "BR-LARGE-ESG",
+   "priority": 41,
+   "when": {
+    "any": [
+     {
+      "field": "0.2",
+      "gte": 250
+     },
+     {
+      "field": "0.7",
+      "includes": "CSRD"
+     }
+    ]
+   },
+   "include_domains": [
+    "N"
+   ],
+   "why": "Large organisation or CSRD: ESG and climate domain in scope."
+  },
+  {
+   "id": "BR-HEALTH-SAFETY",
+   "priority": 42,
+   "when": {
+    "field": "0.4",
+    "in": [
+     "healthcare",
+     "manufacturing",
+     "energy_utilities"
+    ]
+   },
+   "include_domains": [
+    "O"
+   ],
+   "why": "Safety-critical sector: health, safety and clinical domain in scope."
+  }
+ ],
+ "weights": [
+  {
+   "id": "W-UNREGULATED",
+   "when": {
+    "field": "0.6",
+    "eq": "unregulated"
+   },
+   "domains": [
+    "F"
+   ],
+   "factor": 0.5,
+   "why": "Unregulated: compliance domain de-weighted."
+  },
+  {
+   "id": "W-PII",
+   "when": {
+    "field": "0.8",
+    "includes_any": [
+     "PII",
+     "special_category",
+     "PHI",
+     "children",
+     "payment_card"
+    ]
+   },
+   "domains": [
+    "B"
+   ],
+   "factor": 2.0,
+   "why": "Personal or sensitive data: data & privacy weighted x2."
+  },
+  {
+   "id": "W-AI-PII",
+   "when": {
+    "all": [
+     {
+      "field": "0.8",
+      "includes_any": [
+       "PII",
+       "special_category",
+       "PHI",
+       "children"
+      ]
+     },
+     {
+      "field": "0.14",
+      "not_in": [
+       "none"
+      ]
+     }
+    ]
+   },
+   "domains": [
+    "J"
+   ],
+   "factor": 2.0,
+   "why": "AI in use with personal data: AI & model risk weighted x2."
+  },
+  {
+   "id": "W-INCIDENT",
+   "when": {
+    "field": "0.13",
+    "includes_any": [
+     "cyber",
+     "data_breach",
+     "operational_outage",
+     "third_party",
+     "fraud",
+     "regulatory_finding",
+     "ai_incident"
+    ]
+   },
+   "incident_map": {
+    "cyber": "A",
+    "data_breach": "B",
+    "operational_outage": "E",
+    "third_party": "D",
+    "fraud": "I",
+    "regulatory_finding": "F",
+    "ai_incident": "J"
+   },
+   "factor": 1.5,
+   "why": "Incident in the last 24 months: affected domain weighted x1.5."
+  },
+  {
+   "id": "W-REGULATED-PRUDENTIAL",
+   "when": {
+    "field": "0.6",
+    "eq": "regulated_prudential"
+   },
+   "domains": [
+    "F",
+    "E",
+    "K"
+   ],
+   "factor": 1.5,
+   "why": "Prudentially regulated: compliance, resilience and capital weighted x1.5."
+  },
+  {
+   "id": "W-AMBITION",
+   "when": {
+    "field": "0.18",
+    "in": [
+     "certification",
+     "competitive_advantage"
+    ]
+   },
+   "domains": [
+    "A",
+    "B",
+    "F"
+   ],
+   "factor": 1.25,
+   "why": "Certification or competitive ambition: security, privacy and compliance weighted x1.25."
+  }
+ ],
+ "targets": {
+  "base": {
+   "default": 3,
+   "by_size": {
+    "micro": 2,
+    "small": 3,
+    "medium": 3,
+    "large": 4,
+    "enterprise": 4
+   }
+  },
+  "adjust": [
+   {
+    "id": "T-REGULATED",
+    "when": {
+     "field": "0.6",
+     "in": [
+      "regulated_prudential",
+      "regulated_conduct",
+      "regulated_sector",
+      "listed"
+     ]
+    },
+    "domains": "all_weighted",
+    "delta": 1,
+    "why": "Regulated or listed: +1 target."
+   },
+   {
+    "id": "T-SENSITIVE",
+    "when": {
+     "field": "0.8",
+     "includes_any": [
+      "special_category",
+      "PHI",
+      "children",
+      "payment_card"
+     ]
+    },
+    "domains": [
+     "A",
+     "B"
+    ],
+    "delta": 1,
+    "why": "Highly sensitive data: security and privacy targets +1."
+   },
+   {
+    "id": "T-AMBITION-CERT",
+    "when": {
+     "field": "0.17",
+     "in": [
+      "certifiable",
+      "certified"
+     ]
+    },
+    "domains": [
+     "A",
+     "B",
+     "F",
+     "J"
+    ],
+    "delta": 1,
+    "why": "Certification ambition: +1."
+   },
+   {
+    "id": "T-LEADER",
+    "when": {
+     "field": "0.17",
+     "eq": "sector_leader"
+    },
+    "domains": "all",
+    "delta": 1,
+    "why": "Sector-leader ambition: +1 everywhere."
+   }
+  ],
+  "cap": 5,
+  "floor": 1
+ },
+ "severity": {
+  "critical": {
+   "gap_gte": 3,
+   "or_level0_in_regulated": true
+  },
+  "high": {
+   "gap_eq": 2
+  },
+  "medium": {
+   "gap_eq": 1
+  }
+ },
+ "phases": [
+  {
+   "id": "P1-LOW-IN-SENSITIVE",
+   "priority": 10,
+   "phase": 1,
+   "when": {
+    "all": [
+     {
+      "gap": "current_lte",
+      "value": 1
+     },
+     {
+      "gap": "domain_weight_gte",
+      "value": 2.0
+     }
+    ]
+   },
+   "why": "Level <= 1 in a regulated or high-sensitivity domain (FS-RMA 8.3)."
+  },
+  {
+   "id": "P1-AI-PII-GOV",
+   "priority": 11,
+   "phase": 1,
+   "when": {
+    "all": [
+     {
+      "field": "0.14",
+      "not_in": [
+       "none"
+      ]
+     },
+     {
+      "field": "0.8",
+      "includes_any": [
+       "PII",
+       "special_category",
+       "PHI",
+       "children"
+      ]
+     },
+     {
+      "gap": "question_in",
+      "value": [
+       "4.7",
+       "4.8",
+       "4.9",
+       "J.1",
+       "J.2"
+      ]
+     },
+     {
+      "gap": "current_lte",
+      "value": 2
+     }
+    ]
+   },
+   "why": "AI use + personal data + AI governance <= 2 (BR-13 family)."
+  },
+  {
+   "id": "P1-HIGH-RISK-AI",
+   "priority": 12,
+   "phase": 1,
+   "when": {
+    "all": [
+     {
+      "flag": "high_risk_ai"
+     },
+     {
+      "gap": "tier",
+      "value": "tier4"
+     }
+    ]
+   },
+   "why": "High-risk AI tier forces Phase 1 AI controls (BR-13)."
+  },
+  {
+   "id": "P1-SHADOW-AI",
+   "priority": 13,
+   "phase": 1,
+   "when": {
+    "all": [
+     {
+      "flag": "shadow_ai"
+     },
+     {
+      "gap": "question_in",
+      "value": [
+       "4.7",
+       "4.9",
+       "4.11"
+      ]
+     }
+    ]
+   },
+   "why": "Shadow-AI risk flag (FR-3.6.5)."
+  },
+  {
+   "id": "P2-CERT-AMBITION",
+   "priority": 30,
+   "phase": 2,
+   "when": {
+    "all": [
+     {
+      "gap": "gap_gte",
+      "value": 2
+     },
+     {
+      "field": "0.17",
+      "in": [
+       "certifiable",
+       "certified",
+       "sector_leader"
+      ]
+     }
+    ]
+   },
+   "why": "Gap >= 2 and ambition >= certification."
+  },
+  {
+   "id": "P3-BOARD-LOD",
+   "priority": 40,
+   "phase": 3,
+   "when": {
+    "gap": "tier",
+    "value": "tier3"
+   },
+   "why": "3LoD/board gaps go to Phase 3 unless another rule triggers."
+  },
+  {
+   "id": "P-WEIGHTED",
+   "priority": 90,
+   "phase": "by_score",
+   "when": {
+    "always": true
+   },
+   "thresholds": [
+    [
+     6.0,
+     1
+    ],
+    [
+     3.0,
+     2
+    ],
+    [
+     1.5,
+     3
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "why": "Others by weighted risk score (gap x domain weight x impact)."
+  }
+ ],
+ "phase_names": {
+  "1": "Stabilise",
+  "2": "Comply & build",
+  "3": "Embed & assure",
+  "4": "Optimise"
+ },
+ "shadow_ai": {
+  "when": {
+   "all": [
+    {
+     "field": "0.14",
+     "in": [
+      "staff_genai",
+      "embedded_in_saas",
+      "own_ai_systems",
+      "customer_facing_ai",
+      "revenue_generating_ai"
+     ]
+    },
+    {
+     "answer": "4.7",
+     "lte": 2
+    },
+    {
+     "field": "0.8",
+     "includes_any": [
+      "PII",
+      "special_category",
+      "PHI",
+      "children",
+      "payment_card"
+     ]
+    }
+   ]
+  },
+  "severity_by_data": {
+   "PHI": "critical",
+   "special_category": "critical",
+   "children": "critical",
+   "PII": "high",
+   "payment_card": "high"
+  },
+  "why": "Staff GenAI use + no effective AI policy + personal data (FS-RMA 3.6.5)."
+ },
+ "validation": [
+  {
+   "id": "V-POLICY-LIFECYCLE",
+   "when": {
+    "all": [
+     {
+      "answer": "1.7",
+      "gte": 3
+     },
+     {
+      "answer": "1.8",
+      "lte": 0
+     }
+    ]
+   },
+   "message": "Core policies are reported as defined (>=3) but nobody owns or reviews them (1.8 = 0)."
+  },
+  {
+   "id": "V-INVENTORY-MONITOR",
+   "when": {
+    "all": [
+     {
+      "answer": "J.3",
+      "gte": 4
+     },
+     {
+      "answer": "J.1",
+      "lte": 1
+     }
+    ]
+   },
+   "message": "AI is reported as monitored in production (J.3 >= 4) without an AI inventory (J.1 <= 1)."
+  },
+  {
+   "id": "V-BOARD-NONE",
+   "when": {
+    "all": [
+     {
+      "field": "0.16",
+      "eq": "none"
+     },
+     {
+      "answer": "3.4",
+      "gte": 3
+     }
+    ]
+   },
+   "message": "A risk committee is rated defined, but the profile says there is no board oversight."
+  },
+  {
+   "id": "V-EXTREME-NO-RATIONALE",
+   "kind": "rationale",
+   "levels": [
+    0,
+    5
+   ],
+   "message": "Scores of 0 or 5 should carry a rationale."
+  }
+ ],
+ "posture": {
+  "components": {
+   "foundation": 0.3,
+   "domains": 0.4,
+   "tier3": 0.15,
+   "tier4": 0.15
+  },
+  "provisional_below": 0.8
+ },
+ "ranking": {
+  "impact_by_domain_kind": {
+   "core": 1.0,
+   "extended": 0.8
+  },
+  "urgency_by_phase": {
+   "1": 1.5,
+   "2": 1.2,
+   "3": 1.0,
+   "4": 0.8
+  }
+ }
+}

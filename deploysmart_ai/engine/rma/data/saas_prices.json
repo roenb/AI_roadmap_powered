@@ -1,0 +1,193 @@
+{
+ "schema": "deploysmart.rma.saas_prices/1",
+ "version": "2026-12-04",
+ "note": "Public list prices, annual billing, USD, before tax and discounts. Estimates only; customers' own spend overrides them.",
+ "prices": [
+  {
+   "id": "m365_business_basic",
+   "product": "Microsoft 365",
+   "plan": "Business Basic",
+   "amount": 7.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://www.theregister.com/2025/12/05/microsoft_365_prices_up_2026",
+   "checked": "2026-12-04",
+   "tool_ids": []
+  },
+  {
+   "id": "m365_business_standard",
+   "product": "Microsoft 365",
+   "plan": "Business Standard",
+   "amount": 14.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://www.theregister.com/2025/12/05/microsoft_365_prices_up_2026",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "m365"
+   ]
+  },
+  {
+   "id": "m365_business_premium",
+   "product": "Microsoft 365",
+   "plan": "Business Premium",
+   "amount": 22.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://www.theregister.com/2025/12/05/microsoft_365_prices_up_2026",
+   "checked": "2026-12-04",
+   "tool_ids": []
+  },
+  {
+   "id": "google_workspace_business_starter",
+   "product": "Google Workspace",
+   "plan": "Business Starter",
+   "amount": 7.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://support.google.com/a/answer/15400543",
+   "checked": "2026-12-04",
+   "tool_ids": []
+  },
+  {
+   "id": "google_workspace_business_standard",
+   "product": "Google Workspace",
+   "plan": "Business Standard",
+   "amount": 14.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://support.google.com/a/answer/15400543",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "google_ws"
+   ]
+  },
+  {
+   "id": "webflow_basic_site",
+   "product": "Webflow",
+   "plan": "Basic site plan",
+   "amount": 15.0,
+   "currency": "USD",
+   "unit": "per_site_month",
+   "billing": "annual",
+   "source": "https://www.memberstack.com/blog/new-webflow-pricing-in-2026-what-every-plan-costs-and-how-to-choose",
+   "checked": "2026-12-04",
+   "tool_ids": []
+  },
+  {
+   "id": "webflow_premium_site",
+   "product": "Webflow",
+   "plan": "Premium site plan",
+   "amount": 25.0,
+   "currency": "USD",
+   "unit": "per_site_month",
+   "billing": "annual",
+   "source": "https://www.memberstack.com/blog/new-webflow-pricing-in-2026-what-every-plan-costs-and-how-to-choose",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "webflow"
+   ]
+  },
+  {
+   "id": "toggl_track_starter",
+   "product": "Toggl Track",
+   "plan": "Starter",
+   "amount": 9.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://www.costbench.com/compare/harvest-vs-toggl-track/",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "toggl"
+   ]
+  },
+  {
+   "id": "harvest_teams",
+   "product": "Harvest",
+   "plan": "Teams (plus usage fees)",
+   "amount": 9.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://www.costbench.com/compare/harvest-vs-toggl-track/",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "harvest"
+   ]
+  },
+  {
+   "id": "zapier_professional",
+   "product": "Zapier",
+   "plan": "Professional",
+   "amount": 19.99,
+   "currency": "USD",
+   "unit": "per_account_month",
+   "billing": "annual",
+   "source": "https://zapier.com/blog/zapier-pricing.md",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "zapier"
+   ]
+  },
+  {
+   "id": "make_pro",
+   "product": "Make",
+   "plan": "Pro",
+   "amount": 21.0,
+   "currency": "USD",
+   "unit": "per_account_month",
+   "billing": "annual",
+   "source": "https://zapier.com/es/blog/make-com-pricing/",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "make"
+   ]
+  },
+  {
+   "id": "notion_plus",
+   "product": "Notion",
+   "plan": "Plus",
+   "amount": 10.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://www.lilachbullock.com/notion-pricing/",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "notion"
+   ]
+  },
+  {
+   "id": "notion_business",
+   "product": "Notion",
+   "plan": "Business",
+   "amount": 20.0,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://www.lilachbullock.com/notion-pricing/",
+   "checked": "2026-12-04",
+   "tool_ids": []
+  },
+  {
+   "id": "asana_starter",
+   "product": "Asana",
+   "plan": "Starter",
+   "amount": 10.99,
+   "currency": "USD",
+   "unit": "per_user_month",
+   "billing": "annual",
+   "source": "https://www.launchnotes.com/blog/asana-vs-notion-which-tool-is-best-for-your-productivity-needs",
+   "checked": "2026-12-04",
+   "tool_ids": [
+    "asana"
+   ]
+  }
+ ]
+}

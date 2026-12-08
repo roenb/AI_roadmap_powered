@@ -29,7 +29,7 @@ def _free_port() -> int:
 def env(tmp_path_factory):
     d = tmp_path_factory.mktemp("data")
     os.environ.update({"DS_DATA_DIR": str(d), "DS_MODEL_ROUTE": "offline", "DS_ADMIN_TOKEN": "test-admin-token",
-                       "DS_MEETING_URL": "https://meet.example.com/x", "DS_SMTP_HOST": ""})
+                       "DS_MEETING_URL": "https://meet.example.com/x", "DS_SMTP_HOST": "", "DS_FULL_REPORT": "public"})
     os.environ.pop("OPENAI_API_KEY", None)
     from engine import config
     return config.get_settings(reload=True)
@@ -317,6 +317,57 @@ def test_config_per_language(client):
         assert c["lang"] == lang and len(c["languages"]) == 7
         assert len(c["questionnaire"]["dimensions"]) == 6 and c["ui"]["nav_start"]
     assert client.get("/api/config", params={"lang": "ar"}).json()["dir"] == "rtl"
+
+
+# --------------------------------------------------------------------------------------------- 1.4.0 roadmap add-on
+def test_roadmap_addon_end_to_end(client):
+    jr = {"journey_stage": "scale", "knows_solution": "no", "saas_spend": {"webflow_premium_site": 300, "evil": 1},
+          "seats": "abc"}
+    r = _submit(client, lang="ar", journey=jr, profile={"company": "Acme", "email": "eva@example.com", "name": "Eva",
+                                                         "lang": "ar", "industry": "Financial services", "size": "50-249"})
+    assert r.status_code == 200, r.text
+    a = _wait(client, r.json()["id"], r.json()["token"])
+    jp = a["result"]["journey_plan"]
+    assert jp and jp["journey"]["self_declared"] == 5
+    assert jp["journey"]["stage"] <= jp["journey"]["evidence_stage"] + 1              # self-declaration is capped
+    assert jp["journey"]["disagreement"] and jp["journey"]["disagreement_text"]       # shown, in Arabic
+    assert jp["labels"]["title"] == "موقعكم في رحلة الذكاء الاصطناعي"
+    assert jp["solution"]["modules"] and jp["benchmark"]["available"] is False
+    assert jp["savings"]["status"] == "no_selected_saas"                                # webflow not selected as a tool
+    pdf = client.get(f"/api/assessments/{a['id']}/report.pdf", params={"t": r.json()["token"]})
+    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+
+
+def test_integration_api_carries_roadmap_and_erases(client):
+    r = _submit(client, journey={"journey_stage": "pilot"})
+    aid, tok = r.json()["id"], r.json()["token"]
+    _wait(client, aid, tok)
+    assert client.get("/api/integration/assessments").status_code == 401
+    assert client.get("/api/integration/assessments", headers={"X-Integration-Token": "wrong"}).status_code == 401
+    h = {"X-Integration-Token": "test-admin-token"}
+    ids = [x["id"] for x in client.get("/api/integration/assessments", headers=h, params={"status": "all"}).json()["items"]]
+    assert aid in ids
+    d = client.get(f"/api/integration/assessments/{aid}", headers=h).json()
+    assert d["readiness"]["journey_plan"]["journey"]["self_declared"] == 3
+    assert client.post(f"/api/integration/assessments/{aid}/ack", headers=h).json() == {"acked": aid}
+    out = client.delete(f"/api/integration/assessments/{aid}", headers=h).json()
+    assert out["erased"] and isinstance(out["crm"], dict) and "local_bookings" in out["crm"]   # local CRM erased too
+    assert client.get(f"/api/integration/assessments/{aid}", headers=h).status_code == 404
+
+
+def test_rma_invitation_outbox_copy_has_no_token(client, env):                # R10 outbox-redaction
+    import engine.app as appmod
+    res = appmod._rma_notify("x@client.test", "invite", "Open http://h/rma#link=SECRETtoken123 now", "rma-invite-test")
+    eml = open(res["outbox"], "rb").read().decode()
+    assert "SECRETtoken123" not in eml and "#link=[redacted]" in eml
+
+
+def test_rma_console_has_strict_csp(client):                                # R9 rma-csp
+    r = client.get("/rma")
+    csp = r.headers["content-security-policy"]
+    assert r.status_code == 200 and "script-src 'self'" in csp and "frame-ancestors 'none'" in csp
+    assert "unsafe-inline" not in csp and "wasm-unsafe-eval" not in csp        # stricter than the app-wide policy
+    assert r.headers["referrer-policy"] == "no-referrer" and "<script>" not in r.text          # no inline script
 
 
 # --------------------------------------------------------------------------------------------- your own model API
