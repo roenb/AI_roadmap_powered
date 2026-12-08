@@ -47,7 +47,7 @@ EU = {"DE", "FR", "BE", "NL", "SK", "AT", "IT", "ES", "PL", "CZ", "SE", "FI", "D
 EUROPE_NON_EU = {"CH", "GB", "NO"}
 MAX_CUSTOM = 10
 MAX_CUSTOM_LEN = 60
-ASSESSMENT_IDS = ["security", "sovereignty", "governance", "innovation"]
+ASSESSMENT_IDS = ["risk", "security", "sovereignty", "governance", "innovation"]
 
 
 class SuiteError(ValueError):
@@ -82,7 +82,7 @@ def listing() -> list[dict]:
     for aid in ASSESSMENT_IDS:
         d = assessment(aid)
         out.append({k: d[k] for k in ("id", "title", "subtitle", "story", "icon", "color", "minutes", "standards")}
-                   | {"questions": len(d["_q"]), "dimensions": [x["name"] for x in d["dimensions"]]})
+                   | {"questions": len(d["_q"]), "dimensions": [x["name"] for x in d["dimensions"]], "light": bool(d.get("light"))})
     return out
 
 
@@ -455,6 +455,8 @@ def plan(aid: str, profile: dict | None, answers: dict | None = None, followups:
     body = {"assessment": aid, "version": d["version"], "profile": p, "signals": ctx["signals"], "dimensions": dims,
             "hidden": hidden, "tool_groups": groups, "followups": fu,
             "progress": {"visible": len(visible), "answered": len(answered)}}
+    if d.get("light"):
+        body["light"] = True        # risk1: short profile, no tools step
     body["plan_hash"] = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:16]
     return body
 

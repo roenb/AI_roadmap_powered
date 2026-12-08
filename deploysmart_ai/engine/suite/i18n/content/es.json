@@ -203,6 +203,51 @@
   },
   "inn_m3": {
    "text": "Los controles de IA responsable están integrados en los experimentos para que las buenas ideas no se bloqueen tarde."
+  },
+  "rsk_a1": {
+   "text": "Alguien deja la empresa. ¿En quién piensa como la persona que se asegura de que se le retire el acceso?"
+  },
+  "rsk_a2": {
+   "text": "Un compañero hace clic en un enlace de phishing convincente. ¿En quién piensa como la persona que se ocupa?"
+  },
+  "rsk_a3": {
+   "text": "Se pierde un portátil o un móvil con información de clientes. ¿En quién piensa?"
+  },
+  "rsk_s1": {
+   "text": "Su sistema de negocio más importante deja de funcionar un día. ¿En quién piensa como la persona que lo pone de nuevo en marcha?"
+  },
+  "rsk_s2": {
+   "text": "Alguien pregunta qué sistemas y programas usa realmente la empresa. ¿En quién piensa?"
+  },
+  "rsk_s3": {
+   "text": "Un proveedor o servicio en la nube clave sufre una caída o una brecha. ¿En quién piensa como la persona que gestiona esa relación?"
+  },
+  "rsk_d1": {
+   "text": "Un cliente pregunta qué datos personales suyos conservan. ¿En quién piensa?"
+  },
+  "rsk_d2": {
+   "text": "¿En quién piensa como la persona que sabe dónde se guardan sus datos más sensibles y quién puede verlos?"
+  },
+  "rsk_d3": {
+   "text": "¿En quién piensa como la persona que sabe que sus copias de seguridad realmente se pueden restaurar?"
+  },
+  "rsk_r1": {
+   "text": "A las 2 de la madrugada ocurre algo grave: ransomware, una brecha o una caída larga. ¿En quién piensa como la persona que toma el mando?"
+  },
+  "rsk_r2": {
+   "text": "Un cliente, aseguradora o regulador le pide demostrar cómo gestiona la seguridad y los riesgos. ¿En quién piensa?"
+  },
+  "rsk_r3": {
+   "text": "¿En quién piensa como la persona que informa a los propietarios o al consejo de lo expuesta que está la empresa?"
+  },
+  "rsk_i1": {
+   "text": "Un equipo quiere empezar a usar una herramienta de IA con información de la empresa. ¿En quién piensa como la persona que decide si está bien?"
+  },
+  "rsk_i2": {
+   "text": "¿En quién piensa como la persona que sabe qué herramientas de IA ya se usan en el trabajo?"
+  },
+  "rsk_i3": {
+   "text": "Alguien propone un nuevo proyecto de IA. ¿En quién piensa como la persona que sopesa los riesgos antes de empezar?"
   }
  },
  "fu": {
@@ -221,7 +266,10 @@
   "fu_genai_content": "¿Publica para clientes textos, imágenes o vídeos generados por IA?",
   "fu_survey": "¿Realiza una encuesta de compromiso o de cultura entre los empleados?",
   "fu_hackathon": "¿Ha organizado un hackatón o reto de IA en el último año?",
-  "fu_champion": "¿Hay alguien a quien acudir con preguntas sobre IA?"
+  "fu_champion": "¿Hay alguien a quien acudir con preguntas sobre IA?",
+  "fu_rk_incident": "¿Ha sufrido la empresa un incidente de seguridad o una caída grave en los últimos dos años?",
+  "fu_rk_proof": "¿Le han pedido clientes, bancos o aseguradoras pruebas de sus prácticas de seguridad?",
+  "fu_rk_ai": "¿Ya usa alguien herramientas de IA para trabajar, aunque sea de manera informal?"
  },
  "fu_opts": {
   "customer personal data": "datos personales de clientes",
@@ -246,7 +294,12 @@
   "leadership": "Las personas siguen lo que la dirección premia.",
   "safety": "Las ideas necesitan un lugar seguro para equivocarse.",
   "process": "Convertir ideas en evidencia rápidamente.",
-  "learning": "Lo que se mide y se comparte mejora."
+  "learning": "Lo que se mide y se comparte mejora.",
+  "rk_access": "Las personas entran y salen y los dispositivos se pierden. Alguien tiene que estar preparado.",
+  "rk_systems": "Su negocio funciona con sistemas y proveedores de los que alguien tiene que ocuparse.",
+  "rk_data": "Saber quién cuida los datos que guarda y las copias de seguridad que los respaldan.",
+  "rk_response": "Cuando algo sale mal, alguien tiene que dirigir y alguien tiene que mostrar pruebas.",
+  "rk_ai": "Las herramientas nuevas llegan más rápido que las reglas. ¿Quién decide?"
  },
  "rec": {
   "sec_g1": {
@@ -516,6 +569,66 @@
   "inn_m3": {
    "title": "Integrar la IA responsable en la experimentación",
    "action": "Una revisión de cinco preguntas al inicio (datos, personas afectadas, usos prohibidos, transparencia, responsable)."
+  },
+  "rsk_a1": {
+   "title": "Designar quién retira los accesos",
+   "action": "Designe a una persona y un suplente que desactiven las cuentas de quien se va en su último día, y mantenga una lista de comprobación corta."
+  },
+  "rsk_a2": {
+   "title": "Acordar quién atiende un aviso de phishing",
+   "action": "Diga al personal a quién notificar un correo sospechoso y anote los tres primeros pasos que da esa persona."
+  },
+  "rsk_a3": {
+   "title": "Designar quién atiende un dispositivo perdido",
+   "action": "Decida quién bloquea o borra un portátil o móvil perdido y quién juzga si los datos de clientes estuvieron en riesgo."
+  },
+  "rsk_s1": {
+   "title": "Designar quién restaura el sistema clave",
+   "action": "Designe un responsable para cada sistema crítico y anote quién llama al proveedor y cómo."
+  },
+  "rsk_s2": {
+   "title": "Mantener una lista única de sistemas y responsables",
+   "action": "Una lista compartida: cada sistema, qué contiene y quién es responsable. Pida a cada equipo que añada lo que usa."
+  },
+  "rsk_s3": {
+   "title": "Designar un responsable por proveedor clave",
+   "action": "Para cada proveedor importante, designe quién vigila su seguridad y sus caídas y quién decide si se cambia."
+  },
+  "rsk_d1": {
+   "title": "Designar quién responde a las solicitudes de datos",
+   "action": "Designe quién responde a la solicitud de un cliente sobre sus datos y acuerde el plazo; el RGPD permite un mes."
+  },
+  "rsk_d2": {
+   "title": "Designar quién sabe dónde están los datos sensibles",
+   "action": "Designe un responsable para los datos de clientes y personal, liste quién puede verlos y revise la lista dos veces al año."
+  },
+  "rsk_d3": {
+   "title": "Designar quién demuestra que las copias se restauran",
+   "action": "Designe quién prueba una restauración al menos dos veces al año y registra el resultado. Una copia nunca restaurada es solo una esperanza."
+  },
+  "rsk_r1": {
+   "title": "Designar un responsable de incidentes y un suplente",
+   "action": "Designe un responsable y un suplente y mantenga una hoja con teléfonos y primeros pasos ante una brecha, ransomware o caída."
+  },
+  "rsk_r2": {
+   "title": "Designar quién responde a «muéstrenos sus controles»",
+   "action": "Designe a la persona que responde los cuestionarios de seguridad y mantenga una pequeña carpeta de evidencias: políticas, pruebas de copias, formación."
+  },
+  "rsk_r3": {
+   "title": "Designar quién informa de los riesgos a los propietarios",
+   "action": "Acuerde quién informa cada trimestre de los principales riesgos a los propietarios o al consejo, en palabras sencillas y en una página."
+  },
+  "rsk_i1": {
+   "title": "Designar quién decide sobre las herramientas de IA",
+   "action": "Designe quién aprueba las herramientas de IA y qué información puede introducirse. Una regla de media página basta para empezar."
+  },
+  "rsk_i2": {
+   "title": "Averiguar qué herramientas de IA ya se usan",
+   "action": "Pregunte a cada equipo qué herramientas de IA usa y con qué información. Acepte lo razonable y detenga lo que no lo sea."
+  },
+  "rsk_i3": {
+   "title": "Designar quién sopesa el riesgo de IA antes de un proyecto",
+   "action": "Antes de cualquier proyecto de IA, designe quién sopesa el riesgo con una lista breve: datos, personas afectadas, proveedor, plan alternativo."
   }
  },
  "risk": {
@@ -594,6 +707,30 @@
   "late_compliance": {
    "title": "Buenas ideas frenadas tarde por el cumplimiento",
    "detail": "Los controles de IA responsable llegan al final, por lo que los proyectos se rehacen o cancelan tras invertir."
+  },
+  "rk_leavers": {
+   "title": "Quienes se van pueden conservar acceso",
+   "detail": "Nadie es claramente responsable de desactivar las cuentas de quien se va, así que antiguos empleados pueden seguir accediendo a sistemas y datos."
+  },
+  "rk_incident": {
+   "title": "Nadie dirige cuando ocurre un incidente",
+   "detail": "Si algo sale mal fuera de horario, nadie debe tomar el mando: se pierden las primeras horas y las decisiones llegan tarde."
+  },
+  "rk_backups": {
+   "title": "Copias de seguridad no probadas",
+   "detail": "Nadie comprueba que las copias se puedan restaurar, así que un ransomware o un fallo de hardware podría convertirse en una pérdida de datos duradera."
+  },
+  "rk_data_unknown": {
+   "title": "Datos sensibles sin responsable",
+   "detail": "Nadie sabe decir dónde están los datos sensibles ni quién puede verlos, lo que dificulta controlar brechas, solicitudes de datos y el uso de IA."
+  },
+  "rk_shadow_ai": {
+   "title": "Uso de IA que nadie ha aprobado",
+   "detail": "Nadie decide qué herramientas de IA pueden tocar la información de la empresa y nadie sabe qué se usa ya."
+  },
+  "rk_no_proof": {
+   "title": "No se pueden mostrar pruebas cuando se piden",
+   "detail": "Clientes, aseguradoras y reguladores piden cada vez más evidencias. Sin una persona designada y una carpeta, los contratos y renovaciones se retrasan."
   }
  },
  "kpi": {
@@ -612,7 +749,12 @@
   "leadership": "Proporción del personal que percibe que la dirección fomenta la experimentación (meta 75 %)",
   "safety": "Puntuación de seguridad psicológica (meta +10 puntos en 12 meses)",
   "process": "Experimentos decididos (escalar/parar) en 6 semanas (meta 80 %)",
-  "learning": "Proporción de experimentos con un aprendizaje documentado (meta 100 %)"
+  "learning": "Proporción de experimentos con un aprendizaje documentado (meta 100 %)",
+  "rk_access": "Casos de salidas y dispositivos perdidos con responsable designado (objetivo 100 %)",
+  "rk_systems": "Sistemas críticos y proveedores con responsable designado (objetivo 100 %)",
+  "rk_data": "Almacenes de datos sensibles con responsable designado y restauración probada (objetivo 100 %)",
+  "rk_response": "Obligaciones de incidentes, pruebas e informes con responsable y suplente designados (objetivo 100 %)",
+  "rk_ai": "Herramientas y proyectos de IA con decisor designado (objetivo 100 %)"
  },
  "ctl": {
   "EUAIA-5": "Prácticas de IA prohibidas",

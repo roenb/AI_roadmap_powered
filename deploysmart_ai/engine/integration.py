@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import FileResponse
+from . import funnel
 
 COMPLETED = ("done", "review")
 
@@ -46,6 +47,7 @@ def make_router(store, s, crm=None) -> APIRouter:
                 "readiness": {"overall": res.get("overall"), "level": res.get("level"),
                               "dimensions": res.get("dimensions") or [], "iaiso5": res.get("iaiso5") or {},
                               "journey_plan": res.get("journey_plan") or {}},
+                "risk_profile": funnel.risk_profile(a),
                 "answers": a.get("answers") or {},
                 "assigned_rep": (a.get("booking") or {}).get("rep") if isinstance(a.get("booking"), dict) else None,
                 "has_pdf": bool(a.get("pdf") and Path(a["pdf"]).is_file())}

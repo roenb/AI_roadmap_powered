@@ -2,7 +2,7 @@
  "ui": {
   "hub_kicker": "Assessment-Suite",
   "hub_title": "Wählen Sie das passende Assessment",
-  "hub_lead": "Fünf kurze, geführte Assessments. Jedes passt sich an Unternehmensgröße, Branche und Ihre Tools an und endet mit einem individuellen PDF-Bericht und einem optionalen Besprechungstermin.",
+  "hub_lead": "Kurze, geführte Assessments. Jedes passt sich an Unternehmensgröße, Branche und Ihre Tools an und endet mit einem individuellen PDF-Bericht und einem optionalen Besprechungstermin.",
   "start": "Starten",
   "minutes": "{n} Min.",
   "questions": "{n} Fragen",
@@ -99,7 +99,39 @@
   "sp_seats": "Nutzer, die wechseln würden (optional)",
   "sp_pick": "Optional: Wofür zahlen Sie heute?",
   "jr_title": "Ihr KI-Weg",
-  "sp_ccy": "Währung Ihrer Angaben"
+  "sp_ccy": "Währung Ihrer Angaben",
+  "fn_kicker": "Hier starten",
+  "fn_title": "Wo stehen Sie heute bei KI und Risiko?",
+  "fn_lead": "Wählen Sie, was am besten zu Ihnen passt. Sie können jederzeit umentscheiden.",
+  "fn_s1_t": "Wir haben noch nicht angefangen",
+  "fn_s1": "Wir wissen nicht, wo wir anfangen sollen, oder wer überhaupt zuständig ist. Beginnen Sie mit einem kurzen Check in einfachen Worten.",
+  "fn_s1_cta": "Risiko-Check starten",
+  "fn_s2_t": "Wir haben angefangen",
+  "fn_s2": "Einige nutzen KI und es gibt ein paar Regeln, aber alles ist lückenhaft. Gehen Sie direkt zu einem gezielten Assessment.",
+  "fn_s2_cta": "Gezieltes Assessment wählen",
+  "fn_s3_t": "Wir wissen, was wir tun",
+  "fn_s3": "KI ist im Einsatz und wir wollen für einen bestimmten Bereich eine belegbare Einschätzung.",
+  "fn_s3_cta": "Gezieltes Assessment wählen",
+  "fn_pick_title": "Was ist Ihnen im Moment am wichtigsten?",
+  "fn_c_governance": "Regeln, Rollen und Compliance",
+  "fn_c_security": "Daten und Systeme schützen",
+  "fn_c_sovereignty": "Wo unsere Daten und Anbieter liegen",
+  "fn_c_innovation": "KI in den Teams nutzbar machen",
+  "fn_c_readiness": "Ein allgemeiner KI-Reifegrad-Check",
+  "fn_back": "Zurück",
+  "fn_all": "Alle Assessments",
+  "who_kicker": "Wer wofür zuständig ist",
+  "who_title": "An wen Sie gedacht haben",
+  "who_lead": "Zu jedem alltäglichen Risiko sehen Sie, welche Art von Verantwortlichem Ihnen eingefallen ist. Lücken sind dort, wo niemand oder nur eine überlastete Person eingefallen ist.",
+  "next_kicker": "Wie geht es weiter",
+  "next_title": "Ihre empfohlenen nächsten Schritte",
+  "next_lead": "Nach Ihren Antworten sagen Ihnen diese gezielten Assessments am meisten.",
+  "next_start": "Starten",
+  "next_stage_0": "Stufe 0 · Ad hoc",
+  "next_stage_1": "Stufe 1 · Grundlagen",
+  "next_stage_2": "Stufe 2 · Operativ",
+  "next_ready": "Sie haben genug Zuständigkeiten geklärt, um den KI-Reifegrad anzuschauen.",
+  "next_first": "Klären Sie zuerst die Zuständigkeiten: Die Sofortmaßnahmen oben dauern Tage, nicht Monate."
  },
  "options": {
   "bands": {
@@ -361,6 +393,66 @@
     [
      "Adaptiv",
      "Schnelles Lernen gehört zur Arbeitsweise; KI verstärkt es."
+    ]
+   ]
+  },
+  "risk": {
+   "title": "Risiko-Check für Unternehmen",
+   "subtitle": "An wen denken Sie, wenn etwas schiefgeht? Ein kurzer Blick ohne Fachjargon darauf, wie Risiken in Ihrem Unternehmen verantwortet werden, noch bevor KI ins Spiel kommt.",
+   "story": "Die meisten Risikoprobleme sind Zuständigkeitsprobleme. Dieser Check fragt, wer Ihnen bei alltäglichen Risiken einfällt, und zeigt, wo die Antwort „niemand“, eine überlastete Person oder jemand ist, den nie jemand gefragt hat.",
+   "cover": [
+    "Risiko-Check",
+    "für den Einstieg"
+   ],
+   "dims": {
+    "rk_access": "Menschen & Zugänge",
+    "rk_systems": "Systeme & Lieferanten",
+    "rk_data": "Daten & Backups",
+    "rk_response": "Vorfälle & Nachweise",
+    "rk_ai": "Neue Technik & KI"
+   },
+   "levels": [
+    [
+     "Ohne Zuständigkeit",
+     "Risiken werden erst bearbeitet, wenn sie eintreten, und niemand soll die Führung übernehmen."
+    ],
+    [
+     "Auf einer Person",
+     "Die meisten Risiken liegen bei einer Person, die noch andere Aufgaben hat."
+    ],
+    [
+     "Informell",
+     "Meist kümmert sich jemand, aber niemand wurde gefragt oder hat zugestimmt."
+    ],
+    [
+     "Zugeordnet",
+     "Benannte Personen wissen, dass das Risiko bei ihnen liegt, und die anderen wissen es auch."
+    ],
+    [
+     "Abgedeckt",
+     "Benannte Verantwortliche mit Vertretung, schriftliche Schritte und die Gewohnheit, sie zu üben."
+    ]
+   ],
+   "scale": [
+    [
+     "Niemand",
+     "Mir fällt niemand ein. Wir würden es klären, wenn es passiert."
+    ],
+    [
+     "Ich oder der Inhaber",
+     "Es liegt bei einer Person, die auch andere Aufgaben hat."
+    ],
+    [
+     "Wer es gerade weiß",
+     "Jemand ganz informell, etwa die IT-Person, ein externer Dienstleister oder die Büroleitung, aber niemand wurde gefragt."
+    ],
+    [
+     "Eine benannte Person",
+     "Eine benannte Person, die dafür zuständig ist, und die anderen wissen es."
+    ],
+    [
+     "Benannt, mit Vertretung",
+     "Eine benannte Person und eine Vertretung, mit schriftlichen Schritten, die erprobt wurden."
     ]
    ]
   }

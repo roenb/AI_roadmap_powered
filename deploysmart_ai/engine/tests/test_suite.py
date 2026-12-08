@@ -63,7 +63,7 @@ def test_g2_rule_matrix(aid, band, role, industry):
             t = S.catalog()["by_id"][c["id"]]
             assert S.size_fit(t, band) == "ok" and S.cost_fit(t, band), (c["id"], band)
     if band == "micro":
-        assert any(q["variant"] == "micro" for q in visible) or aid == "security" and role == "provider"
+        assert any(q["variant"] == "micro" for q in visible) or aid == "security" and role == "provider" or aid == "risk"
         assert all(h["reason"] for h in a["hidden"])
 
 

@@ -2,7 +2,7 @@
  "ui": {
   "hub_kicker": "Conjunto de evaluaciones",
   "hub_title": "Elija la evaluación que necesita",
-  "hub_lead": "Cinco evaluaciones breves y guiadas. Cada una se adapta al tamaño, sector y herramientas de su empresa, y termina con un informe PDF personalizado y una llamada de revisión opcional.",
+  "hub_lead": "Evaluaciones breves y guiadas. Cada una se adapta al tamaño, sector y herramientas de su empresa, y termina con un informe PDF personalizado y una llamada de revisión opcional.",
   "start": "Empezar",
   "minutes": "{n} min",
   "questions": "{n} preguntas",
@@ -99,7 +99,39 @@
   "sp_seats": "Usuarios que cambiarían (opcional)",
   "sp_pick": "Opcional: ¿cuáles de estos paga hoy?",
   "jr_title": "Su camino hacia la IA",
-  "sp_ccy": "Moneda de sus cifras"
+  "sp_ccy": "Moneda de sus cifras",
+  "fn_kicker": "Empiece aquí",
+  "fn_title": "¿Dónde está hoy con la IA y los riesgos?",
+  "fn_lead": "Elija lo que más se parezca a usted. Siempre puede cambiar de opinión.",
+  "fn_s1_t": "No hemos empezado",
+  "fn_s1": "No sabemos por dónde empezar ni quién se encarga. Empiece con un chequeo corto en palabras sencillas.",
+  "fn_s1_cta": "Empezar el chequeo de riesgos",
+  "fn_s2_t": "Hemos empezado",
+  "fn_s2": "Algunas personas usan IA y existen unas pocas reglas, pero es irregular. Vaya a una evaluación específica.",
+  "fn_s2_cta": "Elegir una evaluación específica",
+  "fn_s3_t": "Sabemos lo que hacemos",
+  "fn_s3": "Usamos IA y queremos una visión basada en evidencias de un área concreta.",
+  "fn_s3_cta": "Elegir una evaluación específica",
+  "fn_pick_title": "¿Qué es lo que más le importa ahora mismo?",
+  "fn_c_governance": "Reglas, roles y cumplimiento",
+  "fn_c_security": "Proteger datos y sistemas",
+  "fn_c_sovereignty": "Dónde están nuestros datos y proveedores",
+  "fn_c_innovation": "Hacer útil la IA en los equipos",
+  "fn_c_readiness": "Un chequeo general de preparación para la IA",
+  "fn_back": "Atrás",
+  "fn_all": "Todas las evaluaciones",
+  "who_kicker": "Quién es responsable de qué",
+  "who_title": "En quién pensó",
+  "who_lead": "Para cada riesgo cotidiano, este es el tipo de responsable que le vino a la mente. Las lagunas están donde no le vino nadie, o solo una persona sobrecargada.",
+  "next_kicker": "Y ahora qué",
+  "next_title": "Sus próximos pasos sugeridos",
+  "next_lead": "Según sus respuestas, estas evaluaciones específicas le dirán más.",
+  "next_start": "Empezar",
+  "next_stage_0": "Nivel 0 · Ad hoc",
+  "next_stage_1": "Nivel 1 · Fundamentos",
+  "next_stage_2": "Nivel 2 · Operativo",
+  "next_ready": "Tiene suficientes responsabilidades definidas para mirar la preparación para la IA.",
+  "next_first": "Defina primero las responsabilidades: las mejoras rápidas de arriba llevan días, no meses."
  },
  "options": {
   "bands": {
@@ -361,6 +393,66 @@
     [
      "Adaptativo",
      "Aprender rápido es parte de su forma de trabajar; la IA lo amplifica."
+    ]
+   ]
+  },
+  "risk": {
+   "title": "Chequeo de riesgos del negocio",
+   "subtitle": "¿En quién piensa cuando algo sale mal? Una mirada corta y sin jerga sobre cómo se asumen los riesgos en su empresa, antes de cualquier trabajo con IA.",
+   "story": "La mayoría de los problemas de riesgo son problemas de responsabilidad. Este chequeo pregunta quién le viene a la mente ante los riesgos cotidianos y muestra dónde la respuesta es nadie, una sola persona sobrecargada o alguien a quien nunca se le preguntó.",
+   "cover": [
+    "Chequeo de riesgos",
+    "para empezar"
+   ],
+   "dims": {
+    "rk_access": "Personas y accesos",
+    "rk_systems": "Sistemas y proveedores",
+    "rk_data": "Datos y copias de seguridad",
+    "rk_response": "Incidentes y pruebas",
+    "rk_ai": "Nueva tecnología e IA"
+   },
+   "levels": [
+    [
+     "Sin responsable",
+     "Los riesgos se atienden cuando ocurren y nadie debe tomar el mando."
+    ],
+    [
+     "En una sola persona",
+     "La mayoría de los riesgos recaen en una persona que además tiene otras tareas."
+    ],
+    [
+     "Informal",
+     "Normalmente alguien se ocupa, pero nadie lo ha pedido ni aceptado."
+    ],
+    [
+     "Asignado",
+     "Hay personas designadas que saben que cada riesgo es suyo, y los demás también lo saben."
+    ],
+    [
+     "Cubierto",
+     "Responsables designados con suplentes, pasos escritos y el hábito de probarlos."
+    ]
+   ],
+   "scale": [
+    [
+     "Nadie",
+     "No me viene nadie a la mente. Lo resolveríamos cuando ocurra."
+    ],
+    [
+     "Yo o el dueño",
+     "Recae en una persona que además tiene otras tareas."
+    ],
+    [
+     "Quien lo sepa",
+     "Alguien informal, como la persona de informática, un proveedor externo o la responsable de oficina, pero a nadie se le pidió."
+    ],
+    [
+     "Una persona designada",
+     "Una persona designada cuyo trabajo es ese, y los demás lo saben."
+    ],
+    [
+     "Designada, con suplente",
+     "Una persona designada y un suplente, con pasos escritos que se han probado."
     ]
    ]
   }

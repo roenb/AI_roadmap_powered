@@ -10,6 +10,7 @@ from datetime import datetime
 from . import __version__, cost, i18n, inference, ingest, mailer, report, scoring, suite
 from .suite import l10n as suite_l10n
 from .suite import iaiso5
+from . import funnel
 from .rma import selfservice as rma_ss
 from .config import Settings
 from .store import Store
@@ -70,6 +71,11 @@ def run(s: Settings, store: Store, aid: str) -> None:
             prev = (a.get("result") or {}).get("journey_plan")              # R8 lock stale-on-failure
             res["journey_plan"] = {**prev, "stale": True} if prev else None
             ev("score", f"Roadmap add-on skipped: {type(e).__name__}" + (" - previous result kept, marked stale" if prev else ""))
+        if kind == "risk":
+            try:
+                res.update(funnel.risk_extras(res, answers, profile.get("followups") or {}))
+            except Exception as e:  # noqa: BLE001 - the owner map is an add-on; it never blocks the report
+                ev("score", f"Risk starter extras skipped: {type(e).__name__}")
         store.update(aid, result=res)
         ev("score", E("score", score=f"{res['overall']:.0f}", level=loc["level"]["name"]),
            {"overall": res["overall"], "dimensions": loc["dimensions"]})

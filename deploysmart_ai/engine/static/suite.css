@@ -150,3 +150,24 @@ details.levels dd{margin:4px 0 0;color:var(--ink2);font-size:13px}
 @media (max-width:560px){.pick-dlg{padding:18px}.pick-card{grid-template-columns:36px 1fr 18px;padding:12px}.pick-card .ic{width:36px;height:36px}}
 
 @media (max-width:760px){.tour{grid-template-columns:1fr 1fr}}
+/* --- risk1: front-door funnel, who-owns-what, next steps --- */
+.funnel-box{margin:0 0 42px;padding:22px 24px;border:1px solid var(--line);border-radius:18px}
+.funnel-box:empty{display:none}
+.funnel-box h3{margin:4px 0 6px;font-size:22px}
+.fn-stages,.fn-concerns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.fn-stage,.fn-concern{display:flex;flex-direction:column;gap:6px;text-align:start;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+.fn-stage b{font-size:17px}
+.fn-stage:hover,.fn-concern:hover,.fn-stage:focus-visible,.fn-concern:focus-visible{border-color:var(--c,var(--teal2));transform:translateY(-2px);box-shadow:var(--shadow)}
+.fn-stage:focus-visible,.fn-concern:focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
+.fn-go{margin-top:auto;font-weight:700;color:var(--c,var(--teal2))}
+.pick-all{margin:18px 0 8px}
+.who{display:grid;gap:16px;margin-top:14px}
+.who-dim h3{margin:0 0 6px;font-size:16px}
+.who-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-top:1px solid var(--line)}
+.who-q{flex:1;min-width:0}
+.who-a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-weight:600;font-size:13.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--c)}
+.who-a i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.next-card{display:block;text-decoration:none;color:inherit}
+@media (max-width:640px){.who-row{flex-direction:column;align-items:flex-start}.who-a{white-space:normal}}
+@media (prefers-reduced-motion: reduce){.fn-stage,.fn-concern{transition:none}.fn-stage:hover,.fn-concern:hover{transform:none}}
+@media (max-width:900px){.wiz>*{min-width:0}.rail ol{max-width:100%}}

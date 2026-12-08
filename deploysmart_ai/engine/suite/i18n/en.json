@@ -2,7 +2,7 @@
  "ui": {
   "hub_kicker": "Assessment suite",
   "hub_title": "Choose the assessment you need",
-  "hub_lead": "Five short, guided assessments. Each adapts to your company size, sector and the tools you use, and ends with a tailored PDF report and an optional review call.",
+  "hub_lead": "Short, guided assessments. Each adapts to your company size, sector and the tools you use, and ends with a tailored PDF report and an optional review call.",
   "start": "Start",
   "minutes": "{n} min",
   "questions": "{n} questions",
@@ -99,7 +99,39 @@
   "sp_seats": "Users who would switch (optional)",
   "sp_pick": "Optional: which of these do you pay for today?",
   "jr_title": "Your AI journey",
-  "sp_ccy": "Currency of your figures"
+  "sp_ccy": "Currency of your figures",
+  "fn_kicker": "Start here",
+  "fn_title": "Where are you with AI and risk today?",
+  "fn_lead": "Pick the one that sounds most like you. You can always change your mind.",
+  "fn_s1_t": "We have not started",
+  "fn_s1": "We are not sure where to begin, or who even owns this. Start with a short check in plain words.",
+  "fn_s1_cta": "Start the risk check",
+  "fn_s2_t": "We have started",
+  "fn_s2": "Some people use AI and a few rules exist, but it is patchy. Go to a focused assessment.",
+  "fn_s2_cta": "Choose a focused assessment",
+  "fn_s3_t": "We know what we are doing",
+  "fn_s3": "AI is in use and we want an evidence-based view of one specific area.",
+  "fn_s3_cta": "Choose a focused assessment",
+  "fn_pick_title": "What matters most to you right now?",
+  "fn_c_governance": "Rules, roles and compliance",
+  "fn_c_security": "Protecting data and systems",
+  "fn_c_sovereignty": "Where our data and providers sit",
+  "fn_c_innovation": "Making AI useful across teams",
+  "fn_c_readiness": "A general AI readiness check",
+  "fn_back": "Back",
+  "fn_all": "All assessments",
+  "who_kicker": "Who owns what",
+  "who_title": "Who you thought of",
+  "who_lead": "For each everyday risk, this is the kind of owner that came to mind. Gaps are where nobody, or only one overloaded person, came to mind.",
+  "next_kicker": "What next",
+  "next_title": "Your suggested next steps",
+  "next_lead": "Based on your answers, these focused assessments will tell you the most.",
+  "next_start": "Start",
+  "next_stage_0": "Level 0 · Ad hoc",
+  "next_stage_1": "Level 1 · Foundational",
+  "next_stage_2": "Level 2 · Operational",
+  "next_ready": "You have enough ownership in place to look at AI readiness.",
+  "next_first": "Fix ownership first: the quick wins above take days, not months."
  },
  "options": {
   "bands": {
@@ -361,6 +393,66 @@
     [
      "Adaptive",
      "Learning fast is part of how you work; AI amplifies it."
+    ]
+   ]
+  },
+  "risk": {
+   "title": "Business Risk Starter",
+   "subtitle": "Who do you think of when things go wrong? A short, jargon-free look at how risk is owned in your company, before any AI work begins.",
+   "story": "Most risk problems are ownership problems. This check asks who comes to mind for everyday risks and shows where the answer is nobody, one overloaded person, or someone who was never asked.",
+   "cover": [
+    "Business Risk",
+    "Starter Check"
+   ],
+   "dims": {
+    "rk_access": "People & access",
+    "rk_systems": "Systems & suppliers",
+    "rk_data": "Data & backups",
+    "rk_response": "Incidents & proof",
+    "rk_ai": "New tech & AI"
+   },
+   "levels": [
+    [
+     "Unowned",
+     "Risks are handled when they hit, and nobody is expected to take charge."
+    ],
+    [
+     "Single-handed",
+     "Most risks land on one person, who also has other jobs."
+    ],
+    [
+     "Informal",
+     "Somebody usually deals with it, but nobody was asked or agreed."
+    ],
+    [
+     "Owned",
+     "Named people know that each risk is theirs, and others know it too."
+    ],
+    [
+     "Covered",
+     "Named owners with deputies, written steps and a habit of trying them."
+    ]
+   ],
+   "scale": [
+    [
+     "Nobody",
+     "Nobody comes to mind. We would work it out when it happens."
+    ],
+    [
+     "Me or the owner",
+     "It lands on one person, who also has other jobs."
+    ],
+    [
+     "Whoever knows",
+     "Someone informal, such as the IT person, an outside provider or an office manager, but nobody was asked."
+    ],
+    [
+     "A named person",
+     "A named person whose job it is, and others know it."
+    ],
+    [
+     "Named, with a deputy",
+     "A named person and a deputy, with written steps that have been tried."
     ]
    ]
   }

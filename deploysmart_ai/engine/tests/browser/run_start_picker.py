@@ -22,7 +22,7 @@ with sync_playwright() as p:
         hdr.click()
         pg.wait_for_selector("#pick-dlg[open]", timeout=5000)
         n = pg.locator("#pick-dlg [data-pick]").count()
-        check(f"{tag}: Start opens the chooser even when already at #/assessments, with 5 assessments", n == 5, n)
+        check(f"{tag}: Start opens the chooser even when already at #/assessments, with 6 assessments", n == 6, n)
         check(f"{tag}: focus moves into the dialog", pg.evaluate("document.activeElement?.closest('#pick-dlg') !== null"))
         pg.screenshot(path=f"{OUT}/picker_{theme}_{lang}_{w}.png")
         pg.keyboard.press("Escape"); pg.wait_for_timeout(200)

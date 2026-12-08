@@ -47,7 +47,7 @@ def main():
         page.goto(BASE + "/?lang=en#/assessments")
         page.wait_for_selector(".hub-card")
         cards = page.locator(".hub-card")
-        check("hub shows 5 assessment cards", cards.count() == 5, str(cards.count()))
+        check("hub shows 6 assessment cards", cards.count() == 6, str(cards.count()))
         page.wait_for_timeout(1500)
         page.locator("#hub").scroll_into_view_if_needed()
         page.wait_for_timeout(900)

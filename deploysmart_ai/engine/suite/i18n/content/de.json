@@ -203,6 +203,51 @@
   },
   "inn_m3": {
    "text": "Prüfungen für verantwortungsvolle KI sind in Experimente eingebaut, damit gute Ideen nicht spät gestoppt werden."
+  },
+  "rsk_a1": {
+   "text": "Jemand verlässt das Unternehmen. An wen denken Sie als die Person, die dafür sorgt, dass der Zugang abgeschaltet wird?"
+  },
+  "rsk_a2": {
+   "text": "Eine Kollegin klickt auf einen überzeugenden Phishing-Link. An wen denken Sie als die Person, die sich darum kümmert?"
+  },
+  "rsk_a3": {
+   "text": "Ein Laptop oder Handy mit Kundendaten geht verloren. An wen denken Sie?"
+  },
+  "rsk_s1": {
+   "text": "Ihr wichtigstes Geschäftssystem fällt einen Tag lang aus. An wen denken Sie als die Person, die es wieder zum Laufen bringt?"
+  },
+  "rsk_s2": {
+   "text": "Jemand fragt, welche Systeme und Software das Unternehmen wirklich nutzt. An wen denken Sie?"
+  },
+  "rsk_s3": {
+   "text": "Ein wichtiger Lieferant oder Cloud-Dienst hat einen Ausfall oder eine Datenpanne. An wen denken Sie als die Person, die diese Beziehung betreut?"
+  },
+  "rsk_d1": {
+   "text": "Ein Kunde fragt, welche personenbezogenen Daten Sie über ihn gespeichert haben. An wen denken Sie?"
+  },
+  "rsk_d2": {
+   "text": "An wen denken Sie als die Person, die weiß, wo Ihre sensibelsten Daten liegen und wer sie sehen kann?"
+  },
+  "rsk_d3": {
+   "text": "An wen denken Sie als die Person, die weiß, dass sich Ihre Backups wirklich wiederherstellen lassen?"
+  },
+  "rsk_r1": {
+   "text": "Nachts um 2 Uhr passiert etwas Schwerwiegendes: Ransomware, eine Datenpanne oder ein langer Ausfall. An wen denken Sie als die Person, die das Kommando übernimmt?"
+  },
+  "rsk_r2": {
+   "text": "Ein Kunde, Versicherer oder eine Aufsichtsbehörde bittet Sie, zu zeigen, wie Sie Sicherheit und Risiken steuern. An wen denken Sie?"
+  },
+  "rsk_r3": {
+   "text": "An wen denken Sie als die Person, die den Inhabern oder dem Vorstand sagt, wie verwundbar das Unternehmen ist?"
+  },
+  "rsk_i1": {
+   "text": "Ein Team möchte ein KI-Tool mit Unternehmensinformationen nutzen. An wen denken Sie als die Person, die entscheidet, ob das in Ordnung ist?"
+  },
+  "rsk_i2": {
+   "text": "An wen denken Sie als die Person, die weiß, welche KI-Tools im Arbeitsalltag schon genutzt werden?"
+  },
+  "rsk_i3": {
+   "text": "Jemand schlägt ein neues KI-Projekt vor. An wen denken Sie als die Person, die die Risiken abwägt, bevor es losgeht?"
   }
  },
  "fu": {
@@ -221,7 +266,10 @@
   "fu_genai_content": "Veröffentlichen Sie KI-generierte Texte, Bilder oder Videos für Kunden?",
   "fu_survey": "Führen Sie eine Mitarbeiter- oder Kulturbefragung durch?",
   "fu_hackathon": "Haben Sie im letzten Jahr einen Hackathon oder eine KI-Challenge durchgeführt?",
-  "fu_champion": "Gibt es jemanden, an den sich Mitarbeitende mit KI-Fragen wenden?"
+  "fu_champion": "Gibt es jemanden, an den sich Mitarbeitende mit KI-Fragen wenden?",
+  "fu_rk_incident": "Gab es in den letzten zwei Jahren einen Sicherheitsvorfall oder einen schweren Ausfall im Unternehmen?",
+  "fu_rk_proof": "Haben Kunden, Banken oder Versicherer von Ihnen Nachweise zu Ihren Sicherheitsmaßnahmen verlangt?",
+  "fu_rk_ai": "Nutzt schon jemand KI-Tools für die Arbeit, auch informell?"
  },
  "fu_opts": {
   "customer personal data": "personenbezogene Kundendaten",
@@ -246,7 +294,12 @@
   "leadership": "Menschen orientieren sich daran, was Führung belohnt.",
   "safety": "Ideen brauchen einen sicheren Ort, um falsch zu sein.",
   "process": "Ideen schnell in Belege verwandeln.",
-  "learning": "Was gemessen und geteilt wird, wird besser."
+  "learning": "Was gemessen und geteilt wird, wird besser.",
+  "rk_access": "Menschen kommen und gehen, Geräte gehen verloren. Jemand muss vorbereitet sein.",
+  "rk_systems": "Ihr Geschäft läuft auf Systemen und Lieferanten, um die sich jemand kümmern muss.",
+  "rk_data": "Wissen, wer sich um die gespeicherten Daten und die Backups dahinter kümmert.",
+  "rk_response": "Wenn etwas schiefgeht, muss jemand führen und jemand Nachweise liefern.",
+  "rk_ai": "Neue Tools kommen schneller als Regeln. Wer entscheidet?"
  },
  "rec": {
   "sec_g1": {
@@ -516,6 +569,66 @@
   "inn_m3": {
    "title": "Verantwortungsvolle KI zum Teil des Experimentierens machen",
    "action": "Ein Screening mit fünf Fragen zu Beginn jedes Experiments (Daten, betroffene Personen, verbotene Nutzungen, Transparenz, Verantwortung)."
+  },
+  "rsk_a1": {
+   "title": "Benennen, wer Zugänge entfernt",
+   "action": "Benennen Sie eine Person und eine Vertretung, die die Konten Ausscheidender am letzten Tag abschalten, und führen Sie eine kurze Checkliste."
+  },
+  "rsk_a2": {
+   "title": "Festlegen, wer Phishing-Meldungen bearbeitet",
+   "action": "Sagen Sie den Mitarbeitenden, wem sie verdächtige E-Mails melden, und halten Sie die ersten drei Schritte dieser Person schriftlich fest."
+  },
+  "rsk_a3": {
+   "title": "Benennen, wer bei verlorenen Geräten handelt",
+   "action": "Legen Sie fest, wer einen verlorenen Laptop oder ein Handy sperrt oder löscht und wer beurteilt, ob Kundendaten gefährdet waren."
+  },
+  "rsk_s1": {
+   "title": "Benennen, wer das Schlüsselsystem wiederherstellt",
+   "action": "Benennen Sie für jedes geschäftskritische System eine verantwortliche Person und halten Sie fest, wer den Lieferanten wie erreicht."
+  },
+  "rsk_s2": {
+   "title": "Eine Liste der Systeme und Verantwortlichen führen",
+   "action": "Eine gemeinsame Liste: jedes System, was darin liegt und wer es verantwortet. Bitten Sie jedes Team, zu ergänzen, was es nutzt."
+  },
+  "rsk_s3": {
+   "title": "Für jeden wichtigen Lieferanten eine Person benennen",
+   "action": "Benennen Sie für jeden wichtigen Lieferanten, wer dessen Sicherheit und Ausfälle beobachtet und wer über einen Wechsel entscheidet."
+  },
+  "rsk_d1": {
+   "title": "Benennen, wer Auskunftsanfragen beantwortet",
+   "action": "Benennen Sie, wer die Anfrage eines Kunden nach seinen Daten beantwortet, und vereinbaren Sie die Frist; die DSGVO erlaubt einen Monat."
+  },
+  "rsk_d2": {
+   "title": "Benennen, wer weiß, wo sensible Daten liegen",
+   "action": "Benennen Sie für Kunden- und Mitarbeiterdaten je eine verantwortliche Person, listen Sie auf, wer Zugriff hat, und prüfen Sie die Liste zweimal im Jahr."
+  },
+  "rsk_d3": {
+   "title": "Benennen, wer die Wiederherstellung nachweist",
+   "action": "Benennen Sie, wer mindestens zweimal im Jahr eine Wiederherstellung testet und das Ergebnis festhält. Ein nie wiederhergestelltes Backup ist nur eine Hoffnung."
+  },
+  "rsk_r1": {
+   "title": "Einsatzleitung und Vertretung benennen",
+   "action": "Benennen Sie eine Leitung und eine Vertretung und führen Sie eine einseitige Liste mit Telefonnummern und ersten Schritten bei Datenpanne, Ransomware oder Ausfall."
+  },
+  "rsk_r2": {
+   "title": "Benennen, wer „zeigen Sie Ihre Kontrollen“ beantwortet",
+   "action": "Benennen Sie die Person, die Sicherheitsfragebögen beantwortet, und halten Sie einen kleinen Nachweisordner bereit: Richtlinien, Backup-Tests, Schulungen."
+  },
+  "rsk_r3": {
+   "title": "Benennen, wer den Inhabern über Risiken berichtet",
+   "action": "Legen Sie fest, wer den Inhabern oder dem Vorstand jedes Quartal die wichtigsten Risiken berichtet, in einfachen Worten auf einer Seite."
+  },
+  "rsk_i1": {
+   "title": "Benennen, wer über KI-Tools entscheidet",
+   "action": "Benennen Sie, wer KI-Tools freigibt und welche Informationen hineindürfen. Eine halbe Seite Regeln reicht für den Anfang."
+  },
+  "rsk_i2": {
+   "title": "Herausfinden, welche KI-Tools schon genutzt werden",
+   "action": "Fragen Sie jedes Team, welche KI-Tools es mit welchen Informationen nutzt. Akzeptieren Sie, was vernünftig ist, und stoppen Sie, was nicht."
+  },
+  "rsk_i3": {
+   "title": "Benennen, wer KI-Risiken vor einem Projekt abwägt",
+   "action": "Benennen Sie vor jedem KI-Projekt, wer die Risiken mit einer kurzen Checkliste abwägt: Daten, betroffene Personen, Anbieter, Rückfallplan."
   }
  },
  "risk": {
@@ -594,6 +707,30 @@
   "late_compliance": {
    "title": "Gute Ideen spät durch Compliance gestoppt",
    "detail": "Prüfungen für verantwortungsvolle KI kommen erst am Ende; Projekte werden nach der Investition überarbeitet oder abgebrochen."
+  },
+  "rk_leavers": {
+   "title": "Ausgeschiedene behalten womöglich Zugang",
+   "detail": "Niemand ist klar dafür zuständig, die Konten Ausscheidender abzuschalten. Ehemalige Mitarbeitende erreichen womöglich noch Systeme und Daten."
+  },
+  "rk_incident": {
+   "title": "Niemand führt bei einem Vorfall",
+   "detail": "Wenn außerhalb der Arbeitszeit etwas schiefgeht, soll niemand die Führung übernehmen. Die ersten Stunden gehen verloren und Entscheidungen kommen spät."
+  },
+  "rk_backups": {
+   "title": "Backups nicht nachgewiesen",
+   "detail": "Niemand prüft, ob sich Backups wiederherstellen lassen. Ransomware oder ein Hardwaredefekt kann so zu dauerhaftem Datenverlust werden."
+  },
+  "rk_data_unknown": {
+   "title": "Sensible Daten ohne Verantwortlichen",
+   "detail": "Niemand kann sagen, wo sensible Daten liegen und wer sie sehen kann. Datenpannen, Auskunftsanfragen und KI-Nutzung sind so schwer zu steuern."
+  },
+  "rk_shadow_ai": {
+   "title": "KI-Nutzung ohne Freigabe",
+   "detail": "Niemand entscheidet, welche KI-Tools Unternehmensinformationen berühren dürfen, und niemand weiß, was schon genutzt wird."
+  },
+  "rk_no_proof": {
+   "title": "Keine Nachweise auf Nachfrage",
+   "detail": "Kunden, Versicherer und Aufsichtsbehörden verlangen zunehmend Nachweise. Ohne benannte Person und Ordner verzögern sich Aufträge und Verlängerungen."
   }
  },
  "kpi": {
@@ -612,7 +749,12 @@
   "leadership": "Anteil der Mitarbeitenden, die Ermutigung zum Experimentieren durch die Führung erleben (Ziel 75 %)",
   "safety": "Wert für psychologische Sicherheit (Ziel +10 Punkte in 12 Monaten)",
   "process": "Experimente mit Entscheidung (skalieren/stoppen) innerhalb von 6 Wochen (Ziel 80 %)",
-  "learning": "Anteil der Experimente mit schriftlich festgehaltener Erkenntnis (Ziel 100 %)"
+  "learning": "Anteil der Experimente mit schriftlich festgehaltener Erkenntnis (Ziel 100 %)",
+  "rk_access": "Fälle von Ausscheidenden und verlorenen Geräten mit benannter verantwortlicher Person (Ziel 100 %)",
+  "rk_systems": "Kritische Systeme und Lieferanten mit benannter verantwortlicher Person (Ziel 100 %)",
+  "rk_data": "Sensible Datenbestände mit benannter verantwortlicher Person und getesteter Wiederherstellung (Ziel 100 %)",
+  "rk_response": "Pflichten bei Vorfällen, Nachweisen und Berichten mit benannter Person und Vertretung (Ziel 100 %)",
+  "rk_ai": "KI-Tools und -Projekte mit benannter entscheidender Person (Ziel 100 %)"
  },
  "ctl": {
   "EUAIA-5": "Verbotene KI-Praktiken",

@@ -14,6 +14,7 @@ const SVG = {
   shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   spark: '<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M5 19l3.5-3.5M15.5 8.5L19 5"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c3 0 5 2.2 5 5"/>',
 };
 const svg = (n, c = "currentColor", s = 22) =>
   `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[n] || ""}</svg>`;
@@ -62,6 +63,74 @@ async function loadSuite() {
 const S = (k, p = {}) => String(SUITE?.ui?.[k] ?? SUITE?.report?.[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => p[n] ?? `{${n}}`);
 const debounce = (fn, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; };
 
+/* ------------------------------------------------------------------ front door (funnel), risk1 */
+const FUNNEL_KEY = "ds.funnel.v1";
+const FUNNEL_STAGES = [["not_started", "fn_s1_t", "fn_s1", "fn_s1_cta", "#0F9D8A"], ["started", "fn_s2_t", "fn_s2", "fn_s2_cta", "#6366F1"],
+                       ["running", "fn_s3_t", "fn_s3", "fn_s3_cta", "#2563EB"]];
+const FUNNEL_CONCERNS = ["governance", "security", "sovereignty", "innovation", "readiness"];
+function funnelInner(stage) {
+  const { esc, arrowFwd } = D();
+  if (stage) {
+    return `<div class="kicker">${esc(S("fn_kicker"))}</div><h3 id="fn-title" tabindex="-1">${esc(S("fn_pick_title"))}</h3>
+      <div class="fn-concerns" role="group" aria-labelledby="fn-title">${FUNNEL_CONCERNS.map(c => `<button type="button" class="fn-concern" data-fn-concern="${c}">${esc(S("fn_c_" + c))}</button>`).join("")}</div>
+      <button type="button" class="btn btn-ghost btn-sm" data-fn-back>${esc(S("fn_back"))}</button>`;
+  }
+  return `<div class="kicker">${esc(S("fn_kicker"))}</div><h3 id="fn-title">${esc(S("fn_title"))}</h3><p class="muted">${esc(S("fn_lead"))}</p>
+    <div class="fn-stages" role="group" aria-labelledby="fn-title">${FUNNEL_STAGES.map(([id, t, b, cta, c]) => `<button type="button" class="fn-stage" data-fn-stage="${id}" style="--c:${c}"><b>${esc(S(t))}</b><span class="muted">${esc(S(b))}</span><span class="fn-go">${esc(S(cta))} <span aria-hidden="true">${arrowFwd()}</span></span></button>`).join("")}</div>`;
+}
+/** The server decides where a visitor goes; this only shows the choices. `done()` runs before navigating (closes the chooser). */
+function funnelMount(box, done) {
+  if (!box) return;
+  const { api, store } = D();
+  const render = (stage) => {
+    box.innerHTML = funnelInner(stage);
+    box.querySelectorAll("[data-fn-stage]").forEach(b => b.onclick = () => choose(b.dataset.fnStage));
+    box.querySelectorAll("[data-fn-concern]").forEach(b => b.onclick = () => choose(stage, b.dataset.fnConcern));
+    box.querySelector("[data-fn-back]")?.addEventListener("click", () => render(null));
+    if (stage) box.querySelector("#fn-title")?.focus({ preventScroll: true });
+  };
+  const choose = async (stage, concern) => {
+    let r = null;
+    try { r = await api("/api/funnel/route", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ stage, concern }) }); } catch { /* stay */ }
+    if (!r) return;
+    if (r.path === "choose") return render(stage);
+    try { store.set(FUNNEL_KEY, { stage, ...(concern ? { concern } : {}), to: r.assessment }); } catch { /* private mode */ }
+    if (done) done();
+    location.hash = r.href;
+  };
+  render(null);
+}
+const funnelEntry = (aid) => { try { const e = D().store.get(FUNNEL_KEY, null); return e && e.to === aid ? { stage: e.stage, concern: e.concern } : undefined; } catch { return undefined; } };
+
+/* ------------------------------------------------------------------ business risk starter: who owns what + next steps */
+const RISK_COL = ["var(--red)", "var(--red)", "var(--amber)", "var(--green)", "var(--green)"];
+function riskExtra(a) {
+  const r = a.result || {};
+  if (a.assessment !== "risk" || !r.who_map) return "";
+  queueMicrotask(() => fillRisk(a));
+  return `<section class="block" id="risk-extra" aria-live="polite"></section>`;
+}
+async function fillRisk(a) {
+  const el = document.getElementById("risk-extra"); if (!el) return;
+  const { esc, api } = D(), r = a.result;
+  let pl;
+  try { await loadSuite(); pl = await api(`/api/suite/risk/plan?lang=${encodeURIComponent(D().lang())}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ profile: {}, answers: {} }) }); } catch { return; }
+  const meta = (SUITE.assessments || []).find(x => x.id === "risk") || {}, scale = meta.scale || [];
+  const text = {}; pl.dimensions.forEach(d => d.questions.forEach(q => { text[q.id] = q.text; }));
+  const dname = Object.fromEntries(pl.dimensions.map(d => [d.id, d.name]));
+  const byDim = {}; r.who_map.forEach(w => { (byDim[w.dimension] = byDim[w.dimension] || []).push(w); });
+  const title = (id) => id === "readiness" ? S("readiness_title") : ((SUITE.assessments || []).find(x => x.id === id) || {}).title || id;
+  const nx = r.next_steps || {};
+  const who = `<div class="kicker">${esc(S("who_kicker"))}</div><h2>${esc(S("who_title"))}</h2><p class="muted">${esc(S("who_lead"))}</p>
+    <div class="who">${Object.entries(byDim).map(([d, rows]) => `<div class="who-dim"><h3>${esc(dname[d] || d)}</h3>${rows.map(w => `<div class="who-row"><span class="who-q">${esc(text[w.qid] || w.qid)}</span>
+      <span class="who-a" style="--c:${RISK_COL[w.level]}" title="${esc((scale[w.level] || {}).hint || "")}"><i aria-hidden="true"></i>${esc((scale[w.level] || {}).label || String(w.level))}</span></div>`).join("")}</div>`).join("")}</div>`;
+  const steps = (nx.assessments || []).map(s => `<a class="risk next-card" style="--c:var(--teal2)" href="${s.assessment === "readiness" ? "#/assess" : "#/suite/" + esc(s.assessment)}"><b>${esc(title(s.assessment))}</b>
+      <div class="muted">${esc(dname[s.because] || "")}</div><span class="hub-go">${esc(S("next_start"))}</span></a>`).join("");
+  const next = `<div class="kicker" style="margin-top:34px">${esc(S("next_kicker"))}</div><h2>${esc(S("next_title"))} <span class="tag">${esc(S("next_stage_" + (nx.level ?? 0)))}</span></h2>
+    <p class="muted">${esc(nx.ready_for_ai ? S("next_ready") : nx.fix_first ? S("next_first") : S("next_lead"))}</p><div class="list">${steps}</div>`;
+  el.innerHTML = who + next;
+}
+
 /* ------------------------------------------------------------------ hub (front page) */
 const hubCards = () => [{ id: "readiness", href: "#/assess", title: S("readiness_title"), subtitle: S("readiness_sub"), icon: "compass",
                            color: "#14B8A6", minutes: 10, questions: 24, standards: [] },
@@ -79,6 +148,8 @@ async function picker(opener) {
   dlg.innerHTML = `<div class="pick-head"><div><div class="kicker">${esc(S("hub_kicker"))}</div><h2 id="pick-title">${esc(S("hub_title"))}</h2></div>
       <button type="button" class="pick-x" data-pick-close aria-label="${esc(S("close"))}">✕</button></div>
     <p class="muted">${esc(S("hub_lead"))}</p>
+    <div class="funnel-box" id="pick-funnel"></div>
+    <div class="kicker pick-all">${esc(S("fn_all"))}</div>
     <div class="pick-grid">${hubCards().map(c => `
       <a class="pick-card" href="${c.href}" data-pick="${esc(c.id)}" style="--c:${c.color}">
         <span class="ic" style="background:${c.color}22">${svg(c.icon, c.color)}</span>
@@ -91,7 +162,8 @@ async function picker(opener) {
   dlg.querySelectorAll("[data-pick]").forEach(a => a.onclick = () => close()); // the link itself navigates
   dlg.onclose = () => { try { opener?.focus(); } catch { /* opener gone */ } };
   if (!dlg.open) dlg.showModal();
-  dlg.querySelector("[data-pick]")?.focus();
+  funnelMount(dlg.querySelector("#pick-funnel"), () => { if (dlg.open) dlg.close(); });
+  (dlg.querySelector("[data-fn-stage]") || dlg.querySelector("[data-pick]"))?.focus();
 }
 
 async function hub(el) {
@@ -99,7 +171,7 @@ async function hub(el) {
   const { esc, T, arrowFwd } = D();
   try { await loadSuite(); } catch { el.innerHTML = ""; return; }
   const cards = hubCards();
-  el.innerHTML = `<div class="kicker reveal">${esc(S("hub_kicker"))}</div>
+  el.innerHTML = `<div class="funnel-box" id="funnel-box"></div><div class="kicker reveal">${esc(S("hub_kicker"))}</div>
     <h2 class="reveal d1">${esc(S("hub_title"))}</h2>
     <p class="muted reveal d2" style="max-width:720px">${esc(S("hub_lead"))}</p>
     <div class="hub-grid">${cards.map((c, i) => `
@@ -110,6 +182,7 @@ async function hub(el) {
         ${c.standards.length ? `<div class="hub-std" aria-label="${esc(S("standards_label"))}">${c.standards.slice(0, 6).map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
         <span class="hub-go">${esc(S("start"))} <span aria-hidden="true">${arrowFwd()}</span></span>
       </a>`).join("")}</div>`;
+  funnelMount(el.querySelector("#funnel-box"));
 }
 
 /* ------------------------------------------------------------------ on-device / server ranker */
@@ -157,7 +230,7 @@ async function wizard(aid) {
   const save = () => { store.set(PROFILE_KEY, sp); store.set(draftKey(aid), d); };
   const O = SUITE.options;
   let plan = null, planSeq = 0, rankerOn = store.get("ds.suite.ranker", false);
-  const scale = D().cfg().questionnaire.scale;
+  const baseScale = D().cfg().questionnaire.scale; let scale = baseScale;
 
   const mappedSaas = () => (D().cfg().rma_saas || []).filter(x => (x.tool_ids || []).some(t => sp.tools.includes(t)));
   const spendBox = () => window.DSJourney ? `<div class="jr-spend" id="jr-spend"><h3 class="jr-h">${esc(S("sp_title"))}</h3>${window.DSJourney.spend({ ...sp, saas: mappedSaas().map(x => x.id) }, S, mappedSaas())}</div>` : "";
@@ -169,13 +242,13 @@ async function wizard(aid) {
       headers: { "content-type": "application/json" }, body: JSON.stringify({ profile: profilePayload(), answers: d.answers, followups: d.followups }) });
     if (my !== planSeq) return false;                   // a newer request is in flight
     const changed = !plan || plan.plan_hash !== p.plan_hash;
-    plan = p; return changed;
+    plan = p; scale = p.scale || baseScale; return changed;
   }
   // the chips always follow the server's plan, even when the plan did not change (a chip tapped and then a number
   // typed within the debounce window used to leave the tapped chip highlighted)
   const refreshSoon = debounce(async () => { const my = planSeq + 1; const changed = await refreshPlan(); if (changed) updateRail(); if (my === planSeq) updateProfileHints(); }, 220);
 
-  const steps = () => [{ id: "profile", name: S("profile_title") }, { id: "tools", name: S("tools_title") },
+  const steps = () => [{ id: "profile", name: S("profile_title") }, ...(plan.tool_groups.length ? [{ id: "tools", name: S("tools_title") }] : []),
     ...plan.dimensions.map(x => ({ id: x.id, name: x.name, dim: x })),
     ...(plan.followups.length ? [{ id: "followups", name: S("followups_title") }] : []), { id: "details", name: S("details_title") }];
 
@@ -229,6 +302,7 @@ async function wizard(aid) {
             ${O.bands.map(b => `<button type="button" role="radio" class="chip ${band === b.id ? "on" : ""}" aria-checked="${band === b.id}" data-band="${b.id}">${esc(b.label)}</button>`).join("")}</div>
             <p class="muted hint" id="microhint" ${band === "micro" ? "" : "hidden"}>${esc(S("profile_hint_micro"))}</p></div>
           <div><label for="s-reg">${esc(S("region_label"))}</label><select id="s-reg">${opt(O.regions, sp.region)}</select></div>
+          ${plan.light ? "" : `
           <div class="full"><span class="lbl" id="l-role">${esc(S("role_label"))}</span>${tipBtn(S("help_role"))}<div class="chips" role="radiogroup" aria-labelledby="l-role">
             ${O.roles.map(r => `<button type="button" role="radio" class="chip ${sp.ai_role === r.id ? "on" : ""}" aria-checked="${sp.ai_role === r.id}" data-role="${r.id}">${esc(r.label)}</button>`).join("")}</div></div>
           <div class="full"><span class="lbl" id="l-res">${esc(S("residency_label"))}</span>${tipBtn(S("help_residency"))}<div class="chips" role="radiogroup" aria-labelledby="l-res">
@@ -236,6 +310,7 @@ async function wizard(aid) {
           <div class="full"><span class="lbl" id="l-uses">${esc(S("uses_label"))}</span>${tipBtn(S("help_uses"))}<div class="chips" role="group" aria-labelledby="l-uses">
             ${O.uses.map(u => `<button type="button" class="chip ${sp.ai_uses.includes(u.id) ? "on" : ""}" aria-pressed="${sp.ai_uses.includes(u.id)}" data-use="${u.id}">${esc(u.label)}${u.high ? ' <i class="bd hr" title="EU AI Act Annex III">▲</i>' : ""}</button>`).join("")}</div></div>
           ${window.DSJourney ? window.DSJourney.fields(sp, S, []) : ""}
+          `}
         </div>${nav(false)}</div>`;
     }
     if (s.id === "tools") {
@@ -469,6 +544,7 @@ async function wizard(aid) {
       data_residency: sp.residency === "local_only" ? "local_only" : "cloud_ok", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },
       suite_profile: profilePayload(), answers: d.answers, followups: d.followups, call_start: d.call || null,
       journey: window.DSJourney ? window.DSJourney.payload(sp) : undefined,
+      entry: funnelEntry(aid),
       call_token: d.call ? (d.callToken || null) : null, consent: true }));
     try {
       const r = await api("/api/assessments", { method: "POST", body: fd });
@@ -488,7 +564,8 @@ function resultsExtra(a) {
   const std = (r.standards || []).filter(s => s.controls.length);
   const alts = r.alternatives || [];
   const tools = (r.tools || []).filter(t => !t.custom && (t.fit !== "ok" || t.cost_ok === false));
-  return `${std.length ? `<section class="block"><div class="kicker">${esc(S("std_kicker"))}</div><h2>${esc(S("std_title"))}</h2><p class="muted">${esc(S("std_lead"))}</p>
+  const extra = riskExtra(a);
+  return `${extra}${std.length ? `<section class="block"><div class="kicker">${esc(S("std_kicker"))}</div><h2>${esc(S("std_title"))}</h2><p class="muted">${esc(S("std_lead"))}</p>
     <div class="stdgrid">${std.map(s => { const n = s.controls.length; const w = (k) => (100 * k / n).toFixed(1);
       return `<div class="stdrow"><span>${esc(s.name)}</span><div class="stack" role="img" aria-label="${esc(`${s.gaps} ${S("th_gaps_n")}, ${s.partial} ${S("th_partial_n")}, ${s.in_place} ${S("th_inplace_n")}`)}">
         <i class="g" style="width:${w(s.gaps)}%"></i><i class="p" style="width:${w(s.partial)}%"></i><i class="ok" style="width:${w(s.in_place)}%"></i></div>

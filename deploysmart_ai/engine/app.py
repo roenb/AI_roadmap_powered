@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import __version__, i18n, inference, mailer, pipeline, scoring, suite
 from .suite import iaiso5
+from . import funnel  # noqa: E402
 from .rma import l10n as rma_l10n
 from .rma import selfservice as rma_ss
 from .suite import l10n as suite_i18n
@@ -31,6 +32,7 @@ pipeline.HOOKS[:] = [crm.report_ready] if crm.enabled else []
 app = FastAPI(title="DeploySmart AI Readiness Engine", version=__version__, docs_url="/api/docs", redoc_url=None)
 from . import integration  # noqa: E402
 app.include_router(integration.make_router(store, s, crm))
+app.include_router(funnel.make_router())
 from .rma import routes as rma_routes, store as rma_store  # noqa: E402
 
 
@@ -309,6 +311,9 @@ async def create(payload: str = Form(...), files: list[UploadFile] = File(defaul
     if kind in suite.ASSESSMENT_IDS and isinstance(data.get("suite_profile"), dict):
         jsrc.setdefault("employees", data["suite_profile"].get("employees"))
     profile["journey"] = rma_ss.clean_fields(jsrc)
+    _entry = funnel.clean_entry(data.get("entry"))          # risk1: what the visitor chose at the front door
+    if _entry:
+        profile["entry"] = _entry
     call = data.get("call_start") or None
     call_token = str(data.get("call_token") or "")[:600] or None
     if call and not call_token:

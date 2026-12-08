@@ -1,0 +1,466 @@
+{
+ "schema": "deploysmart.assessment/1",
+ "id": "risk",
+ "version": "1.0.0",
+ "icon": "people",
+ "color": "#0F9D8A",
+ "light": true,
+ "title": "Business Risk Starter",
+ "cover": [
+  "Business Risk",
+  "Starter Check"
+ ],
+ "subtitle": "Who do you think of when things go wrong? A short, jargon-free look at how risk is owned in your company, before any AI work begins.",
+ "story": "Most risk problems are ownership problems. This check asks who comes to mind for everyday risks and shows where the answer is nobody, one overloaded person, or someone who was never asked.",
+ "minutes": 8,
+ "standards": [
+  "GDPR",
+  "ISO23894",
+  "ISO27001",
+  "ISO38507",
+  "ISO42001",
+  "NIS2",
+  "NISTCSF",
+  "NISTRMF"
+ ],
+ "tool_groups": [],
+ "levels": [
+  [
+   0,
+   "Unowned",
+   "Risks are handled when they hit, and nobody is expected to take charge."
+  ],
+  [
+   20,
+   "Single-handed",
+   "Most risks land on one person, who also has other jobs."
+  ],
+  [
+   40,
+   "Informal",
+   "Somebody usually deals with it, but nobody was asked or agreed."
+  ],
+  [
+   60,
+   "Owned",
+   "Named people know that each risk is theirs, and others know it too."
+  ],
+  [
+   80,
+   "Covered",
+   "Named owners with deputies, written steps and a habit of trying them."
+  ]
+ ],
+ "dimensions": [
+  {
+   "id": "rk_access",
+   "name": "People & access",
+   "color": "#0EA5A4",
+   "story": "People come and go, and devices get lost. Someone has to be ready.",
+   "kpi": "Leaver and lost-device cases with a named owner (target 100%)",
+   "questions": [
+    {
+     "id": "rsk_a1",
+     "text": "Someone leaves the company. Who do you think of as the person who makes sure their access is switched off?",
+     "maps_to": [
+      "ISO27001-5.15",
+      "NISTCSF-GV"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who removes access",
+      "action": "Name one person and a deputy who switch off a leaver's accounts on their last day, and keep a short checklist.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "rsk_a2",
+     "text": "A colleague clicks a convincing phishing link. Who do you think of as the person who deals with it?",
+     "maps_to": [
+      "ISO27001-6.3",
+      "ISO27001-5.24"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Agree who handles a phishing report",
+      "action": "Tell staff who to report a suspicious email to, and write down the first three steps that person takes.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "rsk_a3",
+     "text": "A laptop or phone with customer information is lost. Who do you think of?",
+     "maps_to": [
+      "ISO27001-8.12",
+      "GDPR-33"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who handles a lost device",
+      "action": "Decide who locks or wipes a lost laptop or phone and who judges whether customer data was at risk.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rk_systems",
+   "name": "Systems & suppliers",
+   "color": "#3B82F6",
+   "story": "Your business runs on systems and suppliers that someone has to look after.",
+   "kpi": "Critical systems and suppliers with a named owner (target 100%)",
+   "questions": [
+    {
+     "id": "rsk_s1",
+     "text": "Your most important business system stops working for a day. Who do you think of as the person who gets it running again?",
+     "maps_to": [
+      "NIS2-21",
+      "NISTCSF-RS"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who restores the key system",
+      "action": "Name an owner for each business-critical system and write down who calls the supplier and how.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "rsk_s2",
+     "text": "Someone asks which systems and software the company really uses. Who do you think of?",
+     "maps_to": [
+      "ISO27001-5.9",
+      "ISO42001-A.4"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Keep one list of systems and owners",
+      "action": "One shared list: each system, what it holds and who owns it. Ask every team to add what they use.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 1
+     }
+    },
+    {
+     "id": "rsk_s3",
+     "text": "A key supplier or cloud service has an outage or a breach. Who do you think of as the person who manages that relationship?",
+     "maps_to": [
+      "ISO27001-5.19",
+      "ISO42001-A.10"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name an owner for each key supplier",
+      "action": "For each important supplier, name who watches their security and outages and who decides whether to switch.",
+      "effort": 2,
+      "impact": 2,
+      "phase": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "rk_data",
+   "name": "Data & backups",
+   "color": "#8B5CF6",
+   "story": "Know who looks after the data you hold, and the backups behind it.",
+   "kpi": "Sensitive data stores with a named owner and a tested restore (target 100%)",
+   "questions": [
+    {
+     "id": "rsk_d1",
+     "text": "A customer asks what personal data you hold about them. Who do you think of?",
+     "maps_to": [
+      "GDPR-30",
+      "GDPR-13"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who answers data requests",
+      "action": "Name who answers a customer's request for their data and agree the deadline; GDPR allows one month.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 1
+     }
+    },
+    {
+     "id": "rsk_d2",
+     "text": "Who do you think of as the person who knows where your most sensitive data is kept and who can see it?",
+     "maps_to": [
+      "GDPR-32",
+      "ISO27001-8.12"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who knows where sensitive data lives",
+      "action": "Name an owner for customer and staff data stores, list who can see them and review the list twice a year.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     }
+    },
+    {
+     "id": "rsk_d3",
+     "text": "Who do you think of as the person who knows your backups can really be restored?",
+     "maps_to": [
+      "NIS2-21",
+      "GDPR-32"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who proves backups restore",
+      "action": "Name who tests a restore at least twice a year and records the result. A backup that was never restored is a hope.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "rk_response",
+   "name": "Incidents & proof",
+   "color": "#F59E0B",
+   "story": "When something goes wrong, somebody has to lead, and somebody has to show proof.",
+   "kpi": "Incident, proof and reporting duties with a named owner and deputy (target 100%)",
+   "questions": [
+    {
+     "id": "rsk_r1",
+     "text": "Something serious happens at 2am: ransomware, a breach or a long outage. Who do you think of as the person who takes charge?",
+     "maps_to": [
+      "ISO27001-5.24",
+      "NISTCSF-RS",
+      "NIS2-23"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name an incident lead and a deputy",
+      "action": "Name a lead and a deputy and keep a one-page list of phone numbers and first steps for a breach, ransomware or outage.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "rsk_r2",
+     "text": "A customer, insurer or regulator asks you to show how you manage security and risk. Who do you think of?",
+     "maps_to": [
+      "NIS2-20",
+      "NISTCSF-GV"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who answers 'show me your controls'",
+      "action": "Name the person who answers security questionnaires and keep a small evidence folder: policies, backup tests, training.",
+      "effort": 2,
+      "impact": 2,
+      "phase": 2
+     }
+    },
+    {
+     "id": "rsk_r3",
+     "text": "Who do you think of as the person who tells the owners or the board how exposed the company is?",
+     "maps_to": [
+      "NIS2-20",
+      "ISO38507-G",
+      "ISO23894-6"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who reports risk to the owners",
+      "action": "Agree who reports the top risks to the owners or the board each quarter, in plain words on one page.",
+      "effort": 1,
+      "impact": 2,
+      "phase": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "rk_ai",
+   "name": "New tech & AI",
+   "color": "#EC4899",
+   "story": "New tools arrive faster than rules. Who decides?",
+   "kpi": "AI tools and projects with a named decision owner (target 100%)",
+   "questions": [
+    {
+     "id": "rsk_i1",
+     "text": "A team wants to start using an AI tool with company information. Who do you think of as the person who decides if that is fine?",
+     "maps_to": [
+      "ISO42001-5",
+      "GDPR-28"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who decides on AI tools",
+      "action": "Name who approves AI tools and what information may go in. A half-page rule is enough to start.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "rsk_i2",
+     "text": "Who do you think of as the person who knows which AI tools people already use at work?",
+     "maps_to": [
+      "ISO42001-A.4",
+      "GDPR-30"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Find out which AI tools are already used",
+      "action": "Ask each team which AI tools they use and with what information. Accept what is reasonable and stop what is not.",
+      "effort": 1,
+      "impact": 3,
+      "phase": 1
+     }
+    },
+    {
+     "id": "rsk_i3",
+     "text": "Someone proposes a new AI project. Who do you think of as the person who weighs up the risks before it starts?",
+     "maps_to": [
+      "ISO23894-6",
+      "ISO42001-6",
+      "NISTRMF-GOV"
+     ],
+     "weight": 1.0,
+     "rec": {
+      "title": "Name who weighs AI risk before a project",
+      "action": "Before any AI project starts, name who weighs the risk with a short checklist: data, people affected, supplier, fallback.",
+      "effort": 2,
+      "impact": 3,
+      "phase": 2
+     }
+    }
+   ]
+  }
+ ],
+ "risks": [
+  {
+   "id": "rk_leavers",
+   "severity": "high",
+   "title": "Leavers may keep access",
+   "detail": "Nobody clearly owns switching off a leaver's accounts, so former staff may still reach company systems and data.",
+   "when": {
+    "answer": {
+     "q": "rsk_a1",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "rk_incident",
+   "severity": "high",
+   "title": "Nobody leads when an incident hits",
+   "detail": "If something goes wrong out of hours, nobody is expected to take charge, so the first hours are lost and decisions come late.",
+   "when": {
+    "answer": {
+     "q": "rsk_r1",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "rk_backups",
+   "severity": "high",
+   "title": "Backups not proven",
+   "detail": "Nobody checks that backups can be restored, so ransomware or a hardware failure could turn into lasting data loss.",
+   "when": {
+    "answer": {
+     "q": "rsk_d3",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "rk_data_unknown",
+   "severity": "medium",
+   "title": "Sensitive data without an owner",
+   "detail": "Nobody can say where sensitive data lives or who can see it, which makes breaches, data requests and AI use hard to control.",
+   "when": {
+    "answer": {
+     "q": "rsk_d2",
+     "lte": 1
+    }
+   }
+  },
+  {
+   "id": "rk_shadow_ai",
+   "severity": "medium",
+   "title": "AI use nobody has approved",
+   "detail": "Nobody decides which AI tools may touch company information, and nobody knows what is already in use.",
+   "when": {
+    "all": [
+     {
+      "answer": {
+       "q": "rsk_i1",
+       "lte": 1
+      }
+     },
+     {
+      "answer": {
+       "q": "rsk_i2",
+       "lte": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rk_no_proof",
+   "severity": "medium",
+   "title": "Cannot show proof when asked",
+   "detail": "Customers, insurers and regulators increasingly ask for evidence. Without a named person and a folder, deals and renewals slow down.",
+   "when": {
+    "answer": {
+     "q": "rsk_r2",
+     "lte": 1
+    }
+   }
+  }
+ ],
+ "followups": [
+  {
+   "id": "fu_rk_incident",
+   "text": "Has the company had a security incident or a serious outage in the last two years?",
+   "options": [
+    "yes",
+    "no",
+    "unsure"
+   ],
+   "tags": [
+    "rk_response"
+   ]
+  },
+  {
+   "id": "fu_rk_proof",
+   "text": "Have customers, banks or insurers asked you for proof of your security practices?",
+   "options": [
+    "yes",
+    "no",
+    "unsure"
+   ],
+   "tags": [
+    "rk_response"
+   ]
+  },
+  {
+   "id": "fu_rk_ai",
+   "text": "Is anyone already using AI tools for work, even informally?",
+   "options": [
+    "yes",
+    "no",
+    "unsure"
+   ],
+   "tags": [
+    "rk_ai"
+   ]
+  }
+ ]
+}
