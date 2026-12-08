@@ -21,7 +21,7 @@ from .config import ENGINE_DIR, get_settings
 from .store import Store
 
 s = get_settings()
-from .config import THEMES, apply_ui_settings, save_ui_settings  # noqa: E402
+from .config import THEMES, apply_ui_settings, default_partner, save_ui_settings  # noqa: E402
 apply_ui_settings(s)
 store = Store(s.data_dir / "readiness.db")
 from .rma import rules as rma_rules  # noqa: E402
@@ -186,7 +186,7 @@ def config(lang: str = Query("en")):
     b = i18n.bundle(lang)
     return {"brand": s.brand, "tagline": s.brand_tagline, "lang": lang, "dir": b["meta"]["dir"],
             "theme": {"id": s.theme if s.theme in THEMES else "deploysmart", "flow": s.flow,
-                      "partner": s.partner_brand or ("tok ai" if s.theme in ("jv", "st") else ""), "display_brand": s.display_brand,
+                      "partner": s.partner_brand or default_partner(s.theme), "display_brand": s.display_brand,
                       "scale": s.scale_flow, "ids": list(THEMES)},
             "languages": i18n.languages(), "ui": b["ui"], "council_names": b["content"]["council"],
             "council_steps": b["content"].get("council_steps", {}),
@@ -466,7 +466,10 @@ def admin_design(x_admin_token: str | None = Header(None)):
             "partner": s.partner_brand, "display_brand": s.display_brand, "themes": [
                 {"id": "deploysmart", "name": "DeploySmart", "about": "Navy and teal, the original look"},
                 {"id": "jv", "name": "DeploySmart × tok ai", "about": "Warm sand and cocoa, teal, bronze; mirrored flow"},
-                {"id": "st", "name": "SmartTasks × tok ai", "about": "SmartTasks desktop UI on tok ai's warm canvas; logo coral and blue"}]}
+                {"id": "st", "name": "SmartTasks × tok ai", "about": "SmartTasks desktop UI on tok ai's warm canvas; logo coral and blue"},
+                {"id": "ta", "name": "TORK × DeploySmart: A Handover", "about": "SmartTasks light workspace; TORK bronze as the action colour and a TORK logo lockup"},
+                {"id": "tb", "name": "TORK × DeploySmart: B Door and workspace", "about": "Onyx TORK header and front door that hand over to the light SmartTasks workspace"},
+                {"id": "tc", "name": "TORK × DeploySmart: C TORK-led dark", "about": "Onyx and bronze throughout; SmartTasks coral and blue as signal colours"}]}
 
 
 @app.put("/api/admin/design")

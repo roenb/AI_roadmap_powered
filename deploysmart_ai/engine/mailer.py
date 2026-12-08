@@ -87,6 +87,12 @@ MAIL_THEMES = {
            "accent_ink": "#FFFFFF", "soft": "#F6EFE3", "callbg": "#EFE4D2", "ink": "#2A241C", "muted": "#6E6250"},
     "st": {"page": "#F7F4EF", "head": "#1F2433", "kicker": "#FF9AA3", "headsub": "#D6D0C4", "accent": "#2563EB",
            "accent_ink": "#FFFFFF", "soft": "#F7F4EF", "callbg": "#E7EEFE", "ink": "#1F2433", "muted": "#5F6472"},
+    "ta": {"page": "#F7F4EF", "head": "#1F2433", "kicker": "#E39A6E", "headsub": "#D6D0C4", "accent": "#A5562A",
+           "accent_ink": "#FFFFFF", "soft": "#F7F4EF", "callbg": "#F6E3D6", "ink": "#1F2433", "muted": "#5F6472"},
+    "tb": {"page": "#F7F4EF", "head": "#141A1E", "kicker": "#E39A6E", "headsub": "#B7C0CA", "accent": "#A5562A",
+           "accent_ink": "#FFFFFF", "soft": "#F7F4EF", "callbg": "#F6E3D6", "ink": "#1F2433", "muted": "#5F6472"},
+    "tc": {"page": "#F7F4EF", "head": "#141A1E", "kicker": "#E39A6E", "headsub": "#B7C0CA", "accent": "#CB7443",
+           "accent_ink": "#141A1E", "soft": "#F7F4EF", "callbg": "#F6E3D6", "ink": "#1F2433", "muted": "#5F6472"},
 }
 
 

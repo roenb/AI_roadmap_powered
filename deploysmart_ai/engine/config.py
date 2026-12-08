@@ -132,7 +132,7 @@ class Settings:
 
     @property
     def display_brand(self) -> str:
-        partner = self.partner_brand or ("tok ai" if self.theme in PARTNER_THEMES else "")
+        partner = self.partner_brand or default_partner(self.theme)
         return f"{self.brand} × {partner}" if partner else self.brand
 
     # --- CRM (engine/crm): connectors, booking, outbox. Secrets are read from the environment variables NAMED here.
@@ -233,8 +233,13 @@ class Settings:
 _settings: Settings | None = None
 
 
-THEMES = ("deploysmart", "jv", "st")
-PARTNER_THEMES = ("jv", "st")
+THEMES = ("deploysmart", "jv", "st", "ta", "tb", "tc")
+PARTNER_THEMES = ("jv", "st", "ta", "tb", "tc")
+TORK_THEMES = ("ta", "tb", "tc")      # TORK x DeploySmart x SmartTasks designs
+
+
+def default_partner(theme: str) -> str:
+    return "TORK" if theme in TORK_THEMES else ("tok ai" if theme in ("jv", "st") else "")
 MIRRORED_THEMES = ("jv",)          # designs whose "auto" layout flow is the mirrored right-to-left frame
 UI_KEYS = {"theme": THEMES, "flow_setting": ("auto", "ltr", "rtl"), "scale_flow": ("follow", "reading")}
 

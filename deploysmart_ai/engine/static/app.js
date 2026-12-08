@@ -86,7 +86,7 @@ function applyTheme() {
   const q = new URLSearchParams(location.search);
   for (const k of ["theme", "flow", "scale"]) { const v = q.get(k); if (v) store.set(`ds.${k}`, v === "server" ? "" : v); }
   const th = CFG.theme || { id: "deploysmart", flow: "ltr" };
-  const ids = th.ids || ["deploysmart", "jv", "st"], partnerThemes = ["jv", "st"];
+  const ids = th.ids || ["deploysmart", "jv", "st", "ta", "tb", "tc"], partnerThemes = ["jv", "st", "ta", "tb", "tc"];
   const id = ids.includes(store.get("ds.theme", "")) ? store.get("ds.theme") : th.id;
   const preview = ids.includes(store.get("ds.theme", "")) && store.get("ds.theme") !== th.id;   // a design other than the saved one
   const flow = ["ltr", "rtl"].includes(store.get("ds.flow", "")) ? store.get("ds.flow")
@@ -97,8 +97,11 @@ function applyTheme() {
   FIELD.line = cs.getPropertyValue("--field-line").trim() || FIELD.line;
   FIELD.dot = cs.getPropertyValue("--field-dot").trim() || FIELD.dot;
   FIELD.alpha = parseFloat(cs.getPropertyValue("--field-alpha")) || FIELD.alpha;
-  const partner = !partnerThemes.includes(id) ? "" : (th.partner || "tok ai");
-  $("#brand").innerHTML = esc(CFG.brand) + (partner ? `<span class="x" aria-hidden="true">×</span><span class="partner">${esc(partner)}</span>` : "");
+  const partner = !partnerThemes.includes(id) ? "" : ((preview ? "" : th.partner) || (["ta", "tb", "tc"].includes(id) ? "TORK" : "tok ai"));
+  const tork = ["ta", "tb", "tc"].includes(id), wm = id === "ta" ? "onyx" : "white";
+  $("#brand").innerHTML = esc(CFG.brand) + (partner ? `<span class="x" aria-hidden="true">×</span>` + (tork
+    ? `<span class="tork-lock"><img class="ti" src="/static/brand/tork-icon.png" alt="" width="26" height="26"><img class="tw" src="/static/brand/tork-word-${wm}.png" alt="${esc(partner)}"></span>`
+    : `<span class="partner">${esc(partner)}</span>`) : "");
   $("#brand").setAttribute("aria-label", partner ? `${CFG.brand} × ${partner}` : CFG.brand);
 }
 (function field() {

@@ -61,8 +61,22 @@ THEMES = {
                AMBER="#E5484D", RED="#C2334A", GREEN="#15803D", SOFT="#F7F4EF",
                PHASES=("#C2334A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#FBF8F3", COVER_INK="#1F2433",
                COVER_SUB="#5F6472", COVER_TRACK="#E8E2D8", CHROME_ACCENT="#FF9AA3", CHROME_INK="#F7F4EF", MARK=True),
+    # TORK x DeploySmart designs: bronze #A5562A on light (5.3:1), bright bronze on onyx.
+    "ta": dict(NAVY="#1F2433", INK="#1F2433", MUTED="#5F6472", LINE="#E8E2D8", TEAL="#A5562A", INDIGO="#4F46E5",
+               AMBER="#B7791F", RED="#C2334A", GREEN="#15803D", SOFT="#F7F4EF",
+               PHASES=("#A5562A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#FBF8F3", COVER_INK="#1F2433",
+               COVER_SUB="#5F6472", COVER_TRACK="#E8E2D8", CHROME_ACCENT="#E39A6E", CHROME_INK="#F7F4EF", MARK=True, TORK=True),
+    "tb": dict(NAVY="#141A1E", INK="#1F2433", MUTED="#5F6472", LINE="#E8E2D8", TEAL="#A5562A", INDIGO="#4F46E5",
+               AMBER="#B7791F", RED="#C2334A", GREEN="#15803D", SOFT="#F7F4EF",
+               PHASES=("#A5562A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#F7F4EF", COVER_INK="#141A1E",
+               COVER_SUB="#5F6472", COVER_TRACK="#E8E2D8", CHROME_ACCENT="#CB7443", CHROME_INK="#FFFFFF", MARK=True, TORK=True),
+    "tc": dict(NAVY="#141A1E", INK="#1F2433", MUTED="#5F6472", LINE="#E8E2D8", TEAL="#A5562A", INDIGO="#4F46E5",
+               AMBER="#B7791F", RED="#C2334A", GREEN="#15803D", SOFT="#F7F4EF",
+               PHASES=("#A5562A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#141A1E", COVER_INK="#FFFFFF",
+               COVER_SUB="#9AA6B2", COVER_TRACK="#2A333A", CHROME_ACCENT="#CB7443", CHROME_INK="#FFFFFF", MARK=True, TORK=True),
 }
 MARK = False            # draw the SmartTasks logo mark (theme "st")
+TORK = False            # draw the TORK icon (themes ta, tb, tc)
 
 
 def _mark(c, x: float, y: float, r: float) -> None:
@@ -91,9 +105,19 @@ def _mark(c, x: float, y: float, r: float) -> None:
     c.restoreState()
 
 
+def _tork(c, x: float, y: float, h: float, right: bool = False) -> None:
+    """TORK icon (transparent PNG); (x, y) is the left-bottom corner, or the right-bottom corner when right."""
+    try:
+        p = FONT_DIR.parent / "static" / "brand" / "tork-icon.png"
+        w = h * 0.978
+        c.drawImage(str(p), x - w if right else x, y, width=w, height=h, mask="auto", preserveAspectRatio=True)
+    except Exception:  # noqa: BLE001 - a missing logo never blocks a report
+        pass
+
+
 def _set_theme(theme: str, flow: str) -> None:
     global NAVY, INK, MUTED, LINE, TEAL, INDIGO, AMBER, RED, GREEN, SOFT, PHASE_COLORS
-    global COVER_BG, COVER_INK, COVER_SUB, COVER_TRACK, CHROME_ACCENT, CHROME_INK, MIRROR, MARK
+    global COVER_BG, COVER_INK, COVER_SUB, COVER_TRACK, CHROME_ACCENT, CHROME_INK, MIRROR, MARK, TORK
     t = THEMES.get(theme) or THEMES["deploysmart"]
     h = colors.HexColor
     NAVY, INK, MUTED, LINE, TEAL = h(t["NAVY"]), h(t["INK"]), h(t["MUTED"]), h(t["LINE"]), h(t["TEAL"])
@@ -103,6 +127,7 @@ def _set_theme(theme: str, flow: str) -> None:
     CHROME_ACCENT, CHROME_INK = h(t["CHROME_ACCENT"]), h(t["CHROME_INK"])
     MIRROR = flow == "rtl"
     MARK = bool(t.get("MARK"))
+    TORK = bool(t.get("TORK"))
 W, H = A4
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
 
@@ -495,6 +520,8 @@ class _Doc(BaseDocTemplate):
         if MARK:
             _mark(c, x0 - 7 * mm if right else x0 + 7 * mm, H - 24 * mm, 6.5 * mm)
             x0 = x0 - 17 * mm if right else x0 + 17 * mm
+        if TORK:
+            _tork(c, 22 * mm if right else W - 22 * mm, H - 31 * mm, 14 * mm, right=not right)
         c.setFillColor(TEAL)
         c.setFont(FONT_B, 10)
         self._txt(c, x0, H - 28 * mm, m["brand"].upper(), right)
@@ -540,6 +567,9 @@ class _Doc(BaseDocTemplate):
         if MARK:
             _mark(c, a - 3.2 * mm if flip else a + 3.2 * mm, H - 6 * mm, 3.2 * mm)
             a = a - 8 * mm if flip else a + 8 * mm
+        if TORK:
+            _tork(c, a, H - 10 * mm, 8 * mm, right=flip)
+            a = a - 9 * mm if flip else a + 9 * mm
         c.setFillColor(CHROME_ACCENT)
         c.setFont(FONT_B, 8)
         self._txt(c, a, H - 7.5 * mm, m["brand"].upper(), flip)
