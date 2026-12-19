@@ -21,7 +21,7 @@ from .config import ENGINE_DIR, get_settings
 from .store import Store
 
 s = get_settings()
-from .config import THEMES, apply_ui_settings, default_partner, save_ui_settings  # noqa: E402
+from .config import THEMES, apply_ui_settings, default_partner, enabled_themes, save_ui_settings  # noqa: E402
 apply_ui_settings(s)
 store = Store(s.data_dir / "readiness.db")
 from .rma import rules as rma_rules  # noqa: E402
@@ -187,9 +187,9 @@ def config(lang: str = Query("en")):
     lang = i18n.norm(lang)
     b = i18n.bundle(lang)
     return {"brand": s.brand, "tagline": s.brand_tagline, "lang": lang, "dir": b["meta"]["dir"],
-            "theme": {"id": s.theme if s.theme in THEMES else "deploysmart", "flow": s.flow,
+            "theme": {"id": s.theme if s.theme in enabled_themes() else enabled_themes()[0], "flow": s.flow,
                       "partner": s.partner_brand or default_partner(s.theme), "display_brand": s.display_brand,
-                      "scale": s.scale_flow, "ids": list(THEMES)},
+                      "scale": s.scale_flow, "ids": list(enabled_themes())},
             "languages": i18n.languages(), "ui": b["ui"], "council_names": b["content"]["council"],
             "council_steps": b["content"].get("council_steps", {}),
             "questionnaire": i18n.questionnaire(lang, scoring.questionnaire()),
@@ -493,7 +493,7 @@ def admin_rerun(aid: str, x_admin_token: str | None = Header(None)):
 def admin_design(x_admin_token: str | None = Header(None)):
     _admin(x_admin_token)
     return {"theme": s.theme, "flow": s.flow_setting, "effective_flow": s.flow, "scale": s.scale_flow,
-            "partner": s.partner_brand, "display_brand": s.display_brand, "themes": [
+            "partner": s.partner_brand, "display_brand": s.display_brand, "enabled_themes": list(enabled_themes()), "themes": [
                 {"id": "deploysmart", "name": "DeploySmart", "about": "Navy and teal, the original look"},
                 {"id": "jv", "name": "DeploySmart × tok ai", "about": "Warm sand and cocoa, teal, bronze; mirrored flow"},
                 {"id": "st", "name": "SmartTasks × tok ai", "about": "SmartTasks desktop UI on tok ai's warm canvas; logo coral and blue"},

@@ -118,7 +118,7 @@ class Settings:
     # --- corporate identity: deploysmart (default) | jv (DeploySmart x tok ai, beige palette) | st (SmartTasks x tok ai:
     #     SmartTasks desktop UI on tok ai's warm canvas, SmartTasks logo coral + blue). The admin console can switch it at
     #     run time (data/ui_settings.json overrides DS_THEME / DS_LAYOUT_FLOW / DS_SCALE_FLOW / DS_PARTNER_BRAND).
-    theme: str = field(default_factory=lambda: _s("DS_THEME", "deploysmart").lower())
+    theme: str = field(default_factory=lambda: _s("DS_THEME", "tc").lower())
     partner_brand: str = field(default_factory=lambda: _s("DS_PARTNER_BRAND", ""))
     # layout flow: auto (jv -> mirrored rtl frame; deploysmart and st -> ltr) | ltr | rtl. Text direction always follows
     # the language; "auto" never mirrors st, so English pages keep 0..4 reading order, Next on the right.
@@ -243,6 +243,15 @@ TORK_THEMES = ("ta", "tb", "tc")      # TORK x DeploySmart x SmartTasks designs
 def default_partner(theme: str) -> str:
     return "TORK" if theme in TORK_THEMES else ("tok ai" if theme in ("jv", "st") else "")
 MIRRORED_THEMES = ("jv",)          # designs whose "auto" layout flow is the mirrored right-to-left frame
+def enabled_themes() -> tuple:
+    """Designs visitors and admins may use. All six stay registered in THEMES (their CSS, report and e-mail palettes are kept),
+    but only these are selectable. DS_THEMES_ENABLED: "tc" (default) | "tc,ta" | "all". Unknown names are ignored; empty -> tc."""
+    raw = _s("DS_THEMES_ENABLED", "tc").lower().replace(" ", "")
+    if raw in ("all", "*"):
+        return THEMES
+    return tuple(t for t in THEMES if t in raw.split(",")) or ("tc",)
+
+
 UI_KEYS = {"theme": THEMES, "flow_setting": ("auto", "ltr", "rtl"), "scale_flow": ("follow", "reading")}
 
 
@@ -255,17 +264,20 @@ def apply_ui_settings(s) -> dict:
     except (OSError, ValueError):
         d = {}
     for k, allowed in UI_KEYS.items():
+        allowed = enabled_themes() if k == "theme" else allowed
         if d.get(k) in allowed:
             setattr(s, k, d[k])
     if isinstance(d.get("partner_brand"), str) and len(d["partner_brand"]) <= 40:
         s.partner_brand = d["partner_brand"]
+    if s.theme not in enabled_themes():          # a disabled design (from DS_THEME or an old saved choice) never shows
+        s.theme = enabled_themes()[0]
     return d
 
 
 def save_ui_settings(s, theme: str, flow: str, scale: str, partner: str) -> dict:
     import json
     import re
-    if theme not in THEMES or flow not in UI_KEYS["flow_setting"] or scale not in UI_KEYS["scale_flow"]:
+    if theme not in enabled_themes() or flow not in UI_KEYS["flow_setting"] or scale not in UI_KEYS["scale_flow"]:
         raise ValueError("theme / flow / scale not allowed")
     partner = re.sub(r"[<>{}\"`]", "", partner or "").strip()[:40]
     d = {"theme": theme, "flow_setting": flow, "scale_flow": scale, "partner_brand": partner}
