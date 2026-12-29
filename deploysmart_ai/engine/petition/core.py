@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 
 DATA = Path(__file__).parent / "content"
-LANGS = ("en", "de")
+LANGS = ("en", "de", "fr", "es", "vi", "zh", "ar")            # en and de live in content.json, the others in content/i18n/<language>.json
 MAX_CONCERNS, MAX_NOTE = 4, 600
 EMAIL = re.compile(r"^[^@\s,;<>\"]{1,64}@[A-Za-z0-9.-]{1,250}\.[A-Za-z]{2,24}$")
 
@@ -20,8 +20,50 @@ class Invalid(ValueError):
 
 
 @lru_cache
+def extra(g: str) -> dict:
+    """Everything of one added language: wizard, letter, delivery pack, emails and the information page."""
+    return json.loads((DATA / "i18n" / f"{g}.json").read_text(encoding="utf-8"))
+
+
+@lru_cache
 def content() -> dict:
-    return json.loads((DATA / "content.json").read_text(encoding="utf-8"))
+    """All texts of all languages in one structure: {"en": ..., "de": ..., "fr": ...} wherever a text stands."""
+    c, site = (json.loads((DATA / n).read_text(encoding="utf-8")) for n in ("content.json", "site.json"))
+    for k in ("about", "scene", "home"):
+        c[k] = {g: site[g][k] for g in site}
+    for g in LANGS[2:]:
+        x = extra(g)
+        c["ui"][g] = {**{k: v for k, v in c["ui"]["en"].items() if k.startswith("ai_")}, **x["ui"]}      # the AI helper only understands English and German
+        c["letter"][g] = x["letter"]
+        for k in ("about", "scene", "home"):
+            c[k][g] = x[k]
+        for k, v in x["categories"].items():
+            c["categories"][k][g] = v
+        for s in c["segments"]:
+            s[g] = x["segments"][s["id"]]
+        for r in c["roles"]:
+            r[g], r["open"][g] = x["roles"][r["id"]]
+        for p in c["concerns"]:
+            p[g], p["ask"][g] = x["concerns"][p["id"]]
+            done = {}
+            for cat, w in p.get("for", {}).items():                      # kinds of company that share one wording need it only once
+                t = x["concerns"].get(f"{p['id']}@{cat}") or done[w["en"]]
+                done[w["en"]] = w[g], w["ask"][g] = t
+    return c
+
+
+def only(x, g: str):
+    """The same structure with English and one more language, so a visitor doesn't download seven."""
+    if isinstance(x, dict):
+        drop = {k for k in LANGS if k not in ("en", g)} if "en" in x else ()
+        return {k: only(v, g) for k, v in x.items() if k not in drop}
+    return [only(v, g) for v in x] if isinstance(x, (list, tuple)) else x
+
+
+def lang_for(country: str) -> str:
+    """The language a company is written to, by the country it is based in."""
+    by = {"de": "DE AT CH", "fr": "FR", "es": "ES MX AR CL CO PE", "vi": "VN", "zh": "CN", "ar": "AE BH EG JO KW MA OM QA SA TN"}
+    return next((g for g, cc in by.items() if country in cc.split()), "en")
 
 
 @lru_cache
@@ -46,7 +88,16 @@ def clean(v, n: int, multiline: bool = False) -> str:
 
 @lru_cache
 def solutions() -> dict:
-    return json.loads((DATA / "solutions.json").read_text(encoding="utf-8"))
+    s = json.loads((DATA / "solutions.json").read_text(encoding="utf-8"))
+    for g in LANGS[2:]:
+        x = extra(g)
+        for c in s["columns"]:
+            c[g] = x["columns"][c["id"]]
+        for i in s["items"]:
+            i[g] = x["items"][i["id"]]
+            if i["id"] in x["titles"]:
+                i["title"][g] = x["titles"][i["id"]]
+    return s
 
 
 @lru_cache
@@ -100,13 +151,13 @@ def compose(oem: dict, ch: dict) -> dict:
     t, why = _head(oem, g)
     role = next(r for r in c["roles"] if r["id"] == ch["role"])
     points = [f"- {wording(x, oem)['ask'][g]}" for x in c["concerns"] if x["id"] in ch["concerns"]]
-    parts = [t["salutation"].replace("{brand}", brand), f"{role['open'][g]} {why}", "\n".join([t["matters"], *points]), *_demand(t, oem)]
+    parts = [t["salutation"].replace("{brand}", brand), f"{role['open'][g]}{t.get('sp', ' ')}{why}", "\n".join([t["matters"], *points]), *_demand(t, oem)]
     names = [x["name"] for x in solutions()["items"] if x["id"] in ch["suggest"]] + ([ch["other"]] if ch["other"] else [])
     if names:
-        parts.append(t["suggest"].replace("{list}", ", ".join(names)))
+        parts.append(t["suggest"].replace("{list}", t.get("sep", ", ").join(names)))
     if "iaiso" in ch["suggest"]:                                 # whoever recommends IAIso also passes on its real status
         gap = t["gap_for"].get(oem["id"]) or t["gap_cat"].get(oem["category"]) or t["gap"].replace("{thing}", t["thing"].get(oem["category"], t["thing"]["default"]))
-        parts.append(f"{t['iaiso']} {gap} {t['links']}")
+        parts.append(t.get("sp", " ").join((t["iaiso"], gap, t["links"])))
     if ch["note"]:
         parts.append(f"{t['note_title']}\n{ch['note']}")
     who = ", ".join(x for x in (ch["place"], countries()[ch["country"]][g] if ch["country"] else "") if x)

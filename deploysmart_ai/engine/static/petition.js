@@ -5,26 +5,26 @@
   const word = (c, oem) => (c.for || {})[oem.category] || c;                      // the same point, worded for this kind of company
   function compose(D, oem, ch) {
     const g = ch.lang, t = D.letter[g], b = s => s.split("{brand}").join(oem.brand), pick = m => m[oem.category] || m.default, say = k => (t.for[oem.category] || {})[k] || t[k];
-    const parts = [b(t.salutation), `${D.roles.find(r => r.id === ch.role).open[g]} ${pick(t.why)}`,
+    const parts = [b(t.salutation), `${D.roles.find(r => r.id === ch.role).open[g]}${t.sp ?? " "}${pick(t.why)}`,
       [t.matters, ...D.concerns.filter(c => ch.concerns.includes(c.id)).map(c => `- ${word(c, oem).ask[g]}`)].join("\n"),
       [say("proposal"), ...say("pillars").map(p => `- ${p}`)].join("\n"), [t.asks_title, ...say("asks").map((a, i) => `${i + 1}. ${a}`)].join("\n")];
     const names = [...D.solutions.items.filter(x => ch.suggest.includes(x.id)).map(x => x.name), ...(ch.other ? [ch.other] : [])];
-    if (names.length) parts.push(t.suggest.split("{list}").join(names.join(", ")));
-    if (ch.suggest.includes("iaiso")) parts.push(`${t.iaiso} ${t.gap_for[oem.id] || t.gap_cat[oem.category] || t.gap.replace("{thing}", pick(t.thing))} ${t.links}`);
+    if (names.length) parts.push(t.suggest.split("{list}").join(names.join(t.sep ?? ", ")));
+    if (ch.suggest.includes("iaiso")) parts.push([t.iaiso, t.gap_for[oem.id] || t.gap_cat[oem.category] || t.gap.replace("{thing}", pick(t.thing)), t.links].join(t.sp ?? " "));
     if (ch.note) parts.push(`${t.note_title}\n${ch.note}`);
     parts.push(t.close, [t.sign, ch.name, [ch.place, ch.country ? D.countries[ch.country][g] : ""].filter(Boolean).join(", ")].filter(Boolean).join("\n"));
     return { subject: b(say("subject")), body: parts.join("\n\n") };
   }
   if (typeof module !== "undefined") { module.exports = { compose }; return; }
 
-  const demo = G.PETITION_DEMO, app = document.getElementById("p-app"), live = document.getElementById("p-live");
+  const P = G.PetitionLang, demo = G.PETITION_DEMO, app = document.getElementById("p-app"), live = document.getElementById("p-live");
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = q => app.querySelector(q), $$ = q => [...app.querySelectorAll(q)];
-  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-  const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[^a-z0-9&+]+/g, " ").trim();
+  const fold = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ß/g, "ss").replace(/đ/g, "d").replace(/[^\p{L}\p{N}&+]+/gu, " ").trim();
   const ask = new URLSearchParams(location.search);
+  const ERRORS = ["enter a valid email address", "enter your name", "tick the first box to sign", "too many requests - please try again later", "the confirmation email could not be sent - please try again later", "choose a country from the list"];
   let D, L, step = 0, worker = null, ai = "ask", aiMsg = "", sent = false;
-  const S = { oem: ask.get("maker") || "", role: "", concerns: null, suggest: [], other: "", note: "", name: "", place: "", country: "", email: "", consent: false, share: false, updates: false };
+  const S = { oem: ask.get("maker") || "", role: "", concerns: null, suggest: [], other: "", note: "", name: "", place: "", country: "", send: "", email: "", consent: false, share: false, updates: false };
   const T = (k, p) => { let v = D.ui[L][k] ?? k; for (const [a, b] of Object.entries(p || {})) v = v.split(`{${a}}`).join(b); return v; };
   const oem = () => D.oems.find(o => o.id === S.oem);
   const say = m => { live.textContent = ""; setTimeout(() => { live.textContent = m; }, 30); };
@@ -39,7 +39,8 @@
     return j;
   }
   const payload = () => ({ oem: S.oem, role: S.role, concerns: S.concerns, suggest: S.suggest, other: S.other.trim(), note: S.note.trim(), name: S.name.trim(), place: S.place.trim(), country: S.country, lang: L });
-  const letter = () => compose(D, oem(), payload());
+  const letter = l => compose(D, oem(), { ...payload(), lang: l || L });
+  const reason = e => { const i = ERRORS.indexOf(e.message); return i < 0 ? e.message : D.ui[L].errors[i]; };      // the server answers in English
 
   /* ---------------------------------------------------------------- combobox: type, arrow keys, Enter, or browser autofill */
   function combo(input, items, onPick, max = 8) {
@@ -73,8 +74,8 @@
 
   /* ---------------------------------------------------------------- frame */
   function draw(focus) {
-    document.documentElement.lang = L; document.title = T("title");
-    document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === L));
+    P.show(L); document.title = T("title");
+    const about = document.getElementById("p-aboutlink"); if (about) about.textContent = T("about");
     app.innerHTML = `${step === 0 ? `<div class="p-intro"><h1>${esc(T("title"))}</h1><p>${esc(T("lead"))}</p></div>` : ""}${demo ? `<p class="p-band">${esc(T("demo"))}</p>` : ""}
       <ol class="p-panel">${D.ui[L].steps.map((n, i) => `<li class="${i < step ? "done" : i === step ? "on" : ""}" ${i === step ? 'aria-current="step"' : ""}>${i < step ? `<button type="button" data-goto="${i}">${esc(n)}</button>` : esc(n)}</li>`).join("")}</ol>
       <section class="p-body"></section>${compare()}
@@ -97,9 +98,9 @@
 
   /* ---------------------------------------------------------------- comparison */
   function compare() {
-    const C = D.solutions, day = new Date(`${C.checked}T12:00:00`).toLocaleDateString(L === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const C = D.solutions, day = P.day(C.checked, L);
     return `<details class="p-cmp" id="p-compare"><summary>${esc(T("cmp_t"))}</summary><p>${esc(T("cmp_p", { d: day }))}</p>
-      <div class="p-scroll" tabindex="0" role="region" aria-label="${esc(T("cmp_t"))}"><table><thead><tr><td></td>${C.columns.map(c => `<th scope="col">${esc(c[L])}</th>`).join("")}</tr></thead><tbody>${C.items.map(x => `<tr><th scope="row">${esc(x.name)}<small>${esc(x[L])}. <a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(T("source"))}<span class="p-sr"> ${esc(x.name)}</span></a></small></th>${C.columns.map(c => `<td class="${x[c.id]}">${esc(T(x[c.id]))}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p>${esc(T("cmp_who"))}</p></details>`;
+      <div class="p-scroll" tabindex="0" role="region" aria-label="${esc(T("cmp_t"))}"><table><thead><tr><td></td>${C.columns.map(c => `<th scope="col">${esc(c[L])}</th>`).join("")}</tr></thead><tbody>${C.items.map(x => `<tr><th scope="row">${esc(x.title?.[L] || x.name)}<small>${esc(x[L])}. <a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">${esc(T("source"))}<span class="p-sr"> ${esc(x.name)}</span></a></small></th>${C.columns.map(c => `<td class="${x[c.id]}">${esc(T(x[c.id]))}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p>${esc(T("cmp_who"))}</p></details>`;
   }
 
   /* ---------------------------------------------------------------- 1 maker: one field, or one tap */
@@ -112,12 +113,12 @@
       <div class="p-field"><input id="p-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="${esc(T("s1"))}" aria-describedby="p-h1" placeholder="${esc(T("search", { n: D.oems.length }))}"></div>
       <div id="p-none"></div><div class="p-segs">${rows.map(([n, l]) => `<div><p class="p-sub">${esc(n)}</p><div class="p-chips">${l.map(o => `<button type="button" data-oem="${o.id}">${esc(o.brand)}</button>`).join("")}</div></div>`).join("")}</div>`;
     const q = $("#p-q");
-    combo(q, D.oems.map(o => ({ id: o.id, label: o.brand, sub: o.count ? T("count", { n: o.count }) : D.categories[o.category][L], keys: [fold(o.brand), fold(o.platform || "-"), fold(o.website.split(".")[0])], more: fold(`${D.categories[o.category].en} ${D.categories[o.category].de} ${D.categories[o.category].words}`) })).sort((a, b) => known(b.id) - known(a.id) || a.label.localeCompare(b.label)),
+    combo(q, D.oems.map(o => ({ id: o.id, label: o.brand, sub: o.count ? T("count", { n: o.count }) : D.categories[o.category][L], keys: [fold(o.brand), fold(o.platform || "-"), fold(o.website.split(".")[0])], more: fold(Object.values(D.categories[o.category]).join(" ")) })).sort((a, b) => known(b.id) - known(a.id) || a.label.localeCompare(b.label)),
       (h, typing) => { if (h && !typing) { choose(h.id); go(1); } }, 40);
     q.addEventListener("input", () => {
       const f = fold(q.value), any = !f || !$("#p-q-list").hidden || D.oems.some(o => [o.brand, o.platform, o.website].some(x => fold(x || "").includes(f)));
       $("#p-none").innerHTML = any ? "" : `<p>${esc(T("none", { q: q.value.trim() }))}</p><button type="button" class="p-small" id="p-add">${esc(T("add"))}</button>`;
-      const add = $("#p-add"); if (add) add.onclick = async () => { add.disabled = true; try { await post("/api/petition/suggest", { brand: q.value }); $("#p-none").textContent = T("added"); say(T("added")); } catch (e) { say(T("err", { e: e.message })); add.disabled = false; } };
+      const add = $("#p-add"); if (add) add.onclick = async () => { add.disabled = true; try { await post("/api/petition/suggest", { brand: q.value }); $("#p-none").textContent = T("added"); say(T("added")); } catch (e) { say(T("err", { e: reason(e) })); add.disabled = false; } };
     });
     $$("[data-oem]").forEach(b => { b.onclick = () => { choose(b.dataset.oem); go(1); }; });
   }
@@ -125,7 +126,7 @@
   /* ---------------------------------------------------------------- 2 what matters: sensible ticks, everything can be changed */
   function s2(el) {
     const roles = D.roles.filter(suits), sol = D.solutions.items.filter(fits);
-    el.innerHTML = `<h2>${esc(T("s2"))}</h2><p class="p-help">${esc(T("s2_help"))}</p>${D.ai && ai !== "no" ? '<div class="p-ai"></div>' : ""}
+    el.innerHTML = `<h2>${esc(T("s2"))}</h2><p class="p-help">${esc(T("s2_help"))}</p>${D.ai && ["en", "de"].includes(L) && ai !== "no" ? '<div class="p-ai"></div>' : ""}
       <fieldset class="p-list two"><legend class="p-sr">${esc(T("s2"))}</legend>${points().map(c => `<label class="p-pick"><input type="checkbox" name="c" value="${c.id}" ${S.concerns.includes(c.id) ? "checked" : ""}><span>${esc(word(c, oem())[L])}</span></label>`).join("")}</fieldset>
       <div class="p-role"><label for="p-role">${esc(T("you"))}</label><select id="p-role">${roles.map(r => `<option value="${r.id}" ${r.id === S.role ? "selected" : ""}>${esc(r[L])}</option>`).join("")}</select></div>
       <details class="p-sug" ${S.suggest.length || S.other ? "open" : ""}><summary>${esc(T("suggest_t"))}</summary><p class="p-help">${esc(T("suggest_p"))} <button type="button" class="p-link" data-cmp>${esc(T("compare"))}</button></p>
@@ -191,19 +192,20 @@
       <div><label class="f" for="p-place">${esc(T("place"))}</label><input id="p-place" name="city" data-k="place" autocomplete="address-level2" maxlength="60" enterkeyhint="done"></div></div>
       ${D.signing ? `<div class="p-hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>${chk("consent", T("c_sign", { brand: b, age: D.min_age }), 1)}${chk("share", T("c_share", { brand: b }))}${chk("updates", T("c_updates"))}
       <p class="p-err" role="alert"></p><button class="btn p-main">${esc(T("sign_b"))}</button><p class="p-help" style="margin:10px 0 0">${esc(T("typed"))} ${esc(T("sign_p", { brand: b, n: D.send_from }))}</p>` : `<p class="p-help">${esc(T("sign_closed"))}</p>`}</form>
-      <div class="p-self"><h3>${esc(T("or"))}</h3><p class="p-help">${esc(T("self_p"))}</p><div class="p-acts"><button type="button" class="p-small" data-copy>${esc(T("copy"))}</button>${demo ? "" : `<button type="button" class="p-small" data-pdf>${esc(T("pdf"))}</button><button type="button" class="p-small" data-mail>${esc(T("mail"))}</button>`}${oem().website ? `<a class="p-small" target="_blank" rel="noopener noreferrer" href="https://${encodeURI(oem().website)}">${esc(T("site", { brand: b }))}</a>` : ""}</div><p class="p-err" role="alert" data-e2></p></div>
+      <div class="p-self"><h3>${esc(T("or"))}</h3><p class="p-help">${esc(T("self_p"))}</p>${L === "en" ? "" : `<div class="p-role"><label for="p-send">${esc(T("letter_lang"))}</label><select id="p-send">${[L, "en"].map(l => `<option value="${l}" ${l === (S.send || L) ? "selected" : ""}>${P.NAMES[l]}</option>`).join("")}</select></div>`}<div class="p-acts"><button type="button" class="p-small" data-copy>${esc(T("copy"))}</button>${demo ? "" : `<button type="button" class="p-small" data-pdf>${esc(T("pdf"))}</button><button type="button" class="p-small" data-mail>${esc(T("mail"))}</button>`}${oem().website ? `<a class="p-small" target="_blank" rel="noopener noreferrer" href="https://${encodeURI(oem().website)}">${esc(T("site", { brand: b }))}</a>` : ""}</div><p class="p-err" role="alert" data-e2></p></div>
       <div class="p-nav"><button type="button" class="btn btn-ghost" data-back>${esc(T("back"))}</button></div>`}`;
     const re = $("[data-restart]"); if (re) { re.onclick = () => { Object.assign(S, { oem: "", concerns: null, role: "", suggest: [], other: "", note: "", consent: false }); sent = false; go(0); }; return; }      // name, email and country stay for the next one
     const show = () => { const x = letter(); $(".p-letter").innerHTML = `<b>${esc(x.subject)}</b>${esc(x.body)}`; };
     $$("[data-k]").forEach(i => { i.value = S[i.dataset.k]; i.oninput = i.onchange = () => { S[i.dataset.k] = i.value; show(); }; });
-    combo($("#p-country"), Object.entries(D.countries).map(([id, n]) => ({ id, label: n[L], keys: [...new Set([fold(n[L]), fold(n.en), fold(n.de), id.toLowerCase()])] })).sort((a, z) => a.label.localeCompare(z.label, L)), h => { S.country = h ? h.id : ""; show(); });
+    combo($("#p-country"), Object.entries(D.countries).map(([id, n]) => ({ id, label: n[L], keys: [...new Set([...Object.values(n).map(fold), id.toLowerCase()])] })).sort((a, z) => a.label.localeCompare(z.label, L)), h => { S.country = h ? h.id : ""; show(); });
     show(); $("[data-back]").onclick = () => go(1);
-    const e2 = e => { $("[data-e2]").textContent = T("err", { e: e.message }); };
-    $("[data-copy]").onclick = async ev => { const btn = ev.currentTarget, x = letter(); try { await navigator.clipboard.writeText(`${x.subject}\n\n${x.body}`); btn.textContent = T("copied"); say(T("copied")); setTimeout(() => { btn.textContent = T("copy"); }, 1800); } catch (e) { e2(e); } };
-    const mail = $("[data-mail]"); if (mail) mail.onclick = () => { const x = letter(); location.href = `mailto:?subject=${encodeURIComponent(x.subject)}&body=${encodeURIComponent(x.body.replace(/\n/g, "\r\n"))}`; };
+    const send = $("#p-send"); if (send) send.onchange = () => { S.send = send.value; };      // for companies that don't read this language; signatures always use the language that was read
+    const e2 = e => { $("[data-e2]").textContent = T("err", { e: reason(e) }); };
+    $("[data-copy]").onclick = async ev => { const btn = ev.currentTarget, x = letter(S.send); try { await navigator.clipboard.writeText(`${x.subject}\n\n${x.body}`); btn.textContent = T("copied"); say(T("copied")); setTimeout(() => { btn.textContent = T("copy"); }, 1800); } catch (e) { e2(e); } };
+    const mail = $("[data-mail]"); if (mail) mail.onclick = () => { const x = letter(S.send); location.href = `mailto:?subject=${encodeURIComponent(x.subject)}&body=${encodeURIComponent(x.body.replace(/\n/g, "\r\n"))}`; };
     const pdf = $("[data-pdf]");
     if (pdf) pdf.onclick = async () => { pdf.disabled = true; try {
-      const r = await fetch("/api/petition/letter.pdf", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
+      const r = await fetch("/api/petition/letter.pdf", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload(), lang: S.send || L }) });
       if (!r.ok) throw new Error((await r.json()).error);
       const u = URL.createObjectURL(await r.blob()); Object.assign(document.createElement("a"), { href: u, download: `request-${S.oem}.pdf` }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
     } catch (e) { e2(e); } pdf.disabled = false; };
@@ -216,7 +218,7 @@
       if ($("#p-country").value.trim() && !S.country) { err.textContent = T("choose_c"); $("#p-country").focus(); return; }
       btn.disabled = true;
       try { await post("/api/petition/sign", { ...payload(), email: S.email.trim(), consent: S.consent, share: S.share, updates: S.updates, website: f.website.value }); sent = true; draw(true); say(T("sent_t")); }
-      catch (e) { err.textContent = T("err", { e: e.message }); btn.disabled = false; const bad = !S.name.trim() ? "#p-name" : !m.checkValidity() || !m.value ? "#p-mail" : !S.consent ? "[data-c=consent]" : ""; if (bad) $(bad).focus(); } };
+      catch (e) { err.textContent = T("err", { e: reason(e) }); btn.disabled = false; const bad = !S.name.trim() ? "#p-name" : !m.checkValidity() || !m.value ? "#p-mail" : !S.consent ? "[data-c=consent]" : ""; if (bad) $(bad).focus(); } };
   }
 
   /* ---------------------------------------------------------------- links from emails: a click is needed, so mail scanners can't confirm */
@@ -227,13 +229,14 @@
   }
 
   async function start() {
-    const want = ask.get("lang") || store.get("ds.lang") || navigator.language || "en"; L = want.slice(0, 2) === "de" ? "de" : "en";
+    L = P.pick();
     if (demo) D = demo;
     else {
-      const [b, c] = await Promise.all([fetch("/api/petition/bundle").then(r => r.json()), fetch("/api/config").then(r => r.json()).catch(() => ({}))]);
+      const [b, c] = await Promise.all([P.load(L), fetch("/api/config").then(r => r.json()).catch(() => ({}))]);
       D = b; if (c.theme) document.documentElement.dataset.theme = c.theme.id; if (c.brand) document.getElementById("p-brand").textContent = c.brand;
     }
-    document.querySelectorAll("[data-lang]").forEach(b => { b.onclick = () => { L = b.dataset.lang; store.set("ds.lang", L); if (D.enabled) draw(); }; });
+    P.menu(L, async l => { try { if (!D.ui[l]) D = await P.load(l); } catch { P.show(L); return; } L = l; S.send = ""; if (D.enabled) draw(); });
+    P.show(L);
     const m = /^#(confirm|withdraw)=([\w-]{20,60})$/.exec(location.hash);
     if (!D.enabled && !m) { app.innerHTML = `<h1 style="font-size:32px">${esc(D.ui[L].closed)}</h1>`; return; }
     if (m) { if (!D.ui[L].confirm_t) { app.textContent = D.ui[L].closed; return; } return link(m[1], m[2]); }

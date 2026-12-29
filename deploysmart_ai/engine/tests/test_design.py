@@ -29,11 +29,14 @@ def test_st_css_has_every_jv_rule_and_the_logo_colours():
     css = (Path(__file__).resolve().parents[1] / "static" / "theme.css").read_text()
     jv = {l.split("{")[0].replace('[data-theme="jv"]', "") for l in css.splitlines() if l.startswith('[data-theme="jv"]')}
     st = {l.split("{")[0].replace('[data-theme="st"]', "") for l in css.splitlines() if l.startswith('[data-theme="st"]')}
-    own_mark = {" .logo svg path", " .logo svg rect"}                 # "st" shows the SmartTasks mark instead
-    assert jv - st - own_mark == set(), jv - st                       # nothing of the JV CI is forgotten in the mashup
+    assert jv - st == set(), jv - st                       # nothing of the JV CI is forgotten in the mashup
     assert "#E5484D" in css and "#2563EB" in css                      # SmartTasks logo coral + blue
     html = (Path(__file__).resolve().parents[1] / "static" / "index.html").read_text()
-    assert 'class="mark-st"' in html and 'class="mark-ds"' in html
+    static = Path(__file__).resolve().parents[1] / "static"
+    for page in ("index.html", "petition.html", "petition-about.html", "rma.html"):              # one brand logo on every page and in every design
+        html = (static / page).read_text()
+        assert '<img class="mark" src="/static/brand/smart-logo.svg"' in html and 'rel="icon" type="image/svg+xml" href="/static/brand/smart-logo.svg"' in html, page
+    assert not any("mark-ds" in f.read_text() or "mark-st" in f.read_text() for f in [*static.glob("*.css"), *static.glob("*.html")])
 
 
 def test_design_switch_is_live_and_validated(client, tmp_path):

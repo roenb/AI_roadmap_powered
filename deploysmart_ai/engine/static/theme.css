@@ -6,7 +6,6 @@
    3. data-flow="rtl": mirrored layout flow (navigation, rails, progress, card order, roadmap) for the JV CI, also
       when the text itself is left-to-right. Text direction always follows the language (dir attribute). */
 
-.logo .mark-st{display:none}
 :root{--viz-a:#5EEAD4;--viz-b:#818CF8;--viz-c:#6366F1;--viz-fill:rgba(20,184,166,.22);--ph1:#6366F1;--ph2:#0EA5E9;--ph3:#14B8A6;--ph4:#22C55E;--track:rgba(255,255,255,.1);--ink-strong:#fff;--line-strong:#334a70;--field-line:94,234,212;--field-dot:165,180,252;--field-alpha:.22;
   --tip-bg:#0F2547;--tip-ink:#E6EDF7;--on-accent:#04211d}
 select option,select optgroup{background:var(--navy);color:var(--ink)}
@@ -23,8 +22,6 @@ select option:checked{background:#12345F;color:#fff}
 [data-theme="jv"] body{background:radial-gradient(1100px 650px at 85% -10%,#E9DCC6 0%,transparent 60%),
   radial-gradient(900px 600px at -10% 35%,#EFE3CF 0%,transparent 55%),var(--deep);color:var(--ink)}
 [data-theme="jv"] header.top{background:rgba(244,236,223,.86);border-bottom:1px solid var(--line)}
-[data-theme="jv"] .logo svg rect{fill:#3B2F22;stroke:#3B2F22}
-[data-theme="jv"] .logo svg path{stroke:#E8D3A9}
 [data-theme="jv"] #brand{color:var(--ink)}
 #brand .x{margin-inline:8px;color:var(--muted);font-weight:400}
 #brand .partner{font-weight:800;letter-spacing:.2px}
@@ -88,8 +85,6 @@ select option:checked{background:#12345F;color:#fff}
 [data-theme="st"] body{background:radial-gradient(1100px 650px at 85% -10%,#FBE6E8 0%,transparent 60%),
   radial-gradient(900px 600px at -10% 35%,#E8EEFD 0%,transparent 55%),var(--deep);color:var(--ink)}
 [data-theme="st"] header.top{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
-[data-theme="st"] .logo .mark-ds rect{fill:#1F2433;stroke:#1F2433}
-[data-theme="st"] .logo .mark-ds path{stroke:#FFFFFF}
 [data-theme="st"] #brand{color:var(--ink)}
 #brand .x{margin-inline:8px;color:var(--muted);font-weight:400}
 #brand .partner{font-weight:800;letter-spacing:.2px}
@@ -148,8 +143,6 @@ select option:checked{background:#12345F;color:#fff}
 [data-theme="st"] #brand .partner{color:#8A5E1E}
 [data-theme="st"]{--viz-a:#2563EB;--viz-b:#E5484D;--viz-c:#4F46E5;--viz-fill:rgba(37,99,235,.13);--ph1:#E5484D;--ph2:#4F46E5;--ph3:#2563EB;--ph4:#15803D}
 [data-theme="jv"]{--viz-a:#0F766E;--viz-b:#A8742A;--viz-c:#7A5C30;--viz-fill:rgba(15,118,110,.16);--ph1:#7A5C30;--ph2:#0F766E;--ph3:#9A6A12;--ph4:#2F7D46}
-[data-theme="st"] .logo .mark-ds{display:none}
-[data-theme="st"] .logo .mark-st{display:block}
 [data-theme="st"] .card{background:#FFFFFF;border:1px solid var(--line);box-shadow:0 1px 2px rgba(31,36,51,.05),0 8px 24px rgba(31,36,51,.04)}
 [data-theme="st"] .grad{background:linear-gradient(100deg,#E5484D 5%,#4F46E5 50%,#2563EB 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme="st"][dir="rtl"] .grad{background:linear-gradient(260deg,#E5484D 5%,#4F46E5 50%,#2563EB 95%);-webkit-background-clip:text;background-clip:text}

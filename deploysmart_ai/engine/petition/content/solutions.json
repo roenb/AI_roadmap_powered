@@ -276,7 +276,7 @@
   },
   {
    "id": "router-parental",
-   "name": "Built-in parental controls",
+   "name": "Built-in parental controls", "title": {"en": "Built-in parental controls", "de": "Eingebaute Kindersicherung"},
    "en": "On many routers, one website at a time",
    "de": "In vielen Routern, eine Website nach der anderen",
    "home": "yes",

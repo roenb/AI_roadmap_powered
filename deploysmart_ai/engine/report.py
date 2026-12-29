@@ -75,34 +75,17 @@ THEMES = {
                PHASES=("#A5562A", "#4F46E5", "#1D4ED8", "#15803D"), COVER_BG="#141A1E", COVER_INK="#FFFFFF",
                COVER_SUB="#9AA6B2", COVER_TRACK="#2A333A", CHROME_ACCENT="#CB7443", CHROME_INK="#FFFFFF", MARK=True, TORK=True),
 }
-MARK = False            # draw the SmartTasks logo mark (theme "st")
+MARK = False            # draw the Smart logo (themes st, ta, tb, tc)
 TORK = False            # draw the TORK icon (themes ta, tb, tc)
 
 
 def _mark(c, x: float, y: float, r: float) -> None:
-    """SmartTasks logo mark: coral and blue halves of a circle with a white S; slate outline."""
-    c.saveState()
-    c.setFillColor(colors.HexColor("#E5484D"))
-    c.wedge(x - r, y - r, x + r, y + r, 90, 180, stroke=0, fill=1)
-    c.setFillColor(colors.HexColor("#2563EB"))
-    c.wedge(x - r, y - r, x + r, y + r, 270, 180, stroke=0, fill=1)
-    c.setStrokeColor(colors.HexColor("#1F2433"))
-    c.setLineWidth(r * 0.08)
-    c.circle(x, y, r, stroke=1, fill=0)
-    k = r / 14.5
-    c.setStrokeColor(colors.white)
-    c.setLineWidth(2.6 * k)
-    c.setLineCap(1)
-    p = c.beginPath()
-    px = lambda u: x + (u - 16) * k  # noqa: E731
-    py = lambda v: y - (v - 16) * k  # noqa: E731
-    p.moveTo(px(21.5), py(9.6))
-    p.curveTo(px(19.8), py(7.7), px(15.1), py(7.3), px(13.9), py(10.0))
-    p.curveTo(px(12.6), py(12.9), px(16.5), py(14.2), px(18.7), py(15.2))
-    p.curveTo(px(21.2), py(16.3), px(22.0), py(19.3), px(19.3), py(21.1))
-    p.curveTo(px(17.1), py(22.6), px(13.3), py(21.9), px(11.3), py(19.7))
-    c.drawPath(p, stroke=1, fill=0)
-    c.restoreState()
+    """The Smart logo (transparent PNG), centred on (x, y) with radius r."""
+    try:
+        p = FONT_DIR.parent / "static" / "brand" / "smart-logo.png"
+        c.drawImage(str(p), x - r, y - r, width=2 * r, height=2 * r, mask="auto", preserveAspectRatio=True)
+    except Exception:  # noqa: BLE001 - a missing logo never blocks a report
+        pass
 
 
 def _tork(c, x: float, y: float, h: float, right: bool = False) -> None:
