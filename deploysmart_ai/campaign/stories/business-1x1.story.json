@@ -1,0 +1,94 @@
+{
+ "schema": "hitl_storyboard/1",
+ "id": "business-1x1",
+ "title": "AI controls for the networks and servers you run",
+ "width": 1080,
+ "height": 1080,
+ "music": "short",
+ "music_gain_db": -13,
+ "checks": [],
+ "beats": [
+  {
+   "kind": "hook",
+   "look": "places",
+   "on_screen": "AI agents use every\nlayer you run.",
+   "voiceover": "AI agents now act through your switches, your servers and your hosting.",
+   "seconds": "auto",
+   "transition": "none",
+   "visual": "Requests run from devices through a router, lights on",
+   "sound_query": ""
+  },
+  {
+   "kind": "question",
+   "look": "coverage",
+   "on_screen": "Which devices?\nWhich sites?",
+   "voiceover": "Can you show which devices use AI, and which agents reach your sites?",
+   "seconds": "auto",
+   "transition": "fade",
+   "visual": "Each device gets a tag as it connects",
+   "sound_query": ""
+  },
+  {
+   "kind": "point",
+   "look": "measure",
+   "on_screen": "Can you prove\nthe policy held?",
+   "voiceover": "Can you prove your policy held, on every one of them?",
+   "seconds": "auto",
+   "transition": "slideleft",
+   "visual": "A record fills up, line by line",
+   "sound_query": "",
+   "rows": [
+    [
+     "Core switch",
+     "allowed",
+     "mint"
+    ],
+    [
+     "Web server",
+     "allowed",
+     "mint"
+    ],
+    [
+     "Agent 12",
+     "paused",
+     "amber"
+    ],
+    [
+     "Camera",
+     "blocked",
+     "red"
+    ]
+   ]
+  },
+  {
+   "kind": "proof",
+   "look": "pieces",
+   "on_screen": "The pieces exist.\nNot in one place.",
+   "voiceover": "Tools exist for parts of this. We compared fourteen of them, side by side.",
+   "seconds": "auto",
+   "transition": "fade",
+   "visual": "Six tiles, some filled, some empty",
+   "sound_query": ""
+  },
+  {
+   "kind": "ask",
+   "look": "form",
+   "on_screen": "Ask your vendor.\nAsk your host.",
+   "voiceover": "Ask your vendors, and your hosting company, for coverage, measurement and containment.",
+   "seconds": "auto",
+   "transition": "wipeleft",
+   "visual": "A request form fills in",
+   "sound_query": ""
+  },
+  {
+   "kind": "end",
+   "look": "rackend",
+   "on_screen": "Ask for\nAI controls.",
+   "voiceover": "It starts with a request.",
+   "seconds": "auto",
+   "transition": "fade",
+   "visual": "The router with every light green, and the link",
+   "sound_query": ""
+  }
+ ]
+}

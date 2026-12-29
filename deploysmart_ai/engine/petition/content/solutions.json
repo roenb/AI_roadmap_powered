@@ -1,0 +1,302 @@
+{
+ "schema": "iaiso.petition.solutions/1",
+ "checked": "2026-12-29",
+ "columns": [
+  {
+   "id": "home",
+   "en": "Home network",
+   "de": "Heimnetz"
+  },
+  {
+   "id": "biz",
+   "en": "Business network",
+   "de": "Firmennetz"
+  },
+  {
+   "id": "host",
+   "en": "Hosted sites and servers",
+   "de": "Gehostete Websites und Server"
+  },
+  {
+   "id": "see",
+   "en": "Shows AI use",
+   "de": "Zeigt KI-Nutzung"
+  },
+  {
+   "id": "limit",
+   "en": "Limits AI services",
+   "de": "Begrenzt KI-Dienste"
+  },
+  {
+   "id": "agent",
+   "en": "Limits what an AI agent does",
+   "de": "Begrenzt, was ein KI-Agent tut"
+  },
+  {
+   "id": "log",
+   "en": "Record that shows tampering",
+   "de": "Protokoll, das Manipulation zeigt"
+  },
+  {
+   "id": "open",
+   "en": "Open source",
+   "de": "Quelloffen"
+  }
+ ],
+ "items": [
+  {
+   "id": "adguard-home",
+   "name": "AdGuard Home",
+   "en": "Network filter you run yourself",
+   "de": "Netzwerkfilter zum Selbstbetreiben",
+   "home": "yes",
+   "see": "yes",
+   "limit": "yes",
+   "agent": "no",
+   "log": "no",
+   "open": "yes",
+   "source": "https://ivanmisic.net/blog/tech/adguard-home-network-wide-ad-blocking",
+   "biz": "part",
+   "host": "no",
+   "makers": []
+  },
+  {
+   "id": "aws-agentcore",
+   "name": "Amazon Bedrock AgentCore Policy",
+   "makers": [
+    "aws",
+    "amazon-eero"
+   ],
+   "en": "Rules for the actions of agents on AWS",
+   "de": "Regeln für die Aktionen von Agenten auf AWS",
+   "home": "no",
+   "biz": "no",
+   "host": "part",
+   "see": "no",
+   "limit": "no",
+   "agent": "yes",
+   "log": "no",
+   "open": "no",
+   "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"
+  },
+  {
+   "id": "cisco-ai-access",
+   "name": "Cisco AI Defense",
+   "makers": [
+    "cisco",
+    "cisco-meraki"
+   ],
+   "en": "Finds and controls AI apps and agents in companies",
+   "de": "Findet und steuert KI-Apps und Agenten in Unternehmen",
+   "home": "no",
+   "biz": "yes",
+   "host": "part",
+   "see": "yes",
+   "limit": "yes",
+   "agent": "yes",
+   "log": "no",
+   "open": "no",
+   "source": "https://cisco.com/c/en/us/products/collateral/security/ai-defense/ai-defense-ds.html"
+  },
+  {
+   "id": "cloudflare-crawl",
+   "name": "Cloudflare AI Crawl Control",
+   "makers": [
+    "cloudflare"
+   ],
+   "en": "Shows and blocks AI crawlers on websites",
+   "de": "Zeigt und sperrt KI-Crawler auf Websites",
+   "home": "no",
+   "biz": "no",
+   "host": "yes",
+   "see": "yes",
+   "limit": "yes",
+   "agent": "no",
+   "log": "no",
+   "open": "no",
+   "source": "https://developers.cloudflare.com/ai-crawl-control/"
+  },
+  {
+   "id": "cloudflare-one",
+   "name": "Cloudflare One",
+   "en": "Cloud security for companies",
+   "de": "Cloud-Sicherheit für Unternehmen",
+   "home": "no",
+   "see": "yes",
+   "limit": "yes",
+   "agent": "no",
+   "log": "no",
+   "open": "no",
+   "source": "https://blog.cloudflare.com/shadow-ai-analytics/",
+   "biz": "yes",
+   "host": "no",
+   "makers": [
+    "cloudflare"
+   ]
+  },
+  {
+   "id": "control-d",
+   "name": "Control D",
+   "en": "DNS filter with an AI category",
+   "de": "DNS-Filter mit KI-Kategorie",
+   "home": "yes",
+   "see": "part",
+   "limit": "yes",
+   "agent": "no",
+   "log": "no",
+   "open": "no",
+   "source": "https://controld.com/free-dns",
+   "biz": "yes",
+   "host": "no",
+   "makers": []
+  },
+  {
+   "id": "dnsfilter",
+   "name": "DNSFilter",
+   "en": "DNS filter for organisations, with a generative AI category",
+   "de": "DNS-Filter für Organisationen mit Kategorie für generative KI",
+   "home": "no",
+   "see": "part",
+   "limit": "yes",
+   "agent": "no",
+   "log": "no",
+   "open": "no",
+   "source": "https://www.dnsfilter.com/newsroom/companies-blocking-gen-ai-tools",
+   "biz": "yes",
+   "host": "no",
+   "makers": []
+  },
+  {
+   "id": "fortigate",
+   "name": "Fortinet FortiGate",
+   "en": "Business firewall with a generative AI category",
+   "de": "Unternehmens-Firewall mit Kategorie für generative KI",
+   "home": "no",
+   "see": "yes",
+   "limit": "yes",
+   "agent": "part",
+   "log": "no",
+   "open": "no",
+   "source": "https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/587193",
+   "biz": "yes",
+   "host": "no",
+   "makers": [
+    "fortinet"
+   ]
+  },
+  {
+   "id": "hostinger-ai-audit",
+   "name": "Hostinger AI Audit",
+   "makers": [
+    "hostinger"
+   ],
+   "en": "Tracks and blocks AI bots for its hosting customers",
+   "de": "Erfasst und sperrt KI-Bots für eigene Hosting-Kunden",
+   "home": "no",
+   "biz": "no",
+   "host": "yes",
+   "see": "yes",
+   "limit": "yes",
+   "agent": "no",
+   "log": "no",
+   "open": "no",
+   "source": "https://www.hostinger.com/blog/cdn-ai-audit/"
+  },
+  {
+   "id": "iaiso",
+   "name": "IAIso",
+   "en": "Limits for AI agents. Preview, not yet for routers or switches",
+   "de": "Grenzen für KI-Agenten. Vorabversion, noch nicht für Router oder Switches",
+   "home": "no",
+   "see": "no",
+   "limit": "no",
+   "agent": "yes",
+   "log": "part",
+   "open": "yes",
+   "source": "https://github.com/SmartTasksOrg/IAISO",
+   "biz": "no",
+   "host": "part",
+   "makers": []
+  },
+  {
+   "id": "microsoft-agt",
+   "name": "Microsoft Agent Governance Toolkit",
+   "en": "Rules and a kill switch for AI agents. Preview",
+   "de": "Regeln und Notaus für KI-Agenten. Vorabversion",
+   "home": "no",
+   "see": "no",
+   "limit": "no",
+   "agent": "yes",
+   "log": "yes",
+   "open": "yes",
+   "source": "https://opensource.microsoft.com/blog/2026/04/02/introducing-the-agent-governance-toolkit/",
+   "biz": "no",
+   "host": "part",
+   "makers": [
+    "microsoft",
+    "microsoft-azure"
+   ]
+  },
+  {
+   "id": "nvidia-openshell",
+   "name": "NVIDIA OpenShell",
+   "en": "Runs AI agents inside set limits",
+   "de": "Führt KI-Agenten in festen Grenzen aus",
+   "home": "no",
+   "see": "no",
+   "limit": "part",
+   "agent": "yes",
+   "log": "part",
+   "open": "yes",
+   "source": "https://www.nvidia.com/en-eu/ai/openshell/",
+   "biz": "no",
+   "host": "part",
+   "makers": [
+    "nvidia",
+    "nvidia-networking"
+   ]
+  },
+  {
+   "id": "palo-alto-ai-access",
+   "name": "Palo Alto AI Access Security",
+   "en": "AI app control for companies",
+   "de": "KI-App-Kontrolle für Unternehmen",
+   "home": "no",
+   "see": "yes",
+   "limit": "yes",
+   "agent": "no",
+   "log": "no",
+   "open": "no",
+   "source": "https://www.paloaltonetworks.com/sase/ai-access-security",
+   "biz": "yes",
+   "host": "no",
+   "makers": [
+    "palo-alto-networks"
+   ]
+  },
+  {
+   "id": "router-parental",
+   "name": "Built-in parental controls",
+   "en": "On many routers, one website at a time",
+   "de": "In vielen Routern, eine Website nach der anderen",
+   "home": "yes",
+   "see": "no",
+   "limit": "part",
+   "agent": "no",
+   "log": "no",
+   "open": "no",
+   "source": "https://teencue.com/guides/how-to-block-ai-websites-on-wifi",
+   "suggest": false,
+   "biz": "no",
+   "host": "no",
+   "makers": []
+  }
+ ],
+ "needs": [
+  "see",
+  "limit",
+  "agent",
+  "log",
+  "open"
+ ]
+}

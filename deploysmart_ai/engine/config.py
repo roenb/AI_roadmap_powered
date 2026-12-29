@@ -96,6 +96,8 @@ class Settings:
     smtp_user: str = field(default_factory=lambda: _s("DS_SMTP_USER"))
     smtp_password_env: str = field(default_factory=lambda: _s("DS_SMTP_PASSWORD_ENV", "DS_SMTP_PASSWORD"))
     smtp_security: str = field(default_factory=lambda: _s("DS_SMTP_SECURITY", "starttls").lower())  # starttls|ssl|none
+    # own domains of the petition (comma separated): "/" on these hosts opens /petition
+    petition_hosts: tuple = field(default_factory=lambda: tuple(h.strip().lower() for h in _s("DS_PETITION_HOSTS", "").split(",") if h.strip()))
     mail_from: str = field(default_factory=lambda: _s("DS_MAIL_FROM", "DeploySmart AI <readiness@deploysmart.ai>"))
     mail_bcc: str = field(default_factory=lambda: _s("DS_MAIL_BCC"))
     send_mode: str = field(default_factory=lambda: _s("DS_SEND_MODE", "auto").lower())   # auto | review

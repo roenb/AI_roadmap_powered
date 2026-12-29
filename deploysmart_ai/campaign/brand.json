@@ -1,0 +1,21 @@
+{
+ "link": "deploysmart.ai/petition",
+ "organiser": "A petition by the makers of IAIso",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "font_head": "Archivo Black",
+ "font_body": "Inter",
+ "colors": {
+  "paper": "#EEF2EC",
+  "ink": "#14211D",
+  "deep": "#16332B",
+  "mint": "#34D399",
+  "amber": "#FBBF24",
+  "red": "#E5484D",
+  "grey": "#A9B8B0",
+  "white": "#FFFFFF"
+ },
+ "voice_engine": "flow",
+ "wave": 1.0,
+ "profile": ""
+}

@@ -67,6 +67,9 @@ def _rma_assist(brief: dict, allow_cloud: bool = False) -> dict:
 
 
 app.include_router(rma_routes.make_router(rma_pf, lambda: s.admin_token, lambda: s.public_url, _rma_assist))
+from .petition import routes as petition_routes, store as petition_store  # noqa: E402
+petitions = petition_store.Store(s.data_dir)
+app.include_router(petition_routes.make_router(petitions, s, ENGINE_DIR / "static", lambda m, ref, red: mailer.deliver(s, m, ref, outbox_msg=red)))
 
 
 @app.on_event("startup")
@@ -162,7 +165,10 @@ def _public_view(a: dict) -> dict:
 # ------------------------------------------------------------------------------------------------- pages
 @app.get("/", response_class=HTMLResponse)
 @app.get("/admin", response_class=HTMLResponse)
-def index():
+def index(request: Request):
+    if s.petition_hosts and request.url.path == "/" and (request.url.hostname or "").lower() in s.petition_hosts:
+        from fastapi.responses import RedirectResponse
+        return RedirectResponse("/petition")                 # a campaign domain that points at this server
     return HTMLResponse((STATIC / "index.html").read_text(encoding="utf-8"),
                         headers={"Cache-Control": "no-store"})
 
@@ -599,7 +605,7 @@ async def admin_erase(request: Request, x_admin_token: str | None = Header(None)
             elif p.exists():
                 p.unlink()
         store.delete(a["id"])
-    return {"assessments_deleted": len(ids), **res}
+    return {"assessments_deleted": len(ids), "petition_signatures_deleted": petitions.erase(email), **res}
 
 
 @app.exception_handler(HTTPException)

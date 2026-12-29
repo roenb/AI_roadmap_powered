@@ -1,0 +1,4 @@
+30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3  ort-wasm-simd-threaded.mjs
+4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d  ort-wasm-simd-threaded.wasm
+f2c280512ad2afa88e9aa011ef12c301ab63b2cff7ecdfb5b957fe48ec48fec8  ort.wasm.min.mjs
+2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c  LICENSE
