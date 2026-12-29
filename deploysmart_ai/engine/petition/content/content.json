@@ -1,0 +1,813 @@
+{
+ "schema": "iaiso.petition.content/1",
+ "version": "2026-12-29.3",
+ "categories": {
+  "home_router": {
+   "en": "Home routers",
+   "de": "Heimrouter",
+   "words": "router wifi wlan mesh"
+  },
+  "isp": {
+   "en": "Internet providers",
+   "de": "Internetanbieter",
+   "words": "provider internet isp anbieter fiber glasfaser router"
+  },
+  "gateway_maker": {
+   "en": "Gateway makers",
+   "de": "Gateway-Hersteller",
+   "words": "gateway modem router"
+  },
+  "enterprise": {
+   "en": "Business switches, Wi-Fi and firewalls",
+   "de": "Switches, WLAN und Firewalls für Unternehmen",
+   "words": "switch switches firewall wifi wlan access point network netzwerk security sicherheit"
+  },
+  "router_os": {
+   "en": "Network software projects",
+   "de": "Netzwerk-Software-Projekte",
+   "words": "open source firmware router switch"
+  },
+  "silicon": {
+   "en": "Chip makers",
+   "de": "Chiphersteller",
+   "words": "chip processor prozessor"
+  },
+  "smart_home": {
+   "en": "Smart home and TV",
+   "de": "Smart Home und TV",
+   "words": "smart home tv fernseher speaker lautsprecher"
+  },
+  "nas_pc": {
+   "en": "PCs, storage and consoles",
+   "de": "PCs, Speicher und Konsolen",
+   "words": "pc laptop nas storage speicher console konsole"
+  },
+  "automotive": {
+   "en": "Cars and suppliers",
+   "de": "Autos und Zulieferer",
+   "words": "car auto vehicle fahrzeug"
+  },
+  "server": {
+   "en": "Servers, storage and data centre",
+   "de": "Server, Speicher und Rechenzentrum",
+   "words": "server servers storage speicher data centre center rechenzentrum virtualisation virtualisierung ups usv"
+  },
+  "office": {
+   "en": "Printers, cameras and meeting rooms",
+   "de": "Drucker, Kameras und Konferenztechnik",
+   "words": "printer drucker camera kamera phone telefon meeting konferenz scanner"
+  },
+  "hosting": {
+   "en": "Hosting and cloud",
+   "de": "Hosting und Cloud",
+   "words": "hosting host hoster cloud vps website webspace webhosting server domain"
+  }
+ },
+ "roles": [
+  {
+   "id": "home",
+   "en": "I use it at home",
+   "de": "zu Hause",
+   "open": {
+    "en": "I use your products at home.",
+    "de": "ich nutze Ihre Produkte zu Hause."
+   },
+   "not": [
+    "hosting",
+    "server",
+    "enterprise",
+    "office"
+   ]
+  },
+  {
+   "id": "parent",
+   "en": "I have children at home",
+   "de": "Kinder im Haushalt",
+   "open": {
+    "en": "I use your products in a home with children.",
+    "de": "ich nutze Ihre Produkte in einem Haushalt mit Kindern."
+   },
+   "not": [
+    "hosting",
+    "server",
+    "enterprise",
+    "office"
+   ]
+  },
+  {
+   "id": "driver",
+   "en": "I drive or run vehicles",
+   "de": "Fahrzeuge",
+   "open": {
+    "en": "I drive, or am responsible for, connected vehicles.",
+    "de": "ich fahre vernetzte Fahrzeuge oder bin für sie verantwortlich."
+   },
+   "only": [
+    "automotive"
+   ]
+  },
+  {
+   "id": "it",
+   "not": [
+    "automotive",
+    "hosting"
+   ],
+   "en": "I run the network or servers where I work",
+   "de": "Netzwerk oder Server im Betrieb",
+   "open": {
+    "en": "I run networks or servers for my organisation.",
+    "de": "ich betreibe Netzwerke oder Server für meine Organisation."
+   }
+  },
+  {
+   "id": "site",
+   "only": [
+    "hosting"
+   ],
+   "en": "I run a website or app",
+   "de": "Eigene Website oder App",
+   "open": {
+    "en": "I run a website or app that depends on hosting like yours.",
+    "de": "ich betreibe eine Website oder App, die auf Hosting wie Ihres angewiesen ist."
+   }
+  },
+  {
+   "id": "msp",
+   "en": "I manage systems for clients",
+   "de": "Systeme für Kunden",
+   "open": {
+    "en": "I manage networks, servers or websites for clients.",
+    "de": "ich verwalte Netzwerke, Server oder Websites für Kunden."
+   }
+  },
+  {
+   "id": "business",
+   "en": "I work in a company",
+   "de": "Unternehmen",
+   "open": {
+    "en": "I work in a company that relies on products like yours.",
+    "de": "ich arbeite in einem Unternehmen, das auf Produkte wie Ihre angewiesen ist."
+   }
+  },
+  {
+   "id": "public",
+   "en": "I work in a school or public body",
+   "de": "Schule oder Verwaltung",
+   "open": {
+    "en": "I work in a school or public body that relies on products like yours.",
+    "de": "ich arbeite in einer Schule oder öffentlichen Einrichtung, die auf Produkte wie Ihre angewiesen ist."
+   }
+  },
+  {
+   "id": "developer",
+   "en": "I build software or hardware",
+   "de": "Software oder Hardware",
+   "open": {
+    "en": "I build software or hardware that works with products like yours.",
+    "de": "ich entwickle Software oder Hardware, die mit Produkten wie Ihren zusammenarbeitet."
+   }
+  }
+ ],
+ "concerns": [
+  {
+   "id": "visibility",
+   "pillar": "coverage",
+   "en": "See which AI services my devices contact",
+   "de": "Sehen, welche KI-Dienste meine Geräte kontaktieren",
+   "ask": {
+    "en": "I want to see which AI services my devices contact, and when.",
+    "de": "Ich möchte sehen, welche KI-Dienste meine Geräte kontaktieren und wann."
+   },
+   "for": {
+    "hosting": {
+     "en": "See which AI agents and crawlers reach my sites",
+     "de": "Sehen, welche KI-Agenten und Crawler meine Websites erreichen",
+     "ask": {
+      "en": "I want to see which AI agents and crawlers reach my sites, and when.",
+      "de": "Ich möchte sehen, welche KI-Agenten und Crawler meine Websites erreichen und wann."
+     }
+    }
+   }
+  },
+  {
+   "id": "unmanaged",
+   "pillar": "coverage",
+   "en": "Include devices that can't run an app",
+   "de": "Auch Geräte erfassen, auf denen keine App läuft",
+   "ask": {
+    "en": "I want TVs, consoles and guest devices included, because no safety app runs on them.",
+    "de": "Auch Fernseher, Konsolen und Gästegeräte sollen erfasst sein, denn auf ihnen läuft keine Schutz-App."
+   },
+   "for": {
+    "hosting": {
+     "en": "List every AI service running in my account",
+     "de": "Jeden KI-Dienst in meinem Konto auflisten",
+     "ask": {
+      "en": "I want every AI service and agent running in my account listed, including those a plugin added.",
+      "de": "Ich möchte jeden KI-Dienst und KI-Agenten in meinem Konto aufgelistet sehen, auch wenn ihn ein Plugin mitgebracht hat."
+     }
+    },
+    "enterprise": {
+     "en": "Include printers, cameras and machines",
+     "de": "Auch Drucker, Kameras und Maschinen erfassen",
+     "ask": {
+      "en": "I want printers, cameras, machines and guest devices included, because no security agent runs on them.",
+      "de": "Auch Drucker, Kameras, Maschinen und Gästegeräte sollen erfasst sein, denn auf ihnen läuft keine Schutzsoftware."
+     }
+    },
+    "server": {
+     "en": "Include printers, cameras and machines",
+     "de": "Auch Drucker, Kameras und Maschinen erfassen",
+     "ask": {
+      "en": "I want printers, cameras, machines and guest devices included, because no security agent runs on them.",
+      "de": "Auch Drucker, Kameras, Maschinen und Gästegeräte sollen erfasst sein, denn auf ihnen läuft keine Schutzsoftware."
+     }
+    },
+    "office": {
+     "en": "Include printers, cameras and machines",
+     "de": "Auch Drucker, Kameras und Maschinen erfassen",
+     "ask": {
+      "en": "I want printers, cameras, machines and guest devices included, because no security agent runs on them.",
+      "de": "Auch Drucker, Kameras, Maschinen und Gästegeräte sollen erfasst sein, denn auf ihnen läuft keine Schutzsoftware."
+     }
+    }
+   }
+  },
+  {
+   "id": "records",
+   "pillar": "measurement",
+   "en": "Keep a record I can check",
+   "de": "Ein Protokoll, das ich prüfen kann",
+   "ask": {
+    "en": "I want a record of what was allowed and blocked that I can check myself.",
+    "de": "Ich möchte ein Protokoll über Erlaubtes und Blockiertes, das ich selbst prüfen kann."
+   }
+  },
+  {
+   "id": "changes",
+   "pillar": "measurement",
+   "en": "Be told when settings change",
+   "de": "Erfahren, wenn sich Einstellungen ändern",
+   "ask": {
+    "en": "I want to be told when a setting changes, what changed, and why.",
+    "de": "Ich möchte erfahren, wenn sich eine Einstellung ändert, was sich geändert hat und warum."
+   }
+  },
+  {
+   "id": "fleet",
+   "pillar": "measurement",
+   "en": "Prove many devices follow one policy",
+   "de": "Nachweisen, dass viele Geräte einer Richtlinie folgen",
+   "ask": {
+    "en": "I need to show that every device I manage still matches the policy I promised.",
+    "de": "Ich muss nachweisen können, dass jedes von mir verwaltete Gerät noch der zugesagten Richtlinie entspricht."
+   },
+   "for": {
+    "hosting": {
+     "en": "Prove all my sites follow one policy",
+     "de": "Nachweisen, dass alle meine Websites einer Richtlinie folgen",
+     "ask": {
+      "en": "I need to show that every site and server I manage still matches the policy I promised.",
+      "de": "Ich muss nachweisen können, dass jede von mir verwaltete Website und jeder Server noch der zugesagten Richtlinie entspricht."
+     }
+    }
+   }
+  },
+  {
+   "id": "limits",
+   "pillar": "containment",
+   "en": "Set limits, or switch AI access off",
+   "de": "Grenzen setzen oder KI-Zugriff abschalten",
+   "ask": {
+    "en": "I want to set limits per device, or switch AI access off.",
+    "de": "Ich möchte Grenzen pro Gerät setzen oder den KI-Zugriff abschalten können."
+   },
+   "for": {
+    "hosting": {
+     "en": "Set limits per site, or block AI access",
+     "de": "Grenzen je Website setzen oder KI-Zugriff sperren",
+     "ask": {
+      "en": "I want to set limits per site, or block AI access.",
+      "de": "Ich möchte Grenzen je Website setzen oder den KI-Zugriff sperren können."
+     }
+    }
+   }
+  },
+  {
+   "id": "agents",
+   "pillar": "containment",
+   "en": "Stop an AI agent that runs away",
+   "de": "Einen außer Kontrolle geratenen KI-Agenten stoppen",
+   "ask": {
+    "en": "I want an AI agent that goes past its limits to be paused until a person decides.",
+    "de": "Ein KI-Agent, der seine Grenzen überschreitet, soll pausieren, bis ein Mensch entscheidet."
+   }
+  },
+  {
+   "id": "children",
+   "pillar": "containment",
+   "en": "Protect children with sensible defaults",
+   "de": "Kinder durch sinnvolle Voreinstellungen schützen",
+   "ask": {
+    "en": "I want age-appropriate limits for children, without secret monitoring.",
+    "de": "Ich möchte altersgerechte Grenzen für Kinder, ohne heimliche Überwachung."
+   },
+   "not": [
+    "hosting",
+    "server",
+    "office"
+   ]
+  },
+  {
+   "id": "local",
+   "pillar": "principle",
+   "en": "Keep the data on my own equipment",
+   "de": "Daten auf meinen eigenen Geräten behalten",
+   "ask": {
+    "en": "I want this data to stay on my own equipment.",
+    "de": "Diese Daten sollen auf meinen eigenen Geräten bleiben."
+   },
+   "for": {
+    "hosting": {
+     "en": "Keep the data in my account and region",
+     "de": "Daten in meinem Konto und meiner Region behalten",
+     "ask": {
+      "en": "I want this data to stay in my account and in the region I chose.",
+      "de": "Diese Daten sollen in meinem Konto und in der von mir gewählten Region bleiben."
+     }
+    }
+   }
+  },
+  {
+   "id": "open",
+   "pillar": "principle",
+   "en": "Use something open, not one more closed app",
+   "de": "Etwas Offenes statt noch einer geschlossenen App",
+   "ask": {
+    "en": "I want this built on open code that anyone can inspect.",
+    "de": "Das soll auf offenem Code beruhen, den jeder prüfen kann."
+   }
+  }
+ ],
+ "letter": {
+  "en": {
+   "subject": "Please add AI controls to {brand} products",
+   "salutation": "Dear {brand} team,",
+   "why": {
+    "default": "AI assistants and agents now send requests through the equipment you make. That equipment is a good place to show people what is happening and let them set limits.",
+    "isp": "AI assistants and agents now send requests through the router you supply to your customers. That router is a good place to show people what is happening and let them set limits.",
+    "silicon": "AI assistants and agents now run on, and pass through, devices built on your chips. Controls close to the hardware can be harder to bypass than controls in a single app.",
+    "automotive": "AI assistants and software updates now reach vehicles over the network. Owners need to know what is running and who decided it. This request does not concern driving or any other safety-critical control.",
+    "router_os": "AI assistants and agents now send requests through network devices that run your software. That is a good place to show people what is happening and let them set limits.",
+    "enterprise": "AI agents now act through business networks built with your products. Those products connect or protect every device on them, so they are a good place to show IT teams what is happening and let them set limits.",
+    "server": "AI models and agents now run in data centres that rely on your products. Those products are a good place to show IT teams what AI is using, and let them set limits.",
+    "office": "Printers, cameras, phones and meeting systems increasingly come with AI features. The teams that run them need to see what is switched on, and to set limits.",
+    "hosting": "AI agents now run on the servers you host, and AI crawlers visit the sites on them. You are well placed to show your customers that activity and let them set limits."
+   },
+   "matters": "What matters to me:",
+   "proposal": "I ask you to give owners three things:",
+   "pillars": [
+    "Coverage: know which devices and services use AI.",
+    "Measurement: count that use and keep a record that shows tampering.",
+    "Containment: pause or stop activity that goes past a limit the owner set."
+   ],
+   "asks_title": "Please:",
+   "asks": [
+    "Look at adding these controls to one current product or platform.",
+    "Tell customers publicly whether you plan to, and by when.",
+    "Build on open code or open standards where you can.",
+    "Keep the feature off until the owner turns it on, process its data locally, and make it visible to everyone it affects."
+   ],
+   "suggest": "As a starting point, please look at: {list}.",
+   "iaiso": "About IAIso: it is an open-source preview. Its C99 hardware layer passes the project's 107 conformance tests in public automated builds for x86-64 and Arm. It has also passed them on Raspberry Pi 3, 4 and 5.",
+   "gap": "There is no {thing} port yet.",
+   "gap_for": {
+    "broadcom": "Those boards use Broadcom processors, but there is no network chip port yet.",
+    "nvidia": "It also reads energy use from NVIDIA GPUs, measured so far on one machine. No platform counts as validated yet.",
+    "amd": "It also reads energy use from AMD processors, measured so far on one machine. No platform counts as validated yet.",
+    "intel": "It includes code to read energy use on Intel processors, but this has not been measured on a physical machine yet.",
+    "arm": "No platform counts as validated yet.",
+    "raspberry-pi": "No platform counts as validated yet."
+   },
+   "thing": {
+    "default": "router",
+    "automotive": "vehicle",
+    "smart_home": "smart home device",
+    "nas_pc": "ready-made consumer device",
+    "silicon": "network chip",
+    "enterprise": "switch or firewall",
+    "office": "office device"
+   },
+   "links": "Code and known limits: github.com/SmartTasksOrg/IAISO",
+   "note_title": "In my own words:",
+   "close": "I look forward to your answer.",
+   "sign": "Kind regards,",
+   "gap_cat": {
+    "server": "No server platform counts as validated yet.",
+    "hosting": "No hosting platform counts as validated yet."
+   },
+   "for": {
+    "hosting": {
+     "subject": "Please add AI controls to {brand} services",
+     "proposal": "I ask you to give customers three things:",
+     "pillars": [
+      "Coverage: know which AI agents and crawlers reach their sites, and which AI services run in their account.",
+      "Measurement: count that use and keep a record that shows tampering.",
+      "Containment: pause or stop activity that goes past a limit the customer set."
+     ],
+     "asks": [
+      "Look at adding these controls to one current plan or service.",
+      "Tell customers publicly whether you plan to, and by when.",
+      "Build on open code or open standards where you can.",
+      "Let each customer decide when the controls are on, keep the data in the customer's account and region, and say clearly what you already block by default."
+     ]
+    },
+    "silicon": {
+     "subject": "Please support AI controls on {brand} chips"
+    }
+   }
+  },
+  "de": {
+   "subject": "Bitte statten Sie Produkte von {brand} mit KI-Kontrollen aus",
+   "salutation": "Guten Tag, liebes Team von {brand},",
+   "why": {
+    "default": "KI-Assistenten und KI-Agenten senden ihre Anfragen heute über die Geräte, die Sie herstellen. Dort lässt sich gut zeigen, was geschieht, und dort können Menschen Grenzen setzen.",
+    "isp": "KI-Assistenten und KI-Agenten senden ihre Anfragen heute über den Router, den Sie Ihren Kunden bereitstellen. Dort lässt sich gut zeigen, was geschieht, und dort können Menschen Grenzen setzen.",
+    "silicon": "KI-Assistenten und KI-Agenten laufen heute auf Geräten mit Ihren Chips oder über sie. Kontrollen nahe an der Hardware lassen sich oft schwerer umgehen als Kontrollen in einer einzelnen App.",
+    "automotive": "KI-Assistenten und Software-Updates erreichen Fahrzeuge heute über das Netz. Halter müssen wissen, was läuft und wer es entschieden hat. Diese Bitte betrifft weder das Fahren noch andere sicherheitskritische Funktionen.",
+    "router_os": "KI-Assistenten und KI-Agenten senden ihre Anfragen heute über Netzwerkgeräte mit Ihrer Software. Dort lässt sich gut zeigen, was geschieht, und dort können Menschen Grenzen setzen.",
+    "enterprise": "KI-Agenten handeln heute über Firmennetze, in denen Ihre Produkte arbeiten. Diese Produkte verbinden oder schützen dort jedes Gerät. Dort lässt sich IT-Teams gut zeigen, was geschieht, und dort können sie Grenzen setzen.",
+    "server": "KI-Modelle und KI-Agenten laufen heute in Rechenzentren, die auf Ihre Produkte setzen. Dort lässt sich IT-Teams gut zeigen, was KI nutzt, und dort können sie Grenzen setzen.",
+    "office": "Drucker, Kameras, Telefone und Konferenzsysteme bringen immer öfter KI-Funktionen mit. Wer sie betreibt, muss sehen, was eingeschaltet ist, und Grenzen setzen können.",
+    "hosting": "KI-Agenten laufen heute auf den Servern, die Sie betreiben, und KI-Crawler besuchen die Websites darauf. Sie können Ihren Kunden gut zeigen, was dort geschieht, und sie Grenzen setzen lassen."
+   },
+   "matters": "Das ist mir wichtig:",
+   "proposal": "Ich bitte Sie, Besitzern drei Dinge zu geben:",
+   "pillars": [
+    "Abdeckung: wissen, welche Geräte und Dienste KI nutzen.",
+    "Messung: diese Nutzung zählen und ein Protokoll führen, das Manipulation erkennbar macht.",
+    "Eindämmung: Aktivitäten pausieren oder stoppen, die eine vom Besitzer gesetzte Grenze überschreiten."
+   ],
+   "asks_title": "Bitte:",
+   "asks": [
+    "Prüfen Sie, wie sich diese Kontrollen in ein aktuelles Produkt oder eine aktuelle Plattform einbauen lassen.",
+    "Teilen Sie Ihren Kunden öffentlich mit, ob und bis wann Sie das planen.",
+    "Setzen Sie möglichst auf offenen Code oder offene Standards.",
+    "Lassen Sie die Funktion ausgeschaltet, bis der Besitzer sie einschaltet, verarbeiten Sie die Daten lokal und machen Sie sie für alle Betroffenen sichtbar."
+   ],
+   "suggest": "Als Ausgangspunkt sehen Sie sich bitte an: {list}.",
+   "iaiso": "Zu IAIso: Es ist eine quelloffene Vorabversion. Die C99-Hardwareschicht besteht die 107 Konformitätstests des Projekts in öffentlichen automatischen Builds für x86-64 und Arm. Auch auf Raspberry Pi 3, 4 und 5 hat sie diese Tests bestanden.",
+   "gap": "Eine Portierung für {thing} gibt es noch nicht.",
+   "gap_for": {
+    "broadcom": "Diese Geräte nutzen Prozessoren von Broadcom, eine Portierung für Netzwerkchips gibt es aber noch nicht.",
+    "nvidia": "Sie liest auch den Energieverbrauch von NVIDIA-GPUs, bisher gemessen auf einem Rechner. Noch gilt keine Plattform als validiert.",
+    "amd": "Sie liest auch den Energieverbrauch von AMD-Prozessoren, bisher gemessen auf einem Rechner. Noch gilt keine Plattform als validiert.",
+    "intel": "Sie enthält Code zum Auslesen des Energieverbrauchs von Intel-Prozessoren, der aber noch nicht auf einem physischen Rechner gemessen wurde.",
+    "arm": "Noch gilt keine Plattform als validiert.",
+    "raspberry-pi": "Noch gilt keine Plattform als validiert."
+   },
+   "thing": {
+    "default": "Router",
+    "automotive": "Fahrzeuge",
+    "smart_home": "Smart-Home-Geräte",
+    "nas_pc": "fertige Endkundengeräte",
+    "silicon": "Netzwerkchips",
+    "enterprise": "Switches oder Firewalls",
+    "office": "Bürogeräte"
+   },
+   "links": "Code und bekannte Grenzen: github.com/SmartTasksOrg/IAISO",
+   "note_title": "In meinen eigenen Worten:",
+   "close": "Ich freue mich auf Ihre Antwort.",
+   "sign": "Mit freundlichen Grüßen",
+   "gap_cat": {
+    "server": "Noch gilt keine Serverplattform als validiert.",
+    "hosting": "Noch gilt keine Hosting-Plattform als validiert."
+   },
+   "for": {
+    "hosting": {
+     "subject": "Bitte bieten Sie KI-Kontrollen bei {brand} an",
+     "proposal": "Ich bitte Sie, Ihren Kunden drei Dinge zu geben:",
+     "pillars": [
+      "Abdeckung: wissen, welche KI-Agenten und Crawler ihre Websites erreichen und welche KI-Dienste in ihrem Konto laufen.",
+      "Messung: diese Nutzung zählen und ein Protokoll führen, das Manipulation erkennbar macht.",
+      "Eindämmung: Aktivitäten pausieren oder stoppen, die eine vom Kunden gesetzte Grenze überschreiten."
+     ],
+     "asks": [
+      "Prüfen Sie, wie sich diese Kontrollen in einen aktuellen Tarif oder Dienst einbauen lassen.",
+      "Teilen Sie Ihren Kunden öffentlich mit, ob und bis wann Sie das planen.",
+      "Setzen Sie möglichst auf offenen Code oder offene Standards.",
+      "Lassen Sie Ihre Kunden entscheiden, wann die Kontrollen aktiv sind, behalten Sie die Daten in Konto und Region des Kunden und sagen Sie klar, was Sie schon heute standardmäßig sperren."
+     ]
+    },
+    "silicon": {
+     "subject": "Bitte unterstützen Sie KI-Kontrollen auf Chips von {brand}"
+    }
+   }
+  }
+ },
+ "ui": {
+  "en": {
+   "nav": "Petition",
+   "title": "Ask for AI controls in the technology you use",
+   "lead": "Routers, switches, servers, cars, hosting: tell the company behind them that you want to see and limit what AI does there.",
+   "steps": [
+    "Company",
+    "What matters",
+    "Sign"
+   ],
+   "next": "Continue",
+   "back": "Back",
+   "s1": "Which company do you want to ask?",
+   "s1_help": "Type a brand, or a word like “switch” or “hosting”.",
+   "search": "Search {n} companies",
+   "all": "All",
+   "none": "No company matches “{q}”.",
+   "add": "Ask us to add it",
+   "added": "Thank you. We'll check it before it appears here.",
+   "count": "{n} confirmed",
+   "count0": "Be the first to sign",
+   "s2": "What should change?",
+   "s3": "Check and sign",
+   "max": "You can choose up to four.",
+   "ai_t": "Prefer to describe it in your own words?",
+   "ai_off_p": "A small AI model can suggest matching points. It runs only in this browser, and your words aren't sent anywhere. It downloads about 15 MB the first time.",
+   "ai_allow": "Allow and download",
+   "ai_no": "No thanks",
+   "ai_loading": "Downloading the model…",
+   "ai_ph": "For example: an agent on our server deleted files and nobody noticed",
+   "ai_go": "Suggest points",
+   "ai_done": "Suggested: {x}. Change anything you like.",
+   "ai_nothing": "No clear match. Please choose from the list.",
+   "ai_fail": "The model couldn't load. The list below works without it.",
+   "ai_stop": "Turn off",
+   "note": "Personal note (optional)",
+   "letter_lang": "Letter language",
+   "name": "Your name",
+   "place": "Town or postcode area (optional)",
+   "country": "Country",
+   "sign_t": "Sign the petition",
+   "sign_p": "We send confirmed signatures to {brand} together, starting at {n}.",
+   "email": "Email, to confirm it's you",
+   "c_sign": "I am {age} or older. I sign this request to {brand}, and agree that my name, email address and answers are processed for this petition.",
+   "c_share": "Include my name, place and note in what {brand} receives. Without this, I'm only counted.",
+   "c_updates": "Email me when there is news about this petition.",
+   "sign_b": "Sign the petition",
+   "typed": "By signing you use your typed name as your signature.",
+   "sent_t": "Check your email",
+   "sent_p": "Open the link we sent to confirm. Your signature counts only after that.",
+   "self_p": "Nothing you do here is stored on our side.",
+   "copy": "Copy text",
+   "copied": "Copied",
+   "pdf": "Download PDF",
+   "mail": "Open in my email app",
+   "site": "Open {brand}'s website",
+   "err": "That didn't work: {e}",
+   "who_t": "Who runs this",
+   "who": "This petition is run by the makers of IAIso, who benefit if companies adopt it. That is why recommending IAIso is optional. {brand_note}",
+   "brand_note": "The companies listed here haven't endorsed it and aren't involved.",
+   "limits_t": "What these controls can and can't see",
+   "limits": "A router or switch can usually see which AI service a device contacts, not what was written: that is encrypted. A VPN or mobile data goes around it. A hosting company can see visits to your site, but crawlers can hide who they are.",
+   "closed": "The petition is closed at the moment.",
+   "sign_closed": "Signing isn't open yet. You can still send your request yourself.",
+   "privacy": "Privacy notice",
+   "confirm_t": "Confirm your signature",
+   "confirm_b": "Confirm my signature",
+   "confirm_ok": "Confirmed. Thank you for signing.",
+   "withdraw_t": "Withdraw your signature",
+   "withdraw_b": "Withdraw and delete my data",
+   "withdraw_ok": "Done. Your signature and data are deleted.",
+   "bad_link": "This link has expired or was already used.",
+   "home_t": "Ask for AI controls in the technology you use",
+   "home_p": "Pick the company behind your router, switch, server, car or hosting. Check the text, and sign.",
+   "home_b": "Start",
+   "demo": "Preview: signatures aren't saved here.",
+   "quick": "Quick picks",
+   "s2_help": "We've ticked common points. Change anything you like, up to four.",
+   "you": "About me",
+   "suggest_t": "Suggest existing solutions (optional)",
+   "suggest_p": "Nothing is ticked for you. We make IAIso, so we list the others on the same terms.",
+   "other": "Something else",
+   "compare": "Compare them",
+   "your": "Your request to {brand}",
+   "read": "Read the full text",
+   "edit": "Add a personal note",
+   "or": "Or send it yourself",
+   "mean": "Did you mean {x}?",
+   "again": "Sign for another company",
+   "cmp_t": "What exists today",
+   "cmp_p": "We checked these on {d}. None of them, IAIso included, does all five: show AI use, limit it, limit agents, keep a record that shows tampering, and stay open source. That is why we ask the companies.",
+   "cmp_who": "We make IAIso. “Not found” means the pages we read don't show it. Tell us if we're wrong.",
+   "yes": "Yes",
+   "part": "Partly",
+   "no": "Not found",
+   "source": "Source",
+   "choose_c": "Choose a country from the list"
+  },
+  "de": {
+   "nav": "Petition",
+   "title": "Fordern Sie KI-Kontrolle für die Technik, die Sie nutzen",
+   "lead": "Router, Switches, Server, Autos, Hosting: Sagen Sie dem Unternehmen dahinter, dass Sie sehen und begrenzen möchten, was KI dort tut.",
+   "steps": [
+    "Unternehmen",
+    "Was zählt",
+    "Unterschreiben"
+   ],
+   "next": "Weiter",
+   "back": "Zurück",
+   "s1": "Welches Unternehmen möchten Sie bitten?",
+   "s1_help": "Geben Sie eine Marke ein oder ein Wort wie „Switch“ oder „Hosting“.",
+   "search": "{n} Unternehmen durchsuchen",
+   "all": "Alle",
+   "none": "Kein Unternehmen passt zu „{q}“.",
+   "add": "Aufnahme vorschlagen",
+   "added": "Danke. Wir prüfen den Vorschlag, bevor er hier erscheint.",
+   "count": "{n} bestätigt",
+   "count0": "Unterschreiben Sie als Erste oder Erster",
+   "s2": "Was soll sich ändern?",
+   "s3": "Prüfen und unterschreiben",
+   "max": "Sie können bis zu vier Punkte wählen.",
+   "ai_t": "Möchten Sie es lieber selbst beschreiben?",
+   "ai_off_p": "Ein kleines KI-Modell kann passende Punkte vorschlagen. Es läuft nur in diesem Browser, und Ihr Text wird nirgendwohin gesendet. Beim ersten Mal lädt es etwa 15 MB.",
+   "ai_allow": "Erlauben und laden",
+   "ai_no": "Nein danke",
+   "ai_loading": "Modell wird geladen …",
+   "ai_ph": "Zum Beispiel: Ein Agent auf unserem Server hat Dateien gelöscht und niemand hat es bemerkt",
+   "ai_go": "Punkte vorschlagen",
+   "ai_done": "Vorschlag: {x}. Sie können alles ändern.",
+   "ai_nothing": "Kein klarer Treffer. Bitte wählen Sie aus der Liste.",
+   "ai_fail": "Das Modell konnte nicht geladen werden. Die Liste unten funktioniert auch ohne.",
+   "ai_stop": "Ausschalten",
+   "note": "Persönliche Notiz (freiwillig)",
+   "letter_lang": "Sprache des Briefs",
+   "name": "Ihr Name",
+   "place": "Ort oder PLZ-Gebiet (freiwillig)",
+   "country": "Land",
+   "sign_t": "Petition unterschreiben",
+   "sign_p": "Bestätigte Unterschriften senden wir gesammelt an {brand}, sobald es {n} sind.",
+   "email": "E-Mail zur Bestätigung",
+   "c_sign": "Ich bin mindestens {age} Jahre alt. Ich unterschreibe diese Bitte an {brand} und willige ein, dass mein Name, meine E-Mail-Adresse und meine Antworten für diese Petition verarbeitet werden.",
+   "c_share": "{brand} darf meinen Namen, Ort und meine Notiz erhalten. Ohne Haken werde ich nur gezählt.",
+   "c_updates": "Schreiben Sie mir, wenn es Neues zu dieser Petition gibt.",
+   "sign_b": "Petition unterschreiben",
+   "typed": "Ihr eingegebener Name gilt als Ihre Unterschrift.",
+   "sent_t": "Bitte prüfen Sie Ihr Postfach",
+   "sent_p": "Öffnen Sie den Link in unserer E-Mail. Erst danach zählt Ihre Unterschrift.",
+   "self_p": "Dabei wird bei uns nichts gespeichert.",
+   "copy": "Text kopieren",
+   "copied": "Kopiert",
+   "pdf": "PDF herunterladen",
+   "mail": "Im E-Mail-Programm öffnen",
+   "site": "Website von {brand} öffnen",
+   "err": "Das hat nicht geklappt: {e}",
+   "who_t": "Wer dahintersteht",
+   "who": "Diese Petition betreiben die Entwickler von IAIso. Sie profitieren, wenn Unternehmen IAIso übernehmen. Deshalb ist die Empfehlung von IAIso freiwillig. {brand_note}",
+   "brand_note": "Die hier genannten Unternehmen unterstützen die Petition nicht und sind nicht beteiligt.",
+   "limits_t": "Was diese Kontrollen sehen können und was nicht",
+   "limits": "Ein Router oder Switch kann meist sehen, welchen KI-Dienst ein Gerät kontaktiert, aber nicht, was geschrieben wurde: Das ist verschlüsselt. Ein VPN oder mobile Daten umgehen ihn. Ein Hosting-Anbieter sieht Besuche auf Ihrer Website, Crawler können ihre Identität aber verbergen.",
+   "closed": "Die Petition ist derzeit geschlossen.",
+   "sign_closed": "Unterschreiben ist noch nicht möglich. Sie können Ihre Bitte aber selbst senden.",
+   "privacy": "Datenschutzhinweise",
+   "confirm_t": "Unterschrift bestätigen",
+   "confirm_b": "Unterschrift bestätigen",
+   "confirm_ok": "Bestätigt. Danke für Ihre Unterschrift.",
+   "withdraw_t": "Unterschrift zurückziehen",
+   "withdraw_b": "Zurückziehen und Daten löschen",
+   "withdraw_ok": "Erledigt. Ihre Unterschrift und Daten sind gelöscht.",
+   "bad_link": "Dieser Link ist abgelaufen oder wurde schon benutzt.",
+   "home_t": "Fordern Sie KI-Kontrolle für die Technik, die Sie nutzen",
+   "home_p": "Wählen Sie das Unternehmen hinter Router, Switch, Server, Auto oder Hosting. Text prüfen, unterschreiben.",
+   "home_b": "Starten",
+   "demo": "Vorschau: Unterschriften werden hier nicht gespeichert.",
+   "quick": "Schnellauswahl",
+   "s2_help": "Häufige Punkte sind schon angekreuzt. Sie können alles ändern, bis zu vier Punkte.",
+   "you": "Mein Bezug",
+   "suggest_t": "Vorhandene Lösungen vorschlagen (freiwillig)",
+   "suggest_p": "Hier ist nichts vorausgewählt. Wir entwickeln IAIso und nennen die anderen deshalb gleichberechtigt.",
+   "other": "Etwas anderes",
+   "compare": "Vergleichen",
+   "your": "Ihre Bitte an {brand}",
+   "read": "Ganzen Text lesen",
+   "edit": "Persönliche Notiz ergänzen",
+   "or": "Oder selbst senden",
+   "mean": "Meinten Sie {x}?",
+   "again": "Für ein weiteres Unternehmen unterschreiben",
+   "cmp_t": "Was es heute gibt",
+   "cmp_p": "Geprüft am {d}. Keine dieser Lösungen, auch IAIso nicht, leistet alle fünf Dinge: KI-Nutzung zeigen, sie begrenzen, Agenten begrenzen, ein Protokoll führen, das Manipulation zeigt, und quelloffen sein. Deshalb wenden wir uns an die Unternehmen.",
+   "cmp_who": "Wir entwickeln IAIso. „Nicht gefunden“ heißt: Auf den gelesenen Seiten steht es nicht. Schreiben Sie uns, wenn etwas nicht stimmt.",
+   "yes": "Ja",
+   "part": "Teilweise",
+   "no": "Nicht gefunden",
+   "source": "Quelle",
+   "choose_c": "Bitte ein Land aus der Liste wählen"
+  }
+ },
+ "role_for": {
+  "default": "home",
+  "enterprise": "it",
+  "automotive": "driver",
+  "silicon": "developer",
+  "router_os": "developer",
+  "server": "it",
+  "office": "business",
+  "hosting": "site"
+ },
+ "start_points": {
+  "default": [
+   "visibility",
+   "limits",
+   "local"
+  ],
+  "enterprise": [
+   "visibility",
+   "records",
+   "fleet"
+  ],
+  "automotive": [
+   "changes",
+   "records",
+   "local"
+  ],
+  "silicon": [
+   "limits",
+   "records",
+   "open"
+  ],
+  "router_os": [
+   "visibility",
+   "limits",
+   "open"
+  ],
+  "server": [
+   "visibility",
+   "records",
+   "limits"
+  ],
+  "office": [
+   "visibility",
+   "limits",
+   "local"
+  ],
+  "hosting": [
+   "visibility",
+   "limits",
+   "records"
+  ]
+ },
+ "segments": [
+  {
+   "id": "home",
+   "en": "At home",
+   "de": "Zu Hause",
+   "local": "isp",
+   "quick": [
+    "fritz",
+    "asus",
+    "tp-link",
+    "amazon-eero",
+    "samsung-smartthings",
+    "netgear"
+   ]
+  },
+  {
+   "id": "work",
+   "en": "At work",
+   "de": "Bei der Arbeit",
+   "quick": [
+    "cisco",
+    "hpe-aruba-networking",
+    "ubiquiti-unifi",
+    "fortinet",
+    "dell-technologies",
+    "axis-communications"
+   ]
+  },
+  {
+   "id": "hosting",
+   "en": "Hosting and cloud",
+   "de": "Hosting und Cloud",
+   "local": "hosting",
+   "quick": [
+    "aws",
+    "microsoft-azure",
+    "google-cloud",
+    "cloudflare",
+    "ovhcloud",
+    "hetzner"
+   ]
+  },
+  {
+   "id": "road",
+   "en": "On the road",
+   "de": "Unterwegs",
+   "local": "automotive",
+   "quick": [
+    "bmw",
+    "volkswagen",
+    "tesla",
+    "ford",
+    "toyota",
+    "mercedes-benz"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "title": "Just Blinks",
+ "genre": "pop",
+ "bpm": 116,
+ "key": "A",
+ "mode": "minor",
+ "seed": 33,
+ "about": "Bouncy bed for the short films.",
+ "sections": [
+  {
+   "name": "verse",
+   "bars": 8,
+   "chords": [
+    "i",
+    "VI",
+    "III",
+    "VII"
+   ],
+   "energy": 0.6
+  },
+  {
+   "name": "hook",
+   "bars": 8,
+   "chords": [
+    "VI",
+    "VII",
+    "i",
+    "i"
+   ],
+   "energy": 0.8
+  },
+  {
+   "name": "outro",
+   "bars": 2,
+   "chords": [
+    "i",
+    "i"
+   ],
+   "energy": 0.3
+  }
+ ]
+}

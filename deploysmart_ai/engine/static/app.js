@@ -627,9 +627,11 @@ async function admin() {
         <button class="btn btn-sm btn-ghost" data-send="${a.id}">${a.status === "review" ? "Approve & send" : "Resend"}</button>
         <button class="btn btn-sm btn-ghost" data-rerun="${a.id}">Re-run</button></td></tr>`).join("") || `<tr><td colspan="10" class="muted">No assessments yet.</td></tr>`}
     </tbody></table></div>
+    <div id="petition-admin"></div>
     <div id="crm-admin"></div>
     <div class="navrow"><button class="btn btn-ghost" id="out">Sign out</button><button class="btn btn-ghost" id="ref">Refresh</button></div></div>`;
   if (window.DSCrmAdmin) { window.DSCrmAdmin.renderDesign($("#design-admin"), H); window.DSCrmAdmin.render($("#crm-admin"), H); }
+  if (window.DSPetitionAdmin) window.DSPetitionAdmin.render($("#petition-admin"), H);
   $$("[data-cancel]").forEach(b => b.onclick = async () => { if (!confirm("Cancel this review call? The rep and the CRM are updated.")) return;
     b.disabled = true; try { await api(`/api/admin/assessments/${b.dataset.cancel}/cancel-call`, { method: "POST", ...H }); toast("Call cancelled"); admin(); } catch (e) { toast(e.message); b.disabled = false; } });
   $("#out").onclick = () => { store.del("ds.admin"); admin(); };

@@ -1,0 +1,392 @@
+# category|brand|HQ country|website|platform|governance planes in the Device Governance spec (blank = not assessed)
+home_router|ASUS|TW|asus.com|AsusWRT / Merlin|Monitor, Attest-lite, local Enforce
+home_router|NETGEAR|US|netgear.com|Nighthawk / Orbi|Monitor, Attest-lite
+home_router|TP-Link|US|tp-link.com|Archer / Deco / Omada|Monitor, Enforce (Omada), Attest-lite
+home_router|Linksys|US|linksys.com|Velop|Monitor, Attest-lite
+home_router|Google Nest Wifi|US|store.google.com|Google Home|Monitor-lite, Attest-lite
+home_router|Amazon eero|US|eero.com|eero OS|Monitor, Enforce (cloud), Attest-lite
+home_router|Ubiquiti UniFi|US|ui.com|UniFi OS|Monitor, Enforce, Attest, Inline-govern (controller)
+home_router|Synology|TW|synology.com|SRM|Monitor, Enforce, Attest-lite
+home_router|FRITZ!|DE|fritz.com|FRITZ!OS|
+home_router|D-Link|TW|dlink.com||
+home_router|Zyxel|TW|zyxel.com||
+home_router|MikroTik|LV|mikrotik.com|RouterOS v7|Monitor, Enforce, Attest-lite
+home_router|GL.iNet|HK|gl-inet.com||
+home_router|devolo|DE|devolo.global||
+home_router|Tenda|CN|tendacn.com||
+home_router|MERCUSYS|CN|mercusys.com||
+home_router|Xiaomi|CN|mi.com||
+home_router|Huawei|CN|consumer.huawei.com||
+home_router|ZTE|CN|zte.com.cn||
+home_router|Buffalo|JP|buffalo.jp||
+home_router|NEC Aterm|JP|aterm.jp||
+home_router|Elecom|JP|elecom.co.jp||
+home_router|I-O DATA|JP|iodata.jp||
+home_router|MSI|TW|msi.com||
+home_router|Acer|TW|acer.com||
+home_router|Plume|US|plume.com||
+home_router|Firewalla|US|firewalla.com||
+home_router|Turris|CZ|turris.com|Turris OS|
+home_router|Keenetic|DE|keenetic.com|KeeneticOS|
+home_router|Cudy|CN|cudy.com||
+home_router|STRONG|AT|strong-eu.com||
+home_router|LANCOM Systems|DE|lancom-systems.com|LCOS|
+home_router|DrayTek|TW|draytek.com|DrayOS|
+home_router|Teltonika Networks|LT|teltonika-networks.com|RutOS|
+home_router|Ruijie Reyee|CN|ruijie.com||
+home_router|TOTOLINK|CN|totolink.net||
+home_router|Edimax|TW|edimax.com||
+home_router|WAVLINK|CN|wavlink.com||
+home_router|Vilfo|SE|vilfo.com||
+gateway_maker|Vantiva|FR|vantiva.com||
+gateway_maker|Sagemcom|FR|sagemcom.com||
+gateway_maker|Arcadyan|TW|arcadyan.com||
+gateway_maker|Askey|TW|askey.com.tw||
+gateway_maker|Sercomm|TW|sercomm.com||
+gateway_maker|Hitron|TW|hitrontech.com||
+gateway_maker|Adtran|US|adtran.com||
+gateway_maker|Calix|US|calix.com||
+gateway_maker|Genexis|NL|genexis.eu||
+gateway_maker|Icotera|DK|icotera.com||
+gateway_maker|HUMAX|KR|humax-networks.com||
+gateway_maker|KAON|KR|kaongroup.com||
+gateway_maker|FiberHome|CN|fiberhome.com||
+gateway_maker|Wistron NeWeb (WNC)|TW|wnc.com.tw||
+gateway_maker|Airties|TR|airties.com||
+isp|Deutsche Telekom|DE|telekom.de|Speedport|
+isp|Vodafone Deutschland|DE|vodafone.de|Vodafone Station|
+isp|O2 Telefónica Deutschland|DE|o2online.de||
+isp|1&1|DE|1und1.de||
+isp|A1 Telekom Austria|AT|a1.net||
+isp|Magenta Telekom|AT|magenta.at||
+isp|Swisscom|CH|swisscom.ch|Internet-Box|
+isp|Sunrise|CH|sunrise.ch||
+isp|BT|GB|bt.com|Smart Hub|
+isp|EE|GB|ee.co.uk||
+isp|Sky|GB|sky.com|Sky Hub|
+isp|Virgin Media O2|GB|virginmedia.com||
+isp|TalkTalk|GB|talktalk.co.uk||
+isp|Orange|FR|orange.fr|Livebox|
+isp|Free|FR|free.fr|Freebox|
+isp|SFR|FR|sfr.fr||
+isp|Bouygues Telecom|FR|bouyguestelecom.fr|Bbox|
+isp|Movistar|ES|movistar.es||
+isp|TIM|IT|tim.it||
+isp|Fastweb|IT|fastweb.it||
+isp|KPN|NL|kpn.com||
+isp|Ziggo|NL|ziggo.nl||
+isp|Odido|NL|odido.nl||
+isp|Proximus|BE|proximus.be||
+isp|Telenet|BE|telenet.be||
+isp|Telia|SE|telia.se||
+isp|Telenor|NO|telenor.no||
+isp|YouSee|DK|yousee.dk||
+isp|Elisa|FI|elisa.fi||
+isp|eir|IE|eir.ie||
+isp|MEO|PT|meo.pt||
+isp|NOS|PT|nos.pt||
+isp|Play|PL|play.pl||
+isp|Türk Telekom|TR|turktelekom.com.tr||
+isp|Comcast Xfinity|US|xfinity.com|xFi Gateway|
+isp|Spectrum (Charter)|US|spectrum.com||
+isp|AT&T|US|att.com||
+isp|Verizon|US|verizon.com||
+isp|T-Mobile US|US|t-mobile.com||
+isp|Cox|US|cox.com||
+isp|Optimum|US|optimum.com||
+isp|Quantum Fiber|US|quantumfiber.com||
+isp|Google Fiber (GFiber)|US|fiber.google.com||
+isp|Starlink|US|starlink.com|Starlink router|
+isp|Bell|CA|bell.ca||
+isp|Rogers|CA|rogers.com|Ignite|
+isp|TELUS|CA|telus.com||
+isp|Telstra|AU|telstra.com.au||
+isp|Optus|AU|optus.com.au||
+isp|Spark|NZ|spark.co.nz||
+isp|NTT docomo|JP|docomo.ne.jp||
+isp|KDDI au|JP|au.com||
+isp|SoftBank|JP|softbank.jp||
+isp|KT|KR|kt.com||
+isp|SK Broadband|KR|skbroadband.com||
+isp|LG U+|KR|lguplus.com||
+isp|Singtel|SG|singtel.com||
+isp|Jio|IN|jio.com|JioFiber|
+isp|Airtel|IN|airtel.in||
+isp|Viettel|VN|viettel.com.vn||
+isp|VNPT|VN|vnpt.com.vn||
+isp|FPT Telecom|VN|fpt.vn||
+isp|Claro Brasil|BR|claro.com.br||
+isp|Vivo|BR|vivo.com.br||
+isp|Telmex|MX|telmex.com||
+isp|Vodacom|ZA|vodacom.co.za||
+isp|e& UAE|AE|etisalat.ae||
+isp|stc|SA|stc.com.sa||
+enterprise|Cisco|US|cisco.com|IOS-XE / NX-OS|All four
+enterprise|Cisco Meraki|US|meraki.cisco.com|Meraki dashboard|Second wave (cloud tenant)
+enterprise|Juniper (HPE)|US|juniper.net|Junos|All four
+enterprise|Arista|US|arista.com|EOS|All four
+enterprise|HPE Aruba Networking|US|arubanetworks.com|AOS-CX|All four
+enterprise|Fortinet|US|fortinet.com|FortiOS|All four
+enterprise|Palo Alto Networks|US|paloaltonetworks.com|PAN-OS|All four
+enterprise|Extreme Networks|US|extremenetworks.com|EXOS / VOSS|All four
+enterprise|Nokia|FI|nokia.com|SR OS|All four
+enterprise|Dell Networking|US|dell.com|OS10|Second wave
+enterprise|Sophos|GB|sophos.com|Sophos Firewall|
+enterprise|WatchGuard|US|watchguard.com|Fireware|
+enterprise|SonicWall|US|sonicwall.com|SonicOS|
+enterprise|Barracuda|US|barracuda.com||
+enterprise|Check Point|IL|checkpoint.com|Gaia|
+enterprise|RUCKUS Networks|US|ruckusnetworks.com||
+enterprise|Cambium Networks|US|cambiumnetworks.com||
+enterprise|Alcatel-Lucent Enterprise|FR|al-enterprise.com|AOS|
+enterprise|Allied Telesis|JP|alliedtelesis.com|AlliedWare Plus|
+enterprise|Ericsson Enterprise Wireless|US|cradlepoint.com|NetCloud|
+enterprise|Ericsson|SE|ericsson.com||
+enterprise|Peplink|HK|peplink.com||
+enterprise|Stormshield|FR|stormshield.com||
+enterprise|genua|DE|genua.de||
+enterprise|Securepoint|DE|securepoint.de||
+enterprise|Moxa|TW|moxa.com||
+enterprise|Siemens SCALANCE|DE|siemens.com||
+enterprise|Phoenix Contact|DE|phoenixcontact.com||
+enterprise|Hirschmann (Belden)|US|belden.com||
+router_os|OpenWrt|--|openwrt.org|OpenWrt|All four on supported hardware
+router_os|DD-WRT|--|dd-wrt.com|DD-WRT|
+router_os|Netgate pfSense|US|netgate.com|pfSense Plus|
+router_os|OPNsense (Deciso)|NL|opnsense.org|OPNsense|
+router_os|IPFire|DE|ipfire.org|IPFire|
+silicon|Broadcom|US|broadcom.com||
+silicon|Qualcomm|US|qualcomm.com||
+silicon|MediaTek|TW|mediatek.com||
+silicon|Marvell|US|marvell.com||
+silicon|MaxLinear|US|maxlinear.com||
+silicon|Realtek|TW|realtek.com||
+silicon|Airoha|TW|airoha.com||
+silicon|NXP|NL|nxp.com||
+silicon|Intel|US|intel.com||
+silicon|AMD|US|amd.com||
+silicon|NVIDIA|US|nvidia.com||
+silicon|Arm|GB|arm.com||
+silicon|Raspberry Pi|GB|raspberrypi.com||
+silicon|Rockchip|CN|rock-chips.com||
+silicon|STMicroelectronics|CH|st.com||
+silicon|Infineon|DE|infineon.com||
+silicon|Renesas|JP|renesas.com||
+silicon|Texas Instruments|US|ti.com||
+silicon|Microchip|US|microchip.com||
+smart_home|Samsung SmartThings|KR|smartthings.com||
+smart_home|Apple|US|apple.com|HomeKit|
+smart_home|Philips Hue (Signify)|NL|philips-hue.com||
+smart_home|Bosch Smart Home|DE|bosch-smarthome.com||
+smart_home|Homey|NL|homey.app||
+smart_home|Home Assistant (Nabu Casa)|US|nabucasa.com|Home Assistant|
+smart_home|Aqara|CN|aqara.com||
+smart_home|IKEA|SE|ikea.com|DIRIGERA|
+smart_home|Sonos|US|sonos.com||
+smart_home|LG|KR|lg.com|webOS|
+smart_home|Sony|JP|sony.com||
+smart_home|TCL|CN|tcl.com||
+smart_home|Hisense|CN|hisense.com||
+smart_home|Roku|US|roku.com|Roku OS|
+smart_home|Tuya|CN|tuya.com||
+smart_home|Homematic IP (eQ-3)|DE|homematic-ip.com||
+smart_home|Busch-Jaeger|DE|busch-jaeger.de||
+smart_home|Gira|DE|gira.com||
+smart_home|Loxone|AT|loxone.com||
+smart_home|Eve|DE|evehome.com||
+nas_pc|QNAP|TW|qnap.com|QTS|
+nas_pc|Western Digital|US|westerndigital.com||
+nas_pc|UGREEN|CN|ugreen.com|UGOS|
+nas_pc|Lenovo|CN|lenovo.com||
+nas_pc|HP|US|hp.com||
+nas_pc|Microsoft|US|microsoft.com|Windows / Xbox|
+nas_pc|Nintendo|JP|nintendo.com||
+nas_pc|Framework|US|frame.work||
+nas_pc|MINISFORUM|CN|minisforum.com||
+nas_pc|Beelink|CN|bee-link.com||
+automotive|BMW|DE|bmw.com|Neue Klasse|Monitor, Attest, bounded Enforce
+automotive|Mercedes-Benz|DE|mercedes-benz.com|MB.OS|Monitor, Attest, bounded Enforce
+automotive|Volkswagen|DE|volkswagen.com||
+automotive|Audi|DE|audi.com||
+automotive|Porsche|DE|porsche.com||
+automotive|Ford|US|ford.com||
+automotive|General Motors|US|gm.com||
+automotive|Stellantis|NL|stellantis.com||
+automotive|Renault|FR|renaultgroup.com||
+automotive|Volvo Cars|SE|volvocars.com||
+automotive|Polestar|SE|polestar.com||
+automotive|Jaguar Land Rover|GB|jaguarlandrover.com||
+automotive|Tesla|US|tesla.com||
+automotive|Rivian|US|rivian.com||
+automotive|Lucid|US|lucidmotors.com||
+automotive|Toyota|JP|toyota.com||
+automotive|Honda|JP|honda.com||
+automotive|Nissan|JP|nissan-global.com||
+automotive|Mazda|JP|mazda.com||
+automotive|Subaru|JP|subaru.co.jp||
+automotive|Hyundai|KR|hyundai.com||
+automotive|Kia|KR|kia.com||
+automotive|BYD|CN|byd.com||
+automotive|NIO|CN|nio.com||
+automotive|XPENG|CN|xpeng.com||
+automotive|Geely|CN|geely.com||
+automotive|Tata Motors|IN|tatamotors.com||
+automotive|Bosch Mobility|DE|bosch-mobility.com||
+automotive|Continental|DE|continental.com||
+automotive|ZF|DE|zf.com||
+automotive|HARMAN|US|harman.com||
+automotive|Aptiv|CH|aptiv.com||
+automotive|DENSO|JP|denso.com||
+automotive|Visteon|US|visteon.com||
+automotive|Magna|CA|magna.com||
+automotive|Valeo|FR|valeo.com||
+enterprise|NETGEAR Business|US|netgear.com|ProSAFE / Insight|
+enterprise|Ruijie Networks|CN|ruijienetworks.com||
+enterprise|H3C|CN|h3c.com|Comware|
+enterprise|Huawei Enterprise|CN|e.huawei.com|CloudEngine|
+enterprise|NVIDIA Networking|US|nvidia.com|Spectrum / Cumulus Linux|
+enterprise|Edgecore Networks|TW|edge-core.com||
+enterprise|FS|US|fs.com||
+enterprise|TRENDnet|US|trendnet.com||
+enterprise|EnGenius|TW|engeniustech.com||
+enterprise|Grandstream|US|grandstream.com||
+enterprise|PLANET Technology|TW|planet.com.tw||
+enterprise|Lantronix|US|lantronix.com||
+enterprise|Westermo|SE|westermo.com|WeOS|
+enterprise|Advantech|TW|advantech.com||
+enterprise|Rockwell Automation|US|rockwellautomation.com|Stratix|
+enterprise|bintec elmeg|DE|bintec-elmeg.com||
+enterprise|F5|US|f5.com|BIG-IP|
+enterprise|NetScaler|US|netscaler.com||
+enterprise|A10 Networks|US|a10networks.com||
+enterprise|Radware|IL|radware.com||
+enterprise|Forcepoint|US|forcepoint.com||
+enterprise|Zscaler|US|zscaler.com||
+enterprise|Netskope|US|netskope.com||
+enterprise|Cato Networks|IL|catonetworks.com||
+enterprise|Versa Networks|US|versa-networks.com||
+router_os|VyOS|US|vyos.io|VyOS|
+router_os|SONiC Foundation|--|sonicfoundation.dev|SONiC|
+server|Dell Technologies|US|dell.com|PowerEdge / PowerStore|
+server|Hewlett Packard Enterprise|US|hpe.com|ProLiant / iLO|
+server|Lenovo Data Center|CN|lenovo.com|ThinkSystem|
+server|Supermicro|US|supermicro.com||
+server|Fujitsu|JP|fujitsu.com|PRIMERGY|
+server|IBM|US|ibm.com|Power / Z|
+server|Oracle|US|oracle.com|Exadata|
+server|Hitachi Vantara|US|hitachivantara.com||
+server|NetApp|US|netapp.com|ONTAP|
+server|Everpure (Pure Storage)|US|everpure.com|FlashArray|
+server|Nutanix|US|nutanix.com|AHV|
+server|VMware by Broadcom|US|vmware.com|vSphere|
+server|Proxmox|AT|proxmox.com|Proxmox VE|
+server|Red Hat|US|redhat.com|RHEL / OpenShift|
+server|SUSE|LU|suse.com|SLES / Rancher|
+server|Canonical|GB|canonical.com|Ubuntu|
+server|Veeam|US|veeam.com||
+server|Synology Business|TW|synology.com|DSM|
+server|Giga Computing (GIGABYTE)|TW|gigacomputing.com||
+server|ASRock Rack|TW|asrockrack.com||
+server|QCT|TW|qct.io||
+server|Wiwynn|TW|wiwynn.com||
+server|Thomas-Krenn|DE|thomas-krenn.com||
+server|WORTMANN (TERRA)|DE|wortmann.de|TERRA|
+server|Schneider Electric (APC)|FR|se.com|APC|
+server|Eaton|IE|eaton.com||
+server|Vertiv|US|vertiv.com||
+office|Canon|JP|canon.com||
+office|Epson|JP|epson.com||
+office|Brother|JP|brother.com||
+office|Kyocera Document Solutions|JP|kyoceradocumentsolutions.com||
+office|Ricoh|JP|ricoh.com||
+office|Xerox|US|xerox.com|Lexmark|
+office|Konica Minolta|JP|konicaminolta.com||
+office|Sharp|JP|sharp.com||
+office|Axis Communications|SE|axis.com|AXIS OS|
+office|Hikvision|CN|hikvision.com||
+office|Dahua|CN|dahuasecurity.com||
+office|Hanwha Vision|KR|hanwhavision.com||
+office|MOBOTIX|DE|mobotix.com||
+office|Milestone Systems|DK|milestonesys.com|XProtect|
+office|Verkada|US|verkada.com||
+office|Avigilon (Motorola Solutions)|US|avigilon.com||
+office|Yealink|CN|yealink.com||
+office|Snom|DE|snom.com||
+office|Mitel|CA|mitel.com||
+office|Logitech|CH|logitech.com|Rally|
+office|Neat|NO|neat.no||
+office|Crestron|US|crestron.com||
+office|Barco|BE|barco.com|ClickShare|
+office|Zebra Technologies|US|zebra.com||
+office|Honeywell|US|honeywell.com||
+hosting|AWS|US|aws.amazon.com|Amazon Web Services|
+hosting|Microsoft Azure|US|azure.microsoft.com|Azure|
+hosting|Google Cloud|US|cloud.google.com|GCP|
+hosting|Oracle Cloud|US|oracle.com|OCI|
+hosting|IBM Cloud|US|cloud.ibm.com||
+hosting|Alibaba Cloud|CN|alibabacloud.com||
+hosting|Tencent Cloud|CN|tencentcloud.com||
+hosting|Cloudflare|US|cloudflare.com|Workers|
+hosting|Akamai (Linode)|US|akamai.com|Linode|
+hosting|Fastly|US|fastly.com||
+hosting|OVHcloud|FR|ovhcloud.com||
+hosting|Scaleway|FR|scaleway.com||
+hosting|Gandi|FR|gandi.net||
+hosting|Hetzner|DE|hetzner.com||
+hosting|IONOS|DE|ionos.com||
+hosting|STRATO|DE|strato.de||
+hosting|netcup|DE|netcup.com||
+hosting|Contabo|DE|contabo.com||
+hosting|ALL-INKL.COM|DE|all-inkl.com||
+hosting|Mittwald|DE|mittwald.de|mStudio|
+hosting|Host Europe|DE|hosteurope.de||
+hosting|DomainFactory|DE|df.eu||
+hosting|STACKIT|DE|stackit.com||
+hosting|plusserver|DE|plusserver.com||
+hosting|World4You|AT|world4you.com||
+hosting|Infomaniak|CH|infomaniak.com||
+hosting|Hostpoint|CH|hostpoint.ch||
+hosting|Exoscale|CH|exoscale.com||
+hosting|Leaseweb|NL|leaseweb.com||
+hosting|TransIP|NL|transip.nl||
+hosting|Combell|BE|combell.com||
+hosting|one.com|DK|one.com||
+hosting|UpCloud|FI|upcloud.com||
+hosting|Loopia|SE|loopia.com||
+hosting|Aruba S.p.A.|IT|aruba.it||
+hosting|home.pl|PL|home.pl||
+hosting|Hostinger|LT|hostinger.com|hPanel|
+hosting|SiteGround|BG|siteground.com||
+hosting|Gcore|LU|gcore.com||
+hosting|GoDaddy|US|godaddy.com||
+hosting|Bluehost|US|bluehost.com||
+hosting|HostGator|US|hostgator.com||
+hosting|DreamHost|US|dreamhost.com||
+hosting|Namecheap|US|namecheap.com||
+hosting|InMotion Hosting|US|inmotionhosting.com||
+hosting|A2 Hosting / hosting.com|US|hosting.com||
+hosting|WP Engine|US|wpengine.com||
+hosting|Automattic (WordPress.com)|US|wordpress.com|WordPress.com|
+hosting|Kinsta|US|kinsta.com|MyKinsta|
+hosting|DigitalOcean|US|digitalocean.com||
+hosting|Vultr|US|vultr.com||
+hosting|Rackspace|US|rackspace.com||
+hosting|Liquid Web|US|liquidweb.com||
+hosting|Equinix|US|equinix.com||
+hosting|Digital Realty|US|digitalrealty.com||
+hosting|Vercel|US|vercel.com||
+hosting|Netlify|US|netlify.com||
+hosting|Render|US|render.com||
+hosting|Heroku|US|heroku.com||
+hosting|Wix|IL|wix.com||
+hosting|Squarespace|US|squarespace.com||
+hosting|Shopify|CA|shopify.com||
+hosting|CoreWeave|US|coreweave.com||
+hosting|Lambda|US|lambda.ai||
+hosting|Nebius|NL|nebius.com||
+hosting|Runpod|US|runpod.io||
+hosting|SAKURA internet|JP|sakura.ad.jp||
+hosting|Xserver|JP|xserver.ne.jp||
+hosting|NAVER Cloud|KR|ncloud.com||
+hosting|Locaweb|BR|locaweb.com.br||
+hosting|VentraIP|AU|ventraip.com.au||

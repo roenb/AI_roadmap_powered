@@ -1,0 +1,3915 @@
+{
+ "schema": "iaiso.petition.oems/1",
+ "items": [
+  {
+   "id": "asus",
+   "category": "home_router",
+   "brand": "ASUS",
+   "country": "TW",
+   "website": "asus.com",
+   "platform": "AsusWRT / Merlin",
+   "planes": "Monitor, Attest-lite, local Enforce",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "netgear",
+   "category": "home_router",
+   "brand": "NETGEAR",
+   "country": "US",
+   "website": "netgear.com",
+   "platform": "Nighthawk / Orbi",
+   "planes": "Monitor, Attest-lite",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "tp-link",
+   "category": "home_router",
+   "brand": "TP-Link",
+   "country": "US",
+   "website": "tp-link.com",
+   "platform": "Archer / Deco / Omada",
+   "planes": "Monitor, Enforce (Omada), Attest-lite",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "linksys",
+   "category": "home_router",
+   "brand": "Linksys",
+   "country": "US",
+   "website": "linksys.com",
+   "platform": "Velop",
+   "planes": "Monitor, Attest-lite",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "google-nest-wifi",
+   "category": "home_router",
+   "brand": "Google Nest Wifi",
+   "country": "US",
+   "website": "store.google.com",
+   "platform": "Google Home",
+   "planes": "Monitor-lite, Attest-lite",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "amazon-eero",
+   "category": "home_router",
+   "brand": "Amazon eero",
+   "country": "US",
+   "website": "eero.com",
+   "platform": "eero OS",
+   "planes": "Monitor, Enforce (cloud), Attest-lite",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ubiquiti-unifi",
+   "category": "home_router",
+   "brand": "Ubiquiti UniFi",
+   "country": "US",
+   "website": "ui.com",
+   "platform": "UniFi OS",
+   "planes": "Monitor, Enforce, Attest, Inline-govern (controller)",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "synology",
+   "category": "home_router",
+   "brand": "Synology",
+   "country": "TW",
+   "website": "synology.com",
+   "platform": "SRM",
+   "planes": "Monitor, Enforce, Attest-lite",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "fritz",
+   "category": "home_router",
+   "brand": "FRITZ!",
+   "country": "DE",
+   "website": "fritz.com",
+   "platform": "FRITZ!OS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "d-link",
+   "category": "home_router",
+   "brand": "D-Link",
+   "country": "TW",
+   "website": "dlink.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "zyxel",
+   "category": "home_router",
+   "brand": "Zyxel",
+   "country": "TW",
+   "website": "zyxel.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "mikrotik",
+   "category": "home_router",
+   "brand": "MikroTik",
+   "country": "LV",
+   "website": "mikrotik.com",
+   "platform": "RouterOS v7",
+   "planes": "Monitor, Enforce, Attest-lite",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "gl-inet",
+   "category": "home_router",
+   "brand": "GL.iNet",
+   "country": "HK",
+   "website": "gl-inet.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "devolo",
+   "category": "home_router",
+   "brand": "devolo",
+   "country": "DE",
+   "website": "devolo.global",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "tenda",
+   "category": "home_router",
+   "brand": "Tenda",
+   "country": "CN",
+   "website": "tendacn.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "mercusys",
+   "category": "home_router",
+   "brand": "MERCUSYS",
+   "country": "CN",
+   "website": "mercusys.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "xiaomi",
+   "category": "home_router",
+   "brand": "Xiaomi",
+   "country": "CN",
+   "website": "mi.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "huawei",
+   "category": "home_router",
+   "brand": "Huawei",
+   "country": "CN",
+   "website": "consumer.huawei.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "zte",
+   "category": "home_router",
+   "brand": "ZTE",
+   "country": "CN",
+   "website": "zte.com.cn",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "buffalo",
+   "category": "home_router",
+   "brand": "Buffalo",
+   "country": "JP",
+   "website": "buffalo.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nec-aterm",
+   "category": "home_router",
+   "brand": "NEC Aterm",
+   "country": "JP",
+   "website": "aterm.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "elecom",
+   "category": "home_router",
+   "brand": "Elecom",
+   "country": "JP",
+   "website": "elecom.co.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "i-o-data",
+   "category": "home_router",
+   "brand": "I-O DATA",
+   "country": "JP",
+   "website": "iodata.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "msi",
+   "category": "home_router",
+   "brand": "MSI",
+   "country": "TW",
+   "website": "msi.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "acer",
+   "category": "home_router",
+   "brand": "Acer",
+   "country": "TW",
+   "website": "acer.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": ""
+  },
+  {
+   "id": "plume",
+   "category": "home_router",
+   "brand": "Plume",
+   "country": "US",
+   "website": "plume.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "firewalla",
+   "category": "home_router",
+   "brand": "Firewalla",
+   "country": "US",
+   "website": "firewalla.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "turris",
+   "category": "home_router",
+   "brand": "Turris",
+   "country": "CZ",
+   "website": "turris.com",
+   "platform": "Turris OS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "keenetic",
+   "category": "home_router",
+   "brand": "Keenetic",
+   "country": "DE",
+   "website": "keenetic.com",
+   "platform": "KeeneticOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "cudy",
+   "category": "home_router",
+   "brand": "Cudy",
+   "country": "CN",
+   "website": "cudy.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "strong",
+   "category": "home_router",
+   "brand": "STRONG",
+   "country": "AT",
+   "website": "strong-eu.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "lancom-systems",
+   "category": "home_router",
+   "brand": "LANCOM Systems",
+   "country": "DE",
+   "website": "lancom-systems.com",
+   "platform": "LCOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "draytek",
+   "category": "home_router",
+   "brand": "DrayTek",
+   "country": "TW",
+   "website": "draytek.com",
+   "platform": "DrayOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "teltonika-networks",
+   "category": "home_router",
+   "brand": "Teltonika Networks",
+   "country": "LT",
+   "website": "teltonika-networks.com",
+   "platform": "RutOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ruijie-reyee",
+   "category": "home_router",
+   "brand": "Ruijie Reyee",
+   "country": "CN",
+   "website": "ruijie.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "totolink",
+   "category": "home_router",
+   "brand": "TOTOLINK",
+   "country": "CN",
+   "website": "totolink.net",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "edimax",
+   "category": "home_router",
+   "brand": "Edimax",
+   "country": "TW",
+   "website": "edimax.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "wavlink",
+   "category": "home_router",
+   "brand": "WAVLINK",
+   "country": "CN",
+   "website": "wavlink.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vilfo",
+   "category": "home_router",
+   "brand": "Vilfo",
+   "country": "SE",
+   "website": "vilfo.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vantiva",
+   "category": "gateway_maker",
+   "brand": "Vantiva",
+   "country": "FR",
+   "website": "vantiva.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sagemcom",
+   "category": "gateway_maker",
+   "brand": "Sagemcom",
+   "country": "FR",
+   "website": "sagemcom.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "arcadyan",
+   "category": "gateway_maker",
+   "brand": "Arcadyan",
+   "country": "TW",
+   "website": "arcadyan.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "askey",
+   "category": "gateway_maker",
+   "brand": "Askey",
+   "country": "TW",
+   "website": "askey.com.tw",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sercomm",
+   "category": "gateway_maker",
+   "brand": "Sercomm",
+   "country": "TW",
+   "website": "sercomm.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hitron",
+   "category": "gateway_maker",
+   "brand": "Hitron",
+   "country": "TW",
+   "website": "hitrontech.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "adtran",
+   "category": "gateway_maker",
+   "brand": "Adtran",
+   "country": "US",
+   "website": "adtran.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "calix",
+   "category": "gateway_maker",
+   "brand": "Calix",
+   "country": "US",
+   "website": "calix.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "genexis",
+   "category": "gateway_maker",
+   "brand": "Genexis",
+   "country": "NL",
+   "website": "genexis.eu",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "icotera",
+   "category": "gateway_maker",
+   "brand": "Icotera",
+   "country": "DK",
+   "website": "icotera.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "humax",
+   "category": "gateway_maker",
+   "brand": "HUMAX",
+   "country": "KR",
+   "website": "humax-networks.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "kaon",
+   "category": "gateway_maker",
+   "brand": "KAON",
+   "country": "KR",
+   "website": "kaongroup.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "fiberhome",
+   "category": "gateway_maker",
+   "brand": "FiberHome",
+   "country": "CN",
+   "website": "fiberhome.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "wistron-neweb-wnc",
+   "category": "gateway_maker",
+   "brand": "Wistron NeWeb (WNC)",
+   "country": "TW",
+   "website": "wnc.com.tw",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "airties",
+   "category": "gateway_maker",
+   "brand": "Airties",
+   "country": "TR",
+   "website": "airties.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "deutsche-telekom",
+   "category": "isp",
+   "brand": "Deutsche Telekom",
+   "country": "DE",
+   "website": "telekom.de",
+   "platform": "Speedport",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vodafone-deutschland",
+   "category": "isp",
+   "brand": "Vodafone Deutschland",
+   "country": "DE",
+   "website": "vodafone.de",
+   "platform": "Vodafone Station",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "o2-telefonica-deutschland",
+   "category": "isp",
+   "brand": "O2 Telefónica Deutschland",
+   "country": "DE",
+   "website": "o2online.de",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "1-and-1",
+   "category": "isp",
+   "brand": "1&1",
+   "country": "DE",
+   "website": "1und1.de",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "a1-telekom-austria",
+   "category": "isp",
+   "brand": "A1 Telekom Austria",
+   "country": "AT",
+   "website": "a1.net",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "magenta-telekom",
+   "category": "isp",
+   "brand": "Magenta Telekom",
+   "country": "AT",
+   "website": "magenta.at",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "swisscom",
+   "category": "isp",
+   "brand": "Swisscom",
+   "country": "CH",
+   "website": "swisscom.ch",
+   "platform": "Internet-Box",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sunrise",
+   "category": "isp",
+   "brand": "Sunrise",
+   "country": "CH",
+   "website": "sunrise.ch",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "bt",
+   "category": "isp",
+   "brand": "BT",
+   "country": "GB",
+   "website": "bt.com",
+   "platform": "Smart Hub",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ee",
+   "category": "isp",
+   "brand": "EE",
+   "country": "GB",
+   "website": "ee.co.uk",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sky",
+   "category": "isp",
+   "brand": "Sky",
+   "country": "GB",
+   "website": "sky.com",
+   "platform": "Sky Hub",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "virgin-media-o2",
+   "category": "isp",
+   "brand": "Virgin Media O2",
+   "country": "GB",
+   "website": "virginmedia.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "talktalk",
+   "category": "isp",
+   "brand": "TalkTalk",
+   "country": "GB",
+   "website": "talktalk.co.uk",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "orange",
+   "category": "isp",
+   "brand": "Orange",
+   "country": "FR",
+   "website": "orange.fr",
+   "platform": "Livebox",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "free",
+   "category": "isp",
+   "brand": "Free",
+   "country": "FR",
+   "website": "free.fr",
+   "platform": "Freebox",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sfr",
+   "category": "isp",
+   "brand": "SFR",
+   "country": "FR",
+   "website": "sfr.fr",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "bouygues-telecom",
+   "category": "isp",
+   "brand": "Bouygues Telecom",
+   "country": "FR",
+   "website": "bouyguestelecom.fr",
+   "platform": "Bbox",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "movistar",
+   "category": "isp",
+   "brand": "Movistar",
+   "country": "ES",
+   "website": "movistar.es",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "tim",
+   "category": "isp",
+   "brand": "TIM",
+   "country": "IT",
+   "website": "tim.it",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "fastweb",
+   "category": "isp",
+   "brand": "Fastweb",
+   "country": "IT",
+   "website": "fastweb.it",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "kpn",
+   "category": "isp",
+   "brand": "KPN",
+   "country": "NL",
+   "website": "kpn.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ziggo",
+   "category": "isp",
+   "brand": "Ziggo",
+   "country": "NL",
+   "website": "ziggo.nl",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "odido",
+   "category": "isp",
+   "brand": "Odido",
+   "country": "NL",
+   "website": "odido.nl",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "proximus",
+   "category": "isp",
+   "brand": "Proximus",
+   "country": "BE",
+   "website": "proximus.be",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "telenet",
+   "category": "isp",
+   "brand": "Telenet",
+   "country": "BE",
+   "website": "telenet.be",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "telia",
+   "category": "isp",
+   "brand": "Telia",
+   "country": "SE",
+   "website": "telia.se",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "telenor",
+   "category": "isp",
+   "brand": "Telenor",
+   "country": "NO",
+   "website": "telenor.no",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "yousee",
+   "category": "isp",
+   "brand": "YouSee",
+   "country": "DK",
+   "website": "yousee.dk",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "elisa",
+   "category": "isp",
+   "brand": "Elisa",
+   "country": "FI",
+   "website": "elisa.fi",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "eir",
+   "category": "isp",
+   "brand": "eir",
+   "country": "IE",
+   "website": "eir.ie",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "meo",
+   "category": "isp",
+   "brand": "MEO",
+   "country": "PT",
+   "website": "meo.pt",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nos",
+   "category": "isp",
+   "brand": "NOS",
+   "country": "PT",
+   "website": "nos.pt",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "play",
+   "category": "isp",
+   "brand": "Play",
+   "country": "PL",
+   "website": "play.pl",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "turk-telekom",
+   "category": "isp",
+   "brand": "Türk Telekom",
+   "country": "TR",
+   "website": "turktelekom.com.tr",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "comcast-xfinity",
+   "category": "isp",
+   "brand": "Comcast Xfinity",
+   "country": "US",
+   "website": "xfinity.com",
+   "platform": "xFi Gateway",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "spectrum-charter",
+   "category": "isp",
+   "brand": "Spectrum (Charter)",
+   "country": "US",
+   "website": "spectrum.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": ""
+  },
+  {
+   "id": "at-and-t",
+   "category": "isp",
+   "brand": "AT&T",
+   "country": "US",
+   "website": "att.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "verizon",
+   "category": "isp",
+   "brand": "Verizon",
+   "country": "US",
+   "website": "verizon.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "t-mobile-us",
+   "category": "isp",
+   "brand": "T-Mobile US",
+   "country": "US",
+   "website": "t-mobile.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "cox",
+   "category": "isp",
+   "brand": "Cox",
+   "country": "US",
+   "website": "cox.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "optimum",
+   "category": "isp",
+   "brand": "Optimum",
+   "country": "US",
+   "website": "optimum.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "quantum-fiber",
+   "category": "isp",
+   "brand": "Quantum Fiber",
+   "country": "US",
+   "website": "quantumfiber.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "google-fiber-gfiber",
+   "category": "isp",
+   "brand": "Google Fiber (GFiber)",
+   "country": "US",
+   "website": "fiber.google.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "starlink",
+   "category": "isp",
+   "brand": "Starlink",
+   "country": "US",
+   "website": "starlink.com",
+   "platform": "Starlink router",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "bell",
+   "category": "isp",
+   "brand": "Bell",
+   "country": "CA",
+   "website": "bell.ca",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "rogers",
+   "category": "isp",
+   "brand": "Rogers",
+   "country": "CA",
+   "website": "rogers.com",
+   "platform": "Ignite",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "telus",
+   "category": "isp",
+   "brand": "TELUS",
+   "country": "CA",
+   "website": "telus.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "telstra",
+   "category": "isp",
+   "brand": "Telstra",
+   "country": "AU",
+   "website": "telstra.com.au",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "optus",
+   "category": "isp",
+   "brand": "Optus",
+   "country": "AU",
+   "website": "optus.com.au",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "spark",
+   "category": "isp",
+   "brand": "Spark",
+   "country": "NZ",
+   "website": "spark.co.nz",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ntt-docomo",
+   "category": "isp",
+   "brand": "NTT docomo",
+   "country": "JP",
+   "website": "docomo.ne.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "kddi-au",
+   "category": "isp",
+   "brand": "KDDI au",
+   "country": "JP",
+   "website": "au.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "softbank",
+   "category": "isp",
+   "brand": "SoftBank",
+   "country": "JP",
+   "website": "softbank.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "kt",
+   "category": "isp",
+   "brand": "KT",
+   "country": "KR",
+   "website": "kt.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sk-broadband",
+   "category": "isp",
+   "brand": "SK Broadband",
+   "country": "KR",
+   "website": "skbroadband.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "lg-u",
+   "category": "isp",
+   "brand": "LG U+",
+   "country": "KR",
+   "website": "lguplus.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "singtel",
+   "category": "isp",
+   "brand": "Singtel",
+   "country": "SG",
+   "website": "singtel.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "jio",
+   "category": "isp",
+   "brand": "Jio",
+   "country": "IN",
+   "website": "jio.com",
+   "platform": "JioFiber",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "airtel",
+   "category": "isp",
+   "brand": "Airtel",
+   "country": "IN",
+   "website": "airtel.in",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "viettel",
+   "category": "isp",
+   "brand": "Viettel",
+   "country": "VN",
+   "website": "viettel.com.vn",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vnpt",
+   "category": "isp",
+   "brand": "VNPT",
+   "country": "VN",
+   "website": "vnpt.com.vn",
+   "platform": "",
+   "planes": "",
+   "domain_checked": ""
+  },
+  {
+   "id": "fpt-telecom",
+   "category": "isp",
+   "brand": "FPT Telecom",
+   "country": "VN",
+   "website": "fpt.vn",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "claro-brasil",
+   "category": "isp",
+   "brand": "Claro Brasil",
+   "country": "BR",
+   "website": "claro.com.br",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vivo",
+   "category": "isp",
+   "brand": "Vivo",
+   "country": "BR",
+   "website": "vivo.com.br",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "telmex",
+   "category": "isp",
+   "brand": "Telmex",
+   "country": "MX",
+   "website": "telmex.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vodacom",
+   "category": "isp",
+   "brand": "Vodacom",
+   "country": "ZA",
+   "website": "vodacom.co.za",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "e-and-uae",
+   "category": "isp",
+   "brand": "e& UAE",
+   "country": "AE",
+   "website": "etisalat.ae",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "stc",
+   "category": "isp",
+   "brand": "stc",
+   "country": "SA",
+   "website": "stc.com.sa",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "cisco",
+   "category": "enterprise",
+   "brand": "Cisco",
+   "country": "US",
+   "website": "cisco.com",
+   "platform": "IOS-XE / NX-OS",
+   "planes": "All four",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "cisco-meraki",
+   "category": "enterprise",
+   "brand": "Cisco Meraki",
+   "country": "US",
+   "website": "meraki.cisco.com",
+   "platform": "Meraki dashboard",
+   "planes": "Second wave (cloud tenant)",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "juniper-hpe",
+   "category": "enterprise",
+   "brand": "Juniper (HPE)",
+   "country": "US",
+   "website": "juniper.net",
+   "platform": "Junos",
+   "planes": "All four",
+   "domain_checked": ""
+  },
+  {
+   "id": "arista",
+   "category": "enterprise",
+   "brand": "Arista",
+   "country": "US",
+   "website": "arista.com",
+   "platform": "EOS",
+   "planes": "All four",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hpe-aruba-networking",
+   "category": "enterprise",
+   "brand": "HPE Aruba Networking",
+   "country": "US",
+   "website": "arubanetworks.com",
+   "platform": "AOS-CX",
+   "planes": "All four",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "fortinet",
+   "category": "enterprise",
+   "brand": "Fortinet",
+   "country": "US",
+   "website": "fortinet.com",
+   "platform": "FortiOS",
+   "planes": "All four",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "palo-alto-networks",
+   "category": "enterprise",
+   "brand": "Palo Alto Networks",
+   "country": "US",
+   "website": "paloaltonetworks.com",
+   "platform": "PAN-OS",
+   "planes": "All four",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "extreme-networks",
+   "category": "enterprise",
+   "brand": "Extreme Networks",
+   "country": "US",
+   "website": "extremenetworks.com",
+   "platform": "EXOS / VOSS",
+   "planes": "All four",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nokia",
+   "category": "enterprise",
+   "brand": "Nokia",
+   "country": "FI",
+   "website": "nokia.com",
+   "platform": "SR OS",
+   "planes": "All four",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "dell-networking",
+   "category": "enterprise",
+   "brand": "Dell Networking",
+   "country": "US",
+   "website": "dell.com",
+   "platform": "OS10",
+   "planes": "Second wave",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sophos",
+   "category": "enterprise",
+   "brand": "Sophos",
+   "country": "GB",
+   "website": "sophos.com",
+   "platform": "Sophos Firewall",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "watchguard",
+   "category": "enterprise",
+   "brand": "WatchGuard",
+   "country": "US",
+   "website": "watchguard.com",
+   "platform": "Fireware",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sonicwall",
+   "category": "enterprise",
+   "brand": "SonicWall",
+   "country": "US",
+   "website": "sonicwall.com",
+   "platform": "SonicOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "barracuda",
+   "category": "enterprise",
+   "brand": "Barracuda",
+   "country": "US",
+   "website": "barracuda.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "check-point",
+   "category": "enterprise",
+   "brand": "Check Point",
+   "country": "IL",
+   "website": "checkpoint.com",
+   "platform": "Gaia",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ruckus-networks",
+   "category": "enterprise",
+   "brand": "RUCKUS Networks",
+   "country": "US",
+   "website": "ruckusnetworks.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "cambium-networks",
+   "category": "enterprise",
+   "brand": "Cambium Networks",
+   "country": "US",
+   "website": "cambiumnetworks.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "alcatel-lucent-enterprise",
+   "category": "enterprise",
+   "brand": "Alcatel-Lucent Enterprise",
+   "country": "FR",
+   "website": "al-enterprise.com",
+   "platform": "AOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "allied-telesis",
+   "category": "enterprise",
+   "brand": "Allied Telesis",
+   "country": "JP",
+   "website": "alliedtelesis.com",
+   "platform": "AlliedWare Plus",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ericsson-enterprise-wireless",
+   "category": "enterprise",
+   "brand": "Ericsson Enterprise Wireless",
+   "country": "US",
+   "website": "cradlepoint.com",
+   "platform": "NetCloud",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ericsson",
+   "category": "enterprise",
+   "brand": "Ericsson",
+   "country": "SE",
+   "website": "ericsson.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "peplink",
+   "category": "enterprise",
+   "brand": "Peplink",
+   "country": "HK",
+   "website": "peplink.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "stormshield",
+   "category": "enterprise",
+   "brand": "Stormshield",
+   "country": "FR",
+   "website": "stormshield.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "genua",
+   "category": "enterprise",
+   "brand": "genua",
+   "country": "DE",
+   "website": "genua.de",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "securepoint",
+   "category": "enterprise",
+   "brand": "Securepoint",
+   "country": "DE",
+   "website": "securepoint.de",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "moxa",
+   "category": "enterprise",
+   "brand": "Moxa",
+   "country": "TW",
+   "website": "moxa.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "siemens-scalance",
+   "category": "enterprise",
+   "brand": "Siemens SCALANCE",
+   "country": "DE",
+   "website": "siemens.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "phoenix-contact",
+   "category": "enterprise",
+   "brand": "Phoenix Contact",
+   "country": "DE",
+   "website": "phoenixcontact.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hirschmann-belden",
+   "category": "enterprise",
+   "brand": "Hirschmann (Belden)",
+   "country": "US",
+   "website": "belden.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "openwrt",
+   "category": "router_os",
+   "brand": "OpenWrt",
+   "country": "",
+   "website": "openwrt.org",
+   "platform": "OpenWrt",
+   "planes": "All four on supported hardware",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "dd-wrt",
+   "category": "router_os",
+   "brand": "DD-WRT",
+   "country": "",
+   "website": "dd-wrt.com",
+   "platform": "DD-WRT",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "netgate-pfsense",
+   "category": "router_os",
+   "brand": "Netgate pfSense",
+   "country": "US",
+   "website": "netgate.com",
+   "platform": "pfSense Plus",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "opnsense-deciso",
+   "category": "router_os",
+   "brand": "OPNsense (Deciso)",
+   "country": "NL",
+   "website": "opnsense.org",
+   "platform": "OPNsense",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ipfire",
+   "category": "router_os",
+   "brand": "IPFire",
+   "country": "DE",
+   "website": "ipfire.org",
+   "platform": "IPFire",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "broadcom",
+   "category": "silicon",
+   "brand": "Broadcom",
+   "country": "US",
+   "website": "broadcom.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "qualcomm",
+   "category": "silicon",
+   "brand": "Qualcomm",
+   "country": "US",
+   "website": "qualcomm.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "mediatek",
+   "category": "silicon",
+   "brand": "MediaTek",
+   "country": "TW",
+   "website": "mediatek.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "marvell",
+   "category": "silicon",
+   "brand": "Marvell",
+   "country": "US",
+   "website": "marvell.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "maxlinear",
+   "category": "silicon",
+   "brand": "MaxLinear",
+   "country": "US",
+   "website": "maxlinear.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "realtek",
+   "category": "silicon",
+   "brand": "Realtek",
+   "country": "TW",
+   "website": "realtek.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "airoha",
+   "category": "silicon",
+   "brand": "Airoha",
+   "country": "TW",
+   "website": "airoha.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nxp",
+   "category": "silicon",
+   "brand": "NXP",
+   "country": "NL",
+   "website": "nxp.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "intel",
+   "category": "silicon",
+   "brand": "Intel",
+   "country": "US",
+   "website": "intel.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "amd",
+   "category": "silicon",
+   "brand": "AMD",
+   "country": "US",
+   "website": "amd.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": ""
+  },
+  {
+   "id": "nvidia",
+   "category": "silicon",
+   "brand": "NVIDIA",
+   "country": "US",
+   "website": "nvidia.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "arm",
+   "category": "silicon",
+   "brand": "Arm",
+   "country": "GB",
+   "website": "arm.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "raspberry-pi",
+   "category": "silicon",
+   "brand": "Raspberry Pi",
+   "country": "GB",
+   "website": "raspberrypi.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "rockchip",
+   "category": "silicon",
+   "brand": "Rockchip",
+   "country": "CN",
+   "website": "rock-chips.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "stmicroelectronics",
+   "category": "silicon",
+   "brand": "STMicroelectronics",
+   "country": "CH",
+   "website": "st.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": ""
+  },
+  {
+   "id": "infineon",
+   "category": "silicon",
+   "brand": "Infineon",
+   "country": "DE",
+   "website": "infineon.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "renesas",
+   "category": "silicon",
+   "brand": "Renesas",
+   "country": "JP",
+   "website": "renesas.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "texas-instruments",
+   "category": "silicon",
+   "brand": "Texas Instruments",
+   "country": "US",
+   "website": "ti.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "microchip",
+   "category": "silicon",
+   "brand": "Microchip",
+   "country": "US",
+   "website": "microchip.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "samsung-smartthings",
+   "category": "smart_home",
+   "brand": "Samsung SmartThings",
+   "country": "KR",
+   "website": "smartthings.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "apple",
+   "category": "smart_home",
+   "brand": "Apple",
+   "country": "US",
+   "website": "apple.com",
+   "platform": "HomeKit",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "philips-hue-signify",
+   "category": "smart_home",
+   "brand": "Philips Hue (Signify)",
+   "country": "NL",
+   "website": "philips-hue.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "bosch-smart-home",
+   "category": "smart_home",
+   "brand": "Bosch Smart Home",
+   "country": "DE",
+   "website": "bosch-smarthome.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "homey",
+   "category": "smart_home",
+   "brand": "Homey",
+   "country": "NL",
+   "website": "homey.app",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "home-assistant-nabu-casa",
+   "category": "smart_home",
+   "brand": "Home Assistant (Nabu Casa)",
+   "country": "US",
+   "website": "nabucasa.com",
+   "platform": "Home Assistant",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "aqara",
+   "category": "smart_home",
+   "brand": "Aqara",
+   "country": "CN",
+   "website": "aqara.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ikea",
+   "category": "smart_home",
+   "brand": "IKEA",
+   "country": "SE",
+   "website": "ikea.com",
+   "platform": "DIRIGERA",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sonos",
+   "category": "smart_home",
+   "brand": "Sonos",
+   "country": "US",
+   "website": "sonos.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "lg",
+   "category": "smart_home",
+   "brand": "LG",
+   "country": "KR",
+   "website": "lg.com",
+   "platform": "webOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sony",
+   "category": "smart_home",
+   "brand": "Sony",
+   "country": "JP",
+   "website": "sony.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "tcl",
+   "category": "smart_home",
+   "brand": "TCL",
+   "country": "CN",
+   "website": "tcl.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hisense",
+   "category": "smart_home",
+   "brand": "Hisense",
+   "country": "CN",
+   "website": "hisense.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "roku",
+   "category": "smart_home",
+   "brand": "Roku",
+   "country": "US",
+   "website": "roku.com",
+   "platform": "Roku OS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "tuya",
+   "category": "smart_home",
+   "brand": "Tuya",
+   "country": "CN",
+   "website": "tuya.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "homematic-ip-eq-3",
+   "category": "smart_home",
+   "brand": "Homematic IP (eQ-3)",
+   "country": "DE",
+   "website": "homematic-ip.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "busch-jaeger",
+   "category": "smart_home",
+   "brand": "Busch-Jaeger",
+   "country": "DE",
+   "website": "busch-jaeger.de",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "gira",
+   "category": "smart_home",
+   "brand": "Gira",
+   "country": "DE",
+   "website": "gira.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "loxone",
+   "category": "smart_home",
+   "brand": "Loxone",
+   "country": "AT",
+   "website": "loxone.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "eve",
+   "category": "smart_home",
+   "brand": "Eve",
+   "country": "DE",
+   "website": "evehome.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "qnap",
+   "category": "nas_pc",
+   "brand": "QNAP",
+   "country": "TW",
+   "website": "qnap.com",
+   "platform": "QTS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "western-digital",
+   "category": "nas_pc",
+   "brand": "Western Digital",
+   "country": "US",
+   "website": "westerndigital.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ugreen",
+   "category": "nas_pc",
+   "brand": "UGREEN",
+   "country": "CN",
+   "website": "ugreen.com",
+   "platform": "UGOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "lenovo",
+   "category": "nas_pc",
+   "brand": "Lenovo",
+   "country": "CN",
+   "website": "lenovo.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hp",
+   "category": "nas_pc",
+   "brand": "HP",
+   "country": "US",
+   "website": "hp.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "microsoft",
+   "category": "nas_pc",
+   "brand": "Microsoft",
+   "country": "US",
+   "website": "microsoft.com",
+   "platform": "Windows / Xbox",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nintendo",
+   "category": "nas_pc",
+   "brand": "Nintendo",
+   "country": "JP",
+   "website": "nintendo.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "framework",
+   "category": "nas_pc",
+   "brand": "Framework",
+   "country": "US",
+   "website": "frame.work",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "minisforum",
+   "category": "nas_pc",
+   "brand": "MINISFORUM",
+   "country": "CN",
+   "website": "minisforum.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "beelink",
+   "category": "nas_pc",
+   "brand": "Beelink",
+   "country": "CN",
+   "website": "bee-link.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "bmw",
+   "category": "automotive",
+   "brand": "BMW",
+   "country": "DE",
+   "website": "bmw.com",
+   "platform": "Neue Klasse",
+   "planes": "Monitor, Attest, bounded Enforce",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "mercedes-benz",
+   "category": "automotive",
+   "brand": "Mercedes-Benz",
+   "country": "DE",
+   "website": "mercedes-benz.com",
+   "platform": "MB.OS",
+   "planes": "Monitor, Attest, bounded Enforce",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "volkswagen",
+   "category": "automotive",
+   "brand": "Volkswagen",
+   "country": "DE",
+   "website": "volkswagen.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "audi",
+   "category": "automotive",
+   "brand": "Audi",
+   "country": "DE",
+   "website": "audi.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "porsche",
+   "category": "automotive",
+   "brand": "Porsche",
+   "country": "DE",
+   "website": "porsche.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ford",
+   "category": "automotive",
+   "brand": "Ford",
+   "country": "US",
+   "website": "ford.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "general-motors",
+   "category": "automotive",
+   "brand": "General Motors",
+   "country": "US",
+   "website": "gm.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "stellantis",
+   "category": "automotive",
+   "brand": "Stellantis",
+   "country": "NL",
+   "website": "stellantis.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "renault",
+   "category": "automotive",
+   "brand": "Renault",
+   "country": "FR",
+   "website": "renaultgroup.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "volvo-cars",
+   "category": "automotive",
+   "brand": "Volvo Cars",
+   "country": "SE",
+   "website": "volvocars.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "polestar",
+   "category": "automotive",
+   "brand": "Polestar",
+   "country": "SE",
+   "website": "polestar.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "jaguar-land-rover",
+   "category": "automotive",
+   "brand": "Jaguar Land Rover",
+   "country": "GB",
+   "website": "jaguarlandrover.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "tesla",
+   "category": "automotive",
+   "brand": "Tesla",
+   "country": "US",
+   "website": "tesla.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "rivian",
+   "category": "automotive",
+   "brand": "Rivian",
+   "country": "US",
+   "website": "rivian.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "lucid",
+   "category": "automotive",
+   "brand": "Lucid",
+   "country": "US",
+   "website": "lucidmotors.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "toyota",
+   "category": "automotive",
+   "brand": "Toyota",
+   "country": "JP",
+   "website": "toyota.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "honda",
+   "category": "automotive",
+   "brand": "Honda",
+   "country": "JP",
+   "website": "honda.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nissan",
+   "category": "automotive",
+   "brand": "Nissan",
+   "country": "JP",
+   "website": "nissan-global.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "mazda",
+   "category": "automotive",
+   "brand": "Mazda",
+   "country": "JP",
+   "website": "mazda.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "subaru",
+   "category": "automotive",
+   "brand": "Subaru",
+   "country": "JP",
+   "website": "subaru.co.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hyundai",
+   "category": "automotive",
+   "brand": "Hyundai",
+   "country": "KR",
+   "website": "hyundai.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "kia",
+   "category": "automotive",
+   "brand": "Kia",
+   "country": "KR",
+   "website": "kia.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "byd",
+   "category": "automotive",
+   "brand": "BYD",
+   "country": "CN",
+   "website": "byd.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nio",
+   "category": "automotive",
+   "brand": "NIO",
+   "country": "CN",
+   "website": "nio.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "xpeng",
+   "category": "automotive",
+   "brand": "XPENG",
+   "country": "CN",
+   "website": "xpeng.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "geely",
+   "category": "automotive",
+   "brand": "Geely",
+   "country": "CN",
+   "website": "geely.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "tata-motors",
+   "category": "automotive",
+   "brand": "Tata Motors",
+   "country": "IN",
+   "website": "tatamotors.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "bosch-mobility",
+   "category": "automotive",
+   "brand": "Bosch Mobility",
+   "country": "DE",
+   "website": "bosch-mobility.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "continental",
+   "category": "automotive",
+   "brand": "Continental",
+   "country": "DE",
+   "website": "continental.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "zf",
+   "category": "automotive",
+   "brand": "ZF",
+   "country": "DE",
+   "website": "zf.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "harman",
+   "category": "automotive",
+   "brand": "HARMAN",
+   "country": "US",
+   "website": "harman.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": ""
+  },
+  {
+   "id": "aptiv",
+   "category": "automotive",
+   "brand": "Aptiv",
+   "country": "CH",
+   "website": "aptiv.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "denso",
+   "category": "automotive",
+   "brand": "DENSO",
+   "country": "JP",
+   "website": "denso.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "visteon",
+   "category": "automotive",
+   "brand": "Visteon",
+   "country": "US",
+   "website": "visteon.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "magna",
+   "category": "automotive",
+   "brand": "Magna",
+   "country": "CA",
+   "website": "magna.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "valeo",
+   "category": "automotive",
+   "brand": "Valeo",
+   "country": "FR",
+   "website": "valeo.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "netgear-business",
+   "category": "enterprise",
+   "brand": "NETGEAR Business",
+   "country": "US",
+   "website": "netgear.com",
+   "platform": "ProSAFE / Insight",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ruijie-networks",
+   "category": "enterprise",
+   "brand": "Ruijie Networks",
+   "country": "CN",
+   "website": "ruijienetworks.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "h3c",
+   "category": "enterprise",
+   "brand": "H3C",
+   "country": "CN",
+   "website": "h3c.com",
+   "platform": "Comware",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "huawei-enterprise",
+   "category": "enterprise",
+   "brand": "Huawei Enterprise",
+   "country": "CN",
+   "website": "e.huawei.com",
+   "platform": "CloudEngine",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nvidia-networking",
+   "category": "enterprise",
+   "brand": "NVIDIA Networking",
+   "country": "US",
+   "website": "nvidia.com",
+   "platform": "Spectrum / Cumulus Linux",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "edgecore-networks",
+   "category": "enterprise",
+   "brand": "Edgecore Networks",
+   "country": "TW",
+   "website": "edge-core.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "fs",
+   "category": "enterprise",
+   "brand": "FS",
+   "country": "US",
+   "website": "fs.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "trendnet",
+   "category": "enterprise",
+   "brand": "TRENDnet",
+   "country": "US",
+   "website": "trendnet.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "engenius",
+   "category": "enterprise",
+   "brand": "EnGenius",
+   "country": "TW",
+   "website": "engeniustech.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "grandstream",
+   "category": "enterprise",
+   "brand": "Grandstream",
+   "country": "US",
+   "website": "grandstream.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "planet-technology",
+   "category": "enterprise",
+   "brand": "PLANET Technology",
+   "country": "TW",
+   "website": "planet.com.tw",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "lantronix",
+   "category": "enterprise",
+   "brand": "Lantronix",
+   "country": "US",
+   "website": "lantronix.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "westermo",
+   "category": "enterprise",
+   "brand": "Westermo",
+   "country": "SE",
+   "website": "westermo.com",
+   "platform": "WeOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "advantech",
+   "category": "enterprise",
+   "brand": "Advantech",
+   "country": "TW",
+   "website": "advantech.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "rockwell-automation",
+   "category": "enterprise",
+   "brand": "Rockwell Automation",
+   "country": "US",
+   "website": "rockwellautomation.com",
+   "platform": "Stratix",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "bintec-elmeg",
+   "category": "enterprise",
+   "brand": "bintec elmeg",
+   "country": "DE",
+   "website": "bintec-elmeg.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "f5",
+   "category": "enterprise",
+   "brand": "F5",
+   "country": "US",
+   "website": "f5.com",
+   "platform": "BIG-IP",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "netscaler",
+   "category": "enterprise",
+   "brand": "NetScaler",
+   "country": "US",
+   "website": "netscaler.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "a10-networks",
+   "category": "enterprise",
+   "brand": "A10 Networks",
+   "country": "US",
+   "website": "a10networks.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "radware",
+   "category": "enterprise",
+   "brand": "Radware",
+   "country": "IL",
+   "website": "radware.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "forcepoint",
+   "category": "enterprise",
+   "brand": "Forcepoint",
+   "country": "US",
+   "website": "forcepoint.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "zscaler",
+   "category": "enterprise",
+   "brand": "Zscaler",
+   "country": "US",
+   "website": "zscaler.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "netskope",
+   "category": "enterprise",
+   "brand": "Netskope",
+   "country": "US",
+   "website": "netskope.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "cato-networks",
+   "category": "enterprise",
+   "brand": "Cato Networks",
+   "country": "IL",
+   "website": "catonetworks.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "versa-networks",
+   "category": "enterprise",
+   "brand": "Versa Networks",
+   "country": "US",
+   "website": "versa-networks.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vyos",
+   "category": "router_os",
+   "brand": "VyOS",
+   "country": "US",
+   "website": "vyos.io",
+   "platform": "VyOS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sonic-foundation",
+   "category": "router_os",
+   "brand": "SONiC Foundation",
+   "country": "",
+   "website": "sonicfoundation.dev",
+   "platform": "SONiC",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "dell-technologies",
+   "category": "server",
+   "brand": "Dell Technologies",
+   "country": "US",
+   "website": "dell.com",
+   "platform": "PowerEdge / PowerStore",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hewlett-packard-enterprise",
+   "category": "server",
+   "brand": "Hewlett Packard Enterprise",
+   "country": "US",
+   "website": "hpe.com",
+   "platform": "ProLiant / iLO",
+   "planes": "",
+   "domain_checked": ""
+  },
+  {
+   "id": "lenovo-data-center",
+   "category": "server",
+   "brand": "Lenovo Data Center",
+   "country": "CN",
+   "website": "lenovo.com",
+   "platform": "ThinkSystem",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "supermicro",
+   "category": "server",
+   "brand": "Supermicro",
+   "country": "US",
+   "website": "supermicro.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "fujitsu",
+   "category": "server",
+   "brand": "Fujitsu",
+   "country": "JP",
+   "website": "fujitsu.com",
+   "platform": "PRIMERGY",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ibm",
+   "category": "server",
+   "brand": "IBM",
+   "country": "US",
+   "website": "ibm.com",
+   "platform": "Power / Z",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "oracle",
+   "category": "server",
+   "brand": "Oracle",
+   "country": "US",
+   "website": "oracle.com",
+   "platform": "Exadata",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hitachi-vantara",
+   "category": "server",
+   "brand": "Hitachi Vantara",
+   "country": "US",
+   "website": "hitachivantara.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "netapp",
+   "category": "server",
+   "brand": "NetApp",
+   "country": "US",
+   "website": "netapp.com",
+   "platform": "ONTAP",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "everpure-pure-storage",
+   "category": "server",
+   "brand": "Everpure (Pure Storage)",
+   "country": "US",
+   "website": "everpure.com",
+   "platform": "FlashArray",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nutanix",
+   "category": "server",
+   "brand": "Nutanix",
+   "country": "US",
+   "website": "nutanix.com",
+   "platform": "AHV",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vmware-by-broadcom",
+   "category": "server",
+   "brand": "VMware by Broadcom",
+   "country": "US",
+   "website": "vmware.com",
+   "platform": "vSphere",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "proxmox",
+   "category": "server",
+   "brand": "Proxmox",
+   "country": "AT",
+   "website": "proxmox.com",
+   "platform": "Proxmox VE",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "red-hat",
+   "category": "server",
+   "brand": "Red Hat",
+   "country": "US",
+   "website": "redhat.com",
+   "platform": "RHEL / OpenShift",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "suse",
+   "category": "server",
+   "brand": "SUSE",
+   "country": "LU",
+   "website": "suse.com",
+   "platform": "SLES / Rancher",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "canonical",
+   "category": "server",
+   "brand": "Canonical",
+   "country": "GB",
+   "website": "canonical.com",
+   "platform": "Ubuntu",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "veeam",
+   "category": "server",
+   "brand": "Veeam",
+   "country": "US",
+   "website": "veeam.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "synology-business",
+   "category": "server",
+   "brand": "Synology Business",
+   "country": "TW",
+   "website": "synology.com",
+   "platform": "DSM",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "giga-computing-gigabyte",
+   "category": "server",
+   "brand": "Giga Computing (GIGABYTE)",
+   "country": "TW",
+   "website": "gigacomputing.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "asrock-rack",
+   "category": "server",
+   "brand": "ASRock Rack",
+   "country": "TW",
+   "website": "asrockrack.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "qct",
+   "category": "server",
+   "brand": "QCT",
+   "country": "TW",
+   "website": "qct.io",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "wiwynn",
+   "category": "server",
+   "brand": "Wiwynn",
+   "country": "TW",
+   "website": "wiwynn.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "thomas-krenn",
+   "category": "server",
+   "brand": "Thomas-Krenn",
+   "country": "DE",
+   "website": "thomas-krenn.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "wortmann-terra",
+   "category": "server",
+   "brand": "WORTMANN (TERRA)",
+   "country": "DE",
+   "website": "wortmann.de",
+   "platform": "TERRA",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "schneider-electric-apc",
+   "category": "server",
+   "brand": "Schneider Electric (APC)",
+   "country": "FR",
+   "website": "se.com",
+   "platform": "APC",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "eaton",
+   "category": "server",
+   "brand": "Eaton",
+   "country": "IE",
+   "website": "eaton.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vertiv",
+   "category": "server",
+   "brand": "Vertiv",
+   "country": "US",
+   "website": "vertiv.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "canon",
+   "category": "office",
+   "brand": "Canon",
+   "country": "JP",
+   "website": "canon.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "epson",
+   "category": "office",
+   "brand": "Epson",
+   "country": "JP",
+   "website": "epson.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "brother",
+   "category": "office",
+   "brand": "Brother",
+   "country": "JP",
+   "website": "brother.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "kyocera-document-solutions",
+   "category": "office",
+   "brand": "Kyocera Document Solutions",
+   "country": "JP",
+   "website": "kyoceradocumentsolutions.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ricoh",
+   "category": "office",
+   "brand": "Ricoh",
+   "country": "JP",
+   "website": "ricoh.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "xerox",
+   "category": "office",
+   "brand": "Xerox",
+   "country": "US",
+   "website": "xerox.com",
+   "platform": "Lexmark",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "konica-minolta",
+   "category": "office",
+   "brand": "Konica Minolta",
+   "country": "JP",
+   "website": "konicaminolta.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sharp",
+   "category": "office",
+   "brand": "Sharp",
+   "country": "JP",
+   "website": "sharp.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "axis-communications",
+   "category": "office",
+   "brand": "Axis Communications",
+   "country": "SE",
+   "website": "axis.com",
+   "platform": "AXIS OS",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hikvision",
+   "category": "office",
+   "brand": "Hikvision",
+   "country": "CN",
+   "website": "hikvision.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "dahua",
+   "category": "office",
+   "brand": "Dahua",
+   "country": "CN",
+   "website": "dahuasecurity.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hanwha-vision",
+   "category": "office",
+   "brand": "Hanwha Vision",
+   "country": "KR",
+   "website": "hanwhavision.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "mobotix",
+   "category": "office",
+   "brand": "MOBOTIX",
+   "country": "DE",
+   "website": "mobotix.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "milestone-systems",
+   "category": "office",
+   "brand": "Milestone Systems",
+   "country": "DK",
+   "website": "milestonesys.com",
+   "platform": "XProtect",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "verkada",
+   "category": "office",
+   "brand": "Verkada",
+   "country": "US",
+   "website": "verkada.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "avigilon-motorola-solutions",
+   "category": "office",
+   "brand": "Avigilon (Motorola Solutions)",
+   "country": "US",
+   "website": "avigilon.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "yealink",
+   "category": "office",
+   "brand": "Yealink",
+   "country": "CN",
+   "website": "yealink.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "snom",
+   "category": "office",
+   "brand": "Snom",
+   "country": "DE",
+   "website": "snom.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "mitel",
+   "category": "office",
+   "brand": "Mitel",
+   "country": "CA",
+   "website": "mitel.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "logitech",
+   "category": "office",
+   "brand": "Logitech",
+   "country": "CH",
+   "website": "logitech.com",
+   "platform": "Rally",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "neat",
+   "category": "office",
+   "brand": "Neat",
+   "country": "NO",
+   "website": "neat.no",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "crestron",
+   "category": "office",
+   "brand": "Crestron",
+   "country": "US",
+   "website": "crestron.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "barco",
+   "category": "office",
+   "brand": "Barco",
+   "country": "BE",
+   "website": "barco.com",
+   "platform": "ClickShare",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "zebra-technologies",
+   "category": "office",
+   "brand": "Zebra Technologies",
+   "country": "US",
+   "website": "zebra.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "honeywell",
+   "category": "office",
+   "brand": "Honeywell",
+   "country": "US",
+   "website": "honeywell.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "aws",
+   "category": "hosting",
+   "brand": "AWS",
+   "country": "US",
+   "website": "aws.amazon.com",
+   "platform": "Amazon Web Services",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "microsoft-azure",
+   "category": "hosting",
+   "brand": "Microsoft Azure",
+   "country": "US",
+   "website": "azure.microsoft.com",
+   "platform": "Azure",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "google-cloud",
+   "category": "hosting",
+   "brand": "Google Cloud",
+   "country": "US",
+   "website": "cloud.google.com",
+   "platform": "GCP",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "oracle-cloud",
+   "category": "hosting",
+   "brand": "Oracle Cloud",
+   "country": "US",
+   "website": "oracle.com",
+   "platform": "OCI",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ibm-cloud",
+   "category": "hosting",
+   "brand": "IBM Cloud",
+   "country": "US",
+   "website": "cloud.ibm.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "alibaba-cloud",
+   "category": "hosting",
+   "brand": "Alibaba Cloud",
+   "country": "CN",
+   "website": "alibabacloud.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "tencent-cloud",
+   "category": "hosting",
+   "brand": "Tencent Cloud",
+   "country": "CN",
+   "website": "tencentcloud.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "cloudflare",
+   "category": "hosting",
+   "brand": "Cloudflare",
+   "country": "US",
+   "website": "cloudflare.com",
+   "platform": "Workers",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "akamai-linode",
+   "category": "hosting",
+   "brand": "Akamai (Linode)",
+   "country": "US",
+   "website": "akamai.com",
+   "platform": "Linode",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "fastly",
+   "category": "hosting",
+   "brand": "Fastly",
+   "country": "US",
+   "website": "fastly.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ovhcloud",
+   "category": "hosting",
+   "brand": "OVHcloud",
+   "country": "FR",
+   "website": "ovhcloud.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "scaleway",
+   "category": "hosting",
+   "brand": "Scaleway",
+   "country": "FR",
+   "website": "scaleway.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "gandi",
+   "category": "hosting",
+   "brand": "Gandi",
+   "country": "FR",
+   "website": "gandi.net",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hetzner",
+   "category": "hosting",
+   "brand": "Hetzner",
+   "country": "DE",
+   "website": "hetzner.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ionos",
+   "category": "hosting",
+   "brand": "IONOS",
+   "country": "DE",
+   "website": "ionos.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "strato",
+   "category": "hosting",
+   "brand": "STRATO",
+   "country": "DE",
+   "website": "strato.de",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "netcup",
+   "category": "hosting",
+   "brand": "netcup",
+   "country": "DE",
+   "website": "netcup.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "contabo",
+   "category": "hosting",
+   "brand": "Contabo",
+   "country": "DE",
+   "website": "contabo.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "all-inkl-com",
+   "category": "hosting",
+   "brand": "ALL-INKL.COM",
+   "country": "DE",
+   "website": "all-inkl.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "mittwald",
+   "category": "hosting",
+   "brand": "Mittwald",
+   "country": "DE",
+   "website": "mittwald.de",
+   "platform": "mStudio",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "host-europe",
+   "category": "hosting",
+   "brand": "Host Europe",
+   "country": "DE",
+   "website": "hosteurope.de",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "domainfactory",
+   "category": "hosting",
+   "brand": "DomainFactory",
+   "country": "DE",
+   "website": "df.eu",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "stackit",
+   "category": "hosting",
+   "brand": "STACKIT",
+   "country": "DE",
+   "website": "stackit.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "plusserver",
+   "category": "hosting",
+   "brand": "plusserver",
+   "country": "DE",
+   "website": "plusserver.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "world4you",
+   "category": "hosting",
+   "brand": "World4You",
+   "country": "AT",
+   "website": "world4you.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "infomaniak",
+   "category": "hosting",
+   "brand": "Infomaniak",
+   "country": "CH",
+   "website": "infomaniak.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hostpoint",
+   "category": "hosting",
+   "brand": "Hostpoint",
+   "country": "CH",
+   "website": "hostpoint.ch",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "exoscale",
+   "category": "hosting",
+   "brand": "Exoscale",
+   "country": "CH",
+   "website": "exoscale.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "leaseweb",
+   "category": "hosting",
+   "brand": "Leaseweb",
+   "country": "NL",
+   "website": "leaseweb.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "transip",
+   "category": "hosting",
+   "brand": "TransIP",
+   "country": "NL",
+   "website": "transip.nl",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "combell",
+   "category": "hosting",
+   "brand": "Combell",
+   "country": "BE",
+   "website": "combell.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "one-com",
+   "category": "hosting",
+   "brand": "one.com",
+   "country": "DK",
+   "website": "one.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "upcloud",
+   "category": "hosting",
+   "brand": "UpCloud",
+   "country": "FI",
+   "website": "upcloud.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "loopia",
+   "category": "hosting",
+   "brand": "Loopia",
+   "country": "SE",
+   "website": "loopia.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "aruba-s-p-a",
+   "category": "hosting",
+   "brand": "Aruba S.p.A.",
+   "country": "IT",
+   "website": "aruba.it",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "home-pl",
+   "category": "hosting",
+   "brand": "home.pl",
+   "country": "PL",
+   "website": "home.pl",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hostinger",
+   "category": "hosting",
+   "brand": "Hostinger",
+   "country": "LT",
+   "website": "hostinger.com",
+   "platform": "hPanel",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "siteground",
+   "category": "hosting",
+   "brand": "SiteGround",
+   "country": "BG",
+   "website": "siteground.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "gcore",
+   "category": "hosting",
+   "brand": "Gcore",
+   "country": "LU",
+   "website": "gcore.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "godaddy",
+   "category": "hosting",
+   "brand": "GoDaddy",
+   "country": "US",
+   "website": "godaddy.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "bluehost",
+   "category": "hosting",
+   "brand": "Bluehost",
+   "country": "US",
+   "website": "bluehost.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "hostgator",
+   "category": "hosting",
+   "brand": "HostGator",
+   "country": "US",
+   "website": "hostgator.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "dreamhost",
+   "category": "hosting",
+   "brand": "DreamHost",
+   "country": "US",
+   "website": "dreamhost.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "namecheap",
+   "category": "hosting",
+   "brand": "Namecheap",
+   "country": "US",
+   "website": "namecheap.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "inmotion-hosting",
+   "category": "hosting",
+   "brand": "InMotion Hosting",
+   "country": "US",
+   "website": "inmotionhosting.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "a2-hosting-hosting-com",
+   "category": "hosting",
+   "brand": "A2 Hosting / hosting.com",
+   "country": "US",
+   "website": "hosting.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "wp-engine",
+   "category": "hosting",
+   "brand": "WP Engine",
+   "country": "US",
+   "website": "wpengine.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "automattic-wordpress-com",
+   "category": "hosting",
+   "brand": "Automattic (WordPress.com)",
+   "country": "US",
+   "website": "wordpress.com",
+   "platform": "WordPress.com",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "kinsta",
+   "category": "hosting",
+   "brand": "Kinsta",
+   "country": "US",
+   "website": "kinsta.com",
+   "platform": "MyKinsta",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "digitalocean",
+   "category": "hosting",
+   "brand": "DigitalOcean",
+   "country": "US",
+   "website": "digitalocean.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vultr",
+   "category": "hosting",
+   "brand": "Vultr",
+   "country": "US",
+   "website": "vultr.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "rackspace",
+   "category": "hosting",
+   "brand": "Rackspace",
+   "country": "US",
+   "website": "rackspace.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "liquid-web",
+   "category": "hosting",
+   "brand": "Liquid Web",
+   "country": "US",
+   "website": "liquidweb.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "equinix",
+   "category": "hosting",
+   "brand": "Equinix",
+   "country": "US",
+   "website": "equinix.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "digital-realty",
+   "category": "hosting",
+   "brand": "Digital Realty",
+   "country": "US",
+   "website": "digitalrealty.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "vercel",
+   "category": "hosting",
+   "brand": "Vercel",
+   "country": "US",
+   "website": "vercel.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "netlify",
+   "category": "hosting",
+   "brand": "Netlify",
+   "country": "US",
+   "website": "netlify.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "render",
+   "category": "hosting",
+   "brand": "Render",
+   "country": "US",
+   "website": "render.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "heroku",
+   "category": "hosting",
+   "brand": "Heroku",
+   "country": "US",
+   "website": "heroku.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "wix",
+   "category": "hosting",
+   "brand": "Wix",
+   "country": "IL",
+   "website": "wix.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "squarespace",
+   "category": "hosting",
+   "brand": "Squarespace",
+   "country": "US",
+   "website": "squarespace.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "shopify",
+   "category": "hosting",
+   "brand": "Shopify",
+   "country": "CA",
+   "website": "shopify.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "coreweave",
+   "category": "hosting",
+   "brand": "CoreWeave",
+   "country": "US",
+   "website": "coreweave.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "lambda",
+   "category": "hosting",
+   "brand": "Lambda",
+   "country": "US",
+   "website": "lambda.ai",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "nebius",
+   "category": "hosting",
+   "brand": "Nebius",
+   "country": "NL",
+   "website": "nebius.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "runpod",
+   "category": "hosting",
+   "brand": "Runpod",
+   "country": "US",
+   "website": "runpod.io",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "sakura-internet",
+   "category": "hosting",
+   "brand": "SAKURA internet",
+   "country": "JP",
+   "website": "sakura.ad.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "xserver",
+   "category": "hosting",
+   "brand": "Xserver",
+   "country": "JP",
+   "website": "xserver.ne.jp",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "naver-cloud",
+   "category": "hosting",
+   "brand": "NAVER Cloud",
+   "country": "KR",
+   "website": "ncloud.com",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "locaweb",
+   "category": "hosting",
+   "brand": "Locaweb",
+   "country": "BR",
+   "website": "locaweb.com.br",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  },
+  {
+   "id": "ventraip",
+   "category": "hosting",
+   "brand": "VentraIP",
+   "country": "AU",
+   "website": "ventraip.com.au",
+   "platform": "",
+   "planes": "",
+   "domain_checked": "2026-12-29"
+  }
+ ]
+}

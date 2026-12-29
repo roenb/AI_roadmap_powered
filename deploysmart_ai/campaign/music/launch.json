@@ -1,0 +1,55 @@
+{
+ "title": "Front Door",
+ "genre": "pop",
+ "bpm": 100,
+ "key": "G",
+ "mode": "major",
+ "seed": 21,
+ "about": "Bed for the launch film.",
+ "sections": [
+  {
+   "name": "intro",
+   "bars": 4,
+   "chords": [
+    "I",
+    "V",
+    "vi",
+    "IV"
+   ],
+   "energy": 0.35
+  },
+  {
+   "name": "verse",
+   "bars": 8,
+   "chords": [
+    "I",
+    "V",
+    "vi",
+    "IV"
+   ],
+   "energy": 0.55
+  },
+  {
+   "name": "hook",
+   "bars": 8,
+   "chords": [
+    "IV",
+    "V",
+    "I",
+    "vi"
+   ],
+   "energy": 0.75
+  },
+  {
+   "name": "outro",
+   "bars": 4,
+   "chords": [
+    "I",
+    "IV",
+    "I",
+    "I"
+   ],
+   "energy": 0.35
+  }
+ ]
+}

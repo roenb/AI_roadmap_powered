@@ -1,0 +1,72 @@
+{
+ "schema": "hitl_storyboard/1",
+ "id": "short-9x16",
+ "title": "My router just blinks",
+ "width": 1080,
+ "height": 1920,
+ "music": "short",
+ "music_gain_db": -13,
+ "checks": [],
+ "beats": [
+  {
+   "kind": "hook",
+   "look": "coverage",
+   "on_screen": "My TV has an\nAI assistant.",
+   "voiceover": "My TV has an AI assistant. My speaker has an AI assistant. My kid's toy has opinions.",
+   "seconds": "auto",
+   "transition": "none",
+   "visual": "Each device gets a tag as it connects",
+   "sound_query": ""
+  },
+  {
+   "kind": "question",
+   "look": "blink",
+   "on_screen": "My router?\nIt just blinks.",
+   "voiceover": "And my router, which sees all of them? It just blinks.",
+   "seconds": "auto",
+   "transition": "slideup",
+   "visual": "A router blinks and says nothing",
+   "sound_query": ""
+  },
+  {
+   "kind": "point",
+   "look": "measure",
+   "on_screen": "Tell me who's\ntalking to AI.",
+   "voiceover": "I'd like it to tell me who's talking to AI.",
+   "seconds": "auto",
+   "transition": "slideup",
+   "visual": "A record fills up, line by line",
+   "sound_query": ""
+  },
+  {
+   "kind": "point",
+   "look": "contain",
+   "on_screen": "And let me\nsay stop.",
+   "voiceover": "And let me say, stop.",
+   "seconds": "auto",
+   "transition": "slideup",
+   "visual": "A gate closes on one request",
+   "sound_query": ""
+  },
+  {
+   "kind": "ask",
+   "look": "form",
+   "on_screen": "So I'm asking\nthe company\nthat made it.",
+   "voiceover": "So I'm asking the company that made it. You can ask yours too.",
+   "seconds": "auto",
+   "transition": "slideup",
+   "visual": "A request form fills in",
+   "sound_query": ""
+  },
+  {
+   "kind": "end",
+   "look": "end",
+   "on_screen": "Ask your\ndevice maker.",
+   "voiceover": "The link is right here.",
+   "seconds": "auto",
+   "transition": "fade",
+   "visual": "The router with every light green, and the link",
+   "sound_query": ""
+  }
+ ]
+}

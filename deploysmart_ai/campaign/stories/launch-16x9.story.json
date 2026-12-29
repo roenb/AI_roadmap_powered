@@ -1,0 +1,114 @@
+{
+ "schema": "hitl_storyboard/1",
+ "id": "launch-16x9",
+ "title": "AI runs through more than your router",
+ "width": 1920,
+ "height": 1080,
+ "music": "launch",
+ "music_gain_db": -13,
+ "checks": [],
+ "beats": [
+  {
+   "kind": "hook",
+   "look": "places",
+   "on_screen": "AI runs\nthrough\nall of this.",
+   "voiceover": "AI now runs through your router, the switches at work, and the servers that host your website.",
+   "seconds": "auto",
+   "transition": "none",
+   "visual": "Router, switch, server and hosting, with activity on each",
+   "sound_query": ""
+  },
+  {
+   "kind": "question",
+   "look": "rack",
+   "on_screen": "Can you see\nwhat it does?",
+   "voiceover": "But can you see what it does there? Can you set a limit?",
+   "seconds": "auto",
+   "transition": "fade",
+   "visual": "A rack of switches blinks and says nothing",
+   "sound_query": ""
+  },
+  {
+   "kind": "point",
+   "look": "coverage",
+   "on_screen": "Coverage",
+   "voiceover": "Three things would help. Coverage: know which devices, sites and services use AI.",
+   "seconds": "auto",
+   "transition": "slideleft",
+   "visual": "Each device gets a tag as it connects",
+   "sound_query": ""
+  },
+  {
+   "kind": "point",
+   "look": "measure",
+   "on_screen": "Measurement",
+   "voiceover": "Measurement: count that use, and keep a record that shows tampering.",
+   "seconds": "auto",
+   "transition": "slideleft",
+   "visual": "A record fills up, line by line",
+   "sound_query": "",
+   "rows": [
+    [
+     "Office switch",
+     "allowed",
+     "mint"
+    ],
+    [
+     "Web server",
+     "allowed",
+     "mint"
+    ],
+    [
+     "Agent 12",
+     "paused",
+     "amber"
+    ],
+    [
+     "Camera",
+     "blocked",
+     "red"
+    ]
+   ]
+  },
+  {
+   "kind": "point",
+   "look": "contain",
+   "on_screen": "Containment",
+   "voiceover": "And containment: pause or stop anything that goes past the limit you set.",
+   "seconds": "auto",
+   "transition": "slideleft",
+   "visual": "A gate closes on one request",
+   "sound_query": ""
+  },
+  {
+   "kind": "proof",
+   "look": "pieces",
+   "on_screen": "The pieces\nexist. Not in\none place.",
+   "voiceover": "Pieces of this exist today, open source among them. We compared fourteen solutions. None does it all.",
+   "seconds": "auto",
+   "transition": "fade",
+   "visual": "Six tiles, some filled, some empty",
+   "sound_query": ""
+  },
+  {
+   "kind": "ask",
+   "look": "form",
+   "on_screen": "Ask the\ncompany\nbehind it.",
+   "voiceover": "So ask the company behind it: the device maker, the network vendor, or the host. Check the text, and sign.",
+   "seconds": "auto",
+   "transition": "wipeleft",
+   "visual": "A request form fills in",
+   "sound_query": ""
+  },
+  {
+   "kind": "end",
+   "look": "rackend",
+   "on_screen": "Ask for AI\ncontrols in\nwhat you use.",
+   "voiceover": "Ask for AI controls, in the technology you use.",
+   "seconds": "auto",
+   "transition": "fade",
+   "visual": "The router with every light green, and the link",
+   "sound_query": ""
+  }
+ ]
+}

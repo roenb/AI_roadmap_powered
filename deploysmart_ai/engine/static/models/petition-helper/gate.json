@@ -1,0 +1,26 @@
+{
+ "schema": "iaiso.petition.gate/1",
+ "labels": [
+  "visibility",
+  "unmanaged",
+  "records",
+  "changes",
+  "fleet",
+  "limits",
+  "agents",
+  "children",
+  "local",
+  "open"
+ ],
+ "dim": 4096,
+ "threshold": 0.5,
+ "heldout": 48,
+ "model_f1": 0.6593,
+ "keyword_f1": 0.5586,
+ "model_first_suggestion_right": 0.6591,
+ "keyword_first_suggestion_right": 0.3864,
+ "sha256": "98849406310b3eecbe747411d07794c935112a4ece024f740396773ccd5149db",
+ "bytes": 164034,
+ "note": "training and held-out sentences were both written by Claude, so real visitors will differ",
+ "passed": true
+}
