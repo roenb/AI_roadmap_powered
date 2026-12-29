@@ -70,7 +70,7 @@ def test_every_letter_is_complete():
     for o, g in itertools.product(core.base_oems(), core.LANGS):
         x = core.compose(o, core.parse_choice({"role": "home", "concerns": ["limits"], "lang": g}))
         assert o["brand"] in x["subject"] and o["brand"] in x["body"] and not re.search(r"[{}]", x["subject"] + x["body"])
-    assert c["ui"]["en"].keys() == c["ui"]["de"].keys()
+    assert all(c["ui"][g].keys() == c["ui"]["en"].keys() for g in core.LANGS)
 
 
 def test_letters_name_no_product_unless_the_signer_suggests_one():
@@ -111,7 +111,7 @@ def test_every_kind_of_company_gets_fitting_words():
 def test_comparison_is_complete_and_its_headline_is_true():
     s = core.solutions()
     cols = [c["id"] for c in s["columns"]]
-    assert all(x[c] in ("yes", "part", "no") for x in s["items"] for c in cols) and all(x["source"].startswith("https://") and x["en"] and x["de"] for x in s["items"])
+    assert all(x[c] in ("yes", "part", "no") for x in s["items"] for c in cols) and all(x["source"].startswith("https://") and all(x[g] for g in core.LANGS) for x in s["items"])
     assert not [x["name"] for x in s["items"] if all(x[c] == "yes" for c in s["needs"])]         # "none of them does all five"
     names = [x["name"].lower() for x in s["items"] if x.get("suggest", True)]
     assert names == sorted(names)                                                               # alphabetical: IAIso gets no better place
@@ -134,7 +134,7 @@ def test_browser_and_server_write_the_same_letter(tmp_path):
           "console.log(JSON.stringify(x.cases.map(k=>compose(x.D,x.D.oems.find(o=>o.id===k.oem),{...k,suggest:k.suggest.filter(i=>x.D.solutions.items.find(s=>s.id===i).suggest!==false)}))))")
     got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
     want = [core.compose(px_oem(k["oem"]), core.parse_choice(k)) for k in cases]
-    assert got == want and len(want) == 2 * len(core.base_oems())
+    assert got == want and len(want) == len(core.LANGS) * len(core.base_oems())
 
 
 def test_clean_removes_hidden_characters():
@@ -345,3 +345,61 @@ def test_engine_integration(monkeypatch):
     monkeypatch.setattr(E.s, "petition_hosts", ("campaign.example",))
     r = c.get("/", headers={"Host": "campaign.example"}, follow_redirects=False)
     assert r.status_code == 307 and r.headers["location"] == "/petition"
+
+
+def test_the_information_page_and_what_it_needs(px):
+    r = px.get("/petition/about")
+    assert r.status_code == 200 and "petition-about.js" in r.text and "petition-scene.js" in r.text and "petition-lang.js" in r.text
+    assert "petition.js" in px.get("/petition").text
+    b = px.get("/api/petition/bundle").json()
+    assert {"solutions", "send_from", "oems", "signing", "ui", "about", "scene"} <= set(b)          # the page takes its facts from here
+
+
+# ------------------------------------------------------------------ languages
+def shape(x):
+    return {k: shape(v) for k, v in x.items()} if isinstance(x, dict) else [shape(v) for v in x] if isinstance(x, (list, tuple)) else sorted(re.findall(r"\{\w+\}", str(x)))
+
+
+def test_every_language_is_complete_and_keeps_its_placeholders():
+    c = core.content()
+    names = re.search(r"const NAMES = \{(.*?)\};", (STATIC / "petition-lang.js").read_text(encoding="utf-8")).group(1)
+    assert tuple(re.findall(r"(\w\w): \"", names)) == core.LANGS                                 # the menu offers exactly these
+    for g in core.LANGS[1:]:
+        for k in ("ui", "about", "scene", "home"):
+            assert shape(c[k][g]) == shape(c[k]["en"]), (g, k)
+        a = {k: v for k, v in c["letter"][g].items() if k not in ("sep", "sp")}
+        assert shape(a) == shape(c["letter"]["en"]), g
+        assert shape(pack.L[g]) == shape(pack.L["en"]) and shape(routes.MAIL[g]) == shape(routes.MAIL["en"]) and shape(routes.DONE[g]) == shape(routes.DONE["en"])
+        for t in [*c["roles"], *c["concerns"], *c["segments"], *c["categories"].values(), *core.solutions()["columns"], *core.countries().values()]:
+            assert t[g], (g, t)
+        assert all(w[g] and w["ask"][g] for x in c["concerns"] for w in x.get("for", {}).values())
+    zh, ar = (json.dumps(core.extra(g), ensure_ascii=False) for g in ("zh", "ar"))
+    assert re.search("[\u4e00-\u9fff]", zh) and re.search("[\u0600-\u06ff]", ar)
+
+
+def test_a_visitor_gets_only_their_language(px):
+    b = px.get("/api/petition/bundle?lang=ar").json()
+    assert set(b["ui"]) == set(b["letter"]) == set(b["about"]) == {"en", "ar"} and set(b["countries"]["DE"]) == {"en", "ar"}
+    assert set(px.get("/api/petition/bundle?lang=xx").json()["ui"]) == {"en"}
+    h = px.get("/api/petition/bundle?part=home&lang=vi").json()
+    assert set(h["home"]) == {"en", "vi"} and "oems" not in h
+
+
+@pytest.mark.parametrize("g,country", [("fr", "FR"), ("es", "ES"), ("vi", "VN"), ("zh", "CN"), ("ar", "SA")])
+def test_letters_mails_and_pdfs_in_every_language(px, g, country):
+    from pypdf import PdfReader
+    px.put("/api/admin/petition/settings", json=READY, headers=A)
+    who = {"fr": "Zoé Lefèvre", "es": "Iñigo Núñez", "vi": "Nguyễn Thị Hạnh", "zh": "王小明", "ar": "ليلى حداد"}[g]
+    signed(px, lang=g, name=who, country=country, note="")
+    m = px.sent[-1][0]
+    assert m["Subject"] == core.extra(g)["mail"]["done"][0] and f"lang={g}#withdraw=" in m.get_content()
+    letter = core.compose(px_oem("fritz"), core.parse_choice({**SIGN, "lang": g, "name": who, "country": country}))
+    assert who in letter["body"] and core.countries()[country][g] in letter["body"] and "{" not in letter["body"] + letter["subject"]
+    r = px.post("/api/petition/letter.pdf", json={**SIGN, "lang": g, "name": who, "country": country})
+    assert r.status_code == 200 and r.content[:4] == b"%PDF"
+    text = "".join(p.extract_text() for p in PdfReader(io.BytesIO(r.content)).pages)
+    if g != "ar":                                                                # Arabic is stored in visual order
+        assert who.replace(" ", "") in re.sub(r"\s", "", text)
+    z, _ = pack.delivery_pack({**px_oem("fritz"), "contact": "info@maker.example"}, px.st.confirmed("fritz"), px.st.settings(), px.st.verify_ledger(), g)
+    assert zipfile.ZipFile(io.BytesIO(z)).read("petition-fritz.pdf")[:4] == b"%PDF"
+    assert core.lang_for(country) == g

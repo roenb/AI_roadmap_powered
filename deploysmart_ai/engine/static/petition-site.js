@@ -1,16 +1,18 @@
 /* Homepage section, navigation link and admin panel of the petition. */
 (function () {
   "use strict";
-  let info = null;
-  const load = () => (info = info || fetch("/api/petition/bundle").then(r => r.json()).catch(() => ({ enabled: false })));
-  const g = () => (window.DS.lang() === "de" ? "de" : "en"), esc = s => window.DS.esc(s);
+  const info = {}, g = () => window.DS.lang(), load = l => (info[l] = info[l] || fetch(`/api/petition/bundle?part=home&lang=${l}`).then(r => r.json()).catch(() => ({ enabled: false })));
+  const esc = s => window.DS.esc(s);
   async function site() {
-    const d = await load(); if (!d.enabled) return;
-    const u = d.ui[g()], nav = document.querySelector("header nav");
+    const l = g(), d = await load(l); if (!d.enabled || l !== g()) return;
+    const u = d.ui[l], nav = document.querySelector("header nav");
     if (nav && !nav.querySelector("[data-petition]")) nav.querySelector(".lang")?.insertAdjacentHTML("beforebegin", `<a href="/petition" data-petition>${esc(u.nav)}</a>`);
-    const end = document.querySelector("#app section.final");
-    if (d.home_section && end && !document.getElementById("petition-home"))
-      end.insertAdjacentHTML("beforebegin", `<section class="chapter" id="petition-home"><div class="wrap p-homecard"><div><h2 style="margin-top:0">${esc(u.home_t)}</h2><p class="muted" style="max-width:640px;margin:0">${esc(u.home_p)}</p></div><a class="btn" href="/petition">${esc(u.home_b)}</a></div></section>`);
+    const hero = document.querySelector("#app .hero"), t = d.home?.[l];
+    if (!d.home_section || !hero || document.getElementById("petition-home")) return;
+    hero.firstElementChild.insertAdjacentHTML("afterbegin", `<a class="p-pill" href="/petition/about"><i aria-hidden="true"></i>${esc(t.pill)}</a>`);
+    hero.closest(".wrap").insertAdjacentHTML("afterend", `<section class="chapter" id="petition-home"><div class="wrap p-homegrid"><div><h2>${esc(t.h)}</h2><p class="muted">${esc(t.p)}</p><p class="muted">${esc(u.home_p)}</p>
+      <div class="p-cta"><a class="btn" href="/petition">${esc(t.go)}</a><a class="btn btn-ghost" href="/petition/about">${esc(t.how)}</a></div></div><div id="petition-scene"></div></div></section>`);
+    window.PetitionScene?.mount(document.getElementById("petition-scene"), { text: d.scene[l] });
   }
   let t = 0;
   new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => window.DS && site(), 40); }).observe(document.body, { childList: true, subtree: true });
@@ -41,7 +43,7 @@
         tr.querySelector("[data-h]").onclick = () => act(() => api(u, J("PUT", { hidden: !m.hidden })));
         tr.querySelector("[data-send-now]").onclick = () => { if (confirm(`Email the petition with ${m.confirmed} signatures to ${m.brand} at ${m.contact}? This can't be undone.`)) act(() => api(`${u}/send`, J("POST", {})), "Sent"); };
         tr.querySelector("[data-d]").onclick = () => { const how = prompt("How was it delivered?", "Email"); if (how) act(() => api(`${u}/delivered`, J("POST", { how })), "Delivery recorded"); };
-        tr.querySelector("[data-p]").onclick = async () => { const r = await fetch(`${u}/pack?lang=${["DE", "AT", "CH"].includes(m.country) ? "de" : "en"}`, H); if (!r.ok) return toast((await r.json()).error); const o = URL.createObjectURL(await r.blob()); Object.assign(document.createElement("a"), { href: o, download: `petition-${id}.zip` }).click(); setTimeout(() => URL.revokeObjectURL(o), 5000); }; });
+        tr.querySelector("[data-p]").onclick = async () => { const r = await fetch(`${u}/pack?lang=${m.lang}`, H); if (!r.ok) return toast((await r.json()).error); const o = URL.createObjectURL(await r.blob()); Object.assign(document.createElement("a"), { href: o, download: `petition-${id}.zip` }).click(); setTimeout(() => URL.revokeObjectURL(o), 5000); }; });
     };
     q("[data-f]").oninput = rows; rows();
   }

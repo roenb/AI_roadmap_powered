@@ -20,6 +20,9 @@ MAIL = {"en": ("Please confirm your signature", "Hello {name},\n\nyou asked to s
 DONE = {"en": ("Your signature is confirmed", "Thank you for signing the petition to {brand}.\n\nYou can withdraw at any time. This deletes your signature and your data:\n{link}\n\n{op}\n"),
         "de": ("Ihre Unterschrift ist bestätigt", "Danke, dass Sie die Petition an {brand} unterschrieben haben.\n\nSie können jederzeit zurücktreten. Dann löschen wir Ihre Unterschrift und Ihre Daten:\n{link}\n\n{op}\n")}
 
+for _g in core.LANGS[2:]:
+    MAIL[_g], DONE[_g] = core.extra(_g)["mail"]["confirm"], core.extra(_g)["mail"]["done"]
+
 
 class Rate:
     """Token bucket per client, in memory only: addresses are never written down."""
@@ -109,7 +112,7 @@ def make_router(st: Store, settings, static_dir, deliver) -> APIRouter:
             o, cfg, led = st.oem(oid, True), st.settings(), st.verify_ledger()
             if not led["ok"]:
                 raise RuntimeError("the ledger is broken")
-            g = "de" if o["country"] in ("DE", "AT", "CH") else "en"
+            g = core.lang_for(o["country"])
             z, _ = pack.delivery_pack(o, st.confirmed(oid), cfg, led, g)
             m = pack.maker_mail(settings, cfg, o, z, g)
             red = EmailMessage()
@@ -126,17 +129,26 @@ def make_router(st: Store, settings, static_dir, deliver) -> APIRouter:
 
     # ------------------------------------------------------------------ public
     @r.get("/petition", response_class=HTMLResponse)
-    def page():
-        return HTMLResponse((static_dir / "petition.html").read_text(encoding="utf-8"), headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+    @r.get("/petition/about", response_class=HTMLResponse)
+    def page(req: Request):
+        name = "petition-about.html" if req.url.path.endswith("/about") else "petition.html"
+        return HTMLResponse((static_dir / name).read_text(encoding="utf-8"), headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
 
     @r.get("/api/petition/bundle")
-    def bundle():
+    def bundle(lang: str = "", part: str = ""):
+        """?lang=fr sends English and French only. ?part=home sends just what the homepage shows."""
+        x = whole(part)
+        return core.only(x, core.lang(lang)) if lang else x
+
+    def whole(part: str) -> dict:
         cfg = st.settings()
         c = core.content()
         base = {"enabled": cfg["enabled"], "home_section": cfg["home_section"], "ui": {g: {k: c["ui"][g][k] for k in ("nav", "home_t", "home_p", "home_b", "closed")} for g in core.LANGS}}
         if not cfg["enabled"]:
             return base
-        return {**base, "signing": cfg["signing"], "min_age": cfg["min_age"], "operator": cfg["operator"], "privacy_url": cfg["privacy_url"],
+        if part == "home":
+            return {**base, "home": c["home"], "scene": c["scene"]}
+        return {**base, "about": c["about"], "scene": c["scene"], "signing": cfg["signing"], "min_age": cfg["min_age"], "operator": cfg["operator"], "privacy_url": cfg["privacy_url"],
                 "contact_email": cfg["contact_email"], "ai": helper() if cfg["ai_helper"] else None, "ui": c["ui"], "categories": c["categories"],
                 "roles": c["roles"], "concerns": c["concerns"], "letter": c["letter"], "max_concerns": core.MAX_CONCERNS, "max_note": core.MAX_NOTE, "send_from": cfg["send_from"],
                 "role_for": c["role_for"], "start_points": c["start_points"], "segments": c["segments"], "solutions": core.solutions(), "countries": core.countries(), "oems": st.oems()}
@@ -209,7 +221,7 @@ def make_router(st: Store, settings, static_dir, deliver) -> APIRouter:
     @r.get("/api/admin/petition")
     def overview(x_admin_token: str | None = Header(None)):
         admin(x_admin_token)
-        return {"settings": st.settings(), "totals": st.totals(), "ledger": st.verify_ledger(), "suggestions": st.suggestions(), "makers": st.oems(True),
+        return {"settings": st.settings(), "totals": st.totals(), "ledger": st.verify_ledger(), "suggestions": st.suggestions(), "makers": [{**o, "lang": core.lang_for(o["country"])} for o in st.oems(True)],
                 "categories": core.content()["categories"], "smtp": settings.smtp_enabled, "ai_model_ready": helper() is not None}
 
     @r.put("/api/admin/petition/settings")

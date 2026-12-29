@@ -1,9 +1,7 @@
 /* Petition wizard. Colours come from the site's design tokens (app.css / theme.css), so it follows the design chosen in /admin. */
 .petition #p-app{max-width:860px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(16px,4vw,32px) 80px}
 .p-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.p-lang{display:flex;gap:4px}
-.p-lang button{font-family:inherit;font-size:14px;font-weight:600;line-height:1;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink2);cursor:pointer}
-.p-lang button[aria-pressed=true]{color:var(--ink);background:var(--card2)}
+.p-langsel{font:600 14px/1.2 inherit;font-family:inherit;min-height:44px;max-width:150px;padding:0 10px;border-radius:10px;border:1px solid var(--line-strong,var(--line));background:var(--card2);color:var(--ink)}
 .p-intro h1{font-size:clamp(32px,5.4vw,52px);font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;max-width:21ch}
 .p-intro p{font-size:18px;color:var(--ink2);max-width:58ch;margin:16px 0 0}
 /* the front panel: one light per step, like the lights on a router */
@@ -46,7 +44,7 @@
 .p-check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--teal);flex:none}
 .p-err{color:var(--red);font-weight:600;margin:12px 0 0}
 .p-err:empty{display:none}
-.p-hp{position:absolute;left:-9999px}
+.p-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .p-self{margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
 .p-self h3,.p-sign h3{font-size:20px;margin:0 0 4px}
 .p-notes{margin-top:36px;display:grid;gap:4px}
@@ -89,3 +87,35 @@
 .p-cmp td.part::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--teal);margin-inline-end:7px;box-sizing:border-box}.p-cmp td.no{color:var(--ink2)}
 @media (max-width:640px){.p-panel li,.p-panel li:not(.on){font-size:12.5px}.p-main{width:100%}}
 .p-segs{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}@media (max-width:640px){.p-segs{grid-template-columns:1fr}}
+
+/* ---- live scene, homepage section and links. Coral = AI, blue = everything else: the two colours of the logo */
+:root{--p-ai:#FF6881;--p-ok:#3D86F0;--p-un:#E0A33A;--p-ai-t:#C62B49;--p-ok-t:#1967D2}
+[data-theme="tc"],:root:not([data-theme]),[data-theme="deploysmart"]{--p-ai-t:#FF8A9D;--p-ok-t:#7FB0FF}
+.ps{min-width:0}.ps-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ps-seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--card2)}
+.ps button,.a-demo .ps-seg button{font:600 15px/1.2 inherit;font-family:inherit;color:var(--ink2);background:none;border:0;border-radius:9px;min-height:44px;padding:0 16px;cursor:pointer}
+.ps-seg button[aria-pressed=true]{background:var(--ink);color:var(--deep)!important}
+.ps-places{display:flex;flex-wrap:wrap;gap:2px}.ps .ps-places button{padding:0 12px;font-size:14.5px}.ps .ps-places button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--teal)}
+.ps button:focus-visible,.a-demo button:focus-visible,.p-pill:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
+.ps-pic svg{display:block;width:100%;height:auto;overflow:visible}
+.ps-wires path{fill:none;stroke:var(--line-strong,var(--line));stroke-width:2}.ps-wires .cut{stroke-dasharray:3 7}
+.ps-dot.un,.ps-light.un{fill:var(--p-un)}.ps-dot.ai,.ps-light.ai{fill:var(--p-ai)}.ps-dot.ok,.ps-light.ok{fill:var(--p-ok)}
+.ps-box{fill:#141A1E;stroke:#3A4650;stroke-width:2}.ps-name{fill:#fff;font:700 21px Inter,system-ui,sans-serif;text-anchor:middle}.ps-say{fill:#C3CCD6;font:500 14.5px Inter,system-ui,sans-serif;text-anchor:middle}
+.ps-gate{stroke:var(--p-ai);stroke-width:6;stroke-linecap:round}
+.ps-node rect{fill:var(--deep);stroke:var(--line-strong,var(--line));stroke-width:1.5}.ps-node text{fill:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-anchor:middle}.ps-node.dark text{fill:var(--p-un);font-size:20px}.ps-node.ai rect{stroke:var(--p-ai);stroke-width:2.5}
+.ps-key{display:flex;gap:22px;margin:14px 0 6px;font-size:14.5px;color:var(--ink2)}.ps-key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px;background:var(--p-un)}.ps-key .ai::before{background:var(--p-ai)}.ps-key .ok::before{background:var(--p-ok)}
+.ps-log{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}.ps-log th,.ps-log td{text-align:start;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);line-height:1.3}.ps-log th{font-size:13.5px;font-weight:600;color:var(--ink2)}.ps-log i{font-style:normal;color:var(--p-un)}
+.ps-log .no{color:var(--p-ai-t);font-weight:700}.ps-log .yes{color:var(--p-ok-t);font-weight:600}.ps-eg{font-size:13.5px;color:var(--ink2);margin:8px 0 0}
+.p-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 10px;margin:0 0 22px;border-radius:22px;border:1px solid var(--line-strong,var(--line));background:var(--card2);color:var(--ink)!important;font-size:14.5px;font-weight:600;line-height:1.3;text-decoration:none}.p-pill:hover{border-color:var(--teal2)}
+.p-pill i{flex:none;width:18px;height:9px;border-radius:3px;background:var(--p-ai);animation:p-blink 1.6s steps(2,jump-none) infinite}
+#petition-home h2{max-width:17ch;margin-top:0;text-wrap:balance}.p-homegrid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(28px,5vw,64px);align-items:center}.p-homegrid .muted{font-size:17px;margin:0 0 16px}.p-homegrid .p-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.p-toplink{margin-inline-start:auto;margin-inline-end:18px;font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}.p-toplink:hover{text-decoration:underline}
+@media (max-width:980px){.p-homegrid{grid-template-columns:1fr}}
+@media (max-width:640px){.petition header.top{padding-inline:14px}.p-langsel{max-width:104px;padding:0 6px;font-size:13px}.petition #p-brand{font-size:14.5px;line-height:1.15;max-width:11ch}.p-toplink{margin-inline-end:4px;font-size:13px;text-align:end;line-height:1.2;max-width:10ch}.ps button,.a-demo .ps-seg button{padding:0 13px}.ps-log{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.p-pill i{animation:none}.a-devs li{transition:none}}
+.petition #p-brand{color:var(--ink)}
+.hero:has(.p-pill){padding-top:16px}.hero .p-pill{margin-bottom:12px;min-height:40px}
+/* right to left: joined letters must not be spaced, and drawings keep their left-to-right order */
+.ps-pic svg{direction:ltr}[dir=rtl] .ps-pic text{direction:rtl}
+[dir=rtl] :is(.petition,#petition-home) :is(h1,h2,h3,p,a,button){letter-spacing:0}
+:is([lang=ar],[lang^=zh]) .petition .p-intro h1,:is([lang=ar],[lang^=zh]) .a-hero h1{line-height:1.3}[lang=ar] :is(.petition,#petition-home) :is(h2,h3){line-height:1.4}

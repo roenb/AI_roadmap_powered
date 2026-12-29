@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import time
 import zipfile
 from collections import Counter
@@ -20,7 +21,68 @@ L = {"en": {"title": "Petition to {b}", "n": "Confirmed signatures: {n}", "count
      "de": {"title": "Petition an {b}", "n": "Bestätigte Unterschriften: {n}", "counted": "Mit Namen: {k}. Nur gezählt: {m}.",
             "how": "Jede Unterschrift wurde über einen Link an die E-Mail-Adresse bestätigt. Jede Adresse zählt einmal.",
             "points": "Was die Unterzeichnenden fordern", "names": "Unterzeichnende mit Namen", "notes": "In eigenen Worten", "who": "Veranstalter", "date": "Stand {d}",
-            "sugg": "Vorgeschlagene Lösungen", "none": "{n} Unterzeichnende schlagen keine vor.", "interest": "Der Veranstalter entwickelt IAIso, eine der wählbaren Lösungen, und profitiert, wenn Hersteller es übernehmen.", "cols": ["Name", "Ort", "Land", "Bestätigt"]}}
+            "sugg": "Vorgeschlagene Lösungen", "none": "{n} Unterzeichnende schlagen keine vor.", "interest": "Der Veranstalter entwickelt IAIso, eine der wählbaren Lösungen, und profitiert, wenn Hersteller es übernehmen.", "cols": ["Name", "Ort", "Land", "Bestätigt"]},
+     **{g: core.extra(g)["pack"] for g in core.LANGS[2:]}}
+CJK = re.compile("[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]")
+ARABIC = re.compile("[\u0590-\u06ff\u0750-\u077f]")
+
+
+def _para(markup: str, style, rtl: bool = False):
+    """A paragraph in a font that has its letters. A letter can mix scripts: a Chinese name in a German petition must not turn into boxes."""
+    import html
+
+    from reportlab.platypus import Paragraph
+    from reportlab.platypus.flowables import Flowable
+    if CJK.search(markup):
+        return Paragraph(markup.replace("•", "-"), type(style)(style.name + "-zh", parent=style, fontName="PT-ZH", wordWrap="CJK"))
+    if not (rtl or ARABIC.search(markup)):
+        return Paragraph(markup, style)
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+
+    font = "PT-B" if markup.startswith("<b>") else style.fontName
+
+    class Rtl(Flowable):
+        """Right to left: broken into lines in reading order, then each line is shaped and turned."""
+        def getSpaceBefore(self):
+            return style.spaceBefore
+
+        def getSpaceAfter(self):
+            return style.spaceAfter
+
+        def __init__(self, text, lines=None):
+            super().__init__()
+            self.text, self.lines = text, lines
+
+        def wrap(self, aw, _ah):
+            if self.lines is None or aw != self.width:
+                self.lines = []
+                for part in self.text.split("\n"):
+                    cur = ""
+                    for w in part.split():
+                        t = f"{cur} {w}".strip()
+                        if cur and stringWidth(arabic_reshaper.reshape(t), font, style.fontSize) > aw - style.leftIndent:
+                            self.lines.append(cur)
+                            t = w
+                        cur = t
+                    self.lines.append(cur)
+            self.width, self.height = aw, len(self.lines) * style.leading
+            return aw, self.height
+
+        def split(self, aw, ah):
+            self.wrap(aw, ah)
+            n = int(ah // style.leading)
+            if n < 1 or n >= len(self.lines):
+                return [] if n < 1 else [self]
+            return [Rtl("\n".join(self.lines[:n])), Rtl("\n".join(self.lines[n:]))]
+
+        def draw(self):
+            self.canv.setFont(font, style.fontSize)
+            self.canv.setFillColor(style.textColor)
+            for i, ln in enumerate(self.lines):
+                self.canv.drawRightString(self.width, self.height - i * style.leading - style.fontSize, get_display(arabic_reshaper.reshape(ln), base_dir="R"))
+    return Rtl(html.unescape(re.sub(r"<[^>]+>", "", markup.replace("<br/>", "\n"))))
 
 
 def _doc(story_fn, title: str) -> bytes:
@@ -36,6 +98,10 @@ def _doc(story_fn, title: str) -> bytes:
     for n, f in (("PT", "DejaVuSans.ttf"), ("PT-B", "DejaVuSans-Bold.ttf")):
         if n not in pdfmetrics.getRegisteredFontNames():
             pdfmetrics.registerFont(TTFont(n, str(ENGINE_DIR / "fonts" / f)))
+    if "PT-ZH" not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont("PT-ZH", str(ENGINE_DIR / "fonts" / "wqy-zenhei.ttc"), subfontIndex=0))
+        pdfmetrics.registerFontFamily("PT", normal="PT", bold="PT-B", italic="PT", boldItalic="PT-B")
+        pdfmetrics.registerFontFamily("PT-ZH", normal="PT-ZH", bold="PT-ZH", italic="PT-ZH", boldItalic="PT-ZH")
     p = ParagraphStyle("p", fontName="PT", fontSize=10, leading=15, spaceAfter=8, textColor=HexColor("#1F2433"))
     h = ParagraphStyle("h", parent=p, fontName="PT-B", fontSize=12, leading=16, spaceBefore=8, spaceAfter=5)
     t = ParagraphStyle("t", parent=p, fontName="PT-B", fontSize=17, leading=22, spaceAfter=12)
@@ -47,20 +113,19 @@ def _doc(story_fn, title: str) -> bytes:
 
 
 def _paras(body: str, p, li):
-    from reportlab.platypus import Paragraph, Spacer
-    out = []
+    from reportlab.platypus import Spacer
+    out, rtl = [], bool(ARABIC.search(body[:200]))                # in an Arabic letter a Latin name stands on the right as well
     for block in body.split("\n\n"):
         for ln in block.split("\n"):
             item = ln.startswith("- ") or (ln[:1].isdigit() and ln[1:3] == ". ")
-            out.append(Paragraph(escape("•" + ln[1:] if ln.startswith("- ") else ln), li if item else
-                                 type(p)("tight", parent=p, spaceAfter=2)))
+            out.append(_para(escape("•" + ln[1:] if ln.startswith("- ") else ln), li if item else
+                                 type(p)("tight", parent=p, spaceAfter=2), rtl))
         out.append(Spacer(1, 7))
     return out
 
 
 def letter_pdf(letter: dict) -> bytes:
-    from reportlab.platypus import Paragraph
-    return _doc(lambda p, h, t, li: [Paragraph(escape(letter["subject"]), h), *_paras(letter["body"], p, li)], letter["subject"])
+    return _doc(lambda p, h, t, li: [_para(escape(letter["subject"]), h), *_paras(letter["body"], p, li)], letter["subject"])
 
 
 def _csv_safe(v: str) -> str:
@@ -81,7 +146,7 @@ def maker_mail(settings, cfg: dict, oem: dict, z: bytes, g: str) -> EmailMessage
 
 def delivery_pack(oem: dict, sigs: list[dict], settings: dict, ledger: dict, g: str) -> tuple[bytes, dict]:
     from reportlab.lib.colors import HexColor
-    from reportlab.platypus import Paragraph, Table, TableStyle
+    from reportlab.platypus import Table, TableStyle
     tx, c, d = L[g], core.content(), time.strftime("%Y-%m-%d")
     share = [s for s in sigs if s["share"]]
     tally = Counter(x for s in sigs for x in s["concerns"])
@@ -93,24 +158,27 @@ def delivery_pack(oem: dict, sigs: list[dict], settings: dict, ledger: dict, g: 
     day = lambda s: time.strftime("%Y-%m-%d", time.gmtime(s["confirmed"]))                        # noqa: E731
 
     def story(p, h, t, li):
-        out = [Paragraph(escape(title), t), Paragraph(f"<b>{escape(tx['n'].format(n=len(sigs)))}</b> · {escape(tx['date'].format(d=d))}", p),
-               Paragraph(escape(counted), p), *_paras(text["body"], p, li), Paragraph(escape(tx["points"]), h)]
-        out += [Paragraph(f"{n} · {escape(core.wording(x, oem)[g])}", li) for x in c["concerns"] if (n := tally.get(x["id"]))]
-        out.append(Paragraph(escape(tx["sugg"]), h))
-        out += [Paragraph(f"{n} · {escape(x['name'])}", li) for x in core.solutions()["items"] if (n := sugg.get(x["id"]))]
-        out.append(Paragraph(escape(tx["none"].format(n=none)), li))
+        out = [_para(escape(title), t), _para(f"<b>{escape(tx['n'].format(n=len(sigs)))}</b> · {escape(tx['date'].format(d=d))}", p),
+               _para(escape(counted), p), *_paras(text["body"], p, li), _para(escape(tx["points"]), h)]
+        out += [_para(f"{n} · {escape(core.wording(x, oem)[g])}", li) for x in c["concerns"] if (n := tally.get(x["id"]))]
+        out.append(_para(escape(tx["sugg"]), h))
+        out += [_para(f"{n} · {escape(x['name'])}", li) for x in core.solutions()["items"] if (n := sugg.get(x["id"]))]
+        out.append(_para(escape(tx["none"].format(n=none)), li))
         if share:
-            out.append(Paragraph(escape(tx["names"]), h))
-            rows = [tx["cols"]] + [[Paragraph(escape(v or ""), li) for v in (s["name"], s["place"], land(s), day(s))] for s in share]
-            tb = Table(rows, colWidths=[165, 125, 90, 75], repeatRows=1)
-            tb.setStyle(TableStyle([("FONT", (0, 0), (-1, 0), "PT-B", 9), ("LINEBELOW", (0, 0), (-1, -1), .4, HexColor("#D5D9E2")), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+            out.append(_para(escape(tx["names"]), h))
+            rows = [[_para(f"<b>{escape(x)}</b>", li) for x in tx["cols"]]] + [[_para(escape(v or ""), li) for v in (s["name"], s["place"], land(s), day(s))] for s in share]
+            w = [165, 125, 90, 75]
+            if g == "ar":                                                                     # first column on the right
+                rows, w = [r[::-1] for r in rows], w[::-1]
+            tb = Table(rows, colWidths=w, repeatRows=1)
+            tb.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), .4, HexColor("#D5D9E2")), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
             out.append(tb)
         notes = [s for s in share if s["note"]]
         if notes:
-            out.append(Paragraph(escape(tx["notes"]), h))
-            out += [Paragraph(f"{escape(s['note'])}<br/><b>{escape(s['name'])}</b>".replace("\n", "<br/>"), p) for s in notes]
-        out += [Paragraph(escape(tx["who"]), h), Paragraph(escape(f"{settings['operator']} · {settings['contact_email']}"), p),
-                Paragraph(escape(f"{tx['how']} {tx['interest']}"), p)]
+            out.append(_para(escape(tx["notes"]), h))
+            out += [_para(f"{escape(s['note'])}<br/><b>{escape(s['name'])}</b>".replace("\n", "<br/>"), p) for s in notes]
+        out += [_para(escape(tx["who"]), h), _para(escape(f"{settings['operator']} · {settings['contact_email']}"), p),
+                _para(escape(f"{tx['how']} {tx['interest']}"), p)]
         return out
     pdf = _doc(story, title)
     buf = io.StringIO()

@@ -1,6 +1,6 @@
 {
  "schema": "iaiso.petition.content/1",
- "version": "2026-12-29.3",
+ "version": "2026-12-29.4",
  "categories": {
   "home_router": {
    "en": "Home routers",
@@ -508,6 +508,8 @@
  "ui": {
   "en": {
    "nav": "Petition",
+   "errors": ["Enter a valid email address.", "Enter your name.", "Tick the first box to sign.", "Too many requests. Please try again later.", "The confirmation email could not be sent. Please try again later.", "Choose a country from the list."],
+   "about": "What we ask for",
    "title": "Ask for AI controls in the technology you use",
    "lead": "Routers, switches, servers, cars, hosting: tell the company behind them that you want to see and limit what AI does there.",
    "steps": [
@@ -520,7 +522,6 @@
    "s1": "Which company do you want to ask?",
    "s1_help": "Type a brand, or a word like “switch” or “hosting”.",
    "search": "Search {n} companies",
-   "all": "All",
    "none": "No company matches “{q}”.",
    "add": "Ask us to add it",
    "added": "Thank you. We'll check it before it appears here.",
@@ -578,10 +579,9 @@
    "withdraw_ok": "Done. Your signature and data are deleted.",
    "bad_link": "This link has expired or was already used.",
    "home_t": "Ask for AI controls in the technology you use",
-   "home_p": "Pick the company behind your router, switch, server, car or hosting. Check the text, and sign.",
+   "home_p": "Pick the company behind your router, switch, server, car or hosting. Check the text, then sign it or send it yourself.",
    "home_b": "Start",
    "demo": "Preview: signatures aren't saved here.",
-   "quick": "Quick picks",
    "s2_help": "We've ticked common points. Change anything you like, up to four.",
    "you": "About me",
    "suggest_t": "Suggest existing solutions (optional)",
@@ -605,6 +605,8 @@
   },
   "de": {
    "nav": "Petition",
+   "errors": ["Bitte geben Sie eine gültige E-Mail-Adresse ein.", "Bitte geben Sie Ihren Namen ein.", "Bitte setzen Sie das erste Häkchen, um zu unterschreiben.", "Zu viele Anfragen. Bitte versuchen Sie es später noch einmal.", "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später noch einmal.", "Bitte ein Land aus der Liste wählen."],
+   "about": "Was wir fordern",
    "title": "Fordern Sie KI-Kontrolle für die Technik, die Sie nutzen",
    "lead": "Router, Switches, Server, Autos, Hosting: Sagen Sie dem Unternehmen dahinter, dass Sie sehen und begrenzen möchten, was KI dort tut.",
    "steps": [
@@ -617,7 +619,6 @@
    "s1": "Welches Unternehmen möchten Sie bitten?",
    "s1_help": "Geben Sie eine Marke ein oder ein Wort wie „Switch“ oder „Hosting“.",
    "search": "{n} Unternehmen durchsuchen",
-   "all": "Alle",
    "none": "Kein Unternehmen passt zu „{q}“.",
    "add": "Aufnahme vorschlagen",
    "added": "Danke. Wir prüfen den Vorschlag, bevor er hier erscheint.",
@@ -675,10 +676,9 @@
    "withdraw_ok": "Erledigt. Ihre Unterschrift und Daten sind gelöscht.",
    "bad_link": "Dieser Link ist abgelaufen oder wurde schon benutzt.",
    "home_t": "Fordern Sie KI-Kontrolle für die Technik, die Sie nutzen",
-   "home_p": "Wählen Sie das Unternehmen hinter Router, Switch, Server, Auto oder Hosting. Text prüfen, unterschreiben.",
+   "home_p": "Wählen Sie das Unternehmen hinter Router, Switch, Server, Auto oder Hosting. Text prüfen, dann unterschreiben oder selbst senden.",
    "home_b": "Starten",
    "demo": "Vorschau: Unterschriften werden hier nicht gespeichert.",
-   "quick": "Schnellauswahl",
    "s2_help": "Häufige Punkte sind schon angekreuzt. Sie können alles ändern, bis zu vier Punkte.",
    "you": "Mein Bezug",
    "suggest_t": "Vorhandene Lösungen vorschlagen (freiwillig)",

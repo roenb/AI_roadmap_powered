@@ -196,8 +196,8 @@ def main():
             check(f"preview ?theme={t}: own partner and flow", got == want, got)
         page.goto(BASE + "/?theme=st#/")
         page.wait_for_selector(".hub-card")
-        mark = page.evaluate("() => [getComputedStyle(document.querySelector('.logo .mark-st')).display, getComputedStyle(document.querySelector('.logo .mark-ds')).display]")
-        check("st shows the SmartTasks logo mark", mark == ["block", "none"], mark)
+        mark = page.evaluate("() => { const i = document.querySelector('.logo img.mark'); return i && i.complete && i.naturalWidth > 0 && getComputedStyle(i).display !== 'none'; }")
+        check("the Smart logo is shown", mark is True, mark)
         page.screenshot(path=str(OUT / "17-st-home-en.png"))
         page.goto(BASE + "/?theme=server#/")
         # ---- fields against their own background: JV and the original CI, several languages

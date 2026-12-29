@@ -1,0 +1,366 @@
+{
+ "en": {
+  "about": {
+   "doc": "What the petition asks for",
+   "h1": "The light blinks. Nobody tells you why.",
+   "lead": "AI traffic runs through your router, your company's switches, your web host and your car. These boxes can usually see which AI service is contacted. Most don't show you. Flip the switch to see the difference.",
+   "go": "Write to a company",
+   "ask_h": "We ask for three things",
+   "ask_p": "Each one is small on its own. Together they put you in charge. Try them.",
+   "see_h": "Show me all of it",
+   "see_p": "A safety app only covers the devices it runs on. TVs, consoles, printers and guests' phones can't run one. The box they all connect to can include them.",
+   "see_a": "App on each device",
+   "see_b": "Router or switch",
+   "see_n": "{a} of {b} devices covered",
+   "dev": [
+    "Laptop",
+    "Phone",
+    "Tablet",
+    "PC",
+    "TV",
+    "Console",
+    "Printer",
+    "Camera",
+    "Toy",
+    "Speaker",
+    "Guest phone",
+    "Fridge"
+   ],
+   "log_h": "Give me a record I can trust",
+   "log_p": "A list of what was allowed and stopped is only useful if nobody can quietly rewrite it. When every entry seals the one before it, a change leaves a visible break.",
+   "log_e": [
+    "07:40  Laptop, AI chatbot: allowed",
+    "16:05  Toy, AI voice service: stopped",
+    "16:06  Limit for the toy: turned off",
+    "16:20  Toy, AI voice service: allowed",
+    "21:00  TV, AI voice service: stopped"
+   ],
+   "log_x": "16:06  Limit for the toy: unchanged",
+   "log_b": "Change the third entry",
+   "log_r": "Put it back",
+   "log_ok": "All five seals match.",
+   "log_bad": "Seals 3 to 5 no longer match. Someone changed the record.",
+   "stop_h": "Let me stop it",
+   "stop_p": "An AI agent works fast and doesn't get tired. If it takes a wrong turn, a limit decides whether you hear about it after 20 actions or after hundreds.",
+   "stop_l": "Limit: 20 actions",
+   "stop_g": "Start the agent",
+   "stop_s": "Stop",
+   "stop_0": "The agent is waiting.",
+   "stop_1": "The agent is working…",
+   "stop_2": "Stopped at 20. You are asked before it goes on.",
+   "stop_3": "{n} actions, and nobody was asked.",
+   "stop_4": "You stopped it after {n} actions.",
+   "stop_n": "actions",
+   "cmp_h": "The pieces exist. No product has them all.",
+   "cmp_p": "We checked {n} products on {d}. The best cover {k} of the five points. That is why we ask the companies behind the boxes.",
+   "cmp_c": [
+    "Shows AI use",
+    "Limits AI",
+    "Limits agents",
+    "Sealed record",
+    "Open source"
+   ],
+   "cmp_want": "What we ask for",
+   "cmp_note": "We make IAIso, so it is on the list too. “Not found” means the pages we read don't show it.",
+   "yes": "Yes",
+   "part": "Partly",
+   "no": "Not found",
+   "way_h": "What happens with your signature",
+   "way": [
+    [
+     "You pick a company",
+     "{n} are listed. If yours is missing, suggest it."
+    ],
+    [
+     "You check the text",
+     "It is ready to send. Change the points you don't agree with."
+    ],
+    [
+     "You confirm by email",
+     "Only then does your signature count."
+    ],
+    [
+     "At {k} signatures, it goes out",
+     "The company receives one PDF. Your name is in it only if you allow it."
+    ]
+   ],
+   "way_c": "{n} of {k} signatures",
+   "way_s": "Sent to the company",
+   "again": "Play again",
+   "priv_h": "What we keep",
+   "priv": "Your name, place, country, answers and note. Your email address is deleted once you confirm, unless you ask for updates. We don't store your IP address. One link in the email deletes everything.",
+   "closed": "Signing isn't open yet. You can already send your request yourself, and nothing is stored on our side.",
+   "end": "Which box would you like to look into?"
+  },
+  "scene": {
+   "today": "Today",
+   "ctl": "With controls",
+   "places": {
+    "home": "At home",
+    "work": "At work",
+    "host": "Hosting",
+    "car": "In the car"
+   },
+   "mode": "Compare",
+   "place": "Place",
+   "box": {
+    "home": "Router",
+    "work": "Switch",
+    "host": "Hosting",
+    "car": "Car modem"
+   },
+   "busy": "Busy",
+   "sum": "{a} use AI, {b} stopped",
+   "dark": "Not shown",
+   "ok": "Allowed",
+   "no": "Stopped by you",
+   "h": [
+    "From",
+    "To",
+    "What you see"
+   ],
+   "ai": "AI service",
+   "other": "Everything else",
+   "same": "All traffic looks the same",
+   "eg": "An example, not a measurement.",
+   "alt": "Animated drawing: traffic runs from devices through a box to online services.",
+   "src": {
+    "home": [
+     "Laptop",
+     "Phone",
+     "TV",
+     "Toy"
+    ],
+    "work": [
+     "Office PC",
+     "Printer",
+     "Camera",
+     "Server"
+    ],
+    "host": [
+     "AI crawler",
+     "AI agent",
+     "Visitor",
+     "Search engine"
+    ],
+    "car": [
+     "Voice control",
+     "Cabin camera",
+     "Navigation",
+     "Music"
+    ]
+   },
+   "dst": {
+    "home": [
+     "AI chatbot",
+     "AI voice service",
+     "Other sites"
+    ],
+    "work": [
+     "AI assistant",
+     "AI image analysis",
+     "Company apps"
+    ],
+    "host": [
+     "Shop",
+     "Blog",
+     "Login"
+    ],
+    "car": [
+     "AI voice service",
+     "AI image analysis",
+     "Maps and music"
+    ]
+   }
+  },
+  "home": {
+   "pill": "Petition: ask for AI controls in your router, server or car",
+   "h": "Your router can see the AI traffic. You see a blinking light.",
+   "p": "Most boxes don't tell you which device contacts which AI service, or let you stop it. We ask the companies behind them to change that.",
+   "go": "Write to a company",
+   "how": "See what we ask for"
+  }
+ },
+ "de": {
+  "about": {
+   "doc": "Was die Petition fordert",
+   "h1": "Das Licht blinkt. Warum, sagt Ihnen niemand.",
+   "lead": "KI-Datenverkehr läuft durch Ihren Router, die Switches Ihrer Firma, Ihren Webhoster und Ihr Auto. Diese Geräte können meist sehen, welcher KI-Dienst kontaktiert wird. Die meisten zeigen es Ihnen nicht. Schalten Sie um und sehen Sie den Unterschied.",
+   "go": "Ein Unternehmen anschreiben",
+   "ask_h": "Wir fordern drei Dinge",
+   "ask_p": "Jedes für sich ist klein. Zusammen geben sie Ihnen die Kontrolle. Probieren Sie es aus.",
+   "see_h": "Alles zeigen",
+   "see_p": "Eine Schutz-App erfasst nur die Geräte, auf denen sie läuft. Auf Fernsehern, Konsolen, Druckern und Gästehandys geht das nicht. Das Gerät, mit dem sich alle verbinden, kann sie einbeziehen.",
+   "see_a": "App auf jedem Gerät",
+   "see_b": "Router oder Switch",
+   "see_n": "{a} von {b} Geräten erfasst",
+   "dev": [
+    "Laptop",
+    "Handy",
+    "Tablet",
+    "PC",
+    "TV",
+    "Konsole",
+    "Drucker",
+    "Kamera",
+    "Spielzeug",
+    "Lautsprecher",
+    "Gästehandy",
+    "Kühlschrank"
+   ],
+   "log_h": "Ein Protokoll, dem man trauen kann",
+   "log_p": "Eine Liste über Erlaubtes und Gestopptes nützt nur, wenn sie niemand heimlich umschreiben kann. Wenn jeder Eintrag den vorigen versiegelt, hinterlässt eine Änderung einen sichtbaren Bruch.",
+   "log_e": [
+    "07:40  Laptop, KI-Chatbot: erlaubt",
+    "16:05  Spielzeug, KI-Sprachdienst: gestoppt",
+    "16:06  Grenze für das Spielzeug: ausgeschaltet",
+    "16:20  Spielzeug, KI-Sprachdienst: erlaubt",
+    "21:00  TV, KI-Sprachdienst: gestoppt"
+   ],
+   "log_x": "16:06  Grenze für das Spielzeug: unverändert",
+   "log_b": "Dritten Eintrag ändern",
+   "log_r": "Zurücksetzen",
+   "log_ok": "Alle fünf Siegel stimmen.",
+   "log_bad": "Die Siegel 3 bis 5 stimmen nicht mehr. Jemand hat das Protokoll geändert.",
+   "stop_h": "Stoppen können",
+   "stop_p": "Ein KI-Agent arbeitet schnell und wird nicht müde. Biegt er falsch ab, entscheidet eine Grenze, ob Sie nach 20 Aktionen davon erfahren oder nach Hunderten.",
+   "stop_l": "Grenze: 20 Aktionen",
+   "stop_g": "Agent starten",
+   "stop_s": "Stopp",
+   "stop_0": "Der Agent wartet.",
+   "stop_1": "Der Agent arbeitet…",
+   "stop_2": "Bei 20 gestoppt. Sie werden gefragt, bevor es weitergeht.",
+   "stop_3": "{n} Aktionen, und niemand wurde gefragt.",
+   "stop_4": "Sie haben ihn nach {n} Aktionen gestoppt.",
+   "stop_n": "Aktionen",
+   "cmp_h": "Die Teile gibt es. Kein Produkt hat sie alle.",
+   "cmp_p": "Wir haben {n} Produkte geprüft, Stand {d}. Die besten erfüllen {k} der fünf Punkte. Deshalb wenden wir uns an die Unternehmen hinter den Geräten.",
+   "cmp_c": [
+    "Zeigt KI-Nutzung",
+    "Begrenzt KI",
+    "Begrenzt Agenten",
+    "Versiegeltes Protokoll",
+    "Quelloffen"
+   ],
+   "cmp_want": "Was wir fordern",
+   "cmp_note": "Wir machen IAIso, deshalb steht es auch auf der Liste. „Nicht gefunden“ heißt: Die gelesenen Seiten zeigen es nicht.",
+   "yes": "Ja",
+   "part": "Teilweise",
+   "no": "Nicht gefunden",
+   "way_h": "Was mit Ihrer Unterschrift passiert",
+   "way": [
+    [
+     "Sie wählen ein Unternehmen",
+     "{n} stehen zur Wahl. Fehlt Ihres, schlagen Sie es vor."
+    ],
+    [
+     "Sie prüfen den Text",
+     "Er ist fertig. Ändern Sie Punkte, denen Sie nicht zustimmen."
+    ],
+    [
+     "Sie bestätigen per E-Mail",
+     "Erst dann zählt Ihre Unterschrift."
+    ],
+    [
+     "Ab {k} Unterschriften geht sie raus",
+     "Das Unternehmen erhält ein PDF. Ihr Name steht nur darin, wenn Sie es erlauben."
+    ]
+   ],
+   "way_c": "{n} von {k} Unterschriften",
+   "way_s": "An das Unternehmen gesendet",
+   "again": "Noch einmal abspielen",
+   "priv_h": "Was wir speichern",
+   "priv": "Name, Ort, Land, Antworten und Notiz. Ihre E-Mail-Adresse wird nach der Bestätigung gelöscht, außer Sie möchten Neuigkeiten. Ihre IP-Adresse speichern wir nicht. Ein Link in der E-Mail löscht alles.",
+   "closed": "Unterschreiben ist noch nicht möglich. Sie können Ihre Forderung schon selbst senden, dabei wird bei uns nichts gespeichert.",
+   "end": "In welches Gerät möchten Sie hineinsehen?"
+  },
+  "scene": {
+   "today": "Heute",
+   "ctl": "Mit Kontrolle",
+   "places": {
+    "home": "Zu Hause",
+    "work": "Bei der Arbeit",
+    "host": "Hosting",
+    "car": "Im Auto"
+   },
+   "mode": "Vergleich",
+   "place": "Ort",
+   "box": {
+    "home": "Router",
+    "work": "Switch",
+    "host": "Hosting",
+    "car": "Auto-Modem"
+   },
+   "busy": "Aktiv",
+   "sum": "{a} nutzen KI, {b} gestoppt",
+   "dark": "Nicht sichtbar",
+   "ok": "Erlaubt",
+   "no": "Von Ihnen gestoppt",
+   "h": [
+    "Von",
+    "Zu",
+    "Was man sieht"
+   ],
+   "ai": "KI-Dienst",
+   "other": "Alles andere",
+   "same": "Jeder Datenverkehr sieht gleich aus",
+   "eg": "Ein Beispiel, keine Messung.",
+   "alt": "Animierte Zeichnung: Daten laufen von Geräten durch eine Box zu Online-Diensten.",
+   "src": {
+    "home": [
+     "Laptop",
+     "Handy",
+     "Fernseher",
+     "Spielzeug"
+    ],
+    "work": [
+     "Büro-PC",
+     "Drucker",
+     "Kamera",
+     "Server"
+    ],
+    "host": [
+     "KI-Crawler",
+     "KI-Agent",
+     "Besucher",
+     "Suchmaschine"
+    ],
+    "car": [
+     "Sprachsteuerung",
+     "Innenkamera",
+     "Navigation",
+     "Musik"
+    ]
+   },
+   "dst": {
+    "home": [
+     "KI-Chatbot",
+     "KI-Sprachdienst",
+     "Andere Seiten"
+    ],
+    "work": [
+     "KI-Assistent",
+     "KI-Bildanalyse",
+     "Firmen-Apps"
+    ],
+    "host": [
+     "Shop",
+     "Blog",
+     "Login"
+    ],
+    "car": [
+     "KI-Sprachdienst",
+     "KI-Bildanalyse",
+     "Karten und Musik"
+    ]
+   }
+  },
+  "home": {
+   "pill": "Petition: KI-Kontrolle für Router, Server und Auto",
+   "h": "Ihr Router kann den KI-Verkehr sehen. Sie sehen ein blinkendes Licht.",
+   "p": "Die meisten Geräte zeigen nicht, wer welchen KI-Dienst kontaktiert, und lassen es Sie nicht stoppen. Wir fordern die Unternehmen dahinter auf, das zu ändern.",
+   "go": "Ein Unternehmen anschreiben",
+   "how": "Was wir fordern"
+  }
+ }
+}
